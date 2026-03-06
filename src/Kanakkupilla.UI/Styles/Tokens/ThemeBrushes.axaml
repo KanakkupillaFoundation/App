@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Semantic brushes via ThemeDictionaries.
+        All views reference these via DynamicResource (mandatory for theme switching).
+        Naming: Brush.{Role} — matches M3 color roles.
+    -->
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <!-- ==================== LIGHT ==================== -->
+        <ResourceDictionary x:Key="Light">
+
+            <!-- Surface hierarchy -->
+            <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Ref.WarmWhite}" />
+            <SolidColorBrush x:Key="Brush.SurfaceContainer" Color="{StaticResource Ref.White}" />
+
+            <!-- Content on Surface -->
+            <SolidColorBrush x:Key="Brush.OnSurface" Color="{StaticResource Ref.Gray900}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceVariant" Color="{StaticResource Ref.Gray600}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceMuted" Color="{StaticResource Ref.Gray400}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceSubtle" Color="{StaticResource Ref.Gray500}" />
+
+            <!-- Primary (Royal Blue — accessible variant for WCAG AA 4.5:1 on white) -->
+            <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Ref.RoyalBlueAccessible}" />
+            <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Ref.White}" />
+
+            <!-- Secondary (Gold) -->
+            <SolidColorBrush x:Key="Brush.Secondary" Color="{StaticResource Ref.Gold}" />
+            <SolidColorBrush x:Key="Brush.SecondaryBright" Color="{StaticResource Ref.AccentGold}" />
+            <SolidColorBrush x:Key="Brush.SecondaryDark" Color="{StaticResource Ref.GoldDark}" />
+            <SolidColorBrush x:Key="Brush.OnSecondary" Color="{StaticResource Ref.Gray900}" />
+            <SolidColorBrush x:Key="Brush.SecondaryContainer" Color="{StaticResource Ref.GoldWarm}" />
+
+            <!-- Outline -->
+            <SolidColorBrush x:Key="Brush.Outline" Color="{StaticResource Ref.Gray300}" />
+            <SolidColorBrush x:Key="Brush.OutlineVariant" Color="{StaticResource Ref.Gray200}" />
+
+        </ResourceDictionary>
+
+        <!-- ==================== DARK ==================== -->
+        <ResourceDictionary x:Key="Dark">
+
+            <!-- Surface hierarchy -->
+            <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Ref.DarkSurface}" />
+            <SolidColorBrush x:Key="Brush.SurfaceContainer" Color="{StaticResource Ref.DarkSurfaceContainer}" />
+
+            <!-- Content on Surface -->
+            <SolidColorBrush x:Key="Brush.OnSurface" Color="{StaticResource Ref.Gray100}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceVariant" Color="{StaticResource Ref.Gray400}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceMuted" Color="{StaticResource Ref.Gray500}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceSubtle" Color="{StaticResource Ref.Gray500}" />
+
+            <!-- Primary (lighter blue on dark backgrounds) -->
+            <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Ref.RoyalBlueLight}" />
+            <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Ref.White}" />
+
+            <!-- Secondary (Gold) -->
+            <SolidColorBrush x:Key="Brush.Secondary" Color="{StaticResource Ref.Gold}" />
+            <SolidColorBrush x:Key="Brush.SecondaryBright" Color="{StaticResource Ref.AccentGold}" />
+            <SolidColorBrush x:Key="Brush.SecondaryDark" Color="{StaticResource Ref.GoldDark}" />
+            <SolidColorBrush x:Key="Brush.OnSecondary" Color="{StaticResource Ref.Gray900}" />
+            <SolidColorBrush x:Key="Brush.SecondaryContainer" Color="{StaticResource Ref.DarkGoldContainer}" />
+
+            <!-- Outline -->
+            <SolidColorBrush x:Key="Brush.Outline" Color="{StaticResource Ref.Gray700}" />
+            <SolidColorBrush x:Key="Brush.OutlineVariant" Color="{StaticResource Ref.Gray800}" />
+
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

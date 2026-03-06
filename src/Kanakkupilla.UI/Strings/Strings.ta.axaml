@@ -1,0 +1,85 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Tamil (ta) string resources.
+        Keys must match Strings.en.axaml exactly.
+    -->
+
+    <!-- App-level -->
+    <x:String x:Key="App.Name">கணக்குப்பிள்ளை</x:String>
+    <x:String x:Key="App.Tagline">உங்கள் AI நிதி உதவியாளர்</x:String>
+
+    <!-- Onboarding screen -->
+    <x:String x:Key="Onboarding.DefaultCategory">ஸ்மார்ட் மணி டிப்</x:String>
+    <x:String x:Key="Onboarding.Preparing">உங்கள் அனுபவத்தை தயார் செய்கிறது...</x:String>
+    <x:String x:Key="Onboarding.FallbackTitle1">செலவுகளை கண்காணியுங்கள்</x:String>
+    <x:String x:Key="Onboarding.FallbackContent1">சிறந்த சேமிப்புக்காக தினசரி செலவுகளை கண்காணியுங்கள்.</x:String>
+
+    <!-- Navigation bar -->
+    <x:String x:Key="Nav.Home">முகப்பு</x:String>
+    <x:String x:Key="Nav.Transactions">பரிவர்த்தனைகள்</x:String>
+    <x:String x:Key="Nav.Budgets">பட்ஜெட்</x:String>
+    <x:String x:Key="Nav.Goals">இலக்குகள்</x:String>
+    <x:String x:Key="Nav.Accounts">கணக்குகள்</x:String>
+
+    <!-- Dashboard -->
+    <x:String x:Key="Dashboard.TotalBalance">மொத்த இருப்பு</x:String>
+    <x:String x:Key="Dashboard.Income">வருமானம்</x:String>
+    <x:String x:Key="Dashboard.Expense">செலவு</x:String>
+    <x:String x:Key="Dashboard.RecentTransactions">சமீபத்திய பரிவர்த்தனைகள்</x:String>
+    <x:String x:Key="Dashboard.ViewAll">அனைத்தும் காண</x:String>
+    <x:String x:Key="Dashboard.NoTransactions">இதுவரை பரிவர்த்தனைகள் இல்லை. முதலாவதைச் சேர்க்க + தட்டவும்.</x:String>
+    <x:String x:Key="Dashboard.NoBudgets">வரவு செலவு திட்டம் இல்லை</x:String>
+    <x:String x:Key="Dashboard.BudgetOnTrack">சரியான பாதையில்</x:String>
+    <x:String x:Key="Dashboard.BudgetWatch">செலவைக் கவனியுங்கள்</x:String>
+    <x:String x:Key="Dashboard.BudgetNearLimit">வரம்பை நெருங்குகிறது</x:String>
+    <x:String x:Key="Dashboard.BudgetOver">வரவு செலவு மீறியது</x:String>
+
+    <!-- Transaction screens -->
+    <x:String x:Key="Transaction.Add">பரிவர்த்தனை சேர்</x:String>
+    <x:String x:Key="Transaction.Edit">பரிவர்த்தனை திருத்து</x:String>
+    <x:String x:Key="Transaction.Amount">தொகை</x:String>
+    <x:String x:Key="Transaction.Category">வகை</x:String>
+    <x:String x:Key="Transaction.Date">தேதி</x:String>
+    <x:String x:Key="Transaction.Note">குறிப்பு (விருப்பம்)</x:String>
+    <x:String x:Key="Transaction.Tags">குறிச்சொற்கள்</x:String>
+    <x:String x:Key="Transaction.Save">சேமி</x:String>
+    <x:String x:Key="Transaction.Cancel">ரத்து செய்</x:String>
+    <x:String x:Key="Transaction.Empty">இந்த காலகட்டத்தில் பரிவர்த்தனைகள் இல்லை.</x:String>
+
+    <!-- Budget screens -->
+    <x:String x:Key="Budget.Add">பட்ஜெட் சேர்</x:String>
+    <x:String x:Key="Budget.Edit">பட்ஜெட் திருத்து</x:String>
+    <x:String x:Key="Budget.Limit">பட்ஜெட் வரம்பு</x:String>
+    <x:String x:Key="Budget.Remaining">மீதம்</x:String>
+    <x:String x:Key="Budget.OverBudget">பட்ஜெட் மீறல்</x:String>
+    <x:String x:Key="Budget.Empty">இதுவரை பட்ஜெட் இல்லை. செலவைக் கண்காணிக்க ஒன்றை உருவாக்குங்கள்.</x:String>
+
+    <!-- Goal screens -->
+    <x:String x:Key="Goal.Add">இலக்கு சேர்</x:String>
+    <x:String x:Key="Goal.Edit">இலக்கு திருத்து</x:String>
+    <x:String x:Key="Goal.TargetAmount">இலக்குத் தொகை</x:String>
+    <x:String x:Key="Goal.Saved">சேமித்தது</x:String>
+    <x:String x:Key="Goal.TargetDate">இலக்கு தேதி</x:String>
+    <x:String x:Key="Goal.Contribute">பங்களிப்பு செய்</x:String>
+    <x:String x:Key="Goal.Empty">இதுவரை இலக்குகள் இல்லை. தொடங்க ஒரு சேமிப்பு இலக்கை அமையுங்கள்.</x:String>
+
+    <!-- Account screens -->
+    <x:String x:Key="Account.Add">கணக்கு சேர்</x:String>
+    <x:String x:Key="Account.Edit">கணக்கு திருத்து</x:String>
+    <x:String x:Key="Account.Name">கணக்கு பெயர்</x:String>
+    <x:String x:Key="Account.Type">கணக்கு வகை</x:String>
+    <x:String x:Key="Account.InitialBalance">ஆரம்ப இருப்பு</x:String>
+    <x:String x:Key="Account.Empty">இதுவரை கணக்குகள் இல்லை. உங்கள் முதல் கணக்கை சேர்க்கவும்.</x:String>
+
+    <!-- Common actions -->
+    <x:String x:Key="Action.Save">சேமி</x:String>
+    <x:String x:Key="Action.Cancel">ரத்து செய்</x:String>
+    <x:String x:Key="Action.Delete">நீக்கு</x:String>
+    <x:String x:Key="Action.Edit">திருத்து</x:String>
+
+    <!-- Regulatory disclaimer (SEBI compliance) -->
+    <x:String x:Key="App.Disclaimer">தனிநபர் நிதி மேலாண்மைக்கு மட்டுமே. முதலீட்டு ஆலோசனை அல்ல. முதலீடு செய்வதற்கு முன் SEBI-பதிவு செய்த ஆலோசகரை அணுகவும்.</x:String>
+
+</ResourceDictionary>

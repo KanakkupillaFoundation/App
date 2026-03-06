@@ -1,0 +1,37 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:Kanakkupilla.UI"
+             xmlns:sty="using:FluentAvalonia.Styling"
+             x:Class="Kanakkupilla.UI.App"
+             RequestedThemeVariant="Default">
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+
+    <!-- Resources MUST load before Styles — AppStyles.axaml uses StaticResource
+         references to tokens, which must already be available at parse time. -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- 1. Primitives (raw color values) -->
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/ColorTokens.axaml" />
+                <!-- 2. Non-themed tokens (fonts, sizes, spacing, opacity, animation) -->
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/TypographyTokens.axaml" />
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/SpacingTokens.axaml" />
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/OpacityTokens.axaml" />
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/AnimationTokens.axaml" />
+                <!-- 3. Themed semantic brushes (reference primitives, ThemeDictionaries) -->
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/ThemeBrushes.axaml" />
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/FinanceTokens.axaml" />
+                <!-- 4. Icons -->
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/CategoryIcons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <sty:FluentAvaloniaTheme />
+        <StyleInclude Source="avares://Kanakkupilla.UI/Styles/AppStyles.axaml" />
+    </Application.Styles>
+</Application>

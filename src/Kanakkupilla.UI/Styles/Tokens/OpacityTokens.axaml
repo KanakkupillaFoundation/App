@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!--
+        Opacity tokens for consistent transparency levels across the UI.
+        Referenced via StaticResource (opacity values don't change between themes).
+        Naming: Opacity.{Purpose}
+    -->
+
+    <!--
+        PURPOSE-SPECIFIC: Chart illustration bars.
+        These are tuned for white bars on a colored gradient background.
+        Values ascend from 0.25 → 0.40 to create a stepped visual effect.
+    -->
+    <sys:Double x:Key="Opacity.Bar.Light">0.25</sys:Double>
+    <sys:Double x:Key="Opacity.Bar.Medium">0.30</sys:Double>
+    <sys:Double x:Key="Opacity.Bar.Strong">0.35</sys:Double>
+    <sys:Double x:Key="Opacity.Bar.Full">0.40</sys:Double>
+
+    <!-- Decorative overlays -->
+    <sys:Double x:Key="Opacity.Overlay.Arrow">0.6</sys:Double>
+    <sys:Double x:Key="Opacity.Dot.Inactive">0.6</sys:Double>
+
+    <!--
+        GENERAL-PURPOSE: Semantic opacity levels for reuse across any UI element.
+    -->
+    <sys:Double x:Key="Opacity.Muted">0.7</sys:Double>
+    <sys:Double x:Key="Opacity.Subtle">0.6</sys:Double>
+
+</ResourceDictionary>

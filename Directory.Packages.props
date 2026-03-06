@@ -5,21 +5,40 @@
     </PropertyGroup>
     <ItemGroup>
         <!-- Avalonia packages -->
-        <!-- Important: keep version in sync! -->
         <PackageVersion Include="Avalonia" Version="11.3.12" />
         <PackageVersion Include="Avalonia.Themes.Fluent" Version="11.3.12" />
         <PackageVersion Include="Avalonia.Fonts.Inter" Version="11.3.12" />
         <PackageVersion Include="Avalonia.Diagnostics" Version="11.3.12" />
-        <PackageVersion Include="Avalonia.Desktop" Version="11.3.12" />
-        <!-- <PackageVersion Include="Avalonia.iOS" Version="11.3.12" /> -->
-        <!-- <PackageVersion Include="Avalonia.Browser" Version="11.3.12" /> -->
-        <PackageVersion Include="Avalonia.Android" Version="11.3.12" />
 
+        <PackageVersion Include="Avalonia.Android" Version="11.3.12" />
+        <PackageVersion Include="Avalonia.iOS" Version="11.3.12" />
+
+        <!-- MVVM -->
         <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.0" />
 
         <!-- Dependency Injection -->
         <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="9.0.3" />
 
+        <!-- Logging -->
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="9.0.3" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="9.0.3" />
+
+        <!-- EF Core + SQLCipher (encrypted SQLite) -->
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="9.0.3" />
+        <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlcipher" Version="2.1.11" />
+
+        <!-- Enhanced Avalonia Controls -->
+        <PackageVersion Include="FluentAvaloniaUI" Version="2.2.0" />
+
+        <!-- Android -->
         <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.15" />
+        <PackageVersion Include="Xamarin.AndroidX.Security.SecurityCrypto" Version="1.1.0.1" />
+
+        <!-- Testing -->
+        <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+        <PackageVersion Include="xunit" Version="2.9.3" />
+        <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.4" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.3" />
     </ItemGroup>
 </Project>

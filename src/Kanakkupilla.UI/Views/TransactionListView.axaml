@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.TransactionListView"
+             x:DataType="vm:TransactionListViewModel"
+             Background="{DynamicResource Brush.Surface}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header with period navigation -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto"
+              Margin="{StaticResource Space.Page}">
+            <Button Grid.Column="0" Classes="NavTab"
+                    Command="{Binding PreviousPeriodCommand}"
+                    Content="◀" />
+            <TextBlock Grid.Column="1"
+                       Text="{Binding PeriodLabel}"
+                       Classes="SubHeader"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+            <Button Grid.Column="2" Classes="NavTab"
+                    Command="{Binding NextPeriodCommand}"
+                    Content="▶" />
+        </Grid>
+
+        <!-- Transaction list or empty state -->
+        <Panel Grid.Row="1">
+            <TextBlock Text="{DynamicResource Transaction.Empty}"
+                       Classes="EmptyState"
+                       IsVisible="{Binding IsEmpty}"
+                       VerticalAlignment="Center" />
+
+            <ScrollViewer IsVisible="{Binding !IsEmpty}">
+                <ItemsControl ItemsSource="{Binding TransactionGroups}"
+                              Margin="{StaticResource Space.Page.Horizontal}">
+                    <!-- Group templates will be added when data is wired -->
+                </ItemsControl>
+            </ScrollViewer>
+        </Panel>
+
+        <!-- FAB: Add Transaction -->
+        <Button Grid.Row="2"
+                Classes="PrimaryButton"
+                Command="{Binding AddTransactionCommand}"
+                Content="+ Add Transaction"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,16" />
+    </Grid>
+</UserControl>
+

@@ -1,0 +1,17 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!--
+        Animation and interaction tokens.
+        Referenced via StaticResource (don't change between themes).
+        Naming: Anim.{Purpose}, Interaction.{Purpose}, Type.{Purpose}
+    -->
+
+    <!-- Animation durations -->
+    <sys:TimeSpan x:Key="Anim.Spin">0:0:0.8</sys:TimeSpan>
+
+    <!-- Typography extras -->
+    <sys:Double x:Key="Type.LetterSpacing.Wide">1.5</sys:Double>
+
+</ResourceDictionary>

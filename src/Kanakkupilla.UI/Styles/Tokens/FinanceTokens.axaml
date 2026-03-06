@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Finance-specific semantic brushes.
+        Separate from ThemeBrushes because financial indicators may need
+        different lightness adjustments in dark mode for accessibility.
+    -->
+
+    <ResourceDictionary.ThemeDictionaries>
+
+        <!-- ==================== LIGHT ==================== -->
+        <ResourceDictionary x:Key="Light">
+            <!-- Income / Positive (WCAG AA accessible on white) -->
+            <SolidColorBrush x:Key="Brush.Positive" Color="{StaticResource Ref.GreenAccessible}" />
+            <!-- Expense / Negative -->
+            <SolidColorBrush x:Key="Brush.Negative" Color="{StaticResource Ref.Red}" />
+            <!-- Warning (WCAG AA accessible on white) -->
+            <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Ref.OrangeAccessible}" />
+        </ResourceDictionary>
+
+        <!-- ==================== DARK ==================== -->
+        <ResourceDictionary x:Key="Dark">
+            <!-- Use lighter variants for dark backgrounds -->
+            <SolidColorBrush x:Key="Brush.Positive" Color="{StaticResource Ref.GreenLight}" />
+            <SolidColorBrush x:Key="Brush.Negative" Color="{StaticResource Ref.RedLight}" />
+            <SolidColorBrush x:Key="Brush.Warning" Color="{StaticResource Ref.OrangeLight}" />
+        </ResourceDictionary>
+
+    </ResourceDictionary.ThemeDictionaries>
+
+</ResourceDictionary>

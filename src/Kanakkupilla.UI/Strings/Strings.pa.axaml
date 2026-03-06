@@ -1,0 +1,86 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Punjabi (pa) string resources.
+        Keys must match Strings.en.axaml exactly.
+    -->
+
+    <!-- App-level -->
+    <x:String x:Key="App.Name">ਕਨਕੱਕੁਪਿੱਲਾ</x:String>
+    <x:String x:Key="App.Tagline">ਤੁਹਾਡਾ AI ਵਿੱਤੀ ਸਹਾਇਕ</x:String>
+
+    <!-- Onboarding screen -->
+    <x:String x:Key="Onboarding.DefaultCategory">ਸਮਾਰਟ ਮਨੀ ਟਿਪ</x:String>
+    <x:String x:Key="Onboarding.Preparing">ਤੁਹਾਡਾ ਅਨੁਭਵ ਤਿਆਰ ਹੋ ਰਿਹਾ ਹੈ...</x:String>
+    <x:String x:Key="Onboarding.FallbackTitle1">ਆਪਣੇ ਖਰਚੇ ਟ੍ਰੈਕ ਕਰੋ</x:String>
+    <x:String x:Key="Onboarding.FallbackContent1">ਬਿਹਤਰ ਬੱਚਤ ਲਈ ਆਪਣੇ ਰੋਜ਼ਾਨਾ ਖਰਚੇ ਟ੍ਰੈਕ ਕਰੋ।</x:String>
+
+    <!-- Navigation bar -->
+    <x:String x:Key="Nav.Home">ਹੋਮ</x:String>
+    <x:String x:Key="Nav.Transactions">ਲੈਣ-ਦੇਣ</x:String>
+    <x:String x:Key="Nav.Budgets">ਬਜਟ</x:String>
+    <x:String x:Key="Nav.Goals">ਟੀਚੇ</x:String>
+    <x:String x:Key="Nav.Accounts">ਖਾਤੇ</x:String>
+
+    <!-- Dashboard -->
+    <x:String x:Key="Dashboard.TotalBalance">ਕੁੱਲ ਬੈਲੇਂਸ</x:String>
+    <x:String x:Key="Dashboard.Income">ਆਮਦਨ</x:String>
+    <x:String x:Key="Dashboard.Expense">ਖਰਚਾ</x:String>
+    <x:String x:Key="Dashboard.RecentTransactions">ਹਾਲੀਆ ਲੈਣ-ਦੇਣ</x:String>
+    <x:String x:Key="Dashboard.ViewAll">ਸਭ ਦੇਖੋ</x:String>
+    <x:String x:Key="Dashboard.NoTransactions">ਅਜੇ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ। ਪਹਿਲਾ ਜੋੜਨ ਲਈ + ਦਬਾਓ।</x:String>
+    <x:String x:Key="Dashboard.NoBudgets">ਕੋਈ ਬਜਟ ਨਹੀਂ</x:String>
+    <x:String x:Key="Dashboard.BudgetOnTrack">ਸਹੀ ਰਾਹ 'ਤੇ</x:String>
+    <x:String x:Key="Dashboard.BudgetWatch">ਖਰਚੇ 'ਤੇ ਨਜ਼ਰ</x:String>
+    <x:String x:Key="Dashboard.BudgetNearLimit">ਹੱਦ ਦੇ ਨੇੜੇ</x:String>
+    <x:String x:Key="Dashboard.BudgetOver">ਬਜਟ ਤੋਂ ਵੱਧ</x:String>
+
+    <!-- Transaction screens -->
+    <x:String x:Key="Transaction.Add">ਲੈਣ-ਦੇਣ ਜੋੜੋ</x:String>
+    <x:String x:Key="Transaction.Edit">ਲੈਣ-ਦੇਣ ਸੋਧੋ</x:String>
+    <x:String x:Key="Transaction.Amount">ਰਕਮ</x:String>
+    <x:String x:Key="Transaction.Category">ਸ਼੍ਰੇਣੀ</x:String>
+    <x:String x:Key="Transaction.Date">ਤਾਰੀਖ</x:String>
+    <x:String x:Key="Transaction.Note">ਨੋਟ (ਵਿਕਲਪਿਕ)</x:String>
+    <x:String x:Key="Transaction.Tags">ਟੈਗ</x:String>
+    <x:String x:Key="Transaction.Save">ਸੇਵ ਕਰੋ</x:String>
+    <x:String x:Key="Transaction.Cancel">ਰੱਦ ਕਰੋ</x:String>
+    <x:String x:Key="Transaction.Empty">ਇਸ ਸਮੇਂ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ।</x:String>
+
+    <!-- Budget screens -->
+    <x:String x:Key="Budget.Add">ਬਜਟ ਜੋੜੋ</x:String>
+    <x:String x:Key="Budget.Edit">ਬਜਟ ਸੋਧੋ</x:String>
+    <x:String x:Key="Budget.Limit">ਬਜਟ ਹੱਦ</x:String>
+    <x:String x:Key="Budget.Remaining">ਬਾਕੀ</x:String>
+    <x:String x:Key="Budget.OverBudget">ਬਜਟ ਤੋਂ ਵੱਧ</x:String>
+    <x:String x:Key="Budget.Empty">ਅਜੇ ਕੋਈ ਬਜਟ ਨਹੀਂ। ਖਰਚੇ ਟ੍ਰੈਕ ਕਰਨ ਲਈ ਇੱਕ ਬਣਾਓ।</x:String>
+
+    <!-- Goal screens -->
+    <x:String x:Key="Goal.Add">ਟੀਚਾ ਜੋੜੋ</x:String>
+    <x:String x:Key="Goal.Edit">ਟੀਚਾ ਸੋਧੋ</x:String>
+    <x:String x:Key="Goal.TargetAmount">ਟੀਚਾ ਰਕਮ</x:String>
+    <x:String x:Key="Goal.Saved">ਬਚਾਇਆ</x:String>
+    <x:String x:Key="Goal.TargetDate">ਟੀਚਾ ਤਾਰੀਖ</x:String>
+    <x:String x:Key="Goal.Contribute">ਯੋਗਦਾਨ ਦਿਓ</x:String>
+    <x:String x:Key="Goal.Empty">ਅਜੇ ਕੋਈ ਟੀਚੇ ਨਹੀਂ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਬੱਚਤ ਟੀਚਾ ਸੈੱਟ ਕਰੋ।</x:String>
+
+    <!-- Account screens -->
+    <x:String x:Key="Account.Add">ਖਾਤਾ ਜੋੜੋ</x:String>
+    <x:String x:Key="Account.Edit">ਖਾਤਾ ਸੋਧੋ</x:String>
+    <x:String x:Key="Account.Name">ਖਾਤੇ ਦਾ ਨਾਮ</x:String>
+    <x:String x:Key="Account.Type">ਖਾਤੇ ਦੀ ਕਿਸਮ</x:String>
+    <x:String x:Key="Account.InitialBalance">ਸ਼ੁਰੂਆਤੀ ਬੈਲੇਂਸ</x:String>
+    <x:String x:Key="Account.Empty">ਅਜੇ ਕੋਈ ਖਾਤੇ ਨਹੀਂ। ਆਪਣਾ ਪਹਿਲਾ ਖਾਤਾ ਜੋੜੋ।</x:String>
+
+    <!-- Common actions -->
+    <x:String x:Key="Action.Save">ਸੇਵ ਕਰੋ</x:String>
+    <x:String x:Key="Action.Cancel">ਰੱਦ ਕਰੋ</x:String>
+    <x:String x:Key="Action.Delete">ਮਿਟਾਓ</x:String>
+    <x:String x:Key="Action.Edit">ਸੋਧੋ</x:String>
+
+    <!-- Regulatory disclaimer (SEBI compliance) -->
+    <x:String x:Key="App.Disclaimer">ਸਿਰਫ਼ ਨਿੱਜੀ ਵਿੱਤੀ ਪ੍ਰਬੰਧਨ ਲਈ। ਨਿਵੇਸ਼ ਸਲਾਹ ਨਹੀਂ। ਨਿਵੇਸ਼ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ SEBI-ਰਜਿਸਟਰਡ ਸਲਾਹਕਾਰ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।</x:String>
+
+</ResourceDictionary>
+

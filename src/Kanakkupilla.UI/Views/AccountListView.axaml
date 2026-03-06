@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.AccountListView"
+             x:DataType="vm:AccountListViewModel"
+             Background="{DynamicResource Brush.Surface}">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <TextBlock Grid.Row="0" Text="Accounts"
+                   Classes="PageTitle"
+                   Margin="{StaticResource Space.Page}" />
+
+        <!-- Total balance card -->
+        <Border Grid.Row="1" Classes="Card"
+                Margin="{StaticResource Space.Page.Horizontal}">
+            <StackPanel Spacing="4">
+                <TextBlock Text="{DynamicResource Dashboard.TotalBalance}"
+                           Classes="Label" />
+                <TextBlock Text="{Binding TotalBalanceFormatted}"
+                           Classes="AmountLarge" />
+            </StackPanel>
+        </Border>
+
+        <!-- Account list or empty state -->
+        <Panel Grid.Row="2">
+            <TextBlock Text="{DynamicResource Account.Empty}"
+                       Classes="EmptyState"
+                       IsVisible="{Binding IsEmpty}"
+                       VerticalAlignment="Center" />
+
+            <ScrollViewer IsVisible="{Binding !IsEmpty}">
+                <ItemsControl ItemsSource="{Binding Accounts}"
+                              Margin="{StaticResource Space.Page.Horizontal}">
+                    <!-- Account card templates will be added when data is wired -->
+                </ItemsControl>
+            </ScrollViewer>
+        </Panel>
+
+        <!-- FAB: Add Account -->
+        <Button Grid.Row="3"
+                Classes="PrimaryButton"
+                Command="{Binding AddAccountCommand}"
+                Content="+ Add Account"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,16" />
+    </Grid>
+</UserControl>
+

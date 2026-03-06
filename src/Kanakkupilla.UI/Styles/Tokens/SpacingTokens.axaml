@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!--
+        Spacing, corner-radius, and sizing tokens.
+        4dp base grid. Referenced via StaticResource (don't change between themes).
+        Naming: Space.{Scale}, Corner.{Scale}, Size.{Element}.{Scale}
+    -->
+
+    <!-- ============ Spacing Scale (4dp base grid) ============ -->
+    <sys:Double x:Key="Space.Xxs">2</sys:Double>
+    <sys:Double x:Key="Space.Sm">8</sys:Double>
+    <sys:Double x:Key="Space.SmMd">10</sys:Double>
+
+    <!-- ============ Thickness Patterns (Margin / Padding) ============ -->
+
+    <!-- Page-level -->
+    <Thickness x:Key="Space.Page">16</Thickness>
+    <Thickness x:Key="Space.Page.Horizontal">20,0</Thickness>
+    <Thickness x:Key="Space.Page.Top">0,36,0,0</Thickness>
+
+    <!-- Card -->
+    <Thickness x:Key="Space.Card.Padding">16</Thickness>
+    <Thickness x:Key="Space.Card.Margin">4</Thickness>
+
+    <!-- Section -->
+    <Thickness x:Key="Space.Section.Margin">0,12,0,8</Thickness>
+    <Thickness x:Key="Space.Section.MarginVertical">0,8,0,4</Thickness>
+
+    <!-- Button -->
+    <Thickness x:Key="Space.Button.Padding">16,8</Thickness>
+
+    <!-- Badge / Pill -->
+    <Thickness x:Key="Space.Badge.Padding">8,2</Thickness>
+    <Thickness x:Key="Space.Badge.PaddingWide">12,4</Thickness>
+
+    <!-- Separator -->
+    <Thickness x:Key="Space.Separator.Margin">0,8</Thickness>
+
+    <!-- Onboarding-specific -->
+    <Thickness x:Key="Space.Onboarding.LogoBottom">0,0,0,12</Thickness>
+    <Thickness x:Key="Space.Onboarding.TaglineTop">0,5,0,0</Thickness>
+    <Thickness x:Key="Space.Onboarding.CardArea">4,16,4,0</Thickness>
+    <Thickness x:Key="Space.Onboarding.ChartMargin">0,4,0,24</Thickness>
+    <Thickness x:Key="Space.Onboarding.BadgePosition">18,0,0,10</Thickness>
+    <Thickness x:Key="Space.Onboarding.TipPadding">18,14,18,16</Thickness>
+    <Thickness x:Key="Space.Onboarding.IconOffset">0,2,12,0</Thickness>
+    <Thickness x:Key="Space.Onboarding.DotsTop">0,16,0,0</Thickness>
+    <Thickness x:Key="Space.Onboarding.BottomSpinner">0,14,0,32</Thickness>
+    <Thickness x:Key="Space.Onboarding.DisclaimerTop">0,4,0,0</Thickness>
+
+    <!-- ============ Corner Radius Scale ============ -->
+    <CornerRadius x:Key="Corner.Xs">3</CornerRadius>
+    <CornerRadius x:Key="Corner.Sm">6</CornerRadius>
+    <CornerRadius x:Key="Corner.Md">8</CornerRadius>
+    <CornerRadius x:Key="Corner.Lg">12</CornerRadius>
+    <CornerRadius x:Key="Corner.Xl">16</CornerRadius>
+    <CornerRadius x:Key="Corner.Xxl">24</CornerRadius>
+    <CornerRadius x:Key="Corner.Full">9999</CornerRadius>
+    <CornerRadius x:Key="Corner.BarTop">4,4,0,0</CornerRadius>
+    <CornerRadius x:Key="Corner.Spinner">10</CornerRadius>
+
+    <!-- ============ Element Sizes ============ -->
+    <sys:Double x:Key="Size.Icon.Md">20</sys:Double>
+    <sys:Double x:Key="Size.Icon.Xl">36</sys:Double>
+    <sys:Double x:Key="Size.Logo">60</sys:Double>
+    <sys:Double x:Key="Size.Spinner">20</sys:Double>
+    <sys:Double x:Key="Size.Dot.Active.Width">24</sys:Double>
+    <sys:Double x:Key="Size.Dot.Active.Height">6</sys:Double>
+    <sys:Double x:Key="Size.Dot.Inactive">6</sys:Double>
+    <sys:Double x:Key="Size.OverlayHeight">44</sys:Double>
+    <sys:Double x:Key="Size.Chart.MaxHeight">100</sys:Double>
+
+    <!-- Touch target (WCAG 2.5.8 / Android 48dp minimum) -->
+    <sys:Double x:Key="Size.TouchTarget.Min">48</sys:Double>
+
+    <!-- Stroke thicknesses (Double — for Height, StrokeThickness) -->
+    <sys:Double x:Key="Stroke.Thin">1</sys:Double>
+    <sys:Double x:Key="Stroke.Medium">2</sys:Double>
+    <sys:Double x:Key="Stroke.Thick">3</sys:Double>
+
+    <!-- Stroke thicknesses (Thickness — for BorderThickness) -->
+    <Thickness x:Key="Stroke.Thin.Border">1</Thickness>
+    <Thickness x:Key="Stroke.Medium.Border">2</Thickness>
+
+</ResourceDictionary>

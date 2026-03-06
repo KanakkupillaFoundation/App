@@ -1,0 +1,153 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Component styles — all values reference design tokens.
+        Loaded AFTER FluentAvaloniaTheme, so these override theme defaults.
+        Roboto Regular (400) everywhere — no bold/semibold/medium weights.
+    -->
+
+    <!-- ============ Global Font Override ============ -->
+    <Style Selector="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="AccessText">
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
+        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="Button">
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="MinHeight" Value="{StaticResource Size.TouchTarget.Min}" />
+    </Style>
+
+    <!-- ============ Card Styles ============ -->
+
+    <!-- Card style for panels/sections -->
+    <Style Selector="Border.Card">
+        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Md}" />
+        <Setter Property="Padding" Value="{StaticResource Space.Card.Padding}" />
+        <Setter Property="Margin" Value="{StaticResource Space.Card.Margin}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thin.Border}" />
+    </Style>
+
+    <!-- ============ Typography Styles ============ -->
+
+    <!-- Page title (H1) -->
+    <Style Selector="TextBlock.PageTitle">
+        <Setter Property="FontSize" Value="{DynamicResource Type.HeadlineMedium}" />
+        <Setter Property="Margin" Value="0,0,0,16" />
+    </Style>
+
+    <!-- Section header (H2) -->
+    <Style Selector="TextBlock.SectionHeader">
+        <Setter Property="FontSize" Value="{DynamicResource Type.HeadlineSmall}" />
+        <Setter Property="Margin" Value="{StaticResource Space.Section.Margin}" />
+    </Style>
+
+    <!-- Sub-section header -->
+    <Style Selector="TextBlock.SubHeader">
+        <Setter Property="FontSize" Value="{DynamicResource Type.TitleMedium}" />
+        <Setter Property="Margin" Value="{StaticResource Space.Section.MarginVertical}" />
+    </Style>
+
+    <!-- Body text -->
+    <Style Selector="TextBlock.Body">
+        <Setter Property="FontSize" Value="{DynamicResource Type.BodyLarge}" />
+    </Style>
+
+    <!-- Caption text -->
+    <Style Selector="TextBlock.Caption">
+        <Setter Property="FontSize" Value="{DynamicResource Type.BodySmall}" />
+        <Setter Property="Opacity" Value="{StaticResource Opacity.Subtle}" />
+    </Style>
+
+    <!-- Financial amount display -->
+    <Style Selector="TextBlock.Amount">
+        <Setter Property="FontSize" Value="{DynamicResource Type.Amount}" />
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Mono}" />
+    </Style>
+
+    <!-- Large amount (for hero cards) -->
+    <Style Selector="TextBlock.AmountLarge">
+        <Setter Property="FontSize" Value="{DynamicResource Type.AmountLarge}" />
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Mono}" />
+    </Style>
+
+    <!-- Financial amount colors -->
+    <Style Selector="TextBlock.AmountPositive">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Positive}" />
+    </Style>
+    <Style Selector="TextBlock.AmountNegative">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Negative}" />
+    </Style>
+    <Style Selector="TextBlock.AmountWarning">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Warning}" />
+    </Style>
+
+    <!-- Label (subtle) -->
+    <Style Selector="TextBlock.Label">
+        <Setter Property="FontSize" Value="{DynamicResource Type.LabelMedium}" />
+        <Setter Property="Opacity" Value="{StaticResource Opacity.Muted}" />
+        <Setter Property="Margin" Value="0,0,0,2" />
+    </Style>
+
+    <!-- ============ Button Styles ============ -->
+
+    <!-- Primary action button -->
+    <Style Selector="Button.PrimaryButton">
+        <Setter Property="Background" Value="{DynamicResource Brush.Primary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnPrimary}" />
+        <Setter Property="Padding" Value="{StaticResource Space.Button.Padding}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Sm}" />
+    </Style>
+
+    <!-- ============ Navigation Tab Styles ============ -->
+
+    <!-- Bottom navigation tab button -->
+    <Style Selector="Button.NavTab">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurfaceVariant}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0,6" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="MinHeight" Value="{StaticResource Size.TouchTarget.Min}" />
+    </Style>
+
+    <!-- ============ Empty State Styles ============ -->
+
+    <!-- Empty state message -->
+    <Style Selector="TextBlock.EmptyState">
+        <Setter Property="FontSize" Value="{DynamicResource Type.BodyMedium}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurfaceVariant}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="32,48" />
+    </Style>
+
+    <!-- ============ Utility Styles ============ -->
+
+    <!-- Separator -->
+    <Style Selector="Separator.Section">
+        <Setter Property="Margin" Value="{StaticResource Space.Separator.Margin}" />
+        <Setter Property="Height" Value="{StaticResource Stroke.Thin}" />
+    </Style>
+
+    <!-- Badge/pill -->
+    <Style Selector="Border.Badge">
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Lg}" />
+        <Setter Property="Padding" Value="{StaticResource Space.Badge.Padding}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.Primary}" />
+    </Style>
+</Styles>

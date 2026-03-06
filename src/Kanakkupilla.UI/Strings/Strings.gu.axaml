@@ -1,0 +1,86 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Gujarati (gu) string resources.
+        Keys must match Strings.en.axaml exactly.
+    -->
+
+    <!-- App-level -->
+    <x:String x:Key="App.Name">કનક્કુપિલ્લા</x:String>
+    <x:String x:Key="App.Tagline">તમારો AI નાણાકીય સહાયક</x:String>
+
+    <!-- Onboarding screen -->
+    <x:String x:Key="Onboarding.DefaultCategory">સ્માર્ટ મની ટિપ</x:String>
+    <x:String x:Key="Onboarding.Preparing">તમારો અનુભવ તૈયાર થઈ રહ્યો છે...</x:String>
+    <x:String x:Key="Onboarding.FallbackTitle1">તમારા ખર્ચને ટ્રેક કરો</x:String>
+    <x:String x:Key="Onboarding.FallbackContent1">વધુ સારી બચત માટે તમારા દૈનિક ખર્ચને ટ્રેક કરો.</x:String>
+
+    <!-- Navigation bar -->
+    <x:String x:Key="Nav.Home">હોમ</x:String>
+    <x:String x:Key="Nav.Transactions">વ્યવહાર</x:String>
+    <x:String x:Key="Nav.Budgets">બજેટ</x:String>
+    <x:String x:Key="Nav.Goals">લક્ષ્યો</x:String>
+    <x:String x:Key="Nav.Accounts">ખાતાઓ</x:String>
+
+    <!-- Dashboard -->
+    <x:String x:Key="Dashboard.TotalBalance">કુલ બેલેન્સ</x:String>
+    <x:String x:Key="Dashboard.Income">આવક</x:String>
+    <x:String x:Key="Dashboard.Expense">ખર્ચ</x:String>
+    <x:String x:Key="Dashboard.RecentTransactions">તાજેતરના વ્યવહાર</x:String>
+    <x:String x:Key="Dashboard.ViewAll">બધું જુઓ</x:String>
+    <x:String x:Key="Dashboard.NoTransactions">હજુ કોઈ વ્યવહાર નથી. પ્રથમ ઉમેરવા + દબાવો.</x:String>
+    <x:String x:Key="Dashboard.NoBudgets">કોઈ બજેટ નથી</x:String>
+    <x:String x:Key="Dashboard.BudgetOnTrack">યોગ્ય માર્ગે</x:String>
+    <x:String x:Key="Dashboard.BudgetWatch">ખર્ચ પર નજર</x:String>
+    <x:String x:Key="Dashboard.BudgetNearLimit">મર્યાદા નજીક</x:String>
+    <x:String x:Key="Dashboard.BudgetOver">બજેટ કરતાં વધુ</x:String>
+
+    <!-- Transaction screens -->
+    <x:String x:Key="Transaction.Add">વ્યવહાર ઉમેરો</x:String>
+    <x:String x:Key="Transaction.Edit">વ્યવહાર સંપાદિત કરો</x:String>
+    <x:String x:Key="Transaction.Amount">રકમ</x:String>
+    <x:String x:Key="Transaction.Category">શ્રેણી</x:String>
+    <x:String x:Key="Transaction.Date">તારીખ</x:String>
+    <x:String x:Key="Transaction.Note">નોંધ (વૈકલ્પિક)</x:String>
+    <x:String x:Key="Transaction.Tags">ટેગ</x:String>
+    <x:String x:Key="Transaction.Save">સાચવો</x:String>
+    <x:String x:Key="Transaction.Cancel">રદ કરો</x:String>
+    <x:String x:Key="Transaction.Empty">આ સમયગાળામાં કોઈ વ્યવહાર નથી.</x:String>
+
+    <!-- Budget screens -->
+    <x:String x:Key="Budget.Add">બજેટ ઉમેરો</x:String>
+    <x:String x:Key="Budget.Edit">બજેટ સંપાદિત કરો</x:String>
+    <x:String x:Key="Budget.Limit">બજેટ મર્યાદા</x:String>
+    <x:String x:Key="Budget.Remaining">બાકી</x:String>
+    <x:String x:Key="Budget.OverBudget">બજેટ કરતાં વધુ</x:String>
+    <x:String x:Key="Budget.Empty">હજુ કોઈ બજેટ નથી. ખર્ચ ટ્રેક કરવા એક બનાવો.</x:String>
+
+    <!-- Goal screens -->
+    <x:String x:Key="Goal.Add">લક્ષ્ય ઉમેરો</x:String>
+    <x:String x:Key="Goal.Edit">લક્ષ્ય સંપાદિત કરો</x:String>
+    <x:String x:Key="Goal.TargetAmount">લક્ષ્ય રકમ</x:String>
+    <x:String x:Key="Goal.Saved">બચાવ્યું</x:String>
+    <x:String x:Key="Goal.TargetDate">લક્ષ્ય તારીખ</x:String>
+    <x:String x:Key="Goal.Contribute">યોગદાન આપો</x:String>
+    <x:String x:Key="Goal.Empty">હજુ કોઈ લક્ષ્ય નથી. શરૂ કરવા બચત લક્ષ્ય સેટ કરો.</x:String>
+
+    <!-- Account screens -->
+    <x:String x:Key="Account.Add">ખાતું ઉમેરો</x:String>
+    <x:String x:Key="Account.Edit">ખાતું સંપાદિત કરો</x:String>
+    <x:String x:Key="Account.Name">ખાતાનું નામ</x:String>
+    <x:String x:Key="Account.Type">ખાતાનો પ્રકાર</x:String>
+    <x:String x:Key="Account.InitialBalance">પ્રારંભિક બેલેન્સ</x:String>
+    <x:String x:Key="Account.Empty">હજુ કોઈ ખાતું નથી. તમારું પ્રથમ ખાતું ઉમેરો.</x:String>
+
+    <!-- Common actions -->
+    <x:String x:Key="Action.Save">સાચવો</x:String>
+    <x:String x:Key="Action.Cancel">રદ કરો</x:String>
+    <x:String x:Key="Action.Delete">કાઢી નાખો</x:String>
+    <x:String x:Key="Action.Edit">સંપાદિત કરો</x:String>
+
+    <!-- Regulatory disclaimer (SEBI compliance) -->
+    <x:String x:Key="App.Disclaimer">માત્ર વ્યક્તિગત નાણાકીય વ્યવસ્થાપન માટે. રોકાણ સલાહ નથી. રોકાણ કરતા પહેલા SEBI-નોંધાયેલ સલાહકારનો સંપર્ક કરો.</x:String>
+
+</ResourceDictionary>
+

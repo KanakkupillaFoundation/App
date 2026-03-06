@@ -1,0 +1,52 @@
+{
+  // ── .NET / C# ──
+  "dotnet.defaultSolution": "Kanakkupilla.slnx",
+  "omnisharp.enableRoslynAnalyzers": true,
+
+  // ── Android SDK paths (for emulate extension) ──
+  "emulate.emulatorPath": "~/Library/Android/sdk/emulator",
+  "emulate.emulatorPathMac": "~/Library/Android/sdk/emulator",
+
+  // ── File associations ──
+  "files.associations": {
+    "*.axaml": "xml"
+  },
+
+  // ── Exclude build output from explorer & search ──
+  "files.exclude": {
+    "**/bin": true,
+    "**/obj": true,
+    "**/.vs": true
+  },
+  "search.exclude": {
+    "**/bin": true,
+    "**/obj": true
+  },
+
+  // ── C# formatting ──
+  "[csharp]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-dotnettools.csharp"
+  },
+
+  // ── Terminal environment for Android tools ──
+  "terminal.integrated.env.osx": {
+    "ANDROID_HOME": "${env:HOME}/Library/Android/sdk",
+    "ANDROID_SDK_ROOT": "${env:HOME}/Library/Android/sdk",
+    "JAVA_HOME": "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home",
+    "PATH": "${env:HOME}/Library/Android/sdk/platform-tools:${env:HOME}/Library/Android/sdk/emulator:${env:HOME}/Library/Android/sdk/cmdline-tools/latest/bin:${env:PATH}"
+  },
+
+  // ── Spell checker (project terms) ──
+  "cSpell.words": [
+    "Kanakkupilla",
+    "kanakupilla",
+    "Avalonia",
+    "axaml",
+    "kanakkupilla",
+    "Serilog",
+    "Mvvm",
+    "Kanaku"
+  ],
+  "dotnet.formatting.organizeImportsOnFormat": true
+}

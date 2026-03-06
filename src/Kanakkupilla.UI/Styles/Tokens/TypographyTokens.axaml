@@ -1,0 +1,60 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="using:System">
+
+    <!--
+        Typography tokens — Font families + M3 Type Scale.
+        Referenced via StaticResource (font sizes don't change between themes).
+        Naming: Type.{Role}{Size} for scale, Type.Family.{Weight} for families.
+    -->
+
+    <!-- ============ Font Families (bundled TTF, platform-independent) ============ -->
+    <!--
+        Global fallback chain: Roboto for Latin, then Indic Noto Sans variants.
+        SkiaSharp walks the chain per-glyph, so mixed-script text renders correctly.
+    -->
+    <FontFamily x:Key="Type.Family.Regular">avares://Kanakkupilla.UI/Assets/Fonts/Roboto-Regular.ttf#Roboto, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansMalayalam.ttf#Noto Sans Malayalam, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansDevanagari-Regular.ttf#Noto Sans Devanagari, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansBengali-Regular.ttf#Noto Sans Bengali, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansTelugu-Regular.ttf#Noto Sans Telugu, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansKannadaUI-Regular.ttf#Noto Sans Kannada UI, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansGujaratiUI-Regular.ttf#Noto Sans Gujarati UI, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansOriya-Regular.ttf#Noto Sans Oriya, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansGurmukhi-Regular.ttf#Noto Sans Gurmukhi</FontFamily>
+    <FontFamily x:Key="Type.Family.Malayalam">avares://Kanakkupilla.UI/Assets/Fonts/NotoSansMalayalam.ttf#Noto Sans Malayalam</FontFamily>
+    <FontFamily x:Key="Type.Family.Mono">Noto Sans Mono, Cascadia Mono, Consolas, monospace</FontFamily>
+
+    <!-- ============ M3 Type Scale (5 roles x 3 sizes = 15 tokens) ============ -->
+
+    <!-- Display (hero numbers, splash screens) -->
+    <sys:Double x:Key="Type.DisplayLarge">57</sys:Double>
+    <sys:Double x:Key="Type.DisplayMedium">48</sys:Double>
+    <sys:Double x:Key="Type.DisplaySmall">36</sys:Double>
+
+    <!-- Headline (page titles, section headers) -->
+    <sys:Double x:Key="Type.HeadlineLarge">32</sys:Double>
+    <sys:Double x:Key="Type.HeadlineMedium">28</sys:Double>
+    <sys:Double x:Key="Type.HeadlineSmall">24</sys:Double>
+
+    <!-- Title (card titles, nav items) -->
+    <sys:Double x:Key="Type.TitleLarge">22</sys:Double>
+    <sys:Double x:Key="Type.TitleMedium">18</sys:Double>
+    <sys:Double x:Key="Type.TitleSmall">16</sys:Double>
+
+    <!-- Body (primary content text) -->
+    <sys:Double x:Key="Type.BodyLarge">16</sys:Double>
+    <sys:Double x:Key="Type.BodyMedium">14</sys:Double>
+    <sys:Double x:Key="Type.BodySmall">12</sys:Double>
+
+    <!-- Label (buttons, badges, small text) -->
+    <sys:Double x:Key="Type.LabelLarge">14</sys:Double>
+    <sys:Double x:Key="Type.LabelMedium">12</sys:Double>
+    <sys:Double x:Key="Type.LabelSmall">11</sys:Double>
+
+    <!-- ============ Special sizes (app-specific) ============ -->
+    <sys:Double x:Key="Type.AppTitle">24</sys:Double>
+    <sys:Double x:Key="Type.Tagline">9</sys:Double>
+    <sys:Double x:Key="Type.MalayalamSubtitle">13</sys:Double>
+    <sys:Double x:Key="Type.TipTitle">17</sys:Double>
+    <sys:Double x:Key="Type.TipContent">14</sys:Double>
+    <sys:Double x:Key="Type.Amount">20</sys:Double>
+    <sys:Double x:Key="Type.AmountLarge">32</sys:Double>
+    <sys:Double x:Key="Type.MalayalamIcon">36</sys:Double>
+
+    <!-- ============ Line heights ============ -->
+    <sys:Double x:Key="Type.LineHeight.Body">20</sys:Double>
+
+</ResourceDictionary>

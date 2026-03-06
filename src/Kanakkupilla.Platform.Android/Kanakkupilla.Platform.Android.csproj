@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <RootNamespace>Kanakkupilla.Platform.Android</RootNamespace>
+    <ApplicationId>com.kanakkupilla.kanakkupilla</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+  </PropertyGroup>
+
+  <!-- Release builds: AAB for Play Store, profiled AOT for startup performance -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <AndroidPackageFormat>aab</AndroidPackageFormat>
+    <AndroidEnableProfiledAot>true</AndroidEnableProfiledAot>
+    <!-- XA0141: SkiaSharp native library 16KB page-size warning (upstream dependency, not actionable) -->
+    <NoWarn>$(NoWarn);XA0141</NoWarn>
+  </PropertyGroup>
+
+  <!-- Adaptive icon resources are auto-included from Resources/mipmap-* folders -->
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" />
+    <PackageReference Include="Xamarin.AndroidX.Security.SecurityCrypto" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kanakkupilla.UI\Kanakkupilla.UI.csproj" />
+    <ProjectReference Include="..\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
+    <ProjectReference Include="..\Kanakkupilla.Infrastructure\Kanakkupilla.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

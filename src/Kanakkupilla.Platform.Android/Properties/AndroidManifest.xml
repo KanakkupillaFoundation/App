@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+	<!-- No permissions required: app is fully offline with local-only data -->
+	<application
+		android:label="Kanakkupilla"
+		android:icon="@mipmap/ic_launcher"
+		android:allowBackup="false"
+		android:fullBackupContent="false" />
+</manifest>

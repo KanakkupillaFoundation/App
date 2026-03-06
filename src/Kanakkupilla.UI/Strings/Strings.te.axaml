@@ -1,0 +1,86 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+        Telugu (te) string resources.
+        Keys must match Strings.en.axaml exactly.
+    -->
+
+    <!-- App-level -->
+    <x:String x:Key="App.Name">కనక్కుపిళ్ళ</x:String>
+    <x:String x:Key="App.Tagline">మీ AI ఆర్థిక సహాయకుడు</x:String>
+
+    <!-- Onboarding screen -->
+    <x:String x:Key="Onboarding.DefaultCategory">స్మార్ట్ మనీ టిప్</x:String>
+    <x:String x:Key="Onboarding.Preparing">మీ అనుభవాన్ని సిద్ధం చేస్తోంది...</x:String>
+    <x:String x:Key="Onboarding.FallbackTitle1">మీ ఖర్చులను ట్రాక్ చేయండి</x:String>
+    <x:String x:Key="Onboarding.FallbackContent1">మెరుగైన పొదుపు కోసం మీ రోజువారీ ఖర్చులను ట్రాక్ చేయండి.</x:String>
+
+    <!-- Navigation bar -->
+    <x:String x:Key="Nav.Home">హోమ్</x:String>
+    <x:String x:Key="Nav.Transactions">లావాదేవీలు</x:String>
+    <x:String x:Key="Nav.Budgets">బడ్జెట్లు</x:String>
+    <x:String x:Key="Nav.Goals">లక్ష్యాలు</x:String>
+    <x:String x:Key="Nav.Accounts">ఖాతాలు</x:String>
+
+    <!-- Dashboard -->
+    <x:String x:Key="Dashboard.TotalBalance">మొత్తం బ్యాలెన్స్</x:String>
+    <x:String x:Key="Dashboard.Income">ఆదాయం</x:String>
+    <x:String x:Key="Dashboard.Expense">ఖర్చు</x:String>
+    <x:String x:Key="Dashboard.RecentTransactions">ఇటీవలి లావాదేవీలు</x:String>
+    <x:String x:Key="Dashboard.ViewAll">అన్నీ చూడండి</x:String>
+    <x:String x:Key="Dashboard.NoTransactions">ఇంకా లావాదేవీలు లేవు. మొదటిది జోడించడానికి + నొక్కండి.</x:String>
+    <x:String x:Key="Dashboard.NoBudgets">బడ్జెట్లు లేవు</x:String>
+    <x:String x:Key="Dashboard.BudgetOnTrack">సరైన దిశలో</x:String>
+    <x:String x:Key="Dashboard.BudgetWatch">ఖర్చును గమనించండి</x:String>
+    <x:String x:Key="Dashboard.BudgetNearLimit">పరిమితికి దగ్గరగా</x:String>
+    <x:String x:Key="Dashboard.BudgetOver">బడ్జెట్ మించిపోయింది</x:String>
+
+    <!-- Transaction screens -->
+    <x:String x:Key="Transaction.Add">లావాదేవీ జోడించండి</x:String>
+    <x:String x:Key="Transaction.Edit">లావాదేవీ సవరించండి</x:String>
+    <x:String x:Key="Transaction.Amount">మొత్తం</x:String>
+    <x:String x:Key="Transaction.Category">వర్గం</x:String>
+    <x:String x:Key="Transaction.Date">తేదీ</x:String>
+    <x:String x:Key="Transaction.Note">గమనిక (ఐచ్ఛికం)</x:String>
+    <x:String x:Key="Transaction.Tags">ట్యాగ్‌లు</x:String>
+    <x:String x:Key="Transaction.Save">సేవ్ చేయండి</x:String>
+    <x:String x:Key="Transaction.Cancel">రద్దు చేయండి</x:String>
+    <x:String x:Key="Transaction.Empty">ఈ కాలంలో లావాదేవీలు లేవు.</x:String>
+
+    <!-- Budget screens -->
+    <x:String x:Key="Budget.Add">బడ్జెట్ జోడించండి</x:String>
+    <x:String x:Key="Budget.Edit">బడ్జెట్ సవరించండి</x:String>
+    <x:String x:Key="Budget.Limit">బడ్జెట్ పరిమితి</x:String>
+    <x:String x:Key="Budget.Remaining">మిగిలినది</x:String>
+    <x:String x:Key="Budget.OverBudget">బడ్జెట్ మించిపోయింది</x:String>
+    <x:String x:Key="Budget.Empty">ఇంకా బడ్జెట్లు లేవు. ఖర్చును ట్రాక్ చేయడానికి ఒకటి సృష్టించండి.</x:String>
+
+    <!-- Goal screens -->
+    <x:String x:Key="Goal.Add">లక్ష్యం జోడించండి</x:String>
+    <x:String x:Key="Goal.Edit">లక్ష్యం సవరించండి</x:String>
+    <x:String x:Key="Goal.TargetAmount">లక్ష్య మొత్తం</x:String>
+    <x:String x:Key="Goal.Saved">ఆదా చేసింది</x:String>
+    <x:String x:Key="Goal.TargetDate">లక్ష్య తేదీ</x:String>
+    <x:String x:Key="Goal.Contribute">అందించండి</x:String>
+    <x:String x:Key="Goal.Empty">ఇంకా లక్ష్యాలు లేవు. ప్రారంభించడానికి పొదుపు లక్ష్యాన్ని సెట్ చేయండి.</x:String>
+
+    <!-- Account screens -->
+    <x:String x:Key="Account.Add">ఖాతా జోడించండి</x:String>
+    <x:String x:Key="Account.Edit">ఖాతా సవరించండి</x:String>
+    <x:String x:Key="Account.Name">ఖాతా పేరు</x:String>
+    <x:String x:Key="Account.Type">ఖాతా రకం</x:String>
+    <x:String x:Key="Account.InitialBalance">ప్రారంభ బ్యాలెన్స్</x:String>
+    <x:String x:Key="Account.Empty">ఇంకా ఖాతాలు లేవు. మీ మొదటి ఖాతాను జోడించండి.</x:String>
+
+    <!-- Common actions -->
+    <x:String x:Key="Action.Save">సేవ్ చేయండి</x:String>
+    <x:String x:Key="Action.Cancel">రద్దు చేయండి</x:String>
+    <x:String x:Key="Action.Delete">తొలగించండి</x:String>
+    <x:String x:Key="Action.Edit">సవరించండి</x:String>
+
+    <!-- Regulatory disclaimer (SEBI compliance) -->
+    <x:String x:Key="App.Disclaimer">వ్యక్తిగత ఆర్థిక నిర్వహణ కోసం మాత్రమే. పెట్టుబడి సలహా కాదు. పెట్టుబడి పెట్టే ముందు SEBI-నమోదిత సలహాదారుని సంప్రదించండి.</x:String>
+
+</ResourceDictionary>
+

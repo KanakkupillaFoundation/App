@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-ios</TargetFramework>
+    <SupportedOSPlatformVersion>16.0</SupportedOSPlatformVersion>
+    <RootNamespace>Kanakkupilla.Platform.iOS</RootNamespace>
+    <!-- Skip Xcode version check when minor version differs (e.g., Xcode 26.3 vs SDK expecting 26.2) -->
+    <ValidateXcodeVersion>false</ValidateXcodeVersion>
+  </PropertyGroup>
+
+  <!-- Debug: disable trimming and AOT, use interpreter for fast iteration and stable simulator runs.
+       MtouchLink=None disables the managed linker (preserves all types).
+       UseInterpreter=true runs managed code via the mono interpreter instead of AOT on the simulator,
+       avoiding load_aot_module crashes caused by stale or mismatched AOT data. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <MtouchLink>None</MtouchLink>
+    <UseInterpreter>true</UseInterpreter>
+    <MtouchInterpreter>all</MtouchInterpreter>
+  </PropertyGroup>
+
+  <!-- Release: suppress trim analysis warnings for EF Core + Avalonia (neither fully supports trimming).
+       We root our assemblies below so no critical types are stripped.
+       IL2026 = RequiresUnreferencedCode usage (EF Core, Avalonia internals)
+       IL2104 = Assembly produced trim warnings (third-party: EF Core, Avalonia, FluentAvalonia) -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
+    <NoWarn>$(NoWarn);IL2026;IL2104</NoWarn>
+  </PropertyGroup>
+
+  <!-- Prevent the linker from stripping EF Core entity types, configurations, and services -->
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <TrimmerRootAssembly Include="Kanakkupilla.Domain" />
+    <TrimmerRootAssembly Include="Kanakkupilla.Infrastructure" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.iOS" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InterfaceDefinition Include="LaunchScreen.storyboard" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <BundleResource Include="Resources\launch_logo.png" />
+    <BundleResource Include="Resources\launch_logo@2x.png" />
+    <BundleResource Include="Resources\launch_logo@3x.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kanakkupilla.UI\Kanakkupilla.UI.csproj" />
+    <ProjectReference Include="..\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
+    <ProjectReference Include="..\Kanakkupilla.Infrastructure\Kanakkupilla.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

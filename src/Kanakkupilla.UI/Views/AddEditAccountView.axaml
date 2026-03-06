@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.AddEditAccountView"
+             x:DataType="vm:AddEditAccountViewModel"
+             Background="{DynamicResource Brush.Surface}">
+
+    <ScrollViewer>
+        <StackPanel Spacing="{StaticResource Space.Sm}"
+                    Margin="{StaticResource Space.Page}">
+
+            <TextBlock Text="{Binding Title}"
+                       Classes="PageTitle" />
+
+            <!-- Account name -->
+            <TextBlock Text="{DynamicResource Account.Name}" Classes="Label" />
+            <TextBox Text="{Binding Name}" />
+
+            <!-- Account type -->
+            <TextBlock Text="{DynamicResource Account.Type}" Classes="Label" />
+
+            <!-- Initial balance -->
+            <TextBlock Text="{DynamicResource Account.InitialBalance}" Classes="Label" />
+            <TextBox Text="{Binding InitialBalance}" />
+
+            <!-- Action buttons -->
+            <Grid ColumnDefinitions="*,*" Margin="0,16,0,0">
+                <Button Grid.Column="0"
+                        Content="{DynamicResource Action.Cancel}"
+                        Command="{Binding CancelCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,4,0" />
+                <Button Grid.Column="1"
+                        Classes="PrimaryButton"
+                        Content="{DynamicResource Action.Save}"
+                        Command="{Binding SaveCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="4,0,0,0" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
+

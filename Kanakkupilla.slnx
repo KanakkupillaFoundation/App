@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Kanakkupilla.Application/Kanakkupilla.Application.csproj" />
+    <Project Path="src/Kanakkupilla.Domain/Kanakkupilla.Domain.csproj" />
+    <Project Path="src/Kanakkupilla.Infrastructure/Kanakkupilla.Infrastructure.csproj" />
+    <Project Path="src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj" />
+    <Project Path="src/Kanakkupilla.Platform.iOS/Kanakkupilla.Platform.iOS.csproj" />
+    <Project Path="src/Kanakkupilla.UI/Kanakkupilla.UI.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Kanakkupilla.Domain.Tests/Kanakkupilla.Domain.Tests.csproj" />
+    <Project Path="tests/Kanakkupilla.Application.Tests/Kanakkupilla.Application.Tests.csproj" />
+    <Project Path="tests/Kanakkupilla.Infrastructure.Tests/Kanakkupilla.Infrastructure.Tests.csproj" />
+  </Folder>
+</Solution>

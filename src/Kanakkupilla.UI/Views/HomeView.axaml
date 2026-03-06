@@ -1,0 +1,114 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.HomeView"
+             x:DataType="vm:HomeViewModel"
+             Background="{DynamicResource Brush.Surface}">
+
+    <ScrollViewer>
+        <StackPanel Spacing="{StaticResource Space.Sm}"
+                    Margin="{StaticResource Space.Page}">
+
+            <!-- ── Total Balance Card ────────────────────────── -->
+            <Border Classes="Card">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{DynamicResource Dashboard.TotalBalance}"
+                               Classes="Label" />
+                    <TextBlock Text="{Binding TotalBalanceFormatted}"
+                               Classes="AmountLarge" />
+                </StackPanel>
+            </Border>
+
+            <!-- ── Month Income / Expense Row ────────────────── -->
+            <Grid ColumnDefinitions="*,*">
+                <Border Grid.Column="0" Classes="Card" Margin="0,0,4,0">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{DynamicResource Dashboard.Income}"
+                                   Classes="Label" />
+                        <TextBlock Text="{Binding MonthIncomeFormatted}"
+                                   Classes="Amount AmountPositive" />
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Classes="Card" Margin="4,0,0,0">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="{DynamicResource Dashboard.Expense}"
+                                   Classes="Label" />
+                        <TextBlock Text="{Binding MonthExpenseFormatted}"
+                                   Classes="Amount AmountNegative" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- ── Budget Health Card ────────────────────────── -->
+            <Border Classes="Card" IsVisible="{Binding HasBudgets}">
+                <StackPanel Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Budget Health"
+                                   Classes="SubHeader" />
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding BudgetHealthLabel}"
+                                   Classes="Caption"
+                                   VerticalAlignment="Center" />
+                    </Grid>
+                    <ProgressBar Minimum="0" Maximum="1"
+                                 Value="{Binding BudgetHealthPercentage}"
+                                 Height="8"
+                                 Foreground="{DynamicResource Brush.Primary}" />
+                </StackPanel>
+            </Border>
+
+            <!-- ── Daily Tip Card ────────────────────────────── -->
+            <Border Classes="Card" IsVisible="{Binding HasTip}">
+                <StackPanel Spacing="4">
+                    <TextBlock Text="{Binding TodaysTip.CategoryDisplayName}"
+                               Classes="Label" />
+                    <TextBlock Text="{Binding TodaysTip.Title}"
+                               Classes="SubHeader" />
+                    <TextBlock Text="{Binding TodaysTip.Content}"
+                               Classes="Body"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <!-- ── Recent Transactions ───────────────────────── -->
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0"
+                           Text="{DynamicResource Dashboard.RecentTransactions}"
+                           Classes="SubHeader" />
+                <Button Grid.Column="1"
+                        Content="{DynamicResource Dashboard.ViewAll}"
+                        Classes="NavTab"
+                        Command="{Binding ViewAllTransactionsCommand}"
+                        VerticalAlignment="Center" />
+            </Grid>
+
+            <TextBlock Text="{DynamicResource Dashboard.NoTransactions}"
+                       Classes="EmptyState"
+                       IsVisible="{Binding !HasRecentTransactions}" />
+
+            <ItemsControl ItemsSource="{Binding RecentTransactions}"
+                          IsVisible="{Binding HasRecentTransactions}">
+                <!-- Transaction item templates will be refined in a later phase -->
+            </ItemsControl>
+
+            <!-- ── FAB: Quick Add ────────────────────────────── -->
+            <Button Classes="PrimaryButton"
+                    Content="+ Add Transaction"
+                    Command="{Binding AddTransactionCommand}"
+                    HorizontalAlignment="Center"
+                    Margin="0,8,0,0" />
+
+            <!-- SEBI regulatory disclaimer -->
+            <TextBlock Text="{DynamicResource App.Disclaimer}"
+                       FontSize="{DynamicResource Type.Tagline}"
+                       Foreground="{DynamicResource Brush.OnSurfaceSubtle}"
+                       HorizontalAlignment="Center"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"
+                       Opacity="{StaticResource Opacity.Muted}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
