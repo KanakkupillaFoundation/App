@@ -156,6 +156,8 @@ public partial class App : Avalonia.Application
         services.AddSingleton<IFontScaleService, FontScaleService>();
         services.AddSingleton<ILocalizationService, LocalizationService>();
         services.AddSingleton<INativeAccessRationaleState, NativeAccessRationaleState>();
+        services.AddSingleton<IAppOverlayCoordinator>(sp =>
+            new AppOverlayCoordinator(sp.GetService<IOnboardingExperienceService>()));
         services.AddSingleton<ILiteracyContentService, LocalizedLiteracyContentService>();
         services.AddSingleton<ISkiaReportPdfRenderer, SkiaHarfBuzzReportPdfRenderer>();
         services.AddSingleton<IAppLockState, AppLockState>();

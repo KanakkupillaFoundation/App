@@ -10,6 +10,7 @@ using CommunityToolkit.Mvvm.Input;
 using Kanakkupilla.Application.Interfaces;
 using Kanakkupilla.Application.Interfaces.Platform;
 using Kanakkupilla.Domain.Enums;
+using Kanakkupilla.UI.Features.Onboarding;
 using Kanakkupilla.UI.Services;
 
 namespace Kanakkupilla.UI.ViewModels;
@@ -37,6 +38,8 @@ public partial class SettingsViewModel : ViewModelBase
     private readonly IPrivacyPresentationState? _privacyPresentationState;
     private readonly INativeAccessRationaleState? _nativeAccessRationale;
     private readonly ILiveExchangeRateSession? _liveExchangeRateSession;
+    private readonly IOnboardingExperienceService? _onboardingExperience;
+    private readonly IAppOverlayCoordinator? _overlayCoordinator;
     private LocalNotificationAuthorizationStatus _notificationAuthorizationStatus =
         LocalNotificationAuthorizationStatus.Unsupported;
     private IUserFile? _selectedBackupFile;
@@ -305,6 +308,26 @@ public partial class SettingsViewModel : ViewModelBase
         set => SetAppearanceInput(entry => entry with { PrivacyPresentationStatus = value }, false, nameof(PrivacyPresentationStatus));
     }
 
+    [ObservableProperty]
+    private AppBackupProvider _preferredBackupProvider = AppBackupProvider.LocalOnly;
+
+    [ObservableProperty]
+    private AppBackupCadence _preferredBackupCadence = AppBackupCadence.Daily;
+
+    [ObservableProperty]
+    private string _preferredBackupCustomPath = string.Empty;
+
+    [ObservableProperty]
+    private string _backupDestinationSummary = "This Device Only · Daily cadence · KNKPBAK2 encrypted.";
+
+    [ObservableProperty]
+    private IReadOnlyList<AppBackupDestinationOption> _detectedBackupLocations = [];
+
+    public string CurrentVersionLabel =>
+        $"Version {_onboardingExperience?.CurrentAppVersion ?? "0.2.2"} · Terms {_onboardingExperience?.CurrentTermsVersion ?? OnboardingExperienceServiceDefaultTermsVersion}";
+
+    private const string OnboardingExperienceServiceDefaultTermsVersion = "2026-12-30";
+
     public ObservableCollection<string> SettingsItems { get; } = new()
     {
         "Language and accessibility",
@@ -355,8 +378,12 @@ public partial class SettingsViewModel : ViewModelBase
         IAppWorkLifetime? work = null,
         IFormRecoveryStoreFactory? formRecoveryStores = null,
         ISovereignBaselineService? sovereignBaseline = null,
-        IHostTopLevelAccessor? hostTopLevels = null)
+        IHostTopLevelAccessor? hostTopLevels = null,
+        IOnboardingExperienceService? onboardingExperience = null,
+        IAppOverlayCoordinator? overlayCoordinator = null)
     {
+        _onboardingExperience = onboardingExperience;
+        _overlayCoordinator = overlayCoordinator;
         _appearance = new(this, new SettingsAppearancePresentation("Light", null,
             IFontScalePreferenceService.DefaultScale, false,
             "Financial amounts are visible in the app.", string.Empty, false));
@@ -390,6 +417,7 @@ public partial class SettingsViewModel : ViewModelBase
                 gatewayConnection, gatewayLifetime, lockState, localDataOperations, localizationService, work: work, timeProvider: timeProvider, formRecoveryStores: formRecoveryStores);
         if (sovereignBaseline is not null)
             SovereignBaseline = new SovereignBaselineViewModel(sovereignBaseline, hostTopLevels);
+        RefreshBackupDestinationState();
     }
 
     public override async Task OnNavigatedToAsync()
@@ -418,6 +446,8 @@ public partial class SettingsViewModel : ViewModelBase
             await LoadNotificationSettingsAsync(navigationVersion, notificationRequest, generation);
             if (!IsOriginalAppearance(original)) return;
             await ReadDatabaseSizeAsync(navigationVersion);
+            if (!IsOriginalAppearance(original)) return;
+            RefreshBackupDestinationState();
         }
         catch (Exception first)
         {
@@ -1032,6 +1062,7 @@ public partial class SettingsViewModel : ViewModelBase
             IsDeleteLocalDataPending = false;
             if (BackupRecoveryPassword == password) BackupRecoveryPassword = string.Empty;
             if (BackupRecoveryPasswordConfirmation == confirmation) BackupRecoveryPasswordConfirmation = string.Empty;
+            TryWriteConfiguredBackupManifest();
             BackupStatus = $"Encrypted backup saved as {destination.Name}. {FormatBackupMetadata(metadata)}";
             await ReadDatabaseSizeAsync(_navigationVersion);
         }
@@ -1735,6 +1766,135 @@ public partial class SettingsViewModel : ViewModelBase
         }
 
         return $"{size:0.##} {units[unit]}";
+    }
+
+    [RelayCommand]
+    private void OpenWhatsNew()
+        => _overlayCoordinator?.ShowWhatsNew();
+
+    [RelayCommand]
+    private void OpenTermsAgreement()
+        => _overlayCoordinator?.ShowTerms();
+
+    [RelayCommand]
+    private async Task BrowseBackupDestinationFolderAsync()
+    {
+        var picked = await _userFileService.PickFolderAsync(
+            "Select Encrypted Backup Folder",
+            UserFilePurpose.BackupSave);
+        if (string.IsNullOrWhiteSpace(picked))
+            return;
+
+        SaveBackupDestinationSelection(AppBackupProvider.CustomFolder, picked, PreferredBackupCadence);
+    }
+
+    public async Task<string?> PickBackupFolderAsync(CancellationToken ct = default)
+        => await _userFileService.PickFolderAsync(
+            "Select Encrypted Backup Folder",
+            UserFilePurpose.BackupSave,
+            ct);
+
+    public void SaveBackupDestinationSelection(
+        AppBackupProvider provider,
+        string? customFolderPath,
+        AppBackupCadence cadence)
+    {
+        if (provider == AppBackupProvider.InnvtOneFuture)
+        {
+            BackupStatus = "Innvt One Cloud Sync is coming soon as an optional paid subscription. Select a free device or drive folder.";
+            return;
+        }
+
+        if (_onboardingExperience is null)
+        {
+            PreferredBackupProvider = provider;
+            PreferredBackupCustomPath = provider == AppBackupProvider.CustomFolder ? (customFolderPath?.Trim() ?? string.Empty) : string.Empty;
+            PreferredBackupCadence = cadence;
+            BackupDestinationSummary = FormatBackupDestinationSummary(provider, PreferredBackupCustomPath, cadence, null);
+            BackupStatus = $"Backup preference updated: {BackupDestinationSummary}";
+            return;
+        }
+
+        try
+        {
+            var snapshot = _onboardingExperience.UpdateBackupPreference(provider, customFolderPath, cadence);
+            ApplyBackupSnapshot(snapshot);
+            BackupStatus = $"Backup preference saved: {BackupDestinationSummary}";
+        }
+        catch (Exception ex) when (ex is ArgumentException or InvalidOperationException)
+        {
+            BackupStatus = ex.Message;
+        }
+    }
+
+    public void ResetBackupDestinationToLocal()
+        => SaveBackupDestinationSelection(AppBackupProvider.LocalOnly, null, AppBackupCadence.Daily);
+
+    private void RefreshBackupDestinationState()
+    {
+        if (_onboardingExperience is null)
+            return;
+
+        ApplyBackupSnapshot(_onboardingExperience.GetSnapshot());
+    }
+
+    private void ApplyBackupSnapshot(AppOnboardingSnapshot snapshot)
+    {
+        DetectedBackupLocations = snapshot.DetectedLocations;
+        PreferredBackupProvider = snapshot.BackupProvider;
+        PreferredBackupCustomPath = snapshot.BackupCustomPath ?? string.Empty;
+        PreferredBackupCadence = snapshot.BackupCadence;
+        BackupDestinationSummary = FormatBackupDestinationSummary(
+            snapshot.BackupProvider,
+            snapshot.BackupCustomPath,
+            snapshot.BackupCadence,
+            snapshot.ResolvedBackupDirectory);
+    }
+
+    private void TryWriteConfiguredBackupManifest()
+    {
+        if (_onboardingExperience is null)
+            return;
+
+        if (PreferredBackupProvider is not (AppBackupProvider.LocalOnly or AppBackupProvider.CustomFolder))
+            return;
+
+        try
+        {
+            var targetDir = _onboardingExperience.ResolveBackupDirectory(
+                PreferredBackupProvider,
+                PreferredBackupCustomPath);
+            _onboardingExperience.WriteEncryptedBackupSidecarManifest(
+                targetDir,
+                PreferredBackupProvider,
+                PreferredBackupCadence);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)
+        {
+            // Cloud sync / ungranted folders must never fail an already written encrypted backup file.
+        }
+    }
+
+    private static string FormatBackupDestinationSummary(
+        AppBackupProvider provider,
+        string? customPath,
+        AppBackupCadence cadence,
+        string? resolvedDir)
+    {
+        var label = provider switch
+        {
+            AppBackupProvider.LocalOnly => "This Device Only",
+            AppBackupProvider.AppleICloudDrive => "Apple iCloud Drive",
+            AppBackupProvider.GoogleDrive => "Google Drive",
+            AppBackupProvider.OneDrive => "Microsoft OneDrive",
+            AppBackupProvider.CustomFolder => string.IsNullOrWhiteSpace(customPath) ? "Custom Folder" : $"Custom Folder ({customPath})",
+            AppBackupProvider.InnvtOneFuture => "Innvt One Cloud Sync (Coming Soon)",
+            _ => "This Device Only",
+        };
+        var cadenceText = provider == AppBackupProvider.LocalOnly ? "On-demand local vault" : $"{cadence} schedule";
+        return string.IsNullOrWhiteSpace(resolvedDir)
+            ? $"{label} · {cadenceText}"
+            : $"{label} · {cadenceText} · {resolvedDir}";
     }
 }
 

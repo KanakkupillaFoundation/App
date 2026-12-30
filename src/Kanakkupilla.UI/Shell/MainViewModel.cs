@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Kanakkupilla.UI.Services;
@@ -8,11 +9,22 @@ namespace Kanakkupilla.UI.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
     private readonly INavigationService _navigationService;
+    private readonly IAppOverlayCoordinator? _overlayCoordinator;
+    private readonly INotifyPropertyChanged? _nativeAccessNotifier;
     private bool _retired;
     private Exception? _retirementFailure;
 
     public IPrivacyPresentationState PrivacyPresentation { get; }
     public INativeAccessRationaleState NativeAccessRationale { get; }
+    internal IAppOverlayCoordinator? OverlayCoordinator => _overlayCoordinator;
+
+    public bool IsWhatsNewVisible => _overlayCoordinator?.IsWhatsNewVisible == true;
+    public bool IsTermsModalVisible => _overlayCoordinator?.IsTermsVisible == true;
+    public string WhatsNewVersion => _overlayCoordinator?.CurrentAppVersion ?? "0.2.2";
+    public string TermsSummaryText => Kanakkupilla.UI.Features.Onboarding.KanakkupillaOnboardingContent.TermsSummary;
+    public string TermsFullText => Kanakkupilla.UI.Features.Onboarding.KanakkupillaOnboardingContent.FullTermsAndPrivacyText;
+    public bool IsWorkspaceInteractive =>
+        !NativeAccessRationale.IsVisible && !IsWhatsNewVisible && !IsTermsModalVisible;
 
     private ViewModelBase? _currentPage;
     private object? _navigationPublicationEpoch;
@@ -69,9 +81,11 @@ public partial class MainViewModel : ViewModelBase
     public MainViewModel(
         INavigationService navigationService,
         IPrivacyPresentationState? privacyPresentation = null,
-        INativeAccessRationaleState? nativeAccessRationale = null)
+        INativeAccessRationaleState? nativeAccessRationale = null,
+        IAppOverlayCoordinator? overlayCoordinator = null)
     {
         _navigationService = navigationService;
+        _overlayCoordinator = overlayCoordinator;
         OwnedNavigation = new OwnedNavigationPublication(this);
         if (navigationService is NavigationService actual)
         {
@@ -80,9 +94,45 @@ public partial class MainViewModel : ViewModelBase
         PrivacyPresentation = privacyPresentation ?? new PrivacyPresentationState();
         NativeAccessRationale = nativeAccessRationale ?? new NativeAccessRationaleState(
             new FallbackLocalizationService());
+        if (NativeAccessRationale is INotifyPropertyChanged rationaleNotifier)
+        {
+            _nativeAccessNotifier = rationaleNotifier;
+            rationaleNotifier.PropertyChanged += OnNativeRationaleChanged;
+        }
+        if (_overlayCoordinator is not null)
+            _overlayCoordinator.StateChanged += OnOverlayStateChanged;
         _navigationService.CurrentViewChanged += OnCurrentViewChanged;
         _navigationService.BackRequestAvailabilityChanged += OnBackRequestAvailabilityChanged;
         if (navigationService is NavigationService registered) registered.RegisterOwnedRoot(this);
+    }
+
+    private void OnNativeRationaleChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (!_retired && e.PropertyName == nameof(INativeAccessRationaleState.IsVisible))
+            OnPropertyChanged(nameof(IsWorkspaceInteractive));
+    }
+
+    private void OnOverlayStateChanged(object? sender, EventArgs e)
+    {
+        if (_retired) return;
+        OnPropertyChanged(nameof(IsWhatsNewVisible));
+        OnPropertyChanged(nameof(IsTermsModalVisible));
+        OnPropertyChanged(nameof(WhatsNewVersion));
+        OnPropertyChanged(nameof(IsWorkspaceInteractive));
+    }
+
+    [RelayCommand]
+    private void DismissWhatsNew()
+    {
+        if (_retired) return;
+        _overlayCoordinator?.DismissWhatsNew();
+    }
+
+    [RelayCommand]
+    private void DismissTermsModal()
+    {
+        if (_retired) return;
+        _overlayCoordinator?.DismissTerms();
     }
 
     private void OnCurrentViewChanged(ViewModelBase newView)
@@ -91,6 +141,8 @@ public partial class MainViewModel : ViewModelBase
         CurrentPage = newView;
         if (!_retired && ReferenceEquals(_currentPage, newView))
             CanGoBack = _navigationService.CanGoBack;
+        if (!_retired && newView is DashboardViewModel)
+            _overlayCoordinator?.TryPresentQueuedWhatsNew();
     }
 
     private void OnBackRequestAvailabilityChanged(bool _)
@@ -164,6 +216,10 @@ public partial class MainViewModel : ViewModelBase
         try { _navigationService.CurrentViewChanged -= OnCurrentViewChanged; }
         catch (Exception failure) { failures.Add(failure); }
         try { _navigationService.BackRequestAvailabilityChanged -= OnBackRequestAvailabilityChanged; }
+        catch (Exception failure) { failures.Add(failure); }
+        try { if (_overlayCoordinator is not null) _overlayCoordinator.StateChanged -= OnOverlayStateChanged; }
+        catch (Exception failure) { failures.Add(failure); }
+        try { if (_nativeAccessNotifier is not null) _nativeAccessNotifier.PropertyChanged -= OnNativeRationaleChanged; }
         catch (Exception failure) { failures.Add(failure); }
         try { CurrentPage = null; }
         catch (Exception failure) { failures.Add(failure); }

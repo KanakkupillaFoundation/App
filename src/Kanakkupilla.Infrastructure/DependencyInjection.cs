@@ -135,6 +135,9 @@ public static class DependencyInjection
         KanakkupillaUnifiedAiHost.RegisterUnifiedAiServices(
             services,
             KanakkupillaUnifiedAiHost.CreateFailClosedDefault());
+        var onboardingStateDirectory = OnboardingExperienceService.ResolveStateDirectoryFromDatabasePath(dbPath);
+        services.AddSingleton<IOnboardingExperienceService>(sp =>
+            new OnboardingExperienceService(onboardingStateDirectory, timeProvider: sp.GetService<TimeProvider>()));
         services.AddSingleton<IAppUpdateManifestEvaluator, AppUpdateManifestEvaluator>();
         services.AddSingleton<IAppUninstallPlanner, AppUninstallPlanner>();
         services.AddSingleton<IKanakkupillaReleaseLifecycleService, KanakkupillaReleaseLifecycleService>();

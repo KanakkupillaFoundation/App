@@ -181,6 +181,43 @@ public sealed class AvaloniaUserFileService : IUserFileService
             ?? throw new InvalidOperationException("The native document provider is not ready.");
     }
 
+    public async Task<string?> PickFolderAsync(
+        string title,
+        UserFilePurpose purpose = UserFilePurpose.Unspecified,
+        CancellationToken ct = default)
+    {
+        ct.ThrowIfCancellationRequested();
+        var provider = _storageProviderFactory();
+        if (!provider.CanPickFolder)
+            return null;
+
+        using var documentRequest = _nativeDocumentSession?.Begin(ct);
+        var folders = await provider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = title,
+            AllowMultiple = false,
+        });
+        try
+        {
+            if (documentRequest is not null) await documentRequest.WaitForAccessAsync();
+            ct.ThrowIfCancellationRequested();
+        }
+        catch
+        {
+            foreach (var folder in folders)
+                folder.Dispose();
+            throw;
+        }
+
+        foreach (var extra in folders.Skip(1))
+            extra.Dispose();
+        if (folders.Count == 0)
+            return null;
+
+        using var selected = folders[0];
+        return selected.TryGetLocalPath();
+    }
+
     private sealed class AvaloniaUserFile(IStorageFile file) : IUserFile
     {
         public string Name => file.Name;

@@ -185,3 +185,11 @@ Independently authored MIT contracts, Copyright (c) 2026 Innvt contributors.
   Copyright (c) 2026 Innvt contributors, defining validated application identity (refusing blank and
   `"Avalonia Application"`), `IMasterKeyProvider`, `IInnvtSecureStorageController`,
   `IAsyncShutdownParticipant`, and `InnvtStartupRecoveryReason` / `InnvtStartupRecoveryAction`.
+
+## Wave 33 — Shared Zero-Clutter Visual Onboarding, Expandable Terms & Backup Selector Contracts
+
+- `Onboarding/InnvtOnboardingContracts.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026 Innvt
+  contributors): defines `InnvtBackupProvider`, `InnvtBackupCadence`, `InnvtStartupRouteDecision`,
+  `InnvtOnboardingState`, `InnvtOnboardingGateContext`, `InnvtOnboardingStoryItem`,
+  `InnvtWhatsNewHighlight`, `InnvtWhatsNewRelease`, `InnvtDetectedBackupLocation`,
+  `InnvtBackupManifestMetadata`, `IInnvtOnboardingStateStore`, and `IInnvtOnboardingGate`.

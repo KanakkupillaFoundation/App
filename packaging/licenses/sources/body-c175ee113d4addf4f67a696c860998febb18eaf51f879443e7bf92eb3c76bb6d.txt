@@ -613,3 +613,11 @@ productivity mutation reconciliation without external I/O or breaking consumer c
   Copyright (c) 2026 Innvt contributors, providing cross-platform <c>0600</c> AEAD secret storage with
   single-Master-KEK caching, sticky user-denial latching, zero shutdown reads, bounded &lt; 200 ms async
   shutdown drains, reversible archive receipts, and one-shot legacy Keychain migration.
+
+## Wave 33 — Deterministic Onboarding Lifecycle Gate & Cross-Platform Backup Resolver
+
+- `Onboarding/InnvtOnboardingStateStore.cs` &amp; `Onboarding/InnvtBackupLocationResolver.cs`
+  (`SPDX-License-Identifier: MIT`, Copyright (c) 2026 Innvt contributors): provide zero-flash cold-start
+  3-state routing (`FirstTimeOnboarding`, `WhatsNewUpdate`, `WorkspaceReady`), atomic <c>0600</c> or
+  `Local0600AesGcmVault`-backed state persistence, and safe cross-platform backup path resolution across
+  `LocalOnly`, `AppleICloudDrive`, `GoogleDrive`, `OneDrive`, `CustomFolder`, and `InnvtOneFuture`.

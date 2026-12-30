@@ -9,6 +9,12 @@ public interface IUserFileService
     Task<IUserFile?> OpenFileAsync(
         UserFilePickerRequest request,
         CancellationToken ct = default);
+
+    Task<string?> PickFolderAsync(
+        string title,
+        UserFilePurpose purpose = UserFilePurpose.Unspecified,
+        CancellationToken ct = default)
+        => Task.FromResult<string?>(null);
 }
 
 public interface IUserFile : IDisposable

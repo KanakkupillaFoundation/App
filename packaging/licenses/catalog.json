@@ -996,8 +996,6 @@
     },
     {
       "bytes": 1463,
-      "path": "sources/body-2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e.txt",
-      "sha256": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
       "id": "body-2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
       "origins": [
         {
@@ -1008,9 +1006,11 @@
           "source_url": "https://raw.githubusercontent.com/sqlcipher/sqlcipher/c4b275a47932888216bade83aff2bbc73df0ff85/LICENSE.md"
         }
       ],
+      "path": "sources/body-2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e.txt",
       "roles": [
         "third_party_notice"
       ],
+      "sha256": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
       "title": "SQLCipher 4.19.0 BSD-3-Clause licence"
     },
     {
@@ -1039,8 +1039,6 @@
     },
     {
       "bytes": 3291,
-      "path": "sources/body-2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7.txt",
-      "sha256": "2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7",
       "id": "body-2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7",
       "origins": [
         {
@@ -1057,9 +1055,11 @@
           }
         }
       ],
+      "path": "sources/body-2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7.txt",
       "roles": [
         "third_party_notice"
       ],
+      "sha256": "2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7",
       "title": "Emscripten emdawnwebgpu dual MIT / Illinois-NCSA licence (SkiaSharp.NativeAssets.WebAssembly)"
     },
     {
@@ -1132,8 +1132,6 @@
     },
     {
       "bytes": 3760,
-      "path": "sources/body-595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d.txt",
-      "sha256": "595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d",
       "id": "body-595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d",
       "origins": [
         {
@@ -1144,9 +1142,11 @@
           "source_url": "https://raw.githubusercontent.com/sqlcipher/sqlcipher/c4b275a47932888216bade83aff2bbc73df0ff85/SQLITE_LICENSE.md"
         }
       ],
+      "path": "sources/body-595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d.txt",
       "roles": [
         "third_party_notice"
       ],
+      "sha256": "595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d",
       "title": "SQLite 3.53.4 Public-Domain notice (bundled via SQLCipher 4.19.0)"
     },
     {
@@ -1233,138 +1233,6 @@
       "bytes": 78041,
       "id": "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
       "origins": [
-        {
-          "identity": "Microsoft.Extensions.Caching.Abstractions/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "667afe5b7901acae28e9daee84815a170b5e9eff85965a705b520321ec4cce30",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.caching.abstractions/10.0.12/microsoft.extensions.caching.abstractions.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.Caching.Memory/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "0df2c0814631d136fac40a5b90d8462777f3e89e8ba756194b313d1b04c2b6a6",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.caching.memory/10.0.12/microsoft.extensions.caching.memory.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "a515475aa7839e7db035ba6032e61317de14db8a9273ffc2622b5223835307ec",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.configuration.abstractions/10.0.12/microsoft.extensions.configuration.abstractions.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "8766714f4945465f519ba4c6ebcdea8e6e3234871178f009779d7b1b5a54c59c",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection.abstractions/10.0.12/microsoft.extensions.dependencyinjection.abstractions.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.DependencyInjection/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "672bbde8d6a1d90b3d603f49d80f18fd56c8be929b74d049457b87266e2869b1",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection/10.0.12/microsoft.extensions.dependencyinjection.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.DependencyModel/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "c459a9affa98f23ef9af09b012d8cacfde5cbacc1d0bcdc16d471441c5a92f7c",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencymodel/10.0.12/microsoft.extensions.dependencymodel.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.Logging.Abstractions/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "7f698a1b620cfa4b035eff9c2f863e3c304e9d0f879c676ab949282617af840a",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging.abstractions/10.0.12/microsoft.extensions.logging.abstractions.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.Logging.Debug/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "433e2a88d9e5252a0b181fd3bc90379fac33e665b8d731227da93e640d396c75",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging.debug/10.0.12/microsoft.extensions.logging.debug.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.Logging/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "04e581792606a6cad28ace707a13faf7c7f9a6a88773534257bd4fb510efe31f",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging/10.0.12/microsoft.extensions.logging.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.Options/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "f0577cbeecfe4f5d45df9313727e94370257b72b9b6477492feb0f2a02b70a39",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.options/10.0.12/microsoft.extensions.options.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
-        {
-          "identity": "Microsoft.Extensions.Primitives/10.0.12",
-          "kind": "nuget_package",
-          "member": "THIRD-PARTY-NOTICES.TXT",
-          "nuspec_sha256": "154b9a2c247fd24c663b15a305428e0bdec23de00b36a4066daa12e052b9bcfd",
-          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.primitives/10.0.12/microsoft.extensions.primitives.10.0.12.nupkg",
-          "repository": {
-            "commit": "95017c711e6afc1085133d440e42b4bd78155701",
-            "type": "git",
-            "url": "https://github.com/dotnet/dotnet"
-          }
-        },
         {
           "identity": "Microsoft.NET.ILLink.Tasks/10.0.12",
           "kind": "nuget_package",
@@ -1547,8 +1415,6 @@
     },
     {
       "bytes": 1561,
-      "path": "sources/body-7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0.txt",
-      "sha256": "7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0",
       "id": "body-7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0",
       "origins": [
         {
@@ -1565,9 +1431,11 @@
           }
         }
       ],
+      "path": "sources/body-7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0.txt",
       "roles": [
         "third_party_notice"
       ],
+      "sha256": "7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0",
       "title": "The Dawn & Tint Authors BSD-3-Clause licence (SkiaSharp.NativeAssets.WebAssembly)"
     },
     {
@@ -2752,8 +2620,6 @@
     },
     {
       "bytes": 719,
-      "path": "sources/body-8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8.txt",
-      "sha256": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
       "id": "body-8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
       "origins": [
         {
@@ -2764,9 +2630,11 @@
           "source_url": "https://raw.githubusercontent.com/libtom/libtomcrypt/7e7eb695d581782f04b24dc444cbfde86af59853/LICENSE"
         }
       ],
+      "path": "sources/body-8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8.txt",
       "roles": [
         "third_party_notice"
       ],
+      "sha256": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
       "title": "LibTomCrypt 1.18.2 dual licence (public-domain option used by Android SQLCipher build)"
     },
     {
@@ -2960,25 +2828,6 @@
       "title": "AvaloniaUI/Avalonia / NOTICE.md"
     },
     {
-      "bytes": 1068,
-      "id": "body-e476e0e780e301a7e65c7b6f54b0c67e9614429ba3ac1c5b498915bf8e6a1bec",
-      "origins": [
-        {
-          "commit": "4ed95a5377e411506ca6868409b5c7d7ecaa859b",
-          "kind": "upstream_commit",
-          "member": "LICENSE",
-          "repository": "https://github.com/kmaragon/Konscious.Security.Cryptography",
-          "source_url": "https://raw.githubusercontent.com/kmaragon/Konscious.Security.Cryptography/4ed95a5377e411506ca6868409b5c7d7ecaa859b/LICENSE"
-        }
-      ],
-      "path": "sources/body-e476e0e780e301a7e65c7b6f54b0c67e9614429ba3ac1c5b498915bf8e6a1bec.txt",
-      "roles": [
-        "license"
-      ],
-      "sha256": "e476e0e780e301a7e65c7b6f54b0c67e9614429ba3ac1c5b498915bf8e6a1bec",
-      "title": "kmaragon/Konscious.Security.Cryptography / LICENSE"
-    },
-    {
       "bytes": 1596,
       "id": "body-f1aaf45844a32fefb9cf7eca8088bc4fe8ee3c4518ec944c89627ef4881d073b",
       "origins": [
@@ -3046,6 +2895,187 @@
       ],
       "sha256": "fcc5a0baffb2f1b01b593349b7275518b56621a862f44cbcfbf6bd4476b23461",
       "title": "Xamarin.Google.ErrorProne.Annotations/2.50.0.1 / THIRD-PARTY-NOTICES.txt"
+    },
+    {
+      "bytes": 1186,
+      "id": "body-be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311",
+      "origins": [
+        {
+          "identity": "BouncyCastle.Cryptography/2.7.0",
+          "kind": "nuget_package",
+          "member": "LICENSE.md",
+          "nuspec_sha256": "89c51e6b51c6d804b0ca2bfc55e00e797ef5e5d79656680d769616995832efc1",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/bouncycastle.cryptography/2.7.0/bouncycastle.cryptography.2.7.0.nupkg",
+          "repository": {
+            "branch": "refs/heads/release/v2.7",
+            "commit": "4007498b13582d90ee1eda5d9920c324428b98b3",
+            "type": "git",
+            "url": "https://github.com/bcgit/bc-csharp"
+          }
+        }
+      ],
+      "path": "sources/body-be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311.txt",
+      "roles": [
+        "license"
+      ],
+      "sha256": "be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311",
+      "title": "BouncyCastle.Cryptography/2.7.0 / LICENSE.md"
+    },
+    {
+      "bytes": 83209,
+      "id": "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+      "origins": [
+        {
+          "identity": "Microsoft.Bcl.Cryptography/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "8c5b163131b6544c040f70739676b57c11dea55f3b74c7f82a3ea8bcf9d56328",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.bcl.cryptography/10.0.16/microsoft.bcl.cryptography.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Caching.Abstractions/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "e487cd94b2413a24e707010d3ef76c331e18c4cc11342fe4a872942d1a4a7b1f",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.caching.abstractions/10.0.16/microsoft.extensions.caching.abstractions.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Caching.Memory/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "a1cbf72851c30d0a05c099af51d954b7eb18a95fb3fff785d20d342fdea7aa10",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.caching.memory/10.0.16/microsoft.extensions.caching.memory.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Configuration.Abstractions/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "223de7e095053a0f1b89265b10ca9c293e18688345cfb751a6739d083cecceb7",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.configuration.abstractions/10.0.16/microsoft.extensions.configuration.abstractions.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "23bcb3b46e50d55d762acacbb0dac8a4567ee0dafcb0fe75ac66e8e14d8dc1e9",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection.abstractions/10.0.16/microsoft.extensions.dependencyinjection.abstractions.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.DependencyInjection/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "71f6102cf028d89294f746b0beac2f7379841e72d063c144f0553a8dccb57f66",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencyinjection/10.0.16/microsoft.extensions.dependencyinjection.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.DependencyModel/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "63084950be7ff6ca87b13613c38659b631d68739d815857bef699f92f60ae0a2",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.dependencymodel/10.0.16/microsoft.extensions.dependencymodel.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Logging.Abstractions/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "66e92ec48395210af8d014f59deb443c9c4aeb573574d5590c37b6e15be223df",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging.abstractions/10.0.16/microsoft.extensions.logging.abstractions.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Logging.Debug/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "904067f3e1edc966eaba25fcfc3436a9ee9db5c23d573bc3955fc6e6f0ea41bf",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging.debug/10.0.16/microsoft.extensions.logging.debug.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Logging/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "09d147c875413bb6f5c6e176047a7ee0de2f8b156a54c590f89a030a6ba272cd",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.logging/10.0.16/microsoft.extensions.logging.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Options/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "5bf57d3ccb165ca1165e78057815439ef22acc2d977aefcee8d37f9572f53536",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.options/10.0.16/microsoft.extensions.options.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        },
+        {
+          "identity": "Microsoft.Extensions.Primitives/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "664f64aacade6e7a36511452df726084e2a26e01bf8908669e4544f2212adeb2",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.extensions.primitives/10.0.16/microsoft.extensions.primitives.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
+        }
+      ],
+      "path": "sources/body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20.txt",
+      "roles": [
+        "third_party_notice"
+      ],
+      "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+      "title": "Microsoft.Extensions / 10.0.16 / THIRD-PARTY-NOTICES.TXT"
     }
   ],
   "packages": [
@@ -3567,6 +3597,35 @@
     },
     {
       "body_ids": [
+        "body-be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311"
+      ],
+      "copyright_metadata": "Copyright © Legion of the Bouncy Castle Inc. 2000-2026",
+      "id": "BouncyCastle.Cryptography/2.7.0",
+      "license": {
+        "type": "expression",
+        "value": "MIT"
+      },
+      "license_body_map": {
+        "MIT": [
+          "body-be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311"
+        ]
+      },
+      "nuspec_sha256": "89c51e6b51c6d804b0ca2bfc55e00e797ef5e5d79656680d769616995832efc1",
+      "profiles": [
+        "android",
+        "ios",
+        "macos"
+      ],
+      "repository": {
+        "branch": "refs/heads/release/v2.7",
+        "commit": "4007498b13582d90ee1eda5d9920c324428b98b3",
+        "type": "git",
+        "url": "https://github.com/bcgit/bc-csharp"
+      },
+      "restore_content_sha512": "U+12df8UEWHgBi04YVf/Lgi2dy3SItlIYvHjjEVa/BngCQIzDCDRBk50DDByCfDvSbe5pRNFr3b7UrVK2kMcLw=="
+    },
+    {
+      "body_ids": [
         "body-651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc",
         "body-7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163"
       ],
@@ -3862,62 +3921,6 @@
     },
     {
       "body_ids": [
-        "body-e476e0e780e301a7e65c7b6f54b0c67e9614429ba3ac1c5b498915bf8e6a1bec"
-      ],
-      "copyright_metadata": "(c) 2024 Keef Aragon",
-      "id": "Konscious.Security.Cryptography.Argon2/1.3.1",
-      "license": {
-        "type": "expression",
-        "value": "MIT"
-      },
-      "license_body_map": {
-        "MIT": [
-          "body-e476e0e780e301a7e65c7b6f54b0c67e9614429ba3ac1c5b498915bf8e6a1bec"
-        ]
-      },
-      "nuspec_sha256": "952e0d9c45eeb92c30fa361f7612e73a9844435f00a498f23e36ce348708b255",
-      "profiles": [
-        "android",
-        "ios",
-        "macos"
-      ],
-      "repository": {
-        "commit": "4ed95a5377e411506ca6868409b5c7d7ecaa859b",
-        "type": "git",
-        "url": "https://github.com/kmaragon/Konscious.Security.Cryptography.git"
-      },
-      "restore_content_sha512": "T+OAGwzYYXftahpOxO7J4xA5K6urxwGnWQf3M+Jpi+76Azv/0T3M5SuN+h7/QvXuiqNw3ZEZ5QqVLI5ygDAylw=="
-    },
-    {
-      "body_ids": [
-        "body-e476e0e780e301a7e65c7b6f54b0c67e9614429ba3ac1c5b498915bf8e6a1bec"
-      ],
-      "copyright_metadata": "(c) 2024 Keef Aragon",
-      "id": "Konscious.Security.Cryptography.Blake2/1.1.1",
-      "license": {
-        "type": "expression",
-        "value": "MIT"
-      },
-      "license_body_map": {
-        "MIT": [
-          "body-e476e0e780e301a7e65c7b6f54b0c67e9614429ba3ac1c5b498915bf8e6a1bec"
-        ]
-      },
-      "nuspec_sha256": "380600610d3e7485e705380fd4694bb25346ad96cdc5fedc4186fe7ad90e5e0f",
-      "profiles": [
-        "android",
-        "ios",
-        "macos"
-      ],
-      "repository": {
-        "commit": "4ed95a5377e411506ca6868409b5c7d7ecaa859b",
-        "type": "git",
-        "url": "https://github.com/kmaragon/Konscious.Security.Cryptography.git"
-      },
-      "restore_content_sha512": "odwOyzj/J/lHJZNwFWJGU/LRecBShupAJ2S8TQqZfhUe9niHzu/voBYK5wuVKsvSpzbfupKQYZguVyIk1sgOkQ=="
-    },
-    {
-      "body_ids": [
         "body-6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9"
       ],
       "copyright_metadata": "Copyright 2021 © Nikita Tsukanov",
@@ -3946,10 +3949,11 @@
     },
     {
       "body_ids": [
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Data.Sqlite.Core/10.0.12",
+      "id": "Microsoft.Bcl.Cryptography/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -3959,25 +3963,25 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "56030907327ba858664e4c2cbc6547ad56d766d900bc323c14408fcd42fc46a0",
+      "nuspec_sha256": "8c5b163131b6544c040f70739676b57c11dea55f3b74c7f82a3ea8bcf9d56328",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "2aL9eL5HQr0V4b8V909SD+jQAx6qnTTl7sT/v3D8dIvmr2UGdpZIQxqm1pj2Js3e4EYTvpw0oMH7DjapJJuPPw=="
+      "restore_content_sha512": "RwBTKBhOWE9vu8iX9RQPoEooRSaBwGdQMK+fRRjzan21cmjstnitC5d31xmxzdtXnpxXSFVhw1GZFOIo7NTHkA=="
     },
     {
       "body_ids": [
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.EntityFrameworkCore.Abstractions/10.0.12",
+      "id": "Microsoft.Data.Sqlite.Core/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -3987,25 +3991,25 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "069f6b90230fb18bed950cae15ccf51d470f72dc3a0edcc1fbd73a4d4b9c6e99",
+      "nuspec_sha256": "c68dfe66c132478a4267dff6584ac51bdbbdc21dc58bcb6dbba3f494919e02dd",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "kDrux7T6C3V/YYYe2LXr7x6AEsVyq5Y2YoTE9er1SwbDtap3z1g8RgxNh5eKQVyB4T+DKvBBJ4Ezd/VZzJQJZg=="
+      "restore_content_sha512": "urQtOA8DwfmcgTXWWyXznvk1UkVkYDz8it3AT/6G6EZ5CREjBnPUFnX0OTB43qVeLRYau5ns1CZy5xsi9VA5zw=="
     },
     {
       "body_ids": [
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.EntityFrameworkCore.Analyzers/10.0.12",
+      "id": "Microsoft.EntityFrameworkCore.Abstractions/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4015,25 +4019,25 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "b4cc7546c1cd821958100d617a6aaa14d9b715738eb0ffa264d37cfa6a0249bc",
+      "nuspec_sha256": "7e25451a34ff3daf9ea6eb0dd490dba6af7cf8343864fcf20b3867c42595ea75",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "Kd4o2oO1A6dfKxjz5LS16QyLtpCFTUiFWwmBABETAXRsSImBdRdWeKjSgbbRhAMiV3a3/nWr95ZtzClT4uaADQ=="
+      "restore_content_sha512": "T2kfP0qUwgENbmSFgWUhzFeUw8UPXd+RVFju3lQCcGtYhTWZ3XSUy/jypA/FSVagvb1zqZzVPtLMmSJRGQIFlA=="
     },
     {
       "body_ids": [
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.EntityFrameworkCore.Relational/10.0.12",
+      "id": "Microsoft.EntityFrameworkCore.Analyzers/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4043,25 +4047,25 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "9d9fb4816e61a3b97f3a7776bd98c14daf50dcd5b85a03e0a3f1071817824cf5",
+      "nuspec_sha256": "8491de7dda56fcd3584bb072e637ae8a1053ad77369253ed8a5daf46bec4638f",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "OiHmr8XzX96dbgMsYGe8qoqg4KxibdZG2r0QUVJBGktFInOp8IrABe8jvcbo5hrqeWfbwpK7fCEBiEPbY/ik4A=="
+      "restore_content_sha512": "dsNCStcFi8YYnW3XYCdhNaMtba5AGmSbTFM0VYxz6rzWGVffxkGn7o2QdMBIGdhv3foexwbWhXRkgkXP5btdVg=="
     },
     {
       "body_ids": [
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.12",
+      "id": "Microsoft.EntityFrameworkCore.Relational/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4071,25 +4075,25 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "cb52fb808ec59c569d0d7b2df74d263b2737eace2d1bd1a70fd19c84ea0fe000",
+      "nuspec_sha256": "2eb990b216cf82857634fd0fb102f0aa26ecb339eb96b8a44c9d345f6439d6b2",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "DAGu68RfIDD5d6qYhtQqMUsRS7hKKFqHI6h/9VUa4FjMcQ8+IJA0rK+1pDZtrDJ+yi3YAG0L2TSViZ0csEDM0w=="
+      "restore_content_sha512": "tIg2/qG9bgBhksejMon7Qm79H6p+pQZms28Z9u7qKaSFLExEzgLiPyYtjb0rn2ENkUHshtuNDYnCfBvSa/EwJA=="
     },
     {
       "body_ids": [
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.EntityFrameworkCore/10.0.12",
+      "id": "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4099,26 +4103,25 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "ebc1ad789b34fa751e64a1bf873327291dde6f55a0472c47c24dcd396e532973",
+      "nuspec_sha256": "52b3df0c7fe8bb1bce1cd67e3b7fe1cc55d3e5976dd1b1c2608e19f1d9f7d5b1",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "e7OrVN8U5yr4kuwdTHWBHGVQIVsGfMkAr0Ej1/BnrS989Q0XBVANpIzNZ2bc1GvMZ0/XwMt5InTnmKskxGy99Q=="
+      "restore_content_sha512": "3/uuI00ekuPAqqWhnKRHQNzaPgNkoar+L01WI/Wi482giAzQ6DZGUeo4H7s9TVbpxoy3cwKm7Yf5FeJ6hshR8g=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Caching.Abstractions/10.0.12",
+      "id": "Microsoft.EntityFrameworkCore/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4128,26 +4131,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "667afe5b7901acae28e9daee84815a170b5e9eff85965a705b520321ec4cce30",
+      "nuspec_sha256": "0fdb17205c7b989b9dbf42700529382a8070a578295d459ac3426af6253297dd",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "sI3A6MUAyZwccLnwq0cXuRmC3WBtXieimBWafXSfhRJ4jnM2uGVXrqImDDVyW27u4vVaTOGlJxNJd8d1FGvCNQ=="
+      "restore_content_sha512": "qwoVrgJ22rLp++53XnK5LFG8xlPjIGggfjOITfwnOlzKdq5toumDSDMQED89e7m7q5N3esanEqkUaanW5EaYTw=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Caching.Memory/10.0.12",
+      "id": "Microsoft.Extensions.Caching.Abstractions/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4157,26 +4160,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "0df2c0814631d136fac40a5b90d8462777f3e89e8ba756194b313d1b04c2b6a6",
+      "nuspec_sha256": "e487cd94b2413a24e707010d3ef76c331e18c4cc11342fe4a872942d1a4a7b1f",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "fhC3DHcBcFF4bXvHIxFtXJYNut7q7ZItqNFcgWfrIgmpVImlcEKNHhE7ztpNSPJYMHYYStS5QGND2I5mC26yeA=="
+      "restore_content_sha512": "uMFj2c8o/gsQKsz0XIaxfyYlg5NE4NzAlEjmhk3WtYTew9XiyiEO1Z4W1GXAqMkA8OjU67dPgKao8fAT2TRsGQ=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
+      "id": "Microsoft.Extensions.Caching.Memory/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4186,26 +4189,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "a515475aa7839e7db035ba6032e61317de14db8a9273ffc2622b5223835307ec",
+      "nuspec_sha256": "a1cbf72851c30d0a05c099af51d954b7eb18a95fb3fff785d20d342fdea7aa10",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "8xaGcvS/qZ1otoxPQCEJkNva389CVL/plNcvIETZhQTETYdRkYDPEYhUMoAGONo4FU45ufdfE0j29AfWVVj0wA=="
+      "restore_content_sha512": "viKzE6iN6joioHKDTPClxsjoAqI6zSJ8vI9zBr1DrFueS1L01h+S7cx8sTazsBGe5FCBLXUk92J4diAiNEQ1Vg=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
+      "id": "Microsoft.Extensions.Configuration.Abstractions/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4215,26 +4218,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "8766714f4945465f519ba4c6ebcdea8e6e3234871178f009779d7b1b5a54c59c",
+      "nuspec_sha256": "223de7e095053a0f1b89265b10ca9c293e18688345cfb751a6739d083cecceb7",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "9/qymSh7hVDMGTGwrLz8MRp5zRyXy9adGDOs4HwRdnLil3oZGYuWeZjbmHgCQ9BL1qBroVfgUK3U/nb61617Cw=="
+      "restore_content_sha512": "v/yNkEOxCtEZZ4BwirjeqhdAW5pM9XuwApYMtrxkfe02ebgAdA6puBA2LBPik9iWC8fE5HPfmnlBgmgJZSMO0A=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.DependencyInjection/10.0.12",
+      "id": "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4244,26 +4247,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "672bbde8d6a1d90b3d603f49d80f18fd56c8be929b74d049457b87266e2869b1",
+      "nuspec_sha256": "23bcb3b46e50d55d762acacbb0dac8a4567ee0dafcb0fe75ac66e8e14d8dc1e9",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "lXyK2O5GoYvfxW8eCFcD16JFbcoSTM1sJkAM0UHS1jZyl9NYMW64Tqm6OQFT0IDBjZi+xHt95/Zg+nxZhGFhZg=="
+      "restore_content_sha512": "kKh8j78Ec09QGH5Vp82pHxlPIa6U1svZPpGDdKSLK9/3sj02Ot93CDLGZQe8rX8T0ga8dGmD4cOJM302qwMzxw=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.DependencyModel/10.0.12",
+      "id": "Microsoft.Extensions.DependencyInjection/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4273,26 +4276,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "c459a9affa98f23ef9af09b012d8cacfde5cbacc1d0bcdc16d471441c5a92f7c",
+      "nuspec_sha256": "71f6102cf028d89294f746b0beac2f7379841e72d063c144f0553a8dccb57f66",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "rDPQVTxh/zMTDF7wHlRqL/jjZbwjAP6315ydBxj51pZW7qkAwGwjoSiMutxYI91xmOE3ZXjAGHbYRqzyJV7Urw=="
+      "restore_content_sha512": "lsWeN69Zagl5ohY+2dPJ+QgdAuDGwqPpYQmGgVKZ+o+FHrIB7YaUc9TpmnH+2HFJwtt0sZBTxPRRVr+z4HTbhQ=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Logging.Abstractions/10.0.12",
+      "id": "Microsoft.Extensions.DependencyModel/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4302,26 +4305,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "7f698a1b620cfa4b035eff9c2f863e3c304e9d0f879c676ab949282617af840a",
+      "nuspec_sha256": "63084950be7ff6ca87b13613c38659b631d68739d815857bef699f92f60ae0a2",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "+24lC4plfbEDNfLAdTV/SWKS7dW+16X4HdydO3R++134kSNTzcbYA4KpR1Hdh6uWisB8Za3AzwyOn+K+NxWIug=="
+      "restore_content_sha512": "MTCvZDWqNy4bLfR2fHpndBnbBEz518Ptme0rpIZC1RFY1j5juGv8TLjk8JDlpF1s424bqza/50aGfPTOQqR/1g=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Logging.Debug/10.0.12",
+      "id": "Microsoft.Extensions.Logging.Abstractions/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4331,26 +4334,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "433e2a88d9e5252a0b181fd3bc90379fac33e665b8d731227da93e640d396c75",
+      "nuspec_sha256": "66e92ec48395210af8d014f59deb443c9c4aeb573574d5590c37b6e15be223df",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "dEvvABq9Qgfu/SgTncXDjCshcJmgO97bLOnMAuqBDSonlk4+VXlKJMHPak+S78TlOxJ47+gY7vPgVukJsr69gg=="
+      "restore_content_sha512": "DBqfxE5p/mFWbrJECJHtSUL5PYVjcdFabCdhiolUiMAUNGAI56m2yxKKcpXvWczgNk0YECquO9lC5kh1T9nzig=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Logging/10.0.12",
+      "id": "Microsoft.Extensions.Logging.Debug/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4360,26 +4363,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "04e581792606a6cad28ace707a13faf7c7f9a6a88773534257bd4fb510efe31f",
+      "nuspec_sha256": "904067f3e1edc966eaba25fcfc3436a9ee9db5c23d573bc3955fc6e6f0ea41bf",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "6I46fTPfgYkrjRYfRXbho9WOvOelTnNjWuZws/hzGHDASH1LEJeA4VKK9k3wJvido8o7jJSB5WkMTonX7HM1bA=="
+      "restore_content_sha512": "dbxqfZ8XmcbVJ4EnlmJwBiLwOs1J2uj+RUpBR3c2yZqaLBrTO1/k/fZ1gWqUWMjViDZFiB1qKFhK43/NQsT7iQ=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Options/10.0.12",
+      "id": "Microsoft.Extensions.Logging/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4389,26 +4392,26 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "f0577cbeecfe4f5d45df9313727e94370257b72b9b6477492feb0f2a02b70a39",
+      "nuspec_sha256": "09d147c875413bb6f5c6e176047a7ee0de2f8b156a54c590f89a030a6ba272cd",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "TDYD33TSRpXKZWlmTXNlj5kCihxatmv2Ec1u6C+bMYLphCS7PoSLE9Pjd/nunDoE7yETk+LLKjVJX78HYtWjpA=="
+      "restore_content_sha512": "uMFk9H4DVkDNlZi8lbiNNOw6mir3fj26opNHe0xYU86pbw4LAtwuCYGqlQehgUtk6xDhNloOudhy0H2lxW4Vmg=="
     },
     {
       "body_ids": [
-        "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
         "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
       ],
       "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
-      "id": "Microsoft.Extensions.Primitives/10.0.12",
+      "id": "Microsoft.Extensions.Options/10.0.16",
       "license": {
         "type": "expression",
         "value": "MIT"
@@ -4418,18 +4421,47 @@
           "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
         ]
       },
-      "nuspec_sha256": "154b9a2c247fd24c663b15a305428e0bdec23de00b36a4066daa12e052b9bcfd",
+      "nuspec_sha256": "5bf57d3ccb165ca1165e78057815439ef22acc2d977aefcee8d37f9572f53536",
       "profiles": [
         "android",
         "ios",
         "macos"
       ],
       "repository": {
-        "commit": "95017c711e6afc1085133d440e42b4bd78155701",
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
         "type": "git",
         "url": "https://github.com/dotnet/dotnet"
       },
-      "restore_content_sha512": "dYfCLR52UA+3DL7C4I/pvSaRPkNqxrUAQmbFL2u0zvYKKzqgrFCJl08Df+F1aYc8leu9JvpC9bsURUdpExcBXQ=="
+      "restore_content_sha512": "PIYQLRwj8UAXFl+Lzzt5XxqEsUvVoNcreVg4n42k9bcSdsxISgg/9uER+2d0vRvDc/fHVes4BOjP3NUT4KDWdg=="
+    },
+    {
+      "body_ids": [
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+        "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      ],
+      "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
+      "id": "Microsoft.Extensions.Primitives/10.0.16",
+      "license": {
+        "type": "expression",
+        "value": "MIT"
+      },
+      "license_body_map": {
+        "MIT": [
+          "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+        ]
+      },
+      "nuspec_sha256": "664f64aacade6e7a36511452df726084e2a26e01bf8908669e4544f2212adeb2",
+      "profiles": [
+        "android",
+        "ios",
+        "macos"
+      ],
+      "repository": {
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet"
+      },
+      "restore_content_sha512": "AsbSnJ2d+0jNwsFl5ifd1L69l0NHk7vyT7cE1nANIblfny2+RRftIoCGEQ7ZmPchgVWKgNbzPa1nPGXO5/AYGA=="
     },
     {
       "body_ids": [
@@ -7022,6 +7054,7 @@
         "Avalonia.Skia/12.1.4",
         "Avalonia.Themes.Fluent/12.1.4",
         "Avalonia/12.1.4",
+        "BouncyCastle.Cryptography/2.7.0",
         "CommunityToolkit.Mvvm/8.4.2",
         "FluentAvaloniaUI/3.1.0",
         "GoogleGson/2.14.0.1",
@@ -7031,26 +7064,25 @@
         "HarfBuzzSharp.NativeAssets.Win32/14.2.1.301",
         "HarfBuzzSharp.NativeAssets.macOS/14.2.1.301",
         "HarfBuzzSharp/14.2.1.301",
-        "Konscious.Security.Cryptography.Argon2/1.3.1",
-        "Konscious.Security.Cryptography.Blake2/1.1.1",
         "MicroCom.Runtime/0.11.6",
-        "Microsoft.Data.Sqlite.Core/10.0.12",
-        "Microsoft.EntityFrameworkCore.Abstractions/10.0.12",
-        "Microsoft.EntityFrameworkCore.Analyzers/10.0.12",
-        "Microsoft.EntityFrameworkCore.Relational/10.0.12",
-        "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.12",
-        "Microsoft.EntityFrameworkCore/10.0.12",
-        "Microsoft.Extensions.Caching.Abstractions/10.0.12",
-        "Microsoft.Extensions.Caching.Memory/10.0.12",
-        "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
-        "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
-        "Microsoft.Extensions.DependencyInjection/10.0.12",
-        "Microsoft.Extensions.DependencyModel/10.0.12",
-        "Microsoft.Extensions.Logging.Abstractions/10.0.12",
-        "Microsoft.Extensions.Logging.Debug/10.0.12",
-        "Microsoft.Extensions.Logging/10.0.12",
-        "Microsoft.Extensions.Options/10.0.12",
-        "Microsoft.Extensions.Primitives/10.0.12",
+        "Microsoft.Bcl.Cryptography/10.0.16",
+        "Microsoft.Data.Sqlite.Core/10.0.16",
+        "Microsoft.EntityFrameworkCore.Abstractions/10.0.16",
+        "Microsoft.EntityFrameworkCore.Analyzers/10.0.16",
+        "Microsoft.EntityFrameworkCore.Relational/10.0.16",
+        "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.16",
+        "Microsoft.EntityFrameworkCore/10.0.16",
+        "Microsoft.Extensions.Caching.Abstractions/10.0.16",
+        "Microsoft.Extensions.Caching.Memory/10.0.16",
+        "Microsoft.Extensions.Configuration.Abstractions/10.0.16",
+        "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16",
+        "Microsoft.Extensions.DependencyInjection/10.0.16",
+        "Microsoft.Extensions.DependencyModel/10.0.16",
+        "Microsoft.Extensions.Logging.Abstractions/10.0.16",
+        "Microsoft.Extensions.Logging.Debug/10.0.16",
+        "Microsoft.Extensions.Logging/10.0.16",
+        "Microsoft.Extensions.Options/10.0.16",
+        "Microsoft.Extensions.Primitives/10.0.16",
         "Microsoft.NET.ILLink.Tasks/10.0.12",
         "SQLitePCLRaw.core/3.0.6-innvt.owned2",
         "SQLitePCLRaw.provider.dynamic_cdecl/3.0.5",
@@ -7154,6 +7186,7 @@
         "Avalonia.Themes.Fluent/12.1.4",
         "Avalonia.iOS/12.1.4",
         "Avalonia/12.1.4",
+        "BouncyCastle.Cryptography/2.7.0",
         "CommunityToolkit.Mvvm/8.4.2",
         "FluentAvaloniaUI/3.1.0",
         "HarfBuzzSharp.NativeAssets.Linux/14.2.1.301",
@@ -7162,26 +7195,25 @@
         "HarfBuzzSharp.NativeAssets.iOS/14.2.1.301",
         "HarfBuzzSharp.NativeAssets.macOS/14.2.1.301",
         "HarfBuzzSharp/14.2.1.301",
-        "Konscious.Security.Cryptography.Argon2/1.3.1",
-        "Konscious.Security.Cryptography.Blake2/1.1.1",
         "MicroCom.Runtime/0.11.6",
-        "Microsoft.Data.Sqlite.Core/10.0.12",
-        "Microsoft.EntityFrameworkCore.Abstractions/10.0.12",
-        "Microsoft.EntityFrameworkCore.Analyzers/10.0.12",
-        "Microsoft.EntityFrameworkCore.Relational/10.0.12",
-        "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.12",
-        "Microsoft.EntityFrameworkCore/10.0.12",
-        "Microsoft.Extensions.Caching.Abstractions/10.0.12",
-        "Microsoft.Extensions.Caching.Memory/10.0.12",
-        "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
-        "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
-        "Microsoft.Extensions.DependencyInjection/10.0.12",
-        "Microsoft.Extensions.DependencyModel/10.0.12",
-        "Microsoft.Extensions.Logging.Abstractions/10.0.12",
-        "Microsoft.Extensions.Logging.Debug/10.0.12",
-        "Microsoft.Extensions.Logging/10.0.12",
-        "Microsoft.Extensions.Options/10.0.12",
-        "Microsoft.Extensions.Primitives/10.0.12",
+        "Microsoft.Bcl.Cryptography/10.0.16",
+        "Microsoft.Data.Sqlite.Core/10.0.16",
+        "Microsoft.EntityFrameworkCore.Abstractions/10.0.16",
+        "Microsoft.EntityFrameworkCore.Analyzers/10.0.16",
+        "Microsoft.EntityFrameworkCore.Relational/10.0.16",
+        "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.16",
+        "Microsoft.EntityFrameworkCore/10.0.16",
+        "Microsoft.Extensions.Caching.Abstractions/10.0.16",
+        "Microsoft.Extensions.Caching.Memory/10.0.16",
+        "Microsoft.Extensions.Configuration.Abstractions/10.0.16",
+        "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16",
+        "Microsoft.Extensions.DependencyInjection/10.0.16",
+        "Microsoft.Extensions.DependencyModel/10.0.16",
+        "Microsoft.Extensions.Logging.Abstractions/10.0.16",
+        "Microsoft.Extensions.Logging.Debug/10.0.16",
+        "Microsoft.Extensions.Logging/10.0.16",
+        "Microsoft.Extensions.Options/10.0.16",
+        "Microsoft.Extensions.Primitives/10.0.16",
         "Microsoft.NET.ILLink.Tasks/10.0.12",
         "SQLitePCLRaw.core/3.0.6-innvt.owned2",
         "SQLitePCLRaw.provider.dynamic_cdecl/3.0.5",
@@ -7218,6 +7250,7 @@
         "Avalonia.Win32/12.1.4",
         "Avalonia.X11/12.1.4",
         "Avalonia/12.1.4",
+        "BouncyCastle.Cryptography/2.7.0",
         "CommunityToolkit.Mvvm/8.4.2",
         "FluentAvaloniaUI/3.1.0",
         "HarfBuzzSharp.NativeAssets.Linux/14.2.1.301",
@@ -7225,26 +7258,25 @@
         "HarfBuzzSharp.NativeAssets.Win32/14.2.1.301",
         "HarfBuzzSharp.NativeAssets.macOS/14.2.1.301",
         "HarfBuzzSharp/14.2.1.301",
-        "Konscious.Security.Cryptography.Argon2/1.3.1",
-        "Konscious.Security.Cryptography.Blake2/1.1.1",
         "MicroCom.Runtime/0.11.6",
-        "Microsoft.Data.Sqlite.Core/10.0.12",
-        "Microsoft.EntityFrameworkCore.Abstractions/10.0.12",
-        "Microsoft.EntityFrameworkCore.Analyzers/10.0.12",
-        "Microsoft.EntityFrameworkCore.Relational/10.0.12",
-        "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.12",
-        "Microsoft.EntityFrameworkCore/10.0.12",
-        "Microsoft.Extensions.Caching.Abstractions/10.0.12",
-        "Microsoft.Extensions.Caching.Memory/10.0.12",
-        "Microsoft.Extensions.Configuration.Abstractions/10.0.12",
-        "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.12",
-        "Microsoft.Extensions.DependencyInjection/10.0.12",
-        "Microsoft.Extensions.DependencyModel/10.0.12",
-        "Microsoft.Extensions.Logging.Abstractions/10.0.12",
-        "Microsoft.Extensions.Logging.Debug/10.0.12",
-        "Microsoft.Extensions.Logging/10.0.12",
-        "Microsoft.Extensions.Options/10.0.12",
-        "Microsoft.Extensions.Primitives/10.0.12",
+        "Microsoft.Bcl.Cryptography/10.0.16",
+        "Microsoft.Data.Sqlite.Core/10.0.16",
+        "Microsoft.EntityFrameworkCore.Abstractions/10.0.16",
+        "Microsoft.EntityFrameworkCore.Analyzers/10.0.16",
+        "Microsoft.EntityFrameworkCore.Relational/10.0.16",
+        "Microsoft.EntityFrameworkCore.Sqlite.Core/10.0.16",
+        "Microsoft.EntityFrameworkCore/10.0.16",
+        "Microsoft.Extensions.Caching.Abstractions/10.0.16",
+        "Microsoft.Extensions.Caching.Memory/10.0.16",
+        "Microsoft.Extensions.Configuration.Abstractions/10.0.16",
+        "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.16",
+        "Microsoft.Extensions.DependencyInjection/10.0.16",
+        "Microsoft.Extensions.DependencyModel/10.0.16",
+        "Microsoft.Extensions.Logging.Abstractions/10.0.16",
+        "Microsoft.Extensions.Logging.Debug/10.0.16",
+        "Microsoft.Extensions.Logging/10.0.16",
+        "Microsoft.Extensions.Options/10.0.16",
+        "Microsoft.Extensions.Primitives/10.0.16",
         "Microsoft.NET.ILLink.Tasks/10.0.12",
         "SQLitePCLRaw.core/3.0.6-innvt.owned2",
         "SQLitePCLRaw.provider.dynamic_cdecl/3.0.5",

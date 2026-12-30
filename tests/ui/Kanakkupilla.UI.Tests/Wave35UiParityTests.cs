@@ -379,7 +379,7 @@ public sealed class Wave35UiParityTests
     }
 
     [Fact]
-    public async Task OnboardingView_ReflowsPhilosophyCardsAndTipBadge_AtCompactPhoneWidth()
+    public async Task OnboardingView_ReflowsFlashFreeShellAndWave33Host_AcrossCompactAndDesktopWidths()
     {
         await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave35UiParityTests));
         await session.Dispatch(() =>
@@ -395,39 +395,26 @@ public sealed class Wave35UiParityTests
                 window.Show();
                 Settle(window);
 
-                var philosophyGrid = Assert.IsType<Grid>(view.FindControl<Grid>("PhilosophyGrid"));
-                var card0 = Assert.IsType<Border>(view.FindControl<Border>("PhilosophyCard0"));
-                var card1 = Assert.IsType<Border>(view.FindControl<Border>("PhilosophyCard1"));
-                var card2 = Assert.IsType<Border>(view.FindControl<Border>("PhilosophyCard2"));
-                var tipGrid = Assert.IsType<Grid>(view.FindControl<Grid>("FinancialTipGrid"));
-                var tipContent = Assert.IsType<StackPanel>(view.FindControl<StackPanel>("FinancialTipContent"));
-                var currencyBadge = Assert.IsType<Border>(view.FindControl<Border>("CurrencyBadge"));
+                var outerGrid = Assert.IsType<Grid>(view.FindControl<Grid>("OnboardingOuterGrid"));
+                var heroCard = Assert.IsType<Border>(view.FindControl<Border>("WelcomeHeroCard"));
+                var loadingShell = Assert.IsType<StackPanel>(view.FindControl<StackPanel>("LoadingShell"));
+                var loadingFeedback = Assert.IsType<StackPanel>(view.FindControl<StackPanel>("LoadingFeedback"));
+                var wave33Container = Assert.IsType<Border>(view.FindControl<Border>("Wave33HostContainer"));
 
-                Assert.Single(philosophyGrid.ColumnDefinitions);
-                Assert.Equal(0, Grid.GetRow(card0));
-                Assert.Equal(1, Grid.GetRow(card1));
-                Assert.Equal(2, Grid.GetRow(card2));
-                Assert.True(card0.Bounds.Width >= 280d,
-                    $"Compact PhilosophyCard0 width ({card0.Bounds.Width}) must avoid narrow clipping.");
-
-                Assert.Equal(2, tipGrid.ColumnDefinitions.Count);
-                Assert.Equal(1, Grid.GetColumn(currencyBadge));
-                Assert.Equal(1, Grid.GetRow(currencyBadge));
-                Assert.True(tipContent.Bounds.Width >= 220d,
-                    $"Compact FinancialTipContent width ({tipContent.Bounds.Width}) must prevent mid-word wrapping.");
+                Assert.True(loadingShell.IsVisible);
+                Assert.True(loadingFeedback.IsVisible);
+                Assert.False(wave33Container.IsVisible);
+                Assert.Equal(new Thickness(12, 20, 12, 24), outerGrid.Margin);
+                Assert.Equal(new Thickness(18), heroCard.Padding);
+                Assert.True(heroCard.Bounds.Width <= 390d,
+                    $"Compact WelcomeHeroCard width ({heroCard.Bounds.Width}) must fit inside phone viewport.");
 
                 window.Width = 1280;
                 window.Height = 800;
                 Settle(window);
 
-                Assert.Equal(3, philosophyGrid.ColumnDefinitions.Count);
-                Assert.Equal(0, Grid.GetColumn(card0));
-                Assert.Equal(1, Grid.GetColumn(card1));
-                Assert.Equal(2, Grid.GetColumn(card2));
-                Assert.Equal(0, Grid.GetRow(card2));
-                Assert.Equal(3, tipGrid.ColumnDefinitions.Count);
-                Assert.Equal(2, Grid.GetColumn(currencyBadge));
-                Assert.Equal(0, Grid.GetRow(currencyBadge));
+                Assert.Equal(new Thickness(24, 44, 24, 32), outerGrid.Margin);
+                Assert.Equal(new Thickness(32), heroCard.Padding);
             }
             finally
             {

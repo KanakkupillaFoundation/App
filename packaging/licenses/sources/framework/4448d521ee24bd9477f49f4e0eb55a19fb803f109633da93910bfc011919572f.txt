@@ -1,0 +1,39 @@
+PROPRIETARY LICENSE — STRICTLY PRIVATE (ALL RIGHTS RESERVED)
+
+Copyright (c) 2026 Innvt Foundation. All Rights Reserved.
+
+1. Strictly Private Proprietary Software
+This repository (InnvtFoundation/Framework) and all source code, shaders,
+design implementations, platform bindings, build scripts, and documentation
+contained herein are the strictly confidential, proprietary software of
+Innvt Foundation. This repository is NOT open-source software.
+
+2. Prohibited Actions
+Without an explicit written license executed by Innvt Foundation, no person
+or entity may copy, clone, fork, redistribute, publish, display, sublicense,
+create derivative works from, or include any part of this repository (whether
+source files, MSBuild integration props/targets, or compiled native binaries)
+in any public repository, external CI runner, or third-party distribution.
+
+3. Explicit OSS Contract & Official Binary SDK Boundaries
+(a) Separate Apache-2.0 Public Contract Layer:
+    Only the separate, explicitly extracted public interface and minimal
+    fallback package (`Innvt.Framework.Contracts`, published under
+    InnvtFoundation/Innvt-OSS-Contracts) is licensed under the Apache
+    License, Version 2.0. Nothing in this private repository inherits
+    Apache-2.0, MIT, or MPL-2.0 licensing from that contract layer.
+(b) Authorized Official Binary SDK Redistribution:
+    Prebuilt, cryptographically signed binary SDK packages (`Innvt.Framework.*`)
+    built from this repository may be distributed exclusively as binary
+    dependencies inside authorized official Innvt application releases
+    subject to Innvt Foundation binary SDK redistribution terms and intact
+    attribution notices.
+(c) Third-Party Components:
+    Third-party licenses and notices preserved under LICENSES/, NOTICES/,
+    and third_party/ apply strictly to their respective unmodified or noted
+    third-party dependencies and grant no open-source rights over Innvt
+    Foundation's proprietary code.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.

@@ -5,13 +5,15 @@ using Kanakkupilla.Application.Config;
 using Kanakkupilla.Application.DTOs;
 using Kanakkupilla.Application.Interfaces;
 using Kanakkupilla.Domain.Enums;
+using Kanakkupilla.UI.Features.Onboarding;
 using Kanakkupilla.UI.Services;
 using Microsoft.Extensions.Logging;
 
 namespace Kanakkupilla.UI.ViewModels;
 
 /// <summary>
-/// Non-sensitive startup shell shown while local storage and preferences initialize.
+/// Non-sensitive startup shell and persistent Wave 33 first-run onboarding orchestrator.
+/// Evaluates the 3-state startup gate (FirstRun, WhatsNew, Ready) with zero welcome flashes.
 /// </summary>
 public partial class OnboardingViewModel : ViewModelBase
 {
@@ -27,8 +29,12 @@ public partial class OnboardingViewModel : ViewModelBase
     private readonly IPrivacyPresentationState? _privacyPresentationState;
     private readonly ILocalDataOperationCoordinator? _localDataOperations;
     private readonly ILiveExchangeRateSession? _liveExchangeRates;
-    private CancellationTokenSource? _startupCts;
     private readonly IAppWorkLifetime? _work;
+    private readonly IOnboardingExperienceService? _onboardingExperience;
+    private readonly IAppOverlayCoordinator? _overlayCoordinator;
+    private readonly IUserFileService? _userFileService;
+    private CancellationTokenSource? _startupCts;
+    private AppStartupResult? _pendingStartupResult;
 
     public override string Title => "Welcome";
 
@@ -39,10 +45,25 @@ public partial class OnboardingViewModel : ViewModelBase
     private bool _isStarting;
 
     [ObservableProperty]
+    private bool _isFirstRunOnboardingActive;
+
+    [ObservableProperty]
     private bool _hasStartupError;
 
     [ObservableProperty]
     private string _startupErrorMessage = string.Empty;
+
+    [ObservableProperty]
+    private AppBackupProvider _selectedBackupProvider = AppBackupProvider.LocalOnly;
+
+    [ObservableProperty]
+    private AppBackupCadence _selectedBackupCadence = AppBackupCadence.Daily;
+
+    [ObservableProperty]
+    private string? _backupCustomPath;
+
+    [ObservableProperty]
+    private IReadOnlyList<AppBackupDestinationOption> _detectedBackupLocations = [];
 
     public OnboardingViewModel(
         IAppStartupCoordinator startupCoordinator,
@@ -57,7 +78,10 @@ public partial class OnboardingViewModel : ViewModelBase
         IPrivacyPresentationState? privacyPresentationState = null,
         ILocalDataOperationCoordinator? localDataOperations = null,
         ILiveExchangeRateSession? liveExchangeRates = null,
-        IAppWorkLifetime? work = null)
+        IAppWorkLifetime? work = null,
+        IOnboardingExperienceService? onboardingExperience = null,
+        IAppOverlayCoordinator? overlayCoordinator = null,
+        IUserFileService? userFileService = null)
     {
         _startupCoordinator = startupCoordinator;
         _navigationService = navigationService;
@@ -72,7 +96,12 @@ public partial class OnboardingViewModel : ViewModelBase
         _localDataOperations = localDataOperations;
         _liveExchangeRates = liveExchangeRates;
         _work = work;
+        _onboardingExperience = onboardingExperience;
+        _overlayCoordinator = overlayCoordinator;
+        _userFileService = userFileService;
         CurrentTip = CreateFallbackTip();
+        if (_onboardingExperience is not null)
+            PopulateBackupOptionsFromService();
     }
 
     public override Task OnNavigatedToAsync() => StartAsync();
@@ -86,7 +115,48 @@ public partial class OnboardingViewModel : ViewModelBase
         _startupCts?.Dispose();
         _startupCts = null;
         IsStarting = false;
+        IsFirstRunOnboardingActive = false;
         return Task.CompletedTask;
+    }
+
+    public void CompleteFirstRunOnboarding(
+        AppBackupProvider backupProvider,
+        string? customFolderPath,
+        AppBackupCadence backupCadence)
+    {
+        if (backupProvider == AppBackupProvider.InnvtOneFuture)
+            throw new InvalidOperationException("Innvt One Cloud Sync is coming soon and cannot be selected.");
+
+        if (_onboardingExperience is not null)
+        {
+            var snapshot = _onboardingExperience.CompleteOnboarding(new AppOnboardingCompletionRequest(
+                backupProvider,
+                customFolderPath,
+                backupCadence,
+                _onboardingExperience.CurrentTermsVersion));
+            ApplySnapshot(snapshot);
+        }
+
+        IsFirstRunOnboardingActive = false;
+        if (_pendingStartupResult is { } pending)
+        {
+            _pendingStartupResult = null;
+            CompleteWorkspaceRouting(pending);
+            return;
+        }
+
+        _ = StartAsync();
+    }
+
+    public async Task<string?> BrowseBackupFolderAsync(CancellationToken ct = default)
+    {
+        if (_userFileService is null)
+            return null;
+
+        return await _userFileService.PickFolderAsync(
+            "Choose Encrypted Backup Folder",
+            UserFilePurpose.BackupSave,
+            ct);
     }
 
     private Task StartAsync()
@@ -104,6 +174,8 @@ public partial class OnboardingViewModel : ViewModelBase
         var generation = _localDataOperations?.Generation ?? 0;
 
         IsStarting = true;
+        IsFirstRunOnboardingActive = false;
+        _pendingStartupResult = null;
         HasStartupError = false;
         StartupErrorMessage = string.Empty;
 
@@ -139,32 +211,23 @@ public partial class OnboardingViewModel : ViewModelBase
             _liveExchangeRates?.MarkLocalDataReady();
             if (!IsCurrentStartup(ct, generation)) return;
 
-            if (result.NeedsSetup && !isLockRequired)
+            var startupRoute = _onboardingExperience?.EvaluateStartupRoute(hasWhatsNewContent: true)
+                ?? AppStartupRoute.WorkspaceReady;
+
+            if (startupRoute == AppStartupRoute.FirstTimeOnboarding && _onboardingExperience is not null)
             {
-                _readinessReporter.Mark("routing-setup");
-                if (!IsCurrentStartup(ct, generation)) return;
-                _navigationService.NavigateAndClear<SetupWizardViewModel>();
-            }
-            else if (isLockRequired)
-            {
-                _readinessReporter.Mark("routing-lock");
-                if (!IsCurrentStartup(ct, generation)) return;
-                _navigationService.NavigateAndClear<LockViewModel>();
-            }
-            else
-            {
-                _readinessReporter.Mark("routing-dashboard");
-                if (!IsCurrentStartup(ct, generation)) return;
-                _navigationService.NavigateAndClear<DashboardViewModel>();
+                _pendingStartupResult = result;
+                PopulateBackupOptionsFromService();
+                IsFirstRunOnboardingActive = true;
+                _readinessReporter.Mark("onboarding-first-run");
+                _readinessReporter.ReportReady("onboarding");
+                return;
             }
 
-            // The selected route intentionally retires this visit. Its pending
-            // activation and deferred work still belong to that successful handoff.
-            if (_work?.IsClosing != true)
-            {
-                if (!result.NeedsSetup) _notificationActivationRouter?.TryRoutePending();
-                if (_work?.IsClosing != true) _ = RunDeferredWorkSafelyAsync();
-            }
+            if (startupRoute == AppStartupRoute.WhatsNewUpdate)
+                _overlayCoordinator?.QueueWhatsNewForVersion();
+
+            CompleteWorkspaceRouting(result, ct, generation);
         }
         catch (OperationCanceledException)
         {
@@ -193,6 +256,56 @@ public partial class OnboardingViewModel : ViewModelBase
             // It must never overwrite a replacement startup's state.
             if (_startupCts is not null && _startupCts.Token == ct) IsStarting = false;
         }
+    }
+
+    private void CompleteWorkspaceRouting(AppStartupResult result, CancellationToken? ct = null, long? generation = null)
+    {
+        if (ct is { } token && generation is { } gen && !IsCurrentStartup(token, gen))
+            return;
+
+        var isLockRequired = result.SecuritySettings.IsPinEnabled;
+        if (result.NeedsSetup && !isLockRequired)
+        {
+            _readinessReporter.Mark("routing-setup");
+            if (ct is { } t1 && generation is { } g1 && !IsCurrentStartup(t1, g1)) return;
+            _navigationService.NavigateAndClear<SetupWizardViewModel>();
+        }
+        else if (isLockRequired)
+        {
+            _readinessReporter.Mark("routing-lock");
+            if (ct is { } t2 && generation is { } g2 && !IsCurrentStartup(t2, g2)) return;
+            _navigationService.NavigateAndClear<LockViewModel>();
+        }
+        else
+        {
+            _readinessReporter.Mark("routing-dashboard");
+            if (ct is { } t3 && generation is { } g3 && !IsCurrentStartup(t3, g3)) return;
+            _navigationService.NavigateAndClear<DashboardViewModel>();
+        }
+
+        // The selected route intentionally retires this visit. Its pending
+        // activation and deferred work still belong to that successful handoff.
+        if (_work?.IsClosing != true)
+        {
+            if (!result.NeedsSetup) _notificationActivationRouter?.TryRoutePending();
+            if (_work?.IsClosing != true) _ = RunDeferredWorkSafelyAsync();
+        }
+    }
+
+    private void PopulateBackupOptionsFromService()
+    {
+        if (_onboardingExperience is null)
+            return;
+
+        ApplySnapshot(_onboardingExperience.GetSnapshot());
+    }
+
+    private void ApplySnapshot(AppOnboardingSnapshot snapshot)
+    {
+        DetectedBackupLocations = snapshot.DetectedLocations;
+        SelectedBackupProvider = snapshot.BackupProvider;
+        BackupCustomPath = snapshot.BackupCustomPath;
+        SelectedBackupCadence = snapshot.BackupCadence;
     }
 
     private bool IsCurrentStartup(CancellationToken ct)

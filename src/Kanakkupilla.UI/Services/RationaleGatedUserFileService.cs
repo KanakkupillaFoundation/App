@@ -43,6 +43,20 @@ public sealed class RationaleGatedUserFileService : IUserFileService
         return await _nativeFiles.OpenFileAsync(request, ct);
     }
 
+    public async Task<string?> PickFolderAsync(
+        string title,
+        UserFilePurpose purpose = UserFilePurpose.Unspecified,
+        CancellationToken ct = default)
+    {
+        var nativePurpose = purpose == UserFilePurpose.Unspecified
+            ? NativeAccessPurpose.GenericFileOpen
+            : MapPurpose(purpose);
+        if (!await _rationale.RequestAsync(nativePurpose, ct: ct))
+            return null;
+
+        return await _nativeFiles.PickFolderAsync(title, purpose, ct);
+    }
+
     private static NativeAccessPurpose MapPurpose(UserFilePurpose purpose) => purpose switch
     {
         UserFilePurpose.BackupSave => NativeAccessPurpose.BackupSave,

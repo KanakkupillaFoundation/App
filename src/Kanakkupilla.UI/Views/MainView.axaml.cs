@@ -1,12 +1,20 @@
 using System.ComponentModel;
-using Innvt.Framework.Avalonia.Presentation;
-using Kanakkupilla.UI.ViewModels;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Innvt.Framework.Avalonia.Presentation;
+using Kanakkupilla.UI.Features.Onboarding;
 using Kanakkupilla.UI.Services;
+using Kanakkupilla.UI.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
+#if INNVT_FRAMEWORK_OPENSOURCE
+using Avalonia.Layout;
+using Avalonia.Media;
+#else
+using Innvt.Framework.Avalonia.Controls;
+#endif
 
 namespace Kanakkupilla.UI.Views;
 
@@ -32,6 +40,11 @@ public partial class MainView : UserControl, IOwnedNavigationView
     private bool _acceptOwnedPublication;
     private int _backPreflightDepth;
     private bool _refreshAfterBackPreflight;
+    private MainViewModel? _overlaySubscribedModel;
+#if !INNVT_FRAMEWORK_OPENSOURCE
+    private InnvtWhatsNewDialog? _whatsNewDialog;
+    private InnvtExpandableAgreementCard? _termsAgreementCard;
+#endif
 
     internal PresentationCommandScope OwnedNavigationScope
         => _ownedScope ??= PresentationCommandScope.ForHost(this);
@@ -90,6 +103,7 @@ public partial class MainView : UserControl, IOwnedNavigationView
         try { model.OwnedNavigation.Publish(epoch, () => DataContext = model); }
         finally { _settingOwnedContext = false; }
         model.OwnedNavigation.Complete(epoch);
+        AttachOverlayModel(model);
     }
 
     void IOwnedNavigationView.BeginOwnedNavigation(object source, object epoch)
@@ -158,6 +172,11 @@ public partial class MainView : UserControl, IOwnedNavigationView
         InitializeComponent();
         DataContextChanged += (_, _) =>
         {
+            if (DataContext is MainViewModel bound)
+                AttachOverlayModel(bound);
+            else
+                DetachOverlayModel();
+
             if (_settingOwnedContext || ReferenceEquals(DataContext, _ownedModel)) return;
             _acceptOwnedPublication = false;
             _ownedEpoch = null;
@@ -225,6 +244,7 @@ public partial class MainView : UserControl, IOwnedNavigationView
         _acceptOwnedPublication = false;
         _ownedEpoch = null;
         _ownedModel?.OwnedNavigation.Remove(this);
+        DetachOverlayModel();
         ReleaseHost();
         base.OnUnloaded(e);
     }
@@ -251,6 +271,7 @@ public partial class MainView : UserControl, IOwnedNavigationView
             _ownedEpoch = null;
             var originalPresentationFailure = _presentationFailure;
             var cleanup = new PresentationCleanup(originalPresentationFailure);
+            cleanup.Attempt(DetachOverlayModel);
             cleanup.Attempt(() => _ownedModel?.OwnedNavigation.Remove(this));
             if (originalPresentationFailure is null && _presentationFailure is { } newlyRetained)
                 cleanup.Attempt(() => System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(newlyRetained).Throw());
@@ -435,4 +456,171 @@ public partial class MainView : UserControl, IOwnedNavigationView
                 NativeAccessContinueButton.Focus();
         });
     }
+
+    private void AttachOverlayModel(MainViewModel model)
+    {
+        if (ReferenceEquals(_overlaySubscribedModel, model))
+        {
+            SyncOverlayHosts(model);
+            return;
+        }
+
+        DetachOverlayModel();
+        _overlaySubscribedModel = model;
+        model.PropertyChanged += OnOverlayModelPropertyChanged;
+        EnsureOverlayHosts();
+        SyncOverlayHosts(model);
+    }
+
+    private void DetachOverlayModel()
+    {
+        if (_overlaySubscribedModel is not null)
+        {
+            _overlaySubscribedModel.PropertyChanged -= OnOverlayModelPropertyChanged;
+            _overlaySubscribedModel = null;
+        }
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        if (_whatsNewDialog is not null)
+        {
+            _whatsNewDialog.ContinueRequested -= OnWhatsNewContinueRequested;
+            _whatsNewDialog = null;
+        }
+
+        _termsAgreementCard = null;
+#endif
+        WhatsNewModalHost.Content = null;
+        TermsModalHost.Content = null;
+    }
+
+    private void OnOverlayModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (_overlaySubscribedModel is not { } model)
+            return;
+
+        if (e.PropertyName is nameof(MainViewModel.IsWhatsNewVisible)
+            or nameof(MainViewModel.IsTermsModalVisible)
+            or nameof(MainViewModel.WhatsNewVersion))
+        {
+            SyncOverlayHosts(model);
+        }
+    }
+
+    private void EnsureOverlayHosts()
+    {
+#if INNVT_FRAMEWORK_OPENSOURCE
+        if (WhatsNewModalHost.Content is null)
+            WhatsNewModalHost.Content = BuildOssWhatsNewCard();
+        if (TermsModalHost.Content is null)
+            TermsModalHost.Content = BuildOssTermsContent();
+#else
+        if (_whatsNewDialog is null)
+        {
+            var dialog = new InnvtWhatsNewDialog
+            {
+                AppDisplayName = "Kanakkupilla",
+                LogoContent = OnboardingLogoHelper.CreateLogoBadge(52),
+                Release = KanakkupillaOnboardingContent.ToFrameworkWhatsNewRelease(
+                    _overlaySubscribedModel?.WhatsNewVersion ?? "0.2.2"),
+            };
+            dialog.ContinueRequested += OnWhatsNewContinueRequested;
+            _whatsNewDialog = dialog;
+            WhatsNewModalHost.Content = dialog;
+        }
+
+        if (_termsAgreementCard is null)
+        {
+            var card = new InnvtExpandableAgreementCard
+            {
+                SummaryText = KanakkupillaOnboardingContent.TermsSummary,
+                FullAgreementText = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+                IsExpanded = true,
+            };
+            _termsAgreementCard = card;
+            TermsModalHost.Content = card;
+        }
+#endif
+    }
+
+    private void SyncOverlayHosts(MainViewModel model)
+    {
+        EnsureOverlayHosts();
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        if (_whatsNewDialog is not null)
+        {
+            _whatsNewDialog.Release = KanakkupillaOnboardingContent.ToFrameworkWhatsNewRelease(model.WhatsNewVersion);
+        }
+#endif
+    }
+
+#if INNVT_FRAMEWORK_OPENSOURCE
+    private Control BuildOssWhatsNewCard()
+    {
+        var stack = new StackPanel { Spacing = 12 };
+        stack.Children.Add(OnboardingLogoHelper.CreateLogoBadge(52));
+        stack.Children.Add(new TextBlock
+        {
+            Text = $"What's New in Kanakkupilla v{_overlaySubscribedModel?.WhatsNewVersion ?? "0.2.2"}",
+            FontSize = 20,
+            FontWeight = FontWeight.Bold,
+            TextWrapping = TextWrapping.Wrap,
+        });
+        stack.Children.Add(new TextBlock
+        {
+            Text = KanakkupillaOnboardingContent.WhatsNewHeadline,
+            TextWrapping = TextWrapping.Wrap,
+        });
+
+        foreach (var item in KanakkupillaOnboardingContent.WhatsNewHighlights)
+        {
+            stack.Children.Add(new Border
+            {
+                CornerRadius = new CornerRadius(10),
+                BorderThickness = new Thickness(1),
+                Padding = new Thickness(12),
+                Child = new StackPanel
+                {
+                    Spacing = 4,
+                    Children =
+                    {
+                        new TextBlock { Text = item.Headline, FontWeight = FontWeight.SemiBold, TextWrapping = TextWrapping.Wrap },
+                        new TextBlock { Text = item.UserBenefit, FontSize = 12, TextWrapping = TextWrapping.Wrap },
+                    },
+                },
+            });
+        }
+
+        var continueButton = new Button
+        {
+            Content = "Continue to Kanakkupilla",
+            HorizontalAlignment = HorizontalAlignment.Right,
+        };
+        continueButton.Click += OnWhatsNewContinueRequested;
+        stack.Children.Add(continueButton);
+
+        return new Border
+        {
+            CornerRadius = new CornerRadius(16),
+            BorderThickness = new Thickness(1),
+            Padding = new Thickness(24),
+            Child = stack,
+        };
+    }
+
+    private static Control BuildOssTermsContent()
+    {
+        return new ScrollViewer
+        {
+            MaxHeight = 420,
+            Content = new TextBlock
+            {
+                Text = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+                TextWrapping = TextWrapping.Wrap,
+            },
+        };
+    }
+#endif
+
+    private void OnWhatsNewContinueRequested(object? sender, EventArgs e)
+        => _ownedModel?.DismissWhatsNewCommand.Execute(null);
 }

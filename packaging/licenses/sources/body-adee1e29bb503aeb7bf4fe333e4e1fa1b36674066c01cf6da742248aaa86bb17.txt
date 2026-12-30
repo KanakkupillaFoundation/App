@@ -1,0 +1,8 @@
+# Provenance — `Innvt.Framework.Contracts.Crypto`
+
+- **License:** `Apache-2.0` (`LICENSES/Apache-2.0.txt`)
+- **Copyright:** `Copyright (c) 2026 Innvt Foundation contributors.`
+- **Third-Party Cryptographic Dependencies:**
+  - `BouncyCastle.Cryptography >= 2.7.0` (`MIT` license) — pure managed IL implementation of NIST FIPS 203 (`ML-KEM-1024`), FIPS 204 (`ML-DSA-87`), FIPS 205 (`SLH-DSA`), RFC 8032 constant-time `Ed25519`, and `Argon2id`.
+  - `Microsoft.Bcl.Cryptography >= 10.0.16` (`MIT` license) — .NET cryptography security update baseline (`CVE-2026-128145` remediation).
+- **Scope:** Cross-platform NSA CNSA 2.0 cryptography abstraction (`IPqcCryptoProvider`) and provider implementation shared identically across `OpenSource`, `OfficialPackage`, and `LocalSource` build modes.

@@ -1,23 +1,27 @@
+using System.ComponentModel;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
 using Avalonia.Media;
+using Kanakkupilla.Application.Interfaces;
+using Kanakkupilla.UI.Features.Onboarding;
 using Kanakkupilla.UI.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+#if INNVT_FRAMEWORK_OPENSOURCE
+using Innvt.Framework.Contracts.Avalonia;
+using Innvt.Framework.Contracts.Onboarding;
+#else
+using Innvt.Framework.Abstractions.Onboarding;
+using Innvt.Framework.Avalonia.Controls;
+#endif
 
 namespace Kanakkupilla.UI.Views;
 
 public partial class OnboardingView : UserControl
 {
-    /// <summary>
-    /// Gradient stop offsets for 4-stop category gradients.
-    /// Creates a smooth transition: Start → 1/3 blend → 2/3 blend → End.
-    /// </summary>
     private const double GradientStop1 = 0.3;
     private const double GradientStop2 = 0.6;
-
     private const double CompactLayoutBreakpoint = 600;
 
     private static readonly Lazy<ILogger?> LazyLogger = new(
@@ -26,6 +30,11 @@ public partial class OnboardingView : UserControl
 
     private OnboardingViewModel? _currentVm;
     private bool? _isCompactLayout;
+#if INNVT_FRAMEWORK_OPENSOURCE
+    private InnvtOssOnboardingView? _ossHost;
+#else
+    private InnvtOnboardingFlowHost? _flowHost;
+#endif
 
     public OnboardingView()
     {
@@ -41,6 +50,8 @@ public partial class OnboardingView : UserControl
         DataContextChanged -= OnDataContextChanged;
         SizeChanged -= OnSizeChanged;
 
+        DetachFlowHost();
+
         if (_currentVm is not null)
         {
             _currentVm.PropertyChanged -= OnViewModelPropertyChanged;
@@ -51,10 +62,6 @@ public partial class OnboardingView : UserControl
     private void OnSizeChanged(object? sender, SizeChangedEventArgs e)
         => ApplyResponsiveLayout(e.NewSize.Width);
 
-    /// <summary>
-    /// Reflows the 3 philosophy cards and tip currency badge into single-column
-    /// stacked rows on compact phone widths so headings and labels never clip.
-    /// </summary>
     internal void ApplyResponsiveLayout(double viewportWidth)
     {
         if (double.IsNaN(viewportWidth) || viewportWidth <= 0)
@@ -69,41 +76,14 @@ public partial class OnboardingView : UserControl
         {
             OnboardingOuterGrid.Margin = new Thickness(12, 20, 12, 24);
             WelcomeHeroCard.Padding = new Thickness(18);
-
-            PhilosophyGrid.ColumnDefinitions = ColumnDefinitions.Parse("*");
-            PhilosophyGrid.RowDefinitions = RowDefinitions.Parse("Auto,Auto,Auto");
-            Grid.SetColumn(PhilosophyCard0, 0);
-            Grid.SetRow(PhilosophyCard0, 0);
-            Grid.SetColumn(PhilosophyCard1, 0);
-            Grid.SetRow(PhilosophyCard1, 1);
-            Grid.SetColumn(PhilosophyCard2, 0);
-            Grid.SetRow(PhilosophyCard2, 2);
-
-            FinancialTipGrid.ColumnDefinitions = ColumnDefinitions.Parse("Auto,*");
-            FinancialTipGrid.RowDefinitions = RowDefinitions.Parse("Auto,Auto");
-            Grid.SetColumn(CurrencyBadge, 1);
-            Grid.SetRow(CurrencyBadge, 1);
-            CurrencyBadge.HorizontalAlignment = HorizontalAlignment.Left;
-            return;
+        }
+        else
+        {
+            OnboardingOuterGrid.Margin = new Thickness(24, 44, 24, 32);
+            WelcomeHeroCard.Padding = new Thickness(32);
         }
 
-        OnboardingOuterGrid.Margin = new Thickness(24, 44, 24, 32);
-        WelcomeHeroCard.Padding = new Thickness(32);
-
-        PhilosophyGrid.ColumnDefinitions = ColumnDefinitions.Parse("*,*,*");
-        PhilosophyGrid.RowDefinitions = RowDefinitions.Parse("Auto");
-        Grid.SetColumn(PhilosophyCard0, 0);
-        Grid.SetRow(PhilosophyCard0, 0);
-        Grid.SetColumn(PhilosophyCard1, 1);
-        Grid.SetRow(PhilosophyCard1, 0);
-        Grid.SetColumn(PhilosophyCard2, 2);
-        Grid.SetRow(PhilosophyCard2, 0);
-
-        FinancialTipGrid.ColumnDefinitions = ColumnDefinitions.Parse("Auto,*,Auto");
-        FinancialTipGrid.RowDefinitions = RowDefinitions.Parse("Auto");
-        Grid.SetColumn(CurrencyBadge, 2);
-        Grid.SetRow(CurrencyBadge, 0);
-        CurrencyBadge.HorizontalAlignment = HorizontalAlignment.Right;
+        SyncFlowHostState();
     }
 
     private void OnDataContextChanged(object? sender, EventArgs e)
@@ -118,17 +98,146 @@ public partial class OnboardingView : UserControl
         {
             _currentVm = vm;
             vm.PropertyChanged += OnViewModelPropertyChanged;
+            UpdateGradient();
+            UpdateIcon();
+            EnsureFlowHost();
+            SyncFlowHostState();
         }
     }
 
-    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(OnboardingViewModel.CurrentTip))
         {
             UpdateGradient();
             UpdateIcon();
+            return;
+        }
+
+        if (e.PropertyName is nameof(OnboardingViewModel.IsFirstRunOnboardingActive)
+            or nameof(OnboardingViewModel.DetectedBackupLocations)
+            or nameof(OnboardingViewModel.SelectedBackupProvider)
+            or nameof(OnboardingViewModel.BackupCustomPath)
+            or nameof(OnboardingViewModel.SelectedBackupCadence))
+        {
+            if (_currentVm?.IsFirstRunOnboardingActive == true)
+                EnsureFlowHost();
+            SyncFlowHostState();
         }
     }
+
+    private void EnsureFlowHost()
+    {
+#if INNVT_FRAMEWORK_OPENSOURCE
+        if (_ossHost is not null)
+            return;
+
+        var ossHost = new InnvtOssOnboardingView(
+            "Kanakkupilla",
+            KanakkupillaOnboardingContent.Headline,
+            KanakkupillaOnboardingContent.FullTermsAndPrivacyText);
+        ossHost.Completed += OnOssOnboardingCompleted;
+        _ossHost = ossHost;
+        Wave33OnboardingHost.Content = ossHost;
+#else
+        if (_flowHost is not null)
+            return;
+
+        var host = new InnvtOnboardingFlowHost
+        {
+            AppDisplayName = "Kanakkupilla",
+            LogoContent = OnboardingLogoHelper.CreateLogoBadge(62),
+            Headline = KanakkupillaOnboardingContent.Headline,
+            Subtitle = KanakkupillaOnboardingContent.Subtitle,
+            StoryItems = KanakkupillaOnboardingContent.ToFrameworkStoryItems(),
+            TermsSummary = KanakkupillaOnboardingContent.TermsSummary,
+            FullAgreementText = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+            ProductQuickStartContent = null,
+        };
+        host.BrowseFolderRequested += OnBrowseFolderRequested;
+        host.OnboardingCompleted += OnFlowHostCompleted;
+        _flowHost = host;
+        Wave33OnboardingHost.Content = host;
+#endif
+    }
+
+    private void DetachFlowHost()
+    {
+#if INNVT_FRAMEWORK_OPENSOURCE
+        if (_ossHost is not null)
+        {
+            _ossHost.Completed -= OnOssOnboardingCompleted;
+            _ossHost = null;
+        }
+#else
+        if (_flowHost is not null)
+        {
+            _flowHost.BrowseFolderRequested -= OnBrowseFolderRequested;
+            _flowHost.OnboardingCompleted -= OnFlowHostCompleted;
+            _flowHost = null;
+        }
+#endif
+        Wave33OnboardingHost.Content = null;
+    }
+
+    private void SyncFlowHostState()
+    {
+        if (_currentVm is null)
+            return;
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        if (_flowHost is null)
+            return;
+
+        _flowHost.DetectedLocations = Wave33FrameworkBridge.ToFrameworkLocations(_currentVm.DetectedBackupLocations);
+        _flowHost.SelectedBackupProvider = Wave33FrameworkBridge.ToFrameworkProvider(_currentVm.SelectedBackupProvider);
+        _flowHost.BackupCustomPath = _currentVm.BackupCustomPath ?? string.Empty;
+        _flowHost.SelectedBackupCadence = Wave33FrameworkBridge.ToFrameworkCadence(_currentVm.SelectedBackupCadence);
+#endif
+    }
+
+#if INNVT_FRAMEWORK_OPENSOURCE
+    private void OnOssOnboardingCompleted(object? sender, InnvtContractBackupProvider provider)
+    {
+        if (_currentVm is null)
+            return;
+
+        var mapped = provider switch
+        {
+            InnvtContractBackupProvider.AppleICloudDrive => AppBackupProvider.AppleICloudDrive,
+            InnvtContractBackupProvider.GoogleDrive => AppBackupProvider.GoogleDrive,
+            InnvtContractBackupProvider.OneDrive => AppBackupProvider.OneDrive,
+            InnvtContractBackupProvider.CustomFolder => AppBackupProvider.CustomFolder,
+            _ => AppBackupProvider.LocalOnly,
+        };
+        _currentVm.CompleteFirstRunOnboarding(mapped, _ossHost?.CustomFolderPath, AppBackupCadence.Daily);
+    }
+#else
+    private async void OnBrowseFolderRequested(object? sender, EventArgs e)
+    {
+        if (_currentVm is null || _flowHost is null)
+            return;
+
+        try
+        {
+            var picked = await _currentVm.BrowseBackupFolderAsync();
+            if (!string.IsNullOrWhiteSpace(picked))
+                _flowHost.BackupCustomPath = picked;
+        }
+        catch (Exception ex)
+        {
+            Logger?.LogWarning(ex, "Backup folder picker failed during onboarding");
+        }
+    }
+
+    private void OnFlowHostCompleted(object? sender, InnvtOnboardingCompletionArgs e)
+    {
+        _currentVm?.CompleteFirstRunOnboarding(
+            Wave33FrameworkBridge.FromFrameworkProvider(e.BackupProvider),
+            e.BackupCustomPath,
+            Wave33FrameworkBridge.FromFrameworkCadence(e.BackupCadence));
+    }
+#endif
 
     private void UpdateGradient()
     {
@@ -149,7 +258,7 @@ public partial class OnboardingView : UserControl
                 Lerp(startColor.G, endColor.G, 2.0 / 3.0),
                 Lerp(startColor.B, endColor.B, 2.0 / 3.0));
 
-            var brush = new LinearGradientBrush
+            GradientBackground.Background = new LinearGradientBrush
             {
                 StartPoint = new RelativePoint(0, 1, RelativeUnit.Relative),
                 EndPoint = new RelativePoint(1, 0, RelativeUnit.Relative),
@@ -161,8 +270,6 @@ public partial class OnboardingView : UserControl
                     new GradientStop(endColor, 1),
                 }
             };
-
-            GradientBackground.Background = brush;
         }
         catch (Exception ex)
         {
@@ -189,9 +296,6 @@ public partial class OnboardingView : UserControl
         }
     }
 
-    /// <summary>
-    /// Linearly interpolates between two color channel values with proper rounding.
-    /// </summary>
     private static byte Lerp(byte from, byte to, double t)
         => (byte)Math.Round(from + (to - from) * t);
 }

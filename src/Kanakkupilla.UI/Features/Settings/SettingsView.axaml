@@ -102,6 +102,20 @@
                 <StackPanel Spacing="{StaticResource Space.Sm}">
                     <TextBlock Text="{DynamicResource Phase1.Settings.BackupRestore}" Classes="SubHeader WrapText" />
                     <TextBlock Text="{Binding DatabaseSizeText}" Classes="Body" TextWrapping="Wrap" />
+                    <Border Background="{DynamicResource InnvtRaisedSurfaceBrush}"
+                            BorderBrush="{DynamicResource InnvtBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="14">
+                        <StackPanel Spacing="{StaticResource Space.Xs}">
+                            <TextBlock Text="Backup Destination &amp; Schedule" Classes="Label WrapText" />
+                            <TextBlock x:Name="BackupDestinationSummaryText"
+                                       Text="{Binding BackupDestinationSummary}"
+                                       Classes="Caption"
+                                       TextWrapping="Wrap" />
+                            <ContentControl x:Name="SettingsBackupPreferenceHost" />
+                        </StackPanel>
+                    </Border>
                     <TextBlock Text="{DynamicResource Phase1.Settings.BackupRecoveryLimitations}"
                                Classes="Caption"
                                TextWrapping="Wrap" />
@@ -212,6 +226,21 @@
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
+                    <TextBlock x:Name="SettingsVersionSummary"
+                               Text="{Binding CurrentVersionLabel}"
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                    <Button x:Name="SettingsViewWhatsNewButton"
+                            Content="View What's New"
+                            Command="{Binding OpenWhatsNewCommand}"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="View What's New" />
+                    <ContentControl x:Name="SettingsTermsHost" />
+                    <Button x:Name="SettingsOpenTermsModalButton"
+                            Content="Read full Terms &amp; Privacy"
+                            Command="{Binding OpenTermsAgreementCommand}"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Read full Terms and Privacy" />
                 </StackPanel>
             </Border>
         </StackPanel>

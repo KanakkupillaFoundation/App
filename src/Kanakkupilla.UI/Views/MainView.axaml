@@ -30,11 +30,11 @@
     <Grid>
         <ContentControl Content="{Binding CurrentPage}"
                         Classes.back-navigation="{Binding CanGoBack}"
-                        IsEnabled="{Binding !NativeAccessRationale.IsVisible}" />
+                        IsEnabled="{Binding IsWorkspaceInteractive}" />
 
         <Button x:Name="ShellBackButton" Classes="glass icon-only ShellBackButton"
                 IsVisible="{Binding CanGoBack}"
-                IsEnabled="{Binding !NativeAccessRationale.IsVisible}"
+                IsEnabled="{Binding IsWorkspaceInteractive}"
                 Command="{Binding GoBackCommand}"
                 CommandParameter="{Binding #MainRoot}"
                 Content="&#x2190;"
@@ -43,6 +43,46 @@
                 HorizontalAlignment="Left"
                 VerticalAlignment="Top"
                 Margin="16,46,0,0" />
+
+        <!-- Persistent version-gated / Settings-reentry What's New overlay -->
+        <Border x:Name="WhatsNewOverlayBackdrop"
+                IsVisible="{Binding IsWhatsNewVisible}"
+                Background="#99000000"
+                Padding="20"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+            <ContentControl x:Name="WhatsNewModalHost"
+                            MaxWidth="640"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+        </Border>
+
+        <!-- Full-screen Terms & Privacy inspection overlay (re-opened from Settings) -->
+        <Border x:Name="TermsModalBackdrop"
+                IsVisible="{Binding IsTermsModalVisible}"
+                Background="#99000000"
+                Padding="20"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch">
+            <shared:GlassSurface CornerRadius="{DynamicResource InnvtCornerMedium}"
+                                 BorderThickness="1"
+                                 Padding="24"
+                                 MaxWidth="620"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center">
+                <StackPanel Spacing="{StaticResource Space.SmMd}">
+                    <TextBlock Text="Terms &amp; Privacy Agreement" Classes="SubHeader WrapText" />
+                    <ContentControl x:Name="TermsModalHost" />
+                    <Button x:Name="DismissTermsModalButton"
+                            Classes="PrimaryButton"
+                            Content="Close"
+                            Command="{Binding DismissTermsModalCommand}"
+                            HorizontalAlignment="Right"
+                            MinWidth="120"
+                            AutomationProperties.Name="Close Terms and Privacy" />
+                </StackPanel>
+            </shared:GlassSurface>
+        </Border>
 
         <Border IsVisible="{Binding NativeAccessRationale.IsVisible}"
                 Background="#99000000"

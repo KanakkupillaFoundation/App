@@ -298,3 +298,13 @@ grants. No rights or native authority are created by a test result.
   `Presentation/SystemPresentationPreferencesPresenter.cs` (retaining existing per-file MPL-2.0 grants):
   add steady-state signature/equality deduplication (`RefreshIfChanged`, `SetActiveIfChanged`, and
   guarded resource/theme rebuilds) preventing redundant chrome and layout invalidations.
+
+## Wave 33 — Shared Visual-First Onboarding, Expandable Terms, Backup Selector & What's New UI
+
+- `Controls/Onboarding/InnvtExpandableAgreementCard.cs`, `InnvtVisualWelcomeStep.cs`,
+  `InnvtBackupPreferenceStep.cs`, `InnvtOnboardingFlowHost.cs`, `InnvtWhatsNewView.cs`, and
+  `InnvtWhatsNewDialog.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026 Innvt contributors):
+  deliver zero-clutter Glassmorphism onboarding, collapsed-by-default expandable Terms &amp; Privacy,
+  WhatsApp-style 5-provider backup choice + `Daily`/`Weekly`/`Manual` cadence + `Innvt One Cloud Sync ·
+  Coming Soon` pill, thin product Quick Start slot, and version-gated What's New dialog across Desktop
+  and compact Phone layouts.
