@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <InnvtStageProfileDarwinNative Condition="'$(InnvtStageProfileDarwinNative)' == '' And $([MSBuild]::IsOSPlatform('OSX'))">true</InnvtStageProfileDarwinNative>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Kanakkupilla.Infrastructure\Kanakkupilla.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\src\Kanakkupilla.UI\Kanakkupilla.UI.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Profile.Desktop/Innvt.Framework.Profile.Desktop.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
+  </ItemGroup>
+  <Import Project="../../../eng/SqlCipher.Native.targets" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
+</Project>

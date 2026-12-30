@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Avalonia.Headless" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Kanakkupilla.UI\Kanakkupilla.UI.csproj" />
+    <!-- Compile the unchanged original work lifetime in tests, without a UI production dependency. -->
+    <Compile Include="..\..\..\src\Kanakkupilla.Infrastructure\Services\Operations\AppWorkLifetime.cs" Link="OriginalSource\AppWorkLifetime.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Exact preview source under the existing headless host; no executable or duplicate lifetime reference. -->
+    <Compile Include="..\..\..\tools\Kanakkupilla.SyntheticUiPreview\SyntheticFinanceAdapter.cs" Link="SyntheticPreview\SyntheticFinanceAdapter.cs" />
+    <Compile Include="..\..\..\tools\Kanakkupilla.SyntheticUiPreview\SyntheticPreviewNavigation.cs" Link="SyntheticPreview\SyntheticPreviewNavigation.cs" />
+    <Compile Include="..\..\..\tools\Kanakkupilla.SyntheticUiPreview\SyntheticPreviewSession.cs" Link="SyntheticPreview\SyntheticPreviewSession.cs" />
+    <Compile Include="..\..\..\tools\Kanakkupilla.SyntheticUiPreview\SyntheticPreviewWindow.cs" Link="SyntheticPreview\SyntheticPreviewWindow.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\src\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Core/Innvt.Framework.Core.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Profile.Desktop/Innvt.Framework.Profile.Desktop.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/InnvtDesktopSecureStorageAdapter.cs"
+             Link="PlatformSources/InnvtDesktopSecureStorageAdapter.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/Startup/OriginalMacKeychainProviderGate.cs"
+             Link="PlatformSources/OriginalMacKeychainProviderGate.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/MacOS/MacOsKeychainSecureStorageService.cs"
+             Link="PlatformSources/MacOsKeychainSecureStorageService.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/Windows/WindowsDpapiSecureStorageService.cs"
+             Link="PlatformSources/WindowsDpapiSecureStorageService.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/DesktopJsonContext.cs"
+             Link="PlatformSources/DesktopJsonContext.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/MacOS/MacOsLegacyLoginKeychainMigrator.cs"
+             Link="PlatformSources/MacOsLegacyLoginKeychainMigrator.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/Startup/DesktopDatabaseArchiveHelper.cs"
+             Link="PlatformSources/DesktopDatabaseArchiveHelper.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Android/Services/AndroidProtectedEntryFormat.cs"
+             Link="PlatformSources/AndroidProtectedEntryFormat.cs" />
+    <Compile Include="../../../src/Kanakkupilla.Platform.Android/Services/AndroidReadOnlyPreferenceSnapshot.cs"
+             Link="PlatformSources/AndroidReadOnlyPreferenceSnapshot.cs" />
+  </ItemGroup>
+</Project>
