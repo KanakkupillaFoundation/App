@@ -1,0 +1,215 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.SetupWizardView"
+             x:DataType="vm:SetupWizardViewModel"
+             Background="Transparent">
+    <ScrollViewer AutomationProperties.Name="Local quick start">
+        <StackPanel Classes="FormPageContent"
+                    Margin="16,20,16,28"
+                    Spacing="16">
+            <StackPanel Spacing="2">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <TextBlock Grid.Column="0"
+                               Text="Local quick start"
+                               Classes="Caption" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding ProgressText}"
+                               Classes="Label"
+                               VerticalAlignment="Center"
+                               AutomationProperties.Name="Quick-start progress" />
+                </Grid>
+                <TextBlock Text="{Binding CurrentStepTitle}"
+                           Classes="PageTitle"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+
+            <ProgressBar Minimum="0"
+                         Maximum="4"
+                         Value="{Binding ProgressValue}"
+                         Height="6"
+                         AutomationProperties.Name="Quick-start progress" />
+
+            <TextBlock Text="{Binding CurrentStepDescription}"
+                       Classes="Body"
+                       TextWrapping="Wrap" />
+
+            <Border Classes="Card"
+                    IsEnabled="{Binding !IsBusy}"
+                    IsVisible="{Binding IsCurrencyStep}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Household totals" Classes="SubHeader" />
+                    <TextBlock Text="Base currency" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding CurrencyChoices}"
+                              SelectedValue="{Binding SelectedCurrency}"
+                              SelectedValueBinding="{Binding Value}"
+                              HorizontalAlignment="Stretch"
+                              AutomationProperties.Name="Base currency">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Changing the base currency changes how mixed-currency totals are presented. It does not rewrite recorded transaction currencies."
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel IsVisible="{Binding IsStartMethodStep}"
+                        IsEnabled="{Binding !IsBusy}"
+                        Spacing="8">
+                <RadioButton GroupName="QuickStartMethod"
+                             IsChecked="{Binding IsStartEmpty, Mode=OneWay}"
+                             Command="{Binding SelectStartEmptyCommand}"
+                             AutomationProperties.Name="Start with an empty ledger">
+                    <StackPanel Margin="4,2" Spacing="2">
+                        <TextBlock Text="Start empty" Classes="Label" />
+                        <TextBlock Text="Create no accounts, balances, or sample transactions."
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton GroupName="QuickStartMethod"
+                             IsChecked="{Binding IsStartImport, Mode=OneWay}"
+                             Command="{Binding SelectStartImportCommand}"
+                             AutomationProperties.Name="Import a statement">
+                    <StackPanel Margin="4,2" Spacing="2">
+                        <TextBlock Text="Import a statement" Classes="Label" />
+                        <TextBlock Text="Preview a supported local file before anything is written."
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </RadioButton>
+                <RadioButton GroupName="QuickStartMethod"
+                             IsChecked="{Binding IsStartRestore, Mode=OneWay}"
+                             Command="{Binding SelectStartRestoreCommand}"
+                             AutomationProperties.Name="Restore an encrypted backup">
+                    <StackPanel Margin="4,2" Spacing="2">
+                        <TextBlock Text="Restore a backup" Classes="Label" />
+                        <TextBlock Text="Choose a portable encrypted Kanakkupilla backup and enter its recovery password."
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </RadioButton>
+            </StackPanel>
+
+            <Border Classes="Card"
+                    IsEnabled="{Binding !IsBusy}"
+                    IsVisible="{Binding IsAppLockStep}">
+                <StackPanel Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="App lock" Classes="SubHeader" />
+                            <TextBlock Text="Require a local PIN when Kanakkupilla is locked."
+                                       Classes="Caption"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                        <ToggleSwitch Grid.Column="1"
+                                      IsChecked="{Binding EnablePin}"
+                                      AutomationProperties.Name="Enable app lock" />
+                    </Grid>
+
+                    <StackPanel IsVisible="{Binding EnablePin}" Spacing="8">
+                        <TextBlock Text="PIN" Classes="Label" />
+                        <controls:SecureTextBox Text="{Binding Pin}"
+                                 PasswordChar="*"
+                                 MaxLength="8"
+                                 PlaceholderText="4 to 8 digits"
+                                 TextInputOptions.ContentType="Digits"
+                                 TextInputOptions.IsSensitive="True"
+                                 TextInputOptions.ShowSuggestions="False"
+                                 AutomationProperties.Name="Local app lock PIN" />
+                        <ToggleSwitch IsChecked="{Binding EnableBiometric, Mode=OneWay}"
+                                      IsEnabled="{Binding IsBiometricAvailable}"
+                                      Command="{Binding ToggleBiometricCommand}"
+                                      Content="Allow biometric unlock"
+                                      AutomationProperties.Name="Allow biometric unlock" />
+                        <TextBlock Text="{Binding BiometricAvailabilityText}"
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <TextBlock Text="You can enable, change, or disable app lock later in Settings. Kanakkupilla cannot recover a forgotten PIN."
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card"
+                    IsVisible="{Binding IsReadyStep}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Your workspace is ready" Classes="SubHeader" />
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Currency" Classes="Caption" />
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedCurrency}" Classes="Label" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Start" Classes="Caption" />
+                        <TextBlock Grid.Row="1" Grid.Column="1"
+                                   Text="{Binding StartMethodSummary}"
+                                   Classes="Body"
+                                   TextWrapping="Wrap" />
+                    </Grid>
+                    <TextBlock Text="Income, accounts, bills, budgets, goals, and other records remain available from their own workspaces. None are required to enter Home."
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{Binding StatusText}"
+                       Classes="Caption"
+                       TextWrapping="Wrap" />
+            <shared:LiveTextBlock Text="{Binding ErrorText}"
+                       Foreground="{DynamicResource Brush.Negative}"
+                       Classes="Caption"
+                       TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Assertive" />
+
+            <Border Classes="Card"
+                    IsVisible="{Binding IsAbandonConfirmationVisible}"
+                    BorderBrush="{DynamicResource Brush.Warning}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Leave quick start?" Classes="SubHeader" />
+                    <TextBlock Text="Your completed decisions are saved locally. You can continue from the next decision later."
+                               Classes="Body"
+                               TextWrapping="Wrap" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                        <Button Grid.Column="0"
+                                Command="{Binding KeepSettingUpCommand}"
+                                AutomationProperties.Name="Keep setting up">
+                            <TextBlock Text="Keep setting up" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                        <Button Grid.Column="1"
+                                Command="{Binding ConfirmLeaveSetupCommand}"
+                                AutomationProperties.Name="Leave quick start">
+                            <TextBlock Text="Leave" TextWrapping="Wrap" TextAlignment="Center" />
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button Grid.Column="0"
+                        Command="{Binding BackCommand}"
+                        IsEnabled="{Binding CanGoBackWhenIdle}"
+                        AutomationProperties.Name="Previous quick-start decision">
+                    <TextBlock Text="Back" TextWrapping="Wrap" TextAlignment="Center" />
+                </Button>
+                <Button Grid.Column="1"
+                        Classes="PrimaryButton"
+                        Command="{Binding NextCommand}"
+                        IsEnabled="{Binding !IsBusy}"
+                        AutomationProperties.Name="{Binding NextButtonText}">
+                    <TextBlock Text="{Binding NextButtonText}"
+                               TextWrapping="Wrap"
+                               TextAlignment="Center" />
+                </Button>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

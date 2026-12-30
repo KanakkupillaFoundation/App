@@ -10,8 +10,10 @@
 
     <!-- ============ Spacing Scale (4dp base grid) ============ -->
     <sys:Double x:Key="Space.Xxs">2</sys:Double>
+    <sys:Double x:Key="Space.Xs">4</sys:Double>
     <sys:Double x:Key="Space.Sm">8</sys:Double>
     <sys:Double x:Key="Space.SmMd">10</sys:Double>
+    <sys:Double x:Key="Space.Md">16</sys:Double>
 
     <!-- ============ Thickness Patterns (Margin / Padding) ============ -->
 
@@ -71,6 +73,10 @@
     <sys:Double x:Key="Size.Dot.Inactive">6</sys:Double>
     <sys:Double x:Key="Size.OverlayHeight">44</sys:Double>
     <sys:Double x:Key="Size.Chart.MaxHeight">100</sys:Double>
+
+    <!-- Responsive content measures -->
+    <sys:Double x:Key="Size.Content.Form.MaxWidth">760</sys:Double>
+    <sys:Double x:Key="Size.Content.Wide.MaxWidth">1120</sys:Double>
 
     <!-- Touch target (WCAG 2.5.8 / Android 48dp minimum) -->
     <sys:Double x:Key="Size.TouchTarget.Min">48</sys:Double>

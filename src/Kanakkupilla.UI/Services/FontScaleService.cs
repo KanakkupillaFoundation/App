@@ -12,10 +12,15 @@ namespace Kanakkupilla.UI.Services;
 public sealed class FontScaleService : IFontScaleService, IDisposable
 {
     private readonly IAccessibilityService _accessibility;
-    private const double MinScale = 0.8;
-    private const double MaxScale = 2.5;
+    private const double MinimumEffectiveScale = 0.8;
+    private const double MaximumEffectiveScale = 2.5;
+    private const double MinimumUserScale = 0.8;
+    private const double MaximumUserScale = 1.4;
+    private double _systemScale = 1.0;
+    private int _disposed;
 
     public double CurrentScale { get; private set; } = 1.0;
+    public double UserScale { get; private set; } = 1.0;
 
     /// <summary>
     /// Base font sizes (1x scale). Keys match TypographyTokens.axaml resource keys.
@@ -46,8 +51,16 @@ public sealed class FontScaleService : IFontScaleService, IDisposable
         ["Type.TipTitle"] = 17,
         ["Type.TipContent"] = 14,
         ["Type.Amount"] = 20,
-        ["Type.AmountLarge"] = 32,
+        ["Type.AmountLarge"] = 36,
         ["Type.MalayalamIcon"] = 36,
+        // Shared presentation aliases preserve the app's current typography scale + Wave 16 additions.
+        ["InnvtFontMicro"] = 11,
+        ["InnvtFontCaption"] = 12,
+        ["InnvtFontBodyDesktop"] = 14,
+        ["InnvtFontBody"] = 16,
+        ["InnvtFontSection"] = 24,
+        ["InnvtFontHeading"] = 28,
+        ["InnvtFontDisplay"] = 57,
         // Line heights scale proportionally
         ["Type.LineHeight.Body"] = 20,
     };
@@ -60,36 +73,58 @@ public sealed class FontScaleService : IFontScaleService, IDisposable
 
     public void Initialize()
     {
-        ApplyScale(_accessibility.FontScale);
+        if (Volatile.Read(ref _disposed) != 0) return;
+        _systemScale = NormalizeSystemScale(_accessibility.FontScale);
+        ApplyEffectiveScale();
+    }
+
+    public void SetUserScale(double scale)
+    {
+        if (Volatile.Read(ref _disposed) != 0) return;
+        UserScale = double.IsFinite(scale)
+            ? Math.Clamp(scale, MinimumUserScale, MaximumUserScale)
+            : 1.0;
+        ApplyEffectiveScale();
     }
 
     public void Dispose()
     {
+        // Close admission before the external event removal. Work already admitted may finish.
+        if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
         _accessibility.FontScaleChanged -= OnFontScaleChanged;
     }
 
     private void OnFontScaleChanged(double newScale)
     {
+        if (Volatile.Read(ref _disposed) != 0) return;
         // Dispatch to UI thread — platform callbacks may come from background thread
-        Dispatcher.UIThread.Post(() => ApplyScale(newScale));
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (Volatile.Read(ref _disposed) != 0) return;
+            _systemScale = NormalizeSystemScale(newScale);
+            ApplyEffectiveScale();
+        });
     }
 
-    private void ApplyScale(double rawScale)
+    private void ApplyEffectiveScale()
     {
-        // NaN and Infinity pass through Math.Clamp unchanged (IEEE 754).
-        // Fall back to default scale to prevent all font sizes becoming NaN.
-        if (!double.IsFinite(rawScale))
-            rawScale = 1.0;
-
-        var clamped = Math.Clamp(rawScale, MinScale, MaxScale);
-        CurrentScale = clamped;
+        if (Volatile.Read(ref _disposed) != 0) return;
+        CurrentScale = Math.Clamp(
+            _systemScale * UserScale,
+            MinimumEffectiveScale,
+            MaximumEffectiveScale);
 
         if (Avalonia.Application.Current is not { } app)
             return;
 
+        // Shared layout uses the same effective scale as the app's typography resources.
+        app.Resources["App.AppliedFontScale"] = CurrentScale;
         foreach (var (key, baseSize) in BaseSizes)
         {
-            app.Resources[key] = Math.Round(baseSize * clamped, 1);
+            app.Resources[key] = Math.Round(baseSize * CurrentScale, 1);
         }
     }
+
+    private static double NormalizeSystemScale(double scale)
+        => double.IsFinite(scale) ? scale : 1.0;
 }

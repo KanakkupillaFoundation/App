@@ -9,9 +9,9 @@ namespace Kanakkupilla.UI.Tokens;
 /// </summary>
 public static class TokenColors
 {
-    /// <summary>Ref.WarmWhite — light theme surface color.</summary>
-    public static readonly Color SurfaceLight = Color.Parse("#FFFCF2");
+    /// <summary>Ref.WarmWhite — light theme canvas color (#F5F6FA).</summary>
+    public static readonly Color SurfaceLight = Color.Parse("#F5F6FA");
 
-    /// <summary>Ref.DarkSurface — dark theme surface color.</summary>
-    public static readonly Color SurfaceDark = Color.Parse("#1E1E2E");
+    /// <summary>Ref.DarkSurface — dark theme Obsidian canvas color (#09090B).</summary>
+    public static readonly Color SurfaceDark = Color.Parse("#09090B");
 }

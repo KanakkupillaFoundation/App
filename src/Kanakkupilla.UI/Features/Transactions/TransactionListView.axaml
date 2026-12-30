@@ -1,0 +1,259 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.TransactionListView"
+             x:DataType="vm:TransactionListViewModel"
+             Background="Transparent">
+
+    <Grid RowDefinitions="*,Auto">
+        <Grid x:Name="TransactionWorkspace" Grid.Row="0" RowDefinitions="Auto,*">
+            <ScrollViewer x:Name="TopControlsScrollViewer" Grid.Row="0"
+                          HorizontalScrollBarVisibility="Disabled">
+                <Grid RowDefinitions="Auto,Auto,Auto">
+                    <Grid x:Name="HeaderGrid" Grid.Row="0" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto"
+                          Margin="{StaticResource Space.Page}">
+                        <Button x:Name="HeaderBackButton" Grid.Row="1" Grid.Column="0"
+                                Content="{DynamicResource Action.Back}"
+                                Command="{Binding BackToDashboardCommand}" />
+                        <TextBlock x:Name="HeaderTitle" Grid.ColumnSpan="3"
+                                   Text="{DynamicResource Nav.Transactions}"
+                                   Classes="PageTitle WrapText"
+                                   HorizontalAlignment="Stretch"
+                                   TextAlignment="Center"
+                                   VerticalAlignment="Center" />
+                        <Button x:Name="HeaderAddButton" Grid.Row="1" Grid.Column="2"
+                                Classes="PrimaryButton"
+                                Content="{DynamicResource Action.Add}"
+                                Command="{Binding AddTransactionCommand}" />
+                    </Grid>
+
+                    <Grid x:Name="PeriodGrid" Grid.Row="1" ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto"
+                          Margin="{StaticResource Space.Page.Horizontal}">
+                        <Button x:Name="PreviousPeriodButton" Grid.Row="1" Grid.Column="0"
+                                Command="{Binding PreviousPeriodCommand}"
+                                Content="{DynamicResource Action.Previous}" />
+                        <TextBlock x:Name="PeriodLabel" Grid.ColumnSpan="3"
+                                   Text="{Binding PeriodLabel}"
+                                   Classes="SubHeader WrapText"
+                                   HorizontalAlignment="Stretch"
+                                   TextAlignment="Center"
+                                   VerticalAlignment="Center" />
+                        <Button x:Name="NextPeriodButton" Grid.Row="1" Grid.Column="2"
+                                Command="{Binding NextPeriodCommand}"
+                                Content="{DynamicResource Action.Next}" />
+                    </Grid>
+
+                    <StackPanel Grid.Row="2"
+                                Margin="{StaticResource Space.Page}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <WrapPanel Orientation="Horizontal">
+                            <Button MinHeight="48"
+                                    Margin="0,0,8,8"
+                                    Content="{DynamicResource Transaction.ImportStatement}"
+                                    Command="{Binding ImportStatementCommand}" />
+                            <Button MinHeight="48"
+                                    Margin="0,0,8,8"
+                                    Content="{DynamicResource Transaction.ReviewImports}"
+                                    Command="{Binding ReviewStatementsCommand}" />
+                            <TextBox Width="220"
+                                     MinHeight="48"
+                                     Margin="0,0,8,8"
+                                     Text="{Binding SearchText}"
+                                     PlaceholderText="{DynamicResource Transaction.Filter.Search}"
+                                     AutomationProperties.Name="{DynamicResource Transaction.Filter.Search}" />
+                            <ComboBox Width="180"
+                                      MinHeight="48"
+                                      Margin="0,0,8,8"
+                                      ItemsSource="{Binding AccountFilters}"
+                                      SelectedItem="{Binding SelectedAccountFilter}"
+                                      AutomationProperties.Name="{DynamicResource Transaction.Filter.Account}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TransactionAccountFilterOption">
+                                        <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <ComboBox Width="150"
+                                      MinHeight="48"
+                                      Margin="0,0,8,8"
+                                      ItemsSource="{Binding TypeFilters}"
+                                      SelectedItem="{Binding SelectedTypeFilter}"
+                                      AutomationProperties.Name="{DynamicResource Transaction.Filter.Type}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TransactionTypeFilterOption">
+                                        <TextBlock Text="{Binding Label}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <ComboBox Width="180"
+                                      MinHeight="48"
+                                      Margin="0,0,8,8"
+                                      ItemsSource="{Binding CategoryFilters}"
+                                      SelectedItem="{Binding SelectedCategoryFilter}"
+                                      AutomationProperties.Name="{DynamicResource Transaction.Filter.Category}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TransactionCategoryFilterOption">
+                                        <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                            <Button MinHeight="48"
+                                    Margin="0,0,8,8"
+                                    Classes="PrimaryButton"
+                                    Content="{DynamicResource Transaction.Filter.Apply}"
+                                    Command="{Binding ApplyFiltersCommand}" />
+                            <Button x:Name="ClearFiltersButton" MinHeight="48"
+                                    Margin="0,0,0,8"
+                                    Content="{DynamicResource Transaction.Filter.Clear}"
+                                    Command="{Binding ClearFiltersCommand}" />
+                        </WrapPanel>
+                        <TextBlock x:Name="QueryResultCountLabel"
+                                   Text="{Binding FilterResultLabel}"
+                                   Classes="Caption WrapText"
+                                   IsVisible="{Binding HasCurrentQueryResults}" />
+                        <TextBlock x:Name="BudgetEvidenceDisclosureLabel"
+                                   Text="{Binding BudgetEvidenceDisclosureText}"
+                                   Classes="Caption WrapText"
+                                   IsVisible="{Binding IsBudgetSpendingEvidenceActive}" />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+
+            <Panel Grid.Row="1">
+                <ScrollViewer x:Name="QueryStateScrollViewer"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsVisible="{Binding !HasCurrentQueryResults}">
+                    <StackPanel Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.Sm}">
+                        <TextBlock x:Name="QueryLoadingText"
+                                   Text="{DynamicResource Transaction.Query.Loading}"
+                                   Classes="EmptyState WrapText"
+                                   IsVisible="{Binding IsQueryLoading}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <TextBlock x:Name="QueryEmptyText"
+                                   Text="{DynamicResource Transaction.Empty}"
+                                   Classes="EmptyState WrapText"
+                                   IsVisible="{Binding IsQueryEmpty}"
+                                   AutomationProperties.LiveSetting="Polite" />
+                        <StackPanel x:Name="QueryNoMatchesPanel" Spacing="{StaticResource Space.Sm}"
+                                    IsVisible="{Binding IsQueryNoMatches}">
+                            <TextBlock Text="{DynamicResource Transaction.Filter.NoMatches}"
+                                       Classes="EmptyState WrapText"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <TextBlock Text="{DynamicResource Transaction.Filter.DraftHint}"
+                                       Classes="Caption WrapText" />
+                            <Button Content="{DynamicResource Transaction.Filter.Clear}"
+                                    Command="{Binding ClearFiltersCommand}"
+                                    HorizontalAlignment="Left" />
+                        </StackPanel>
+                        <StackPanel x:Name="QueryErrorPanel" Spacing="{StaticResource Space.Sm}"
+                                    IsVisible="{Binding HasQueryLoadError}">
+                            <TextBlock x:Name="QueryErrorText"
+                                       Text="{DynamicResource Transaction.Query.LoadFailed}"
+                                       Classes="EmptyState WrapText"
+                                       AutomationProperties.LiveSetting="Polite" />
+                            <Button x:Name="QueryRefreshButton"
+                                    Content="{DynamicResource Action.Refresh}"
+                                    Command="{Binding RefreshCommand}"
+                                    HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <ScrollViewer x:Name="TransactionListScrollViewer"
+                              HorizontalScrollBarVisibility="Disabled"
+                              IsVisible="{Binding HasCurrentQueryResults}">
+                    <ItemsControl x:Name="TransactionGroupsControl" ItemsSource="{Binding TransactionGroups}"
+                                  Margin="{StaticResource Space.Page.Horizontal}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TransactionGroupViewModel">
+                                <StackPanel Spacing="{StaticResource Space.Sm}">
+                                    <TextBlock Text="{Binding DateLabel}"
+                                               Classes="SubHeader WrapText"
+                                               Margin="0,12,0,0" />
+                                    <ItemsControl ItemsSource="{Binding Transactions}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TransactionItemViewModel">
+                                                <Border Classes="Card">
+                                                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                                                        <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2">
+                                                            <TextBlock Text="{Binding CategoryDisplayName}" Classes="Body WrapText" />
+                                                            <TextBlock Text="{Binding AccountSummary}" Classes="Caption" TextWrapping="Wrap" />
+                                                            <TextBlock Text="{Binding Note}" Classes="Caption" TextWrapping="Wrap" />
+                                                            <controls:SensitiveTextBlock SensitiveText="{Binding SplitSummary}"
+                                                                       Classes="Caption"
+                                                                       TextWrapping="Wrap"
+                                                                       IsVisible="{Binding HasSplits}" />
+                                                            <TextBlock Text="{Binding StatementSource}"
+                                                                       Classes="Caption"
+                                                                       TextWrapping="Wrap"
+                                                                       IsVisible="{Binding IsStatementImported}" />
+                                                            <TextBlock Text="{Binding TagsSummary}"
+                                                                       Classes="Caption"
+                                                                       TextWrapping="Wrap"
+                                                                       IsVisible="{Binding HasTags}" />
+                                                            <TextBlock Text="{Binding CorrectionStatusText}"
+                                                                       Classes="Caption WrapText"
+                                                                       FontWeight="SemiBold"
+                                                                       IsVisible="{Binding HasCorrectionStatus}" />
+                                                            <TextBlock Text="{Binding CorrectionReason}"
+                                                                       Classes="Caption"
+                                                                       TextWrapping="Wrap"
+                                                                       IsVisible="{Binding HasCorrectionStatus}" />
+                                                        </StackPanel>
+                                                        <controls:SensitiveTextBlock Grid.Row="0"
+                                                                   Grid.Column="1"
+                                                                   SensitiveText="{Binding FormattedAmount}"
+                                                                   Classes="Amount WrapText"
+                                                                   HorizontalAlignment="Right"
+                                                                   TextAlignment="Right"
+                                                                   VerticalAlignment="Center" />
+                                                        <WrapPanel Grid.Row="1"
+                                                                   Grid.ColumnSpan="2"
+                                                                   Orientation="Horizontal"
+                                                                   Margin="0,8,0,0">
+                                                            <TextBlock Text="{Binding TransactionType}" Classes="Caption" VerticalAlignment="Center" />
+                                                            <Button Content="{DynamicResource Action.Edit}"
+                                                                    Command="{Binding EditCommand}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Margin="8,0,0,0"
+                                                                    IsVisible="{Binding CanModify}" />
+                                                            <Button Content="{Binding VoidLabel}"
+                                                                    Command="{Binding VoidCommand}"
+                                                                    CommandParameter="{Binding}"
+                                                                    Margin="8,0,0,0"
+                                                                    IsVisible="{Binding CanModify}" />
+                                                        </WrapPanel>
+                                                        <StackPanel Grid.Row="2"
+                                                                    Grid.ColumnSpan="2"
+                                                                    Margin="0,8,0,0"
+                                                                    IsVisible="{Binding IsVoidPending}">
+                                                            <TextBox Text="{Binding VoidReason}"
+                                                                     MaxLength="300"
+                                                                     TextWrapping="Wrap"
+                                                                     PlaceholderText="{DynamicResource Transaction.VoidReason}"
+                                                                     AutomationProperties.Name="{DynamicResource Transaction.VoidReason}" />
+                                                        </StackPanel>
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Panel>
+        </Grid>
+
+        <TextBlock Grid.Row="1"
+                   Text="{Binding TransactionActionStatus}"
+                   Classes="Caption"
+                   TextWrapping="Wrap"
+                   Margin="{StaticResource Space.Page}" />
+    </Grid>
+</UserControl>

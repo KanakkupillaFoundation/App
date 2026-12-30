@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:recovery="using:Kanakkupilla.UI.Recovery"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             x:Class="Kanakkupilla.UI.Controls.FormRecoveryPanel"
+             x:DataType="recovery:IFormRecoveryPresentation">
+    <shared:GlassSurface x:Name="RecoverySurface"
+                         Padding="{DynamicResource InnvtPaddingLarge}"
+                         Margin="{StaticResource Space.Card.Margin}">
+        <StackPanel Spacing="{StaticResource Space.Sm}">
+            <shared:FormRecoveryBanner x:Name="RecoveryStatusBanner"
+                                       Title="{DynamicResource Recovery.Title}"
+                                       Description="{DynamicResource Recovery.ScopeSummary}"
+                                       PrimaryActionLabel="{DynamicResource Recovery.Keep}"
+                                       PrimaryActionCommand="{Binding KeepCommand}"
+                                       SecondaryActionLabel="{DynamicResource Recovery.Discard}"
+                                       SecondaryActionCommand="{Binding DiscardCommand}" />
+            <shared:LiveTextBlock Text="{Binding Status}" Classes="Body" TextWrapping="Wrap"
+                                  AutomationProperties.LiveSetting="Polite" />
+            <WrapPanel IsEnabled="{Binding !IsBusy}">
+                <Button Content="{DynamicResource Recovery.Check}" AutomationProperties.Name="{DynamicResource Recovery.Check}"
+                        Command="{Binding ReadCommand}" Margin="0,0,8,8" />
+                <Button Content="{DynamicResource Recovery.Resume}" AutomationProperties.Name="{DynamicResource Recovery.Resume}"
+                        Command="{Binding ResumeCommand}" IsEnabled="{Binding CanResume}" Margin="0,0,8,8" />
+            </WrapPanel>
+            <TextBlock Text="{DynamicResource Recovery.KeepReplacement}" Classes="Caption" TextWrapping="Wrap"
+                       Foreground="{DynamicResource Brush.OnSurface}" />
+        </StackPanel>
+    </shared:GlassSurface>
+</UserControl>

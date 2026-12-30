@@ -1,0 +1,154 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.AddEditGoalView"
+             x:DataType="vm:AddEditGoalViewModel"
+             Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Classes="FormPageContent"
+                    Spacing="{StaticResource Space.Sm}"
+                    Margin="{StaticResource Space.Page}">
+            <controls:FormRecoveryPanel DataContext="{Binding DraftRecovery}" />
+
+
+            <TextBlock Text="{Binding Title}"
+                       Classes="PageTitle"
+                       TextWrapping="Wrap" />
+
+            <StackPanel IsVisible="{Binding AreTemplatesVisible}"
+                        Spacing="6">
+                <TextBlock Text="{DynamicResource Goal.Template.Title}"
+                           Classes="Label"
+                           TextWrapping="Wrap" />
+                <ComboBox ItemsSource="{Binding Templates}"
+                          SelectedItem="{Binding SelectedTemplate}"
+                          AutomationProperties.Name="{DynamicResource Goal.Template.Automation}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GoalTemplateOption">
+                            <Grid ColumnDefinitions="32,*"
+                                  ColumnSpacing="10"
+                                  MinHeight="38">
+                                <controls:CategoryIcon IconKey="{Binding IconKey}"
+                                                       Width="22"
+                                                       Height="22"
+                                                       Fill="{DynamicResource Brush.Primary}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                <TextBlock Grid.Column="1"
+                                           Text="{Binding DisplayName}"
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+
+            <TextBlock Text="{DynamicResource Goal.Name}"
+                       Classes="Label"
+                       TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="36,*" ColumnSpacing="10">
+                <Border Width="36"
+                        Height="36"
+                        CornerRadius="4"
+                        Background="{DynamicResource Brush.SurfaceContainer}"
+                        VerticalAlignment="Center">
+                    <controls:CategoryIcon IconKey="{Binding DisplayIconKey}"
+                                           Width="21"
+                                           Height="21"
+                                           Fill="{DynamicResource Brush.Primary}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
+                </Border>
+                <TextBox Grid.Column="1"
+                         Text="{Binding Name}"
+                         MaxLength="100"
+                         IsEnabled="{Binding !IsEditing}"
+                         AutomationProperties.Name="{DynamicResource Goal.Name}" />
+            </Grid>
+
+            <TextBlock Text="{DynamicResource Goal.TargetAmount}"
+                       Classes="Label"
+                       TextWrapping="Wrap" />
+            <TextBox Text="{Binding TargetAmountText}"
+                     TextInputOptions.ContentType="Number"
+                     AutomationProperties.Name="{DynamicResource Goal.TargetAmount}" />
+
+            <TextBlock Text="{DynamicResource Common.Currency}"
+                       Classes="Label"
+                       TextWrapping="Wrap" />
+            <ComboBox ItemsSource="{Binding AvailableCurrencies}"
+                      SelectedItem="{Binding Currency}"
+                      IsEnabled="{Binding !IsEditing}"
+                      AutomationProperties.Name="{DynamicResource Common.Currency}" />
+
+            <TextBlock Text="{DynamicResource Goal.Manual.Label}"
+                       Classes="Label"
+                       TextWrapping="Wrap" />
+            <TextBox Text="{Binding ManualSavedAmountText}"
+                     TextInputOptions.ContentType="Number"
+                     IsEnabled="{Binding !IsEditing}"
+                     AutomationProperties.Name="{DynamicResource Goal.Manual.Label}" />
+            <TextBlock Text="{DynamicResource Goal.Manual.Help}"
+                       Classes="Caption"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{DynamicResource Goal.Immutable.Help}"
+                       Classes="Caption"
+                       FontWeight="SemiBold"
+                       IsVisible="{Binding IsEditing}"
+                       TextWrapping="Wrap" />
+
+            <shared:DateTimeField x:Name="GoalStartDateField">
+                <shared:DateTimeField.Header>
+                    <TextBlock Text="{DynamicResource Goal.StartDate}"
+                               Classes="Label"
+                               TextWrapping="Wrap" />
+                </shared:DateTimeField.Header>
+                <shared:DateTimeField.DateInput>
+                    <CalendarDatePicker SelectedDate="{Binding StartDate, Converter={StaticResource DateTimeOffsetToDateTimeConverter}}"
+                                        IsEnabled="False"
+                                        AutomationProperties.Name="{DynamicResource Goal.StartDate.Automation}" />
+                </shared:DateTimeField.DateInput>
+            </shared:DateTimeField>
+
+            <ToggleSwitch IsChecked="{Binding HasTargetDate}"
+                          AutomationProperties.Name="{DynamicResource Goal.TargetDate.Use}">
+                <TextBlock Text="{DynamicResource Goal.TargetDate}"
+                           TextWrapping="Wrap" />
+            </ToggleSwitch>
+            <shared:DateTimeField x:Name="GoalTargetDateField"
+                                  IsVisible="{Binding HasTargetDate}">
+                <shared:DateTimeField.DateInput>
+                    <CalendarDatePicker SelectedDate="{Binding TargetDate, Converter={StaticResource DateTimeOffsetToDateTimeConverter}}"
+                                        AutomationProperties.Name="{DynamicResource Goal.TargetDate.Automation}" />
+                </shared:DateTimeField.DateInput>
+            </shared:DateTimeField>
+
+            <shared:LiveTextBlock Text="{Binding StatusText}"
+                       Classes="Caption"
+                       Foreground="{DynamicResource Brush.Error}"
+                       AutomationProperties.LiveSetting="Polite"
+                       TextWrapping="Wrap" />
+
+            <Grid ColumnDefinitions="*,*" Margin="0,16,0,0">
+                <Button Grid.Column="0"
+                        Content="{DynamicResource Action.Cancel}"
+                        Command="{Binding CancelCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,4,0" />
+                <Button Grid.Column="1"
+                        Classes="PrimaryButton"
+                        Content="{DynamicResource Action.Save}"
+                        Command="{Binding SaveCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="4,0,0,0" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

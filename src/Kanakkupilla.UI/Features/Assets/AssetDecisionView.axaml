@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             x:Class="Kanakkupilla.UI.Views.AssetDecisionView"
+             x:DataType="vm:AssetDecisionViewModel"
+             IsVisible="{Binding IsVisible}">
+    <StackPanel Spacing="10">
+        <TextBlock Text="Asset option worksheet" Classes="SubHeader" TextWrapping="Wrap" />
+        <TextBlock Text="Arithmetic comparison only. It does not rank or recommend an action. Assumptions are not saved."
+                   Classes="Caption"
+                   TextWrapping="Wrap" />
+
+        <Border IsVisible="{Binding IsUnsupportedCategory}"
+                BorderBrush="{DynamicResource Brush.Warning}"
+                BorderThickness="1"
+                Padding="12"
+                CornerRadius="6">
+            <TextBlock Text="This worksheet does not evaluate investment or retirement assets. Personalized securities decisions require a separate suitability process."
+                       Classes="Body"
+                       TextWrapping="Wrap" />
+        </Border>
+
+        <StackPanel IsVisible="{Binding IsAvailable}" Spacing="10">
+            <TextBlock Text="All inputs use the recorded valuation currency shown below. Include taxes and fees in selling costs when applicable."
+                       Classes="Caption"
+                       TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="Worksheet currency:" Classes="Label" />
+                <TextBlock Text="{Binding CurrencyLabel}" Classes="Label" />
+            </StackPanel>
+
+            <WrapPanel ItemWidth="210">
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Current value" Classes="Label" />
+                    <TextBox Text="{Binding CurrentValueText}" AutomationProperties.Name="Decision current value" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Debt payoff" Classes="Label" />
+                    <TextBox Text="{Binding DebtPayoffText}" AutomationProperties.Name="Decision debt payoff" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Selling costs" Classes="Label" />
+                    <TextBox Text="{Binding SellingCostsText}" AutomationProperties.Name="Decision selling costs" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Repair cost" Classes="Label" />
+                    <TextBox Text="{Binding RepairCostText}" AutomationProperties.Name="Decision repair cost" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Value after repair" Classes="Label" />
+                    <TextBox Text="{Binding ValueAfterRepairText}" AutomationProperties.Name="Decision value after repair" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Monthly carrying cost" Classes="Label" />
+                    <TextBox Text="{Binding MonthlyCarryingCostText}" AutomationProperties.Name="Decision monthly carrying cost" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Monthly cost after repair" Classes="Label" />
+                    <TextBox Text="{Binding MonthlyCarryingCostAfterRepairText}" AutomationProperties.Name="Decision monthly cost after repair" />
+                </StackPanel>
+                <StackPanel Margin="0,0,8,8">
+                    <TextBlock Text="Hold months" Classes="Label" />
+                    <TextBox Text="{Binding HoldMonthsText}" AutomationProperties.Name="Decision hold months" />
+                </StackPanel>
+            </WrapPanel>
+
+            <Button Classes="PrimaryButton"
+                    Content="Compare options"
+                    AutomationProperties.Name="Compare asset options"
+                    Command="{Binding AnalyzeCommand}" />
+            <TextBlock Text="{Binding StatusText}" Classes="Caption" TextWrapping="Wrap" />
+
+            <ItemsControl ItemsSource="{Binding Results}" IsVisible="{Binding HasResults}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AssetDecisionResultRowViewModel">
+                        <Grid ColumnDefinitions="*,Auto"
+                              RowDefinitions="Auto,Auto"
+                              ColumnSpacing="10"
+                              Margin="0,6"
+                              MinHeight="52">
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding Label}" Classes="Body" TextWrapping="Wrap" />
+                            <controls:SensitiveTextBlock Grid.Row="0" Grid.Column="1" SensitiveText="{Binding Value}" Classes="Amount" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Formula}" Classes="Caption" TextWrapping="Wrap" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding BreakEvenText}"
+                       IsVisible="{Binding HasResults}"
+                       Classes="Caption"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="Real outcomes can also depend on taxes, financing terms, depreciation, market conditions, urgency, and non-financial needs. Consult an appropriately qualified professional for a personalized decision."
+                       Classes="Caption"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

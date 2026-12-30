@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.ReportsView"
+             x:DataType="vm:ReportsViewModel"
+             Background="Transparent">
+    <ScrollViewer>
+        <StackPanel Classes="WidePageContent" Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.SmMd}">
+            <Grid x:Name="HeaderGrid" ColumnDefinitions="*,0" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                <TextBlock x:Name="HeaderTitle" Text="{DynamicResource Phase1.Reports.Title}" Classes="PageTitle WrapText" />
+                <TextBlock x:Name="PeriodLabel" Grid.Row="1" Text="{Binding PeriodText}" Classes="Caption WrapText" VerticalAlignment="Center" />
+            </Grid>
+            <TextBlock Text="{Binding ExchangeRateProvenanceText}" Classes="Caption" TextWrapping="Wrap" />
+            <Grid x:Name="RecordedMetricsGrid" ColumnDefinitions="*,0" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                <Border x:Name="IncomeCard" Classes="Card" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="Recorded income" Classes="Label WrapText" />
+                        <controls:SensitiveTextBlock SensitiveText="{Binding IncomeText}" Classes="Amount AmountPositive WrapText" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="ExpenseCard" Grid.Row="1" Classes="Card" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="Recorded expense" Classes="Label WrapText" />
+                        <controls:SensitiveTextBlock SensitiveText="{Binding ExpenseText}" Classes="Amount AmountNegative WrapText" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <Border Classes="Card"
+                    IsVisible="{Binding IsReportWarningVisible}"
+                    BorderBrush="{DynamicResource Brush.Warning}">
+                <TextBlock Text="{Binding ReportCompletenessStatus}" Classes="Body" TextWrapping="Wrap" />
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="Recorded net result" Classes="SubHeader WrapText" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding NetText}" Classes="AmountLarge WrapText" />
+                    <TextBlock Text="{Binding ReportCompletenessStatus}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="Planned recurring snapshot" Classes="SubHeader WrapText" />
+                    <Grid x:Name="PlannedMetricsGrid" ColumnDefinitions="*,0" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                        <StackPanel x:Name="PlannedIncomeMetric">
+                            <TextBlock Text="Planned income" Classes="Caption WrapText" />
+                            <controls:SensitiveTextBlock SensitiveText="{Binding PlannedIncomeText}" Classes="Amount WrapText" />
+                        </StackPanel>
+                        <StackPanel x:Name="CommittedExpenseMetric" Grid.Row="1">
+                            <TextBlock Text="Committed expenses" Classes="Caption WrapText" />
+                            <controls:SensitiveTextBlock SensitiveText="{Binding CommittedExpenseText}" Classes="Amount WrapText" />
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="Monthly comparison table" Classes="SubHeader WrapText" />
+                    <shared:ResponsiveTable x:Name="ReportsSummaryResponsiveTable"
+                                            Columns="{Binding Parity.SummaryColumns}"
+                                            Rows="{Binding Parity.SummaryRows}"
+                                            State="{Binding Parity.TableState}"
+                                            StatusMessage="{Binding Parity.TableStatusMessage}"
+                                            ViewportWidth="{Binding Parity.ViewportWidth}"
+                                            RetryCommand="{Binding Parity.RefreshCommand}"
+                                            AutomationProperties.Name="Monthly recorded vs planned financial table" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="Export report" Classes="SubHeader WrapText" />
+                    <shared:MenuContentSurface x:Name="ReportsExportMenuSurface"
+                                               Title="Portable export actions"
+                                               State="{Binding Parity.ExportMenuState}"
+                                               AutomationProperties.Name="Portable report export menu">
+                        <shared:MenuContentSurface.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="{DynamicResource Phase1.Reports.ExportPdf}"
+                                          Command="{Binding Parity.ExportPdfCommand}" />
+                                <MenuItem Header="{DynamicResource Phase1.Reports.ExportExcel}"
+                                          Command="{Binding Parity.ExportExcelCommand}" />
+                                <MenuItem Header="{DynamicResource Phase1.Reports.ExportCsv}"
+                                          Command="{Binding Parity.ExportCsvCommand}" />
+                                <MenuItem Header="Copy export status"
+                                          Command="{Binding Parity.CopyExportStatusCommand}" />
+                            </ContextMenu>
+                        </shared:MenuContentSurface.ContextMenu>
+                        <shared:MenuContentSurface.ItemsContent>
+                            <StackPanel Spacing="{StaticResource Space.Xs}">
+                                <Button Classes="PrimaryButton"
+                                        Content="{DynamicResource Phase1.Reports.ExportPdf}"
+                                        Command="{Binding ExportPdfCommand}"
+                                        HorizontalAlignment="Stretch" />
+                                <Button Classes="PrimaryButton"
+                                        Content="{DynamicResource Phase1.Reports.ExportExcel}"
+                                        Command="{Binding ExportExcelCommand}"
+                                        HorizontalAlignment="Stretch" />
+                                <Button Content="{DynamicResource Phase1.Reports.ExportCsv}"
+                                        Command="{Binding ExportCsvCommand}"
+                                        HorizontalAlignment="Stretch" />
+                            </StackPanel>
+                        </shared:MenuContentSurface.ItemsContent>
+                    </shared:MenuContentSurface>
+                    <TextBlock Text="{Binding ExportStatus}" Classes="Caption" TextWrapping="Wrap" />
+                    <shared:CopyActionButton x:Name="CopyExportStatusButton"
+                                             Label="Copy export status"
+                                             State="{Binding Parity.ExportCopyState}"
+                                             CopyCommand="{Binding Parity.CopyExportStatusCommand}"
+                                             AccessibleLabel="Copy non-sensitive report export status"
+                                             IsCompact="True" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Reports.CategoryBreakdown}" Classes="SubHeader WrapText" />
+                    <ItemsControl ItemsSource="{Binding CategoryBreakdown}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:SensitiveTextBlock SensitiveText="{Binding}" Classes="Body WrapText" Margin="0,2" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+            <Border Classes="Card"
+                    IsVisible="{Binding CanRequestAiInsight}">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="Local Ava advisory insight" Classes="SubHeader WrapText" />
+                    <Button Content="Analyze cashflow locally"
+                            Command="{Binding RequestLocalAiInsightCommand}"
+                            AutomationProperties.Name="Analyze cashflow locally with Ava"
+                            HorizontalAlignment="Stretch" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding AiInsightText}" Classes="Body WrapText" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

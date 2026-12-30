@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             x:Class="Kanakkupilla.UI.Views.LiveExchangeRateSettingsView"
+             x:DataType="vm:LiveExchangeRateSettingsViewModel">
+    <Border Classes="Card">
+        <StackPanel Spacing="10">
+            <controls:FormRecoveryPanel DataContext="{Binding DraftRecovery}" />
+
+            <TextBlock Text="{DynamicResource LiveRates.Title}" Classes="SubHeader" TextWrapping="Wrap" />
+            <TextBlock Text="{DynamicResource LiveRates.Description}" Classes="Body" TextWrapping="Wrap" />
+            <TextBlock Text="{DynamicResource LiveRates.CostDescription}" Classes="Caption" TextWrapping="Wrap" />
+            <ToggleSwitch IsChecked="{Binding IsLiveEnabled, Mode=OneWay}"
+                          IsVisible="{Binding IsConfigurationLoaded}"
+                          IsEnabled="{Binding CanManageConnection}"
+                          Command="{Binding ToggleEnabledCommand}"
+                          OnContent="On" OffContent="Off"
+                          AutomationProperties.Name="{DynamicResource LiveRates.Enable}" />
+            <shared:LiveTextBlock Text="{Binding KeyStatus}" Classes="Caption" TextWrapping="Wrap"
+                                    AutomationProperties.LiveSetting="Polite" />
+            <Button Content="{DynamicResource LiveRates.CheckConnection}"
+                    Command="{Binding CheckProtectedConnectionCommand}"
+                    IsEnabled="{Binding !IsBusy}" HorizontalAlignment="Stretch" />
+            <TextBlock Text="{DynamicResource LiveRates.ApiKey}" Classes="Label" TextWrapping="Wrap" />
+            <controls:SecureTextBox Text="{Binding ApiKeyDraft}" PasswordChar="*" MaxLength="128"
+                                    IsEnabled="{Binding CanManageConnection}"
+                                    AutomationProperties.Name="{DynamicResource LiveRates.ApiKey}"
+                                    PlaceholderText="{DynamicResource LiveRates.ApiKeyHint}" />
+            <Button Content="{DynamicResource LiveRates.SaveKey}" Command="{Binding SaveApiKeyCommand}"
+                    IsEnabled="{Binding CanManageConnection}" HorizontalAlignment="Stretch" />
+            <Button Content="{DynamicResource LiveRates.RemoveKey}" Command="{Binding RemoveApiKeyCommand}"
+                    IsEnabled="{Binding CanManageConnection}" HorizontalAlignment="Stretch" />
+            <Button Classes="PrimaryButton" Content="{DynamicResource LiveRates.Refresh}"
+                    Command="{Binding RefreshRatesCommand}" IsEnabled="{Binding CanManageConnection}"
+                    HorizontalAlignment="Stretch" />
+            <shared:LiveTextBlock Text="{Binding ActionStatus}" Classes="Caption" TextWrapping="Wrap"
+                                    AutomationProperties.LiveSetting="Polite" />
+            <TextBlock Text="{Binding RateStatus}" Classes="Body" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding AsOfText}" Classes="Caption" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding FetchedAtText}" Classes="Caption" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding NextUpdateText}" Classes="Caption" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding Quotes}" AutomationProperties.Name="Cached indicative currency rates">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:LiveExchangeRateQuoteRow">
+                        <TextBlock Text="{Binding Quote}" Classes="Body" TextWrapping="Wrap" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Border>
+</UserControl>

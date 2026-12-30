@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.AlertsCenterView"
+             x:DataType="vm:AlertsCenterViewModel"
+             Background="Transparent">
+    <ScrollViewer>
+        <StackPanel Classes="WidePageContent" Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.SmMd}">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Button Grid.Column="0"
+                        Content="{DynamicResource Action.Back}"
+                        Command="{Binding BackToDashboardCommand}" />
+                <TextBlock Grid.Column="1"
+                           Text="{DynamicResource Phase1.Alerts.Title}"
+                           Classes="PageTitle"
+                           HorizontalAlignment="Center" />
+                <Button Grid.Column="2"
+                        Content="{DynamicResource Action.Refresh}"
+                        Command="{Binding RefreshCommand}" />
+            </Grid>
+
+            <Border Classes="Card"
+                    Background="{DynamicResource Brush.BrandHero}">
+                <StackPanel Spacing="{StaticResource Space.Xs}">
+                    <TextBlock Text="{DynamicResource Phase1.Alerts.NotificationsCenter}"
+                               Foreground="{DynamicResource Brush.OnBrandHero}"
+                               Classes="SubHeader" />
+                    <TextBlock Text="{Binding StatusText}"
+                               Foreground="{DynamicResource Brush.OnBrandHeroMuted}"
+                               Classes="Body"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="{DynamicResource Phase1.Alerts.Empty}"
+                       Classes="EmptyState"
+                       IsVisible="{Binding IsEmpty}" />
+
+            <ItemsControl ItemsSource="{Binding Alerts}"
+                          IsVisible="{Binding !IsEmpty}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AlertItemViewModel">
+                        <Border Classes="Card">
+                            <StackPanel Spacing="{StaticResource Space.Xs}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock Grid.Column="0"
+                                               Text="{Binding Title}"
+                                               Classes="SubHeader"
+                                               TextWrapping="Wrap" />
+                                    <Border Grid.Column="1"
+                                            Classes="Badge">
+                                        <TextBlock Text="{Binding Severity}"
+                                                   Foreground="{DynamicResource Brush.OnBrandAccent}"
+                                                   Classes="Caption" />
+                                    </Border>
+                                </Grid>
+                                <controls:SensitiveTextBlock SensitiveText="{Binding Message}"
+                                           Classes="Body"
+                                           TextWrapping="Wrap" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding AlertType}"
+                                                   Classes="Caption" />
+                                        <TextBlock Text="{Binding DueText}"
+                                                   Classes="Caption" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Content="{DynamicResource Action.Dismiss}"
+                                            Command="{Binding DismissCommand}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

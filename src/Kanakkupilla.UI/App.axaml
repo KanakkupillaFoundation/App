@@ -3,6 +3,7 @@
              xmlns:local="using:Kanakkupilla.UI"
              xmlns:sty="using:FluentAvalonia.Styling"
              x:Class="Kanakkupilla.UI.App"
+             Name="Kanakkupilla"
              RequestedThemeVariant="Default">
 
     <Application.DataTemplates>
@@ -14,6 +15,8 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <!-- Shared logical metrics and neutral fallback roles load before host overrides. -->
+                <ResourceInclude Source="avares://Innvt.Framework.Design/Themes/DesignTokens.axaml" />
                 <!-- 1. Primitives (raw color values) -->
                 <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/ColorTokens.axaml" />
                 <!-- 2. Non-themed tokens (fonts, sizes, spacing, opacity, animation) -->
@@ -24,14 +27,16 @@
                 <!-- 3. Themed semantic brushes (reference primitives, ThemeDictionaries) -->
                 <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/ThemeBrushes.axaml" />
                 <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/FinanceTokens.axaml" />
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/Tokens/InnvtThemeBridge.axaml" />
                 <!-- 4. Icons -->
-                <ResourceInclude Source="avares://Kanakkupilla.UI/Styles/CategoryIcons.axaml" />
+                <ResourceInclude Source="avares://Kanakkupilla.UI/Strings/Strings.gateway.en.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 
     <Application.Styles>
         <sty:FluentAvaloniaTheme />
+        <StyleInclude Source="avares://Innvt.Framework.Design/Themes/InnvtTheme.axaml" />
         <StyleInclude Source="avares://Kanakkupilla.UI/Styles/AppStyles.axaml" />
     </Application.Styles>
 </Application>

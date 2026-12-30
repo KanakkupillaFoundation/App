@@ -1,0 +1,153 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             x:Class="Kanakkupilla.UI.Views.AssetEditorView"
+             x:DataType="vm:AssetEditorViewModel">
+    <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBlock Text="{Binding Title}" Classes="SubHeader" TextWrapping="Wrap" />
+            <Button Grid.Column="1"
+                    Content="Archive"
+                    IsVisible="{Binding CanArchive}"
+                    AutomationProperties.Name="Archive asset"
+                    Command="{Binding ArchiveCommand}" />
+        </Grid>
+
+        <TextBlock Text="Asset name" Classes="Label" />
+        <TextBox Text="{Binding Name}" AutomationProperties.Name="Asset name" IsEnabled="{Binding !IsArchived}" />
+
+        <TextBlock Text="Category" Classes="Label" />
+        <ComboBox ItemsSource="{Binding CategoryChoices}"
+                  SelectedItem="{Binding SelectedCategory}"
+                  AutomationProperties.Name="Asset category"
+                  IsEnabled="{Binding !IsArchived}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:CompileBindings="False"><TextBlock Text="{Binding Label}" /></DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Notes" Classes="Label" />
+        <TextBox Text="{Binding Notes}"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 MinHeight="72"
+                 AutomationProperties.Name="Asset notes"
+                 IsEnabled="{Binding !IsArchived}" />
+
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBlock Text="Ownership" Classes="SubHeader" />
+            <Button Grid.Column="1"
+                    Content="Add owner"
+                    IsEnabled="{Binding !IsArchived}"
+                    AutomationProperties.Name="Add asset owner"
+                    Command="{Binding AddOwnerCommand}" />
+        </Grid>
+        <ItemsControl ItemsSource="{Binding Ownerships}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:OwnershipEditorRow">
+                    <Grid ColumnDefinitions="*,92,Auto" ColumnSpacing="8" Margin="0,4">
+                        <ComboBox ItemsSource="{Binding OwnerChoices}"
+                                  SelectedItem="{Binding SelectedOwner}"
+                                  AutomationProperties.Name="Asset owner">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:OwnerChoice"><TextBlock Text="{Binding Label}" /></DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBox Grid.Column="1" Text="{Binding ShareText}" AutomationProperties.Name="Ownership percentage" />
+                        <Button Grid.Column="2" Content="Remove" AutomationProperties.Name="Remove owner" Command="{Binding RemoveCommand}" />
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TextBlock Text="Valuation" Classes="SubHeader" />
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+            <StackPanel Grid.Row="0" Grid.Column="0">
+                <TextBlock Text="Amount" Classes="Label" />
+                <TextBox Text="{Binding ValuationAmountText}" AutomationProperties.Name="Valuation amount" IsEnabled="{Binding !IsArchived}" />
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="1">
+                <TextBlock Text="Currency" Classes="Label" />
+                <ComboBox ItemsSource="{Binding CurrencyChoices}" SelectedItem="{Binding SelectedCurrency}" AutomationProperties.Name="Valuation currency" IsEnabled="{Binding !IsArchived}">
+                    <ComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <shared:DateTimeField Grid.Row="1" Grid.Column="0" x:Name="ValuationDateField">
+                <shared:DateTimeField.Header>
+                    <TextBlock Text="As of" Classes="Label" />
+                </shared:DateTimeField.Header>
+                <shared:DateTimeField.DateInput>
+                    <CalendarDatePicker SelectedDate="{Binding ValuationDate, Converter={StaticResource DateTimeOffsetToDateTimeConverter}}"
+                                        AutomationProperties.Name="Valuation date"
+                                        IsEnabled="{Binding !IsArchived}" />
+                </shared:DateTimeField.DateInput>
+            </shared:DateTimeField>
+            <StackPanel Grid.Row="1" Grid.Column="1">
+                <TextBlock Text="Method" Classes="Label" />
+                <ComboBox ItemsSource="{Binding MethodChoices}" SelectedItem="{Binding SelectedMethod}" AutomationProperties.Name="Valuation method" IsEnabled="{Binding !IsArchived}">
+                    <ComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="0">
+                <TextBlock Text="Source" Classes="Label" />
+                <TextBox Text="{Binding ValuationSource}" AutomationProperties.Name="Valuation source" IsEnabled="{Binding !IsArchived}" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1">
+                <TextBlock Text="Confidence" Classes="Label" />
+                <ComboBox ItemsSource="{Binding ConfidenceChoices}" SelectedItem="{Binding SelectedConfidence}" AutomationProperties.Name="Valuation confidence" IsEnabled="{Binding !IsArchived}">
+                    <ComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Grid>
+        <TextBlock Text="Valuation notes" Classes="Label" />
+        <TextBox Text="{Binding ValuationNotes}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="64" AutomationProperties.Name="Valuation notes" IsEnabled="{Binding !IsArchived}" />
+
+        <WrapPanel>
+            <Button Classes="PrimaryButton"
+                    Content="{Binding SaveLabel}"
+                    IsEnabled="{Binding !IsArchived}"
+                    AutomationProperties.Name="Save asset details"
+                    Command="{Binding SaveCommand}" />
+            <Button Margin="8,0,0,0"
+                    Content="{Binding ValuationActionLabel}"
+                    IsVisible="{Binding IsExisting}"
+                    IsEnabled="{Binding !IsArchived}"
+                    AutomationProperties.Name="Record asset valuation"
+                    Command="{Binding RecordValuationCommand}" />
+            <Button Margin="8,0,0,0"
+                    Content="Cancel correction"
+                    IsVisible="{Binding IsCorrecting}"
+                    AutomationProperties.Name="Cancel valuation correction"
+                    Command="{Binding CancelCorrectionCommand}" />
+        </WrapPanel>
+
+        <TextBlock Text="{Binding StatusText}" Classes="Caption" TextWrapping="Wrap" />
+
+        <StackPanel IsVisible="{Binding IsExisting}" Spacing="8">
+            <TextBlock Text="Valuation history" Classes="SubHeader" />
+            <ListBox ItemsSource="{Binding Valuations}"
+                     SelectedItem="{Binding SelectedValuation}"
+                     MaxHeight="260"
+                     AutomationProperties.Name="Valuation history">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:ValuationRowViewModel">
+                        <StackPanel Margin="4,6">
+                            <controls:SensitiveTextBlock SensitiveText="{Binding DisplayValue}" Classes="Amount" />
+                            <TextBlock Text="{Binding Detail}" Classes="Caption" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding Source}" Classes="Caption" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Button Content="Correct selected valuation"
+                    IsEnabled="{Binding CanCorrectSelected}"
+                    AutomationProperties.Name="Correct selected valuation"
+                    Command="{Binding BeginCorrectionCommand}" />
+        </StackPanel>
+
+        <views:AssetDecisionView DataContext="{Binding DecisionWorksheet}" />
+    </StackPanel>
+</UserControl>

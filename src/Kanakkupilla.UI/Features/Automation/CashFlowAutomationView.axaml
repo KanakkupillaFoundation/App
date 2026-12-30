@@ -1,0 +1,253 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             x:Class="Kanakkupilla.UI.Views.CashFlowAutomationView"
+             x:DataType="vm:CashFlowAutomationViewModel"
+             Background="Transparent">
+    <ScrollViewer AutomationProperties.Name="Cash flow automation workspace">
+        <StackPanel Classes="WidePageContent" Margin="16,16,16,28" Spacing="16">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" RowSpacing="4">
+                <StackPanel Grid.Column="0" Spacing="2">
+                    <TextBlock Text="Cash Flow Automation" Classes="PageTitle" TextWrapping="Wrap" />
+                    <TextBlock Text="Confirmation-only local suggestions. Kanakkupilla records ledger entries but never moves money."
+                               Classes="Body"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="Refresh"
+                        Command="{Binding RefreshCommand}"
+                        AutomationProperties.Name="Refresh cash flow automation" />
+            </Grid>
+
+            <Border Classes="Card" Background="{DynamicResource Brush.BrandHero}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                    <StackPanel Grid.Column="0" MinWidth="96">
+                        <TextBlock Text="Estimated time reclaimed"
+                                   Foreground="{DynamicResource Brush.OnBrandHeroMuted}"
+                                   Classes="Label"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding TimeReclaimedText}"
+                                   Foreground="{DynamicResource Brush.OnBrandHero}"
+                                   Classes="AmountLarge" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding TimeFormulaText}"
+                                   Foreground="{DynamicResource Brush.OnBrandHero}"
+                                   Classes="Body"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding TimeChangeText}"
+                                   Foreground="{DynamicResource Brush.OnBrandHeroMuted}"
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="Eight minutes is a visible product estimate per avoided manual entry, not measured personal time."
+                                   Foreground="{DynamicResource Brush.OnBrandHeroMuted}"
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <StackPanel Spacing="8" IsEnabled="{Binding !IsLoading}">
+                <TextBlock Text="New rule" Classes="SubHeader" />
+                <TextBlock Text="Trigger: saved schedule. Conditions: active account, due date, and no matching posting. Action: propose one local income or expense entry."
+                           Classes="Caption"
+                           TextWrapping="Wrap" />
+                <WrapPanel Orientation="Horizontal">
+                    <StackPanel Width="220" Margin="0,0,12,12" Spacing="4">
+                        <TextBlock Text="Account" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding AccountChoices}"
+                                  SelectedItem="{Binding SelectedAccount}"
+                                  AutomationProperties.Name="Cash flow rule account">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CashFlowAccountChoice">
+                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Width="180" Margin="0,0,12,12" Spacing="4">
+                        <TextBlock Text="Action" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding TransactionTypeChoices}"
+                                  SelectedItem="{Binding SelectedTransactionType}"
+                                  AutomationProperties.Name="Cash flow rule action">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:CompileBindings="False">
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Width="180" Margin="0,0,12,12" Spacing="4">
+                        <TextBlock Text="Amount" Classes="Label" />
+                        <TextBox Text="{Binding AmountText}"
+                                 AutomationProperties.Name="Cash flow rule amount" />
+                    </StackPanel>
+                    <StackPanel Width="220" Margin="0,0,12,12" Spacing="4">
+                        <TextBlock Text="Category" Classes="Label" />
+                        <controls:CategoryPicker ItemsSource="{Binding CategoryChoices}"
+                                                 SelectedItem="{Binding SelectedCategory}"
+                                                 AutomationProperties.Name="Cash flow rule category">
+                            <controls:CategoryPicker.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TransactionCategoryChoice">
+                                    <controls:CategoryChoiceContent />
+                                </DataTemplate>
+                            </controls:CategoryPicker.ItemTemplate>
+                        </controls:CategoryPicker>
+                    </StackPanel>
+                    <StackPanel Width="180" Margin="0,0,12,12" Spacing="4">
+                        <TextBlock Text="Recurrence" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding FrequencyChoices}"
+                                  SelectedItem="{Binding SelectedFrequency}"
+                                  AutomationProperties.Name="Cash flow rule recurrence">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:CompileBindings="False">
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Width="180"
+                                Margin="0,0,12,12"
+                                Spacing="4"
+                                IsVisible="{Binding IsDayOfMonthVisible}">
+                        <TextBlock Text="Day of month (1-28)" Classes="Label" />
+                        <TextBox Text="{Binding DayOfMonthText}"
+                                 AutomationProperties.Name="Cash flow rule day of month" />
+                    </StackPanel>
+                    <StackPanel Width="220" Margin="0,0,12,12" Spacing="4">
+                        <TextBlock Text="Start date" Classes="Label" />
+                        <DatePicker SelectedDate="{Binding StartDate}"
+                                    AutomationProperties.Name="Cash flow rule start date" />
+                    </StackPanel>
+                    <StackPanel Width="220" Margin="0,0,12,12" Spacing="4">
+                        <ToggleSwitch IsChecked="{Binding HasEndDate}"
+                                      Content="End date"
+                                      AutomationProperties.Name="Use cash flow rule end date" />
+                        <DatePicker SelectedDate="{Binding EndDate}"
+                                    IsVisible="{Binding HasEndDate}"
+                                    AutomationProperties.Name="Cash flow rule end date" />
+                    </StackPanel>
+                    <StackPanel Width="220" Margin="0,0,12,12" Spacing="4">
+                        <TextBlock Text="Note" Classes="Label" />
+                        <TextBox Text="{Binding NoteText}"
+                                 AutomationProperties.Name="Cash flow rule note" />
+                    </StackPanel>
+                </WrapPanel>
+                <Button Content="Save rule"
+                        Classes="PrimaryButton"
+                        HorizontalAlignment="Left"
+                        Command="{Binding AddRuleCommand}"
+                        AutomationProperties.Name="Save confirmation-only cash flow rule" />
+                <shared:LiveTextBlock Text="{Binding StatusText}"
+                           Classes="Caption"
+                           TextWrapping="Wrap"
+                           AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Due suggestions" Classes="SubHeader" />
+                <TextBlock Text="Nothing is posted until you confirm the exact occurrence."
+                           Classes="Caption"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="No suggestions are due."
+                           IsVisible="{Binding !HasSuggestions}"
+                           Classes="Body" />
+                <ItemsControl ItemsSource="{Binding Suggestions}" IsEnabled="{Binding !IsLoading}"
+                              IsVisible="{Binding HasSuggestions}"
+                              AutomationProperties.Name="Due cash flow suggestions">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel ItemWidth="320" Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CashFlowSuggestionItemViewModel">
+                            <Border Classes="Card" Margin="0,0,12,12" Width="308">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{Binding Title}" Classes="SubHeader" TextWrapping="Wrap" />
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding Amount}" Classes="Amount" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Suggestion.AccountName}" Classes="Body" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Date}" Classes="Label" />
+                                    <TextBlock Text="{Binding Suggestion.Explanation}" Classes="Caption" TextWrapping="Wrap" />
+                                    <Button Content="Confirm and record"
+                                            Classes="PrimaryButton"
+                                            Command="{Binding ConfirmCommand}"
+                                            AutomationProperties.Name="Confirm cash flow suggestion" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Rules" Classes="SubHeader" />
+                <TextBlock Text="No cash-flow rules yet."
+                           IsVisible="{Binding !HasRules}"
+                           Classes="Body" />
+                <ItemsControl ItemsSource="{Binding Rules}" IsEnabled="{Binding !IsLoading}"
+                              IsVisible="{Binding HasRules}"
+                              AutomationProperties.Name="Cash flow rules">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel ItemWidth="320" Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CashFlowRuleItemViewModel">
+                            <Border Classes="Card" Margin="0,0,12,12" Width="308">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="{Binding Title}" Classes="SubHeader" TextWrapping="Wrap" />
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding Amount}" Classes="Amount" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Rule.AccountName}" Classes="Body" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Rule.Trigger}" Classes="Caption" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Rule.Conditions}" Classes="Caption" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Rule.ProposedAction}" Classes="Caption" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding NextDateLabel}" Classes="Label" TextWrapping="Wrap" />
+                                    <ToggleSwitch IsChecked="{Binding Rule.IsEnabled, Mode=OneWay}"
+                                                  Content="{Binding State}"
+                                                  Command="{Binding ToggleCommand}"
+                                                  AutomationProperties.Name="Enable or pause cash flow rule" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Audit history" Classes="SubHeader" />
+                <TextBlock Text="Confirmed entries can be reversed here only from newest to oldest for each rule."
+                           Classes="Caption"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="No automation history yet."
+                           IsVisible="{Binding !HasAuditHistory}"
+                           Classes="Body" />
+                <ItemsControl ItemsSource="{Binding AuditHistory}" IsEnabled="{Binding !IsLoading}"
+                              IsVisible="{Binding HasAuditHistory}"
+                              AutomationProperties.Name="Cash flow automation audit history">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:CashFlowAuditItemViewModel">
+                            <Grid ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="10"
+                                  Margin="0,6">
+                                <TextBlock Text="{Binding Audit.Action}" Classes="Label" />
+                                <StackPanel Grid.Column="1" Spacing="2">
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding Audit.Summary}" Classes="Body" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding Timestamp}" Classes="Caption" />
+                                </StackPanel>
+                                <Button Grid.Column="2"
+                                        Content="Undo"
+                                        IsVisible="{Binding Audit.CanUndo}"
+                                        Command="{Binding UndoCommand}"
+                                        AutomationProperties.Name="Undo latest confirmed cash flow occurrence" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

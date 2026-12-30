@@ -1,0 +1,219 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.SettingsView"
+             x:DataType="vm:SettingsViewModel"
+             Background="Transparent">
+    <ScrollViewer>
+        <StackPanel Classes="FormPageContent" Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.SmMd}">
+            <TextBlock Text="{DynamicResource Phase1.Settings.Title}" Classes="PageTitle WrapText" />
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Settings.LocalSetup}" Classes="SubHeader WrapText" />
+                    <TextBlock Text="{Binding SetupStatusText}" Classes="Body WrapText" />
+                    <Button Classes="PrimaryButton" Content="{DynamicResource Action.OpenSetup}" Command="{Binding OpenSetupCommand}" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Settings.LanguageAccessibility}" Classes="SubHeader WrapText" />
+                    <ComboBox ItemsSource="{Binding LanguageChoices}"
+                              SelectedItem="{Binding SelectedLanguage}"
+                              AutomationProperties.Name="{DynamicResource Phase1.Setup.Language}"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:LanguageChoice">
+                                <TextBlock Text="{Binding Label}" Classes="WrapText" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Classes="PrimaryButton"
+                            Content="{DynamicResource Action.ApplyLanguage}"
+                            Command="{Binding ApplyLanguageCommand}"
+                            HorizontalAlignment="Stretch" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.TextSize}" Classes="Label WrapText" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.TextSizeDescription}"
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                    <DockPanel LastChildFill="True">
+                        <TextBlock DockPanel.Dock="Right"
+                                   Text="{Binding FontScaleText}"
+                                   Classes="Label WrapText"
+                                   Margin="12,0,0,0"
+                                   VerticalAlignment="Center" />
+                        <Slider Minimum="0.8"
+                                Maximum="1.4"
+                                TickFrequency="0.1"
+                                IsSnapToTickEnabled="True"
+                                Value="{Binding FontScale, Mode=TwoWay}"
+                                AutomationProperties.Name="{DynamicResource Phase1.Settings.TextSize}" />
+                    </DockPanel>
+                    <Button Classes="PrimaryButton"
+                            Content="{DynamicResource Action.ApplyTextSize}"
+                            Command="{Binding ApplyFontScaleCommand}"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Settings.Theme}" Classes="SubHeader WrapText" />
+                    <TextBlock Text="{Binding ThemeText}" Classes="Body WrapText" />
+                    <Button Classes="PrimaryButton" Content="{DynamicResource Action.ToggleTheme}" Command="{Binding ToggleThemeCommand}" />
+                    <Button Content="{Binding ResetPreferencesLabel}"
+                            Command="{Binding ResetPreferencesCommand}"
+                            HorizontalAlignment="Stretch" />
+                    <TextBlock Text="{Binding SettingsStatus}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Settings.LocalReminders}" Classes="SubHeader WrapText" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.LocalRemindersDescription}"
+                               Classes="Body"
+                               TextWrapping="Wrap" />
+                    <ToggleSwitch IsChecked="{Binding IsNotificationsEnabled, Mode=OneWay}"
+                                  IsEnabled="{Binding IsNotificationsSupported}"
+                                  Command="{Binding ToggleNotificationsCommand}"
+                                  OnContent="On"
+                                  OffContent="Off"
+                                  AutomationProperties.Name="{DynamicResource Phase1.Settings.LocalReminders}" />
+                    <TextBlock Text="{Binding NotificationStatus}"
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                    <Button IsVisible="{Binding IsNotificationRetryVisible}"
+                            Content="Check permission again"
+                            Command="{Binding RetryNotificationAuthorizationCommand}"
+                            AutomationProperties.Name="Check notification permission again"
+                            HorizontalAlignment="Stretch" />
+                </StackPanel>
+            </Border>
+            <views:LiveExchangeRateSettingsView DataContext="{Binding LiveExchangeRates}" />
+            <views:GatewayConnectionSettingsView DataContext="{Binding GatewayConnection}" />
+            <Panel IsVisible="{Binding HasSovereignBaseline}">
+                <views:SovereignBaselineView DataContext="{Binding SovereignBaseline}" />
+            </Panel>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Settings.BackupRestore}" Classes="SubHeader WrapText" />
+                    <TextBlock Text="{Binding DatabaseSizeText}" Classes="Body" TextWrapping="Wrap" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.BackupRecoveryLimitations}"
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.BackupPassword}" Classes="Label WrapText" />
+                    <controls:SecureTextBox Text="{Binding BackupRecoveryPassword}"
+                             PasswordChar="*"
+                             MaxLength="128"
+                             AutomationProperties.Name="{DynamicResource Phase1.Settings.BackupPassword}"
+                             PlaceholderText="{DynamicResource Phase1.Settings.BackupPasswordHint}" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.ConfirmBackupPassword}" Classes="Label WrapText" />
+                    <controls:SecureTextBox Text="{Binding BackupRecoveryPasswordConfirmation}"
+                             PasswordChar="*"
+                             MaxLength="128"
+                             AutomationProperties.Name="{DynamicResource Phase1.Settings.ConfirmBackupPassword}"
+                             PlaceholderText="{DynamicResource Phase1.Settings.ConfirmBackupPassword}" />
+                    <StackPanel Spacing="{StaticResource Space.Xs}">
+                        <Button Classes="PrimaryButton"
+                                Content="{DynamicResource Action.CreateBackup}"
+                                Command="{Binding CreateBackupCommand}"
+                                HorizontalAlignment="Stretch" />
+                        <Button Content="{Binding ExportPersonalDataLabel}"
+                                Command="{Binding ExportPersonalDataCommand}"
+                                HorizontalAlignment="Stretch" />
+                        <Button Content="{Binding RestoreLatestBackupLabel}"
+                                Command="{Binding RestoreLatestBackupCommand}"
+                                HorizontalAlignment="Stretch" />
+                        <Button Content="{DynamicResource Action.RefreshSize}"
+                                Command="{Binding RefreshDatabaseSizeCommand}"
+                                HorizontalAlignment="Stretch" />
+                        <Button Content="{Binding DeleteLocalDataLabel}"
+                                Command="{Binding DeleteLocalDataCommand}"
+                                HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsRestorePending}"
+                                Spacing="{StaticResource Space.Xs}">
+                        <TextBlock Text="{DynamicResource Phase1.Settings.RestorePassword}" Classes="Label WrapText" />
+                        <controls:SecureTextBox Text="{Binding RestoreRecoveryPassword}"
+                                 PasswordChar="*"
+                                 MaxLength="128"
+                                 AutomationProperties.Name="{DynamicResource Phase1.Settings.RestorePassword}"
+                                 PlaceholderText="{DynamicResource Phase1.Settings.RestorePassword}" />
+                        <Button Content="{DynamicResource Action.Cancel}"
+                                Command="{Binding CancelRestoreCommand}"
+                                HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding BackupStatus}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Settings.PinBiometricLock}" Classes="SubHeader WrapText" />
+                    <TextBlock Text="{Binding SecurityStatus}" Classes="Body" TextWrapping="Wrap" />
+                    <CheckBox Content="{DynamicResource Phase1.Settings.EnablePinLock}"
+                              IsChecked="{Binding IsPinEnabled}" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.Pin}" Classes="Label WrapText" />
+                    <controls:SecureTextBox Text="{Binding PinText}"
+                             AutomationProperties.Name="{DynamicResource Phase1.Settings.Pin}"
+                             PasswordChar="*"
+                             MaxLength="8"
+                             TextInputOptions.ContentType="Digits"
+                             TextInputOptions.IsSensitive="True"
+                             TextInputOptions.ShowSuggestions="False"
+                             PlaceholderText="{DynamicResource Phase1.Settings.PinWatermark}" />
+                    <CheckBox Content="{DynamicResource Phase1.Settings.AllowBiometric}"
+                              IsChecked="{Binding IsBiometricEnabled, Mode=OneWay}"
+                              IsEnabled="{Binding IsBiometricAvailable}"
+                              Command="{Binding ToggleBiometricCommand}" />
+                    <TextBlock Text="{Binding BiometricAvailabilityText}"
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                    <StackPanel Spacing="{StaticResource Space.Xs}">
+                        <Button Classes="PrimaryButton"
+                                Content="{DynamicResource Action.SavePin}"
+                                Command="{Binding SavePinLockCommand}"
+                                HorizontalAlignment="Stretch" />
+                        <Button Content="{DynamicResource Action.LockNow}"
+                                Command="{Binding LockNowCommand}"
+                                HorizontalAlignment="Stretch" />
+                        <Button Content="{DynamicResource Action.DisablePin}"
+                                Command="{Binding DisablePinLockCommand}"
+                                HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Settings.PrivacyData}" Classes="SubHeader WrapText" />
+                    <TextBlock Text="{DynamicResource Phase1.Settings.HideAmountsDescription}"
+                               Classes="Body"
+                               TextWrapping="Wrap" />
+                    <ToggleSwitch IsChecked="{Binding AreAmountsHidden, Mode=OneWay}"
+                                  Command="{Binding ToggleAmountVisibilityCommand}"
+                                  OnContent="{DynamicResource Phase1.Settings.AmountsHidden}"
+                                  OffContent="{DynamicResource Phase1.Settings.AmountsVisible}"
+                                  AutomationProperties.Name="{DynamicResource Phase1.Settings.HideAmounts}" />
+                    <shared:LiveTextBlock Text="{Binding PrivacyPresentationStatus}"
+                               Classes="Caption"
+                               TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <Button Classes="PrimaryButton"
+                            Content="{DynamicResource Action.OpenAlertsCenter}"
+                            Command="{Binding OpenAlertsCommand}"
+                            HorizontalAlignment="Stretch" />
+                    <ItemsControl ItemsSource="{Binding SettingsItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" Classes="Body" Margin="0,3" TextWrapping="Wrap" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

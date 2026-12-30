@@ -1,0 +1,504 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:enums="using:Kanakkupilla.Domain.Enums"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.AddEditTransactionView"
+             x:DataType="vm:AddEditTransactionViewModel"
+             Background="Transparent">
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollViewer x:Name="CaptureScrollViewer"
+                      Grid.Row="0"
+                      IsVisible="{Binding IsCaptureVisible}">
+            <Grid x:Name="PageGrid"
+                  Classes="WidePageContent"
+                  MaxWidth="{StaticResource Size.Content.Wide.MaxWidth}"
+                  HorizontalAlignment="Stretch"
+                  Margin="{StaticResource Space.Page}"
+                  RowDefinitions="Auto,Auto,Auto"
+                  RowSpacing="12">
+                <TextBlock Grid.Row="0"
+                           Text="{Binding Title}"
+                           Classes="PageTitle" />
+
+                <Grid x:Name="CaptureGrid"
+                      Grid.Row="1"
+                      IsVisible="{Binding IsCaptureVisible}"
+                      ColumnDefinitions="*,*"
+                      RowDefinitions="Auto"
+                      ColumnSpacing="24"
+                      RowSpacing="16">
+                    <StackPanel x:Name="CapturePrimaryPanel"
+                                Grid.Column="0"
+                                Spacing="12">
+                <controls:FormRecoveryPanel DataContext="{Binding DraftRecovery}" />
+
+                        <TextBlock Text="{DynamicResource Transaction.Type}" Classes="Label" />
+                        <Grid Classes="CaptureSegmentGroup" ColumnDefinitions="*,*,*">
+                            <ToggleButton Grid.Column="0"
+                                          Classes="CaptureSegment"
+                                          Content="Expense"
+                                          IsChecked="{Binding IsExpense, Mode=OneWay}"
+                                          Command="{Binding SelectTypeCommand}"
+                                          CommandParameter="{x:Static enums:TransactionType.Expense}"
+                                          AutomationProperties.Name="Capture an expense" />
+                            <ToggleButton Grid.Column="1"
+                                          Classes="CaptureSegment"
+                                          Content="Income"
+                                          IsChecked="{Binding IsIncome, Mode=OneWay}"
+                                          Command="{Binding SelectTypeCommand}"
+                                          CommandParameter="{x:Static enums:TransactionType.Income}"
+                                          AutomationProperties.Name="Capture income" />
+                            <ToggleButton Grid.Column="2"
+                                          Classes="CaptureSegment"
+                                          Content="Transfer"
+                                          IsChecked="{Binding IsTransfer, Mode=OneWay}"
+                                          Command="{Binding SelectTypeCommand}"
+                                          CommandParameter="{x:Static enums:TransactionType.Transfer}"
+                                          AutomationProperties.Name="Capture a transfer" />
+                        </Grid>
+
+                        <StackPanel IsVisible="{Binding HasTemplates}" Spacing="8">
+                            <TextBlock Text="Templates" Classes="SectionTitle" />
+                            <ItemsControl ItemsSource="{Binding Templates}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <WrapPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TransactionCaptureTemplateItemViewModel">
+                                        <Border Classes="CaptureTemplate">
+                                            <StackPanel Spacing="4">
+                                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                    <TextBlock Text="{Binding Name}"
+                                                               Classes="Body"
+                                                               TextWrapping="Wrap" />
+                                                    <controls:SensitiveTextBlock Grid.Column="1"
+                                                                                 SensitiveText="{Binding AmountText}"
+                                                                                 Classes="Amount"
+                                                                                 TextWrapping="Wrap" />
+                                                </Grid>
+                                                <TextBlock Text="{Binding DetailText}"
+                                                           Classes="Caption"
+                                                           TextWrapping="Wrap" />
+                                                <TextBlock Text="{Binding AvailabilityText}"
+                                                           IsVisible="{Binding !IsAvailable}"
+                                                           Classes="Caption AmountWarning"
+                                                           TextWrapping="Wrap" />
+                                                <WrapPanel>
+                                                    <Button Content="Apply"
+                                                            Command="{Binding ApplyCommand}"
+                                                            AutomationProperties.Name="Apply transaction template" />
+                                                    <Button Content="Delete"
+                                                            Command="{Binding DeleteCommand}"
+                                                            AutomationProperties.Name="Delete transaction template" />
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <TextBlock Text="{DynamicResource Transaction.Amount}" Classes="Label" />
+                        <Border Classes="CalculatorSurface">
+                            <StackPanel Spacing="8">
+                                <TextBlock Text="{Binding CalculatorContext}"
+                                           MinHeight="20"
+                                           Classes="Caption"
+                                           TextAlignment="Right"
+                                           TextWrapping="Wrap" />
+                                <TextBox x:Name="AmountInput"
+                                         Text="{Binding AmountText}"
+                                         MaxLength="20"
+                                         Classes="CalculatorDisplay"
+                                         HorizontalContentAlignment="Right"
+                                         AutomationProperties.Name="Calculator amount" />
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                                      ColumnDefinitions="*,*,*,*"
+                                      RowSpacing="6"
+                                      ColumnSpacing="6">
+                                    <Button Grid.Row="0" Grid.Column="0" Content="C" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="C"
+                                            AutomationProperties.Name="Clear calculator" />
+                                    <Button Grid.Row="0" Grid.Column="1" Content="&#x232B;" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="back"
+                                            AutomationProperties.Name="Delete calculator digit"
+                                            ToolTip.Tip="Delete digit" />
+                                    <Button Grid.Row="0" Grid.Column="2" Content="/" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="/"
+                                            AutomationProperties.Name="Divide" />
+                                    <Button Grid.Row="0" Grid.Column="3" Content="*" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="*"
+                                            AutomationProperties.Name="Multiply" />
+
+                                    <Button Grid.Row="1" Grid.Column="0" Content="7" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="7" />
+                                    <Button Grid.Row="1" Grid.Column="1" Content="8" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="8" />
+                                    <Button Grid.Row="1" Grid.Column="2" Content="9" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="9" />
+                                    <Button Grid.Row="1" Grid.Column="3" Content="-" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="-"
+                                            AutomationProperties.Name="Subtract" />
+
+                                    <Button Grid.Row="2" Grid.Column="0" Content="4" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="4" />
+                                    <Button Grid.Row="2" Grid.Column="1" Content="5" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="5" />
+                                    <Button Grid.Row="2" Grid.Column="2" Content="6" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="6" />
+                                    <Button Grid.Row="2" Grid.Column="3" Content="+" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="+"
+                                            AutomationProperties.Name="Add" />
+
+                                    <Button Grid.Row="3" Grid.Column="0" Content="1" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="1" />
+                                    <Button Grid.Row="3" Grid.Column="1" Content="2" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="2" />
+                                    <Button Grid.Row="3" Grid.Column="2" Content="3" Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="3" />
+                                    <Button Grid.Row="3" Grid.Column="3" Grid.RowSpan="2" Content="="
+                                            Classes="CalculatorKey PrimaryButton"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="="
+                                            AutomationProperties.Name="Calculate amount" />
+
+                                    <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="0"
+                                            Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="0" />
+                                    <Button Grid.Row="4" Grid.Column="2" Content="." Classes="CalculatorKey"
+                                            Command="{Binding CalculatorInputCommand}" CommandParameter="."
+                                            AutomationProperties.Name="Decimal point" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <StackPanel x:Name="CaptureDetailsPanel"
+                                Grid.Column="1"
+                                Spacing="12">
+                        <TextBlock Text="{DynamicResource Transaction.Account}" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding AccountChoices}"
+                                  SelectedItem="{Binding SelectedAccount}"
+                                  AutomationProperties.Name="{DynamicResource Transaction.Account}"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:AccountChoice">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                        <controls:SensitiveTextBlock Grid.Column="1"
+                                                                     SensitiveText="{Binding Balance}"
+                                                                     Classes="Caption" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+
+                        <StackPanel IsVisible="{Binding IsTransfer}" Spacing="8">
+                            <TextBlock Text="{DynamicResource Transaction.TransferTo}" Classes="Label" />
+                            <ComboBox ItemsSource="{Binding AccountChoices}"
+                                      SelectedItem="{Binding SelectedTransferAccount}"
+                                      AutomationProperties.Name="{DynamicResource Transaction.TransferTo}"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:AccountChoice">
+                                        <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+
+                        <StackPanel Spacing="8" IsVisible="{Binding !IsSplit}">
+                            <TextBlock Text="{DynamicResource Transaction.Category}" Classes="Label" />
+                            <controls:CategoryPicker ItemsSource="{Binding CategoryChoices}"
+                                                     SelectedItem="{Binding SelectedCategory}"
+                                                     AutomationProperties.Name="{DynamicResource Transaction.Category}"
+                                                     HorizontalAlignment="Stretch">
+                                <controls:CategoryPicker.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TransactionCategoryChoice">
+                                        <controls:CategoryChoiceContent />
+                                    </DataTemplate>
+                                </controls:CategoryPicker.ItemTemplate>
+                            </controls:CategoryPicker>
+                        </StackPanel>
+
+                        <TextBlock Text="{DynamicResource Transaction.Date}" Classes="Label" />
+                        <TextBox Text="{Binding TransactionDateText}"
+                                 MaxLength="10"
+                                 AutomationProperties.Name="{DynamicResource Transaction.Date}"
+                                 PlaceholderText="{DynamicResource Transaction.DateWatermark}" />
+
+                        <StackPanel Spacing="6" IsVisible="{Binding IsEditing}">
+                            <TextBlock Text="{DynamicResource Transaction.CorrectionReason}" Classes="Label" />
+                            <TextBox Text="{Binding CorrectionReason}"
+                                     MaxLength="300"
+                                     TextWrapping="Wrap"
+                                     AutomationProperties.Name="{DynamicResource Transaction.CorrectionReason}" />
+                            <TextBlock Text="{DynamicResource Transaction.CorrectionDisclosure}"
+                                       Classes="Caption"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <Expander Header="Advanced details"
+                                  IsExpanded="{Binding IsAdvancedExpanded}">
+                            <StackPanel Spacing="10" Margin="0,8,0,0">
+                                <CheckBox Content="{DynamicResource Transaction.Split}"
+                                          IsChecked="{Binding IsSplit}"
+                                          IsVisible="{Binding CanSplit}"
+                                          AutomationProperties.Name="{DynamicResource Transaction.Split}" />
+                                <StackPanel Spacing="8" IsVisible="{Binding IsSplit}">
+                                    <TextBlock Text="{DynamicResource Transaction.SplitDisclosure}"
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+                                    <ItemsControl ItemsSource="{Binding SplitAllocations}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TransactionSplitEditor">
+                                                <Grid ColumnDefinitions="2*,*"
+                                                      RowDefinitions="Auto,Auto"
+                                                      ColumnSpacing="8"
+                                                      RowSpacing="4"
+                                                      Margin="0,0,0,8">
+                                                    <controls:CategoryPicker Grid.Row="0" Grid.Column="0"
+                                                                             ItemsSource="{Binding CategoryChoices}"
+                                                                             SelectedItem="{Binding SelectedCategory}"
+                                                                             AutomationProperties.Name="{DynamicResource Transaction.SplitCategory}"
+                                                                             HorizontalAlignment="Stretch">
+                                                        <controls:CategoryPicker.ItemTemplate>
+                                                            <DataTemplate x:DataType="vm:TransactionCategoryChoice">
+                                                                <controls:CategoryChoiceContent />
+                                                            </DataTemplate>
+                                                        </controls:CategoryPicker.ItemTemplate>
+                                                    </controls:CategoryPicker>
+                                                    <TextBox Grid.Row="0" Grid.Column="1"
+                                                             Text="{Binding AmountText}"
+                                                             AutomationProperties.Name="{DynamicResource Transaction.SplitAmount}" />
+                                                    <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                                            Content="{DynamicResource Action.Remove}"
+                                                            Command="{Binding RemoveCommand}"
+                                                            HorizontalAlignment="Left" />
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <Button Content="{DynamicResource Transaction.AddSplit}"
+                                            Command="{Binding AddSplitCommand}"
+                                            HorizontalAlignment="Left" />
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding SplitSummary}"
+                                                                 Classes="Caption"
+                                                                 TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <TextBlock Text="{DynamicResource Transaction.Note}" Classes="Label" />
+                                <TextBox x:Name="TransactionNoteInput"
+                                         Classes="innvt-multiline"
+                                         MinLines="0" MaxLines="4"
+                                         Text="{Binding Note}"
+                                         MaxLength="500"
+                                         TextWrapping="Wrap"
+                                         AcceptsReturn="True"
+                                         AutomationProperties.Name="{DynamicResource Transaction.Note}" />
+
+                                <TextBlock Text="{DynamicResource Transaction.Tags}" Classes="Label" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBox Grid.Column="0"
+                                             Text="{Binding TagInput}"
+                                             MaxLength="50"
+                                             AutomationProperties.Name="{DynamicResource Transaction.Tags}"
+                                             PlaceholderText="{DynamicResource Transaction.OptionalTag}" />
+                                    <Button Grid.Column="1"
+                                            Content="{DynamicResource Action.Add}"
+                                            Command="{Binding AddTagCommand}"
+                                            Margin="8,0,0,0" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding SelectedTags}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding}" Classes="Caption" Margin="0,2" />
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+
+                                <StackPanel IsVisible="{Binding CanSaveTemplate}" Spacing="6">
+                                    <TextBlock Text="Save current primary fields as a template" Classes="Label" />
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBox Grid.Column="0"
+                                                 Text="{Binding TemplateName}"
+                                                 MaxLength="80"
+                                                 PlaceholderText="Template name"
+                                                 AutomationProperties.Name="Template name" />
+                                        <Button Grid.Column="1"
+                                                Content="Save template"
+                                                Command="{Binding SaveTemplateCommand}"
+                                                Margin="8,0,0,0" />
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </Grid>
+
+                <TextBlock Grid.Row="2"
+                           Text="{Binding StatusText}"
+                           Classes="Caption"
+                           TextWrapping="Wrap" />
+
+            </Grid>
+        </ScrollViewer>
+        <ScrollViewer x:Name="ReviewScrollViewer"
+                      Grid.Row="0"
+                      IsVisible="{Binding IsConfirming, FallbackValue=False, TargetNullValue=False}">
+            <Grid RowDefinitions="*,Auto,*"
+                  MinHeight="{Binding #ReviewScrollViewer.Viewport.Height}">
+                <Grid x:Name="ReviewPageGrid"
+                      Grid.Row="1"
+                      Classes="WidePageContent"
+                      MaxWidth="{StaticResource Size.Content.Wide.MaxWidth}"
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch"
+                      Margin="{StaticResource Space.Page}"
+                      RowDefinitions="Auto,Auto"
+                      RowSpacing="12">
+                <Border x:Name="ConfirmationCard" Grid.Row="0"
+                        Classes="CaptureConfirmation">
+                    <StackPanel Spacing="12">
+                        <TextBlock x:Name="ReviewHeading"
+                                   Focusable="True"
+                                   IsTabStop="False"
+                                   Text="{Binding ConfirmationTitle}"
+                                   Classes="SectionTitle"
+                                   TextWrapping="Wrap" />
+                        <controls:SensitiveTextBlock SensitiveText="{Binding ConfirmationAmountText}"
+                                                     Classes="HeroAmount"
+                                                     TextWrapping="Wrap" />
+                        <Grid ColumnDefinitions="*,2*"
+                              RowDefinitions="Auto,Auto,Auto,Auto"
+                              ColumnSpacing="12" RowSpacing="8">
+                            <TextBlock Grid.Row="0" Text="{DynamicResource Transaction.Type}"
+                                       Classes="Caption" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ReviewTypeValue" Grid.Row="0" Grid.Column="1"
+                                       Text="{Binding ConfirmationTypeText}"
+                                       Classes="Body" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="1" Text="{DynamicResource Transaction.Account}"
+                                       Classes="Caption" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ReviewAccountValue" Grid.Row="1" Grid.Column="1"
+                                       Text="{Binding ConfirmationAccountText}"
+                                       Classes="Body" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="2" Text="{DynamicResource Transaction.Category}"
+                                       Classes="Caption" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ReviewCategoryValue" Grid.Row="2" Grid.Column="1"
+                                       Text="{Binding ConfirmationCategoryText}"
+                                       Classes="Body" TextWrapping="Wrap" />
+                            <TextBlock Grid.Row="3" Text="{DynamicResource Transaction.Date}"
+                                       Classes="Caption" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ReviewDateValue" Grid.Row="3" Grid.Column="1"
+                                       Text="{Binding ConfirmationDateText}"
+                                       Classes="Body" TextWrapping="Wrap" />
+                        </Grid>
+                        <StackPanel x:Name="ReviewFooter" Spacing="16">
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Local record only. No bank contact or payment."
+                                               IsVisible="{Binding !IsEditing}"
+                                               Classes="Caption" TextWrapping="Wrap" />
+                                    <TextBlock Text="Local correction. The original stays in history."
+                                               IsVisible="{Binding IsEditing}"
+                                               Classes="Caption" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <Button x:Name="ReviewDetailsButton" Grid.Column="1"
+                                        Content="{DynamicResource Action.Details}"
+                                        MinWidth="96" MinHeight="{DynamicResource InnvtMinTouchSize}"
+                                        AutomationProperties.Name="Local transaction confirmation details">
+                                    <FlyoutBase.AttachedFlyout>
+                                        <Flyout ShowMode="Standard" Closed="OnReviewDetailsClosed">
+                                            <ScrollViewer x:Name="ReviewDetailsScrollViewer"
+                                                          HorizontalScrollBarVisibility="Disabled">
+                                                <Border x:Name="ReviewDetailsSurface"
+                                                        Background="{DynamicResource Brush.SurfaceContainer}"
+                                                        CornerRadius="{StaticResource Corner.Sm}"
+                                                        Padding="20">
+                                                    <StackPanel x:Name="ReviewDetailsContent" Spacing="16"
+                                                                KeyboardNavigation.TabNavigation="Cycle"
+                                                                KeyDown="OnReviewDetailsKeyDown">
+                                                        <TextBlock x:Name="ReviewDetailsText"
+                                                                   Text="{Binding ConfirmationDisclosure}"
+                                                                   Classes="Body" TextWrapping="Wrap" />
+                                                        <Button x:Name="ReviewDetailsCloseButton"
+                                                                Content="Close" MinWidth="96"
+                                                                MinHeight="{DynamicResource InnvtMinTouchSize}"
+                                                                HorizontalAlignment="Right"
+                                                                AutomationProperties.Name="Close local transaction details" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </ScrollViewer>
+                                        </Flyout>
+                                    </FlyoutBase.AttachedFlyout>
+                                </Button>
+                            </Grid>
+                            <Grid x:Name="ConfirmationActionGrid"
+                                  IsVisible="{Binding IsConfirming}"
+                                  ColumnDefinitions="*,*"
+                                  RowDefinitions="Auto"
+                                  ColumnSpacing="8"
+                                  RowSpacing="8">
+                                <Button x:Name="ConfirmButton"
+                                        Grid.Column="0"
+                                        Classes="PrimaryButton"
+                                        Content="{Binding ConfirmationActionText}"
+                                        Command="{Binding ConfirmSaveCommand}"
+                                        MinHeight="{DynamicResource InnvtMinTouchSize}"
+                                        IsEnabled="{Binding CanSaveRecord}"
+                                        HorizontalAlignment="Stretch"
+                                        AutomationProperties.Name="Confirm local transaction" />
+                                <Button x:Name="KeepEditingButton"
+                                        Grid.Column="1"
+                                        Content="Keep editing"
+                                        Command="{Binding KeepEditingCommand}"
+                                        MinHeight="{DynamicResource InnvtMinTouchSize}"
+                                        HorizontalAlignment="Stretch" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock x:Name="ReviewStatusText" Grid.Row="1"
+                           Text="{Binding StatusText}"
+                           Classes="Caption"
+                           TextWrapping="Wrap" />
+            </Grid>
+            </Grid>
+        </ScrollViewer>
+        <Border Grid.Row="1" Background="Transparent"
+                IsVisible="{Binding IsCaptureVisible}">
+            <Grid Classes="WidePageContent"
+                  MaxWidth="{StaticResource Size.Content.Wide.MaxWidth}"
+                  HorizontalAlignment="Stretch"
+                  Margin="{StaticResource Space.Page}">
+                <Grid x:Name="ActionGrid"
+                      IsVisible="{Binding IsCaptureVisible}"
+                      ColumnDefinitions="*,*"
+                      RowDefinitions="Auto"
+                      ColumnSpacing="8"
+                      RowSpacing="8">
+                    <Button x:Name="CancelButton"
+                            Grid.Column="0"
+                            Content="{Binding CancelActionText}"
+                            Command="{Binding CancelCommand}"
+                            HorizontalAlignment="Stretch" />
+                    <Button x:Name="ReviewButton"
+                            Grid.Column="1"
+                            Classes="PrimaryButton"
+                            Content="{Binding PrimaryActionText}"
+                            Command="{Binding SaveCommand}"
+                            IsEnabled="{Binding CanSaveRecord}"
+                            HorizontalAlignment="Stretch"
+                            AutomationProperties.Name="Review transaction before saving" />
+                </Grid>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

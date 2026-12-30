@@ -11,22 +11,40 @@ namespace Kanakkupilla.UI.Services;
 /// Singleton service that switches the Avalonia RequestedThemeVariant
 /// and optionally updates the mobile status bar color.
 /// </summary>
-public sealed class ThemeService : IThemeService
+public sealed class ThemeService : IThemeService, IDisposable
 {
     private readonly ILogger<ThemeService> _logger;
+    private readonly IHostTopLevelAccessor? _hostTopLevels;
     private AppTheme _currentTheme = AppTheme.Light;
+    private int _disposed;
 
-    public ThemeService(ILogger<ThemeService> logger)
+    public ThemeService(ILogger<ThemeService> logger, IHostTopLevelAccessor? hostTopLevels = null)
     {
         _logger = logger;
+        _hostTopLevels = hostTopLevels;
+        if (_hostTopLevels is not null)
+            _hostTopLevels.Changed += OnHostChanged;
     }
 
     public AppTheme CurrentTheme => _currentTheme;
 
     public event Action<AppTheme>? ThemeChanged;
 
+    public void Dispose()
+    {
+        if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
+        if (_hostTopLevels is not null)
+            _hostTopLevels.Changed -= OnHostChanged;
+    }
+
+    private void OnHostChanged(object? sender, EventArgs e)
+    {
+        if (Volatile.Read(ref _disposed) == 0) UpdateStatusBar(_currentTheme);
+    }
+
     public void SetTheme(AppTheme theme)
     {
+        if (Volatile.Read(ref _disposed) != 0) return;
         _currentTheme = theme;
 
         var variant = theme switch
@@ -67,18 +85,18 @@ public sealed class ThemeService : IThemeService
         // Wrapped in try-catch because InsetsManager may not be available on all hosts.
         try
         {
-            if (Avalonia.Application.Current?.ApplicationLifetime
-                is Avalonia.Controls.ApplicationLifetimes.ISingleViewApplicationLifetime svl
-                && svl.MainView is { } mainView)
+            var topLevel = _hostTopLevels is not null
+                ? _hostTopLevels.Current
+                : Avalonia.Application.Current?.ApplicationLifetime
+                    is Avalonia.Controls.ApplicationLifetimes.ISingleViewApplicationLifetime { MainView: { } mainView }
+                        ? TopLevel.GetTopLevel(mainView)
+                        : null;
+            if (topLevel?.InsetsManager is { } insets)
             {
-                var topLevel = TopLevel.GetTopLevel(mainView);
-                if (topLevel?.InsetsManager is { } insets)
-                {
-                    // Colors synced with ColorTokens.axaml via TokenColors.cs
-                    insets.SystemBarColor = theme == AppTheme.Dark
-                        ? TokenColors.SurfaceDark
-                        : TokenColors.SurfaceLight;
-                }
+                // Colors synced with ColorTokens.axaml via TokenColors.cs
+                insets.SystemBarColor = theme == AppTheme.Dark
+                    ? TokenColors.SurfaceDark
+                    : TokenColors.SurfaceLight;
             }
         }
         catch (Exception ex)

@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:calendar="using:Innvt.Framework.Modules.Calendar"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="620"
+             x:Class="Kanakkupilla.UI.Views.UnifiedAgendaView"
+             x:DataType="vm:UnifiedAgendaViewModel">
+    <UserControl.Resources>
+        <DataTemplate x:Key="AgendaStateTemplate" x:DataType="calendar:CalendarPresentationSnapshot">
+            <TextBlock Text="{Binding Heading}" Classes="Body" TextWrapping="Wrap" />
+        </DataTemplate>
+    </UserControl.Resources>
+    <shared:GlassSurface Classes="AgendaSurface"
+            AutomationProperties.Name="Unified local agenda">
+        <Grid x:Name="AgendaWorkspace" RowDefinitions="Auto,*" RowSpacing="12">
+            <ScrollViewer x:Name="AgendaControlsScrollViewer"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto">
+                <StackPanel Spacing="12">
+            <TextBlock Text="{DynamicResource Agenda.Title}"
+                       Classes="SubHeader"
+                       TextWrapping="Wrap" />
+
+            <Grid x:Name="AgendaControlGrid"
+                  ColumnDefinitions="3*,2*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="8">
+                <Grid x:Name="AgendaPeriodGrid"
+                      Grid.Column="0"
+                      ColumnDefinitions="*,*,*"
+                      Classes="AgendaSegmentGroup">
+                    <ToggleButton Grid.Column="0"
+                                  Classes="AgendaSegment"
+                                  Content="{DynamicResource Agenda.Day}"
+                                  IsChecked="{Binding IsDaySelected, Mode=OneWay}"
+                                  Command="{Binding SelectDayCommand}"
+                                  AutomationProperties.Name="Show day agenda" />
+                    <ToggleButton Grid.Column="1"
+                                  Classes="AgendaSegment"
+                                  Content="{DynamicResource Agenda.Week}"
+                                  IsChecked="{Binding IsWeekSelected, Mode=OneWay}"
+                                  Command="{Binding SelectWeekCommand}"
+                                  AutomationProperties.Name="Show week agenda" />
+                    <ToggleButton Grid.Column="2"
+                                  Classes="AgendaSegment"
+                                  Content="{DynamicResource Agenda.Month}"
+                                  IsChecked="{Binding IsMonthSelected, Mode=OneWay}"
+                                  Command="{Binding SelectMonthCommand}"
+                                  AutomationProperties.Name="Show month agenda" />
+                </Grid>
+
+                <Grid x:Name="AgendaNavigationGrid"
+                      Grid.Column="1"
+                      ColumnDefinitions="48,*,48"
+                      ColumnSpacing="6">
+                    <Button Grid.Column="0"
+                            Classes="AgendaIconButton"
+                            Content="&lt;"
+                            Command="{Binding PreviousCommand}"
+                            AutomationProperties.Name="Previous agenda period"
+                            ToolTip.Tip="Previous period" />
+                    <Button Grid.Column="1"
+                            Content="{DynamicResource Agenda.Today}"
+                            Command="{Binding TodayCommand}"
+                            AutomationProperties.Name="Return agenda to today" />
+                    <Button Grid.Column="2"
+                            Classes="AgendaIconButton"
+                            Content="&gt;"
+                            Command="{Binding NextCommand}"
+                            AutomationProperties.Name="Next agenda period"
+                            ToolTip.Tip="Next period" />
+                </Grid>
+            </Grid>
+
+            <TextBlock x:Name="AgendaCoverageSummary" Text="{Binding SummaryText}"
+                       IsVisible="{Binding IsCoverageSummaryVisible}"
+                       Classes="Caption" TextWrapping="Wrap" />
+
+            <Grid x:Name="LoadingFeedback"
+                  RowDefinitions="Auto,Auto"
+                  RowSpacing="{StaticResource Space.Sm}"
+                  IsVisible="{Binding IsLoading}">
+                <ProgressBar x:Name="LoadingBar"
+                             Classes="innvt-loading-progress"
+                             Height="3"
+                             AutomationProperties.Name="Loading local agenda" />
+                <TextBlock x:Name="StaticLoadingText"
+                           Grid.Row="1"
+                           Classes="Body"
+                           Text="Loading local agenda"
+                           TextWrapping="Wrap"
+                           AutomationProperties.Name="Loading local agenda" />
+            </Grid>
+
+            <Border IsVisible="{Binding HasLoadError}"
+                    BorderBrush="{DynamicResource Brush.Negative}"
+                    BorderThickness="1"
+                    CornerRadius="{StaticResource Corner.Sm}"
+                    Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding LoadErrorText}" Classes="Body" TextWrapping="Wrap" />
+                    <Button Content="{DynamicResource Action.Refresh}"
+                            Command="{Binding TodayCommand}"
+                            AutomationProperties.Name="Retry loading agenda" />
+                </StackPanel>
+            </Border>
+
+
+
+            <TextBlock x:Name="AgendaPartialCue" Text="{DynamicResource Agenda.Truncated}"
+                       IsVisible="{Binding IsPartialCoverageVisible}"
+                       Classes="Caption"
+                       TextWrapping="Wrap" />
+
+            <Border IsVisible="{Binding IsStatusVisible}"
+                    Classes="AgendaStatus">
+                <TextBlock Text="{Binding StatusText}" Classes="Body" TextWrapping="Wrap" />
+            </Border>
+                </StackPanel>
+            </ScrollViewer>
+            <calendar:CalendarView x:Name="SharedAgenda" Grid.Row="1"
+                                   HostConfiguration="{x:Static calendar:CalendarHostConfiguration.Default}"
+                                   AppliedFontScale="{DynamicResource App.AppliedFontScale}"
+                                   IsVisible="{Binding HasItems}"
+                                   AutomationProperties.Name="Agenda items" />
+            <TextBlock x:Name="AgendaEmptyCue" Grid.Row="1"
+                       Text="{DynamicResource Agenda.Empty}"
+                       IsVisible="{Binding IsEmpty}"
+                       Classes="EmptyState"
+                       Margin="16,20"
+                       Padding="4,6,4,10"
+                       LineHeight="26"
+                       TextWrapping="Wrap"
+                       VerticalAlignment="Center" />
+        </Grid>
+    </shared:GlassSurface>
+</UserControl>

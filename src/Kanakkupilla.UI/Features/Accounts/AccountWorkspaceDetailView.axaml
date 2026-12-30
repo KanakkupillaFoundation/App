@@ -1,0 +1,209 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="720" d:DesignHeight="900"
+             x:Class="Kanakkupilla.UI.Views.AccountWorkspaceDetailView"
+             x:DataType="vm:AccountWorkspaceDetailViewModel">
+    <ScrollViewer>
+        <StackPanel x:Name="AccountPresentationRoot" x:DataType="vm:AccountWorkspaceDetailPresentation" Margin="20" Spacing="16">
+            <Border Background="{DynamicResource Brush.BrandHero}"
+                    Padding="20"
+                    CornerRadius="8">
+                <Grid x:Name="HeaderGrid"
+                      ColumnDefinitions="*,Auto"
+                      RowDefinitions="Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="12">
+                    <StackPanel x:Name="AccountIdentity" Spacing="4">
+                        <TextBlock Text="{Binding AccountName}"
+                                   Classes="SubHeader"
+                                   Foreground="{DynamicResource Brush.OnBrandHero}"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding AccountTypeText}"
+                                   Classes="Caption"
+                                   Foreground="{DynamicResource Brush.OnBrandHeroMuted}" />
+                        <TextBlock Text="{Binding ReportRoleText}"
+                                   Classes="Caption"
+                                   Foreground="{DynamicResource Brush.OnBrandHeroMuted}"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel x:Name="BalanceSummary" Grid.Column="1" HorizontalAlignment="Right">
+                        <controls:SensitiveTextBlock SensitiveText="{Binding CurrentBalanceText}"
+                                                     Classes="AmountLarge"
+                                                     Foreground="{DynamicResource Brush.OnBrandHero}"
+                                                     HorizontalAlignment="Right" />
+                        <controls:SensitiveTextBlock SensitiveText="{Binding PreferredBalanceText}"
+                                                     Classes="Caption"
+                                                     Foreground="{DynamicResource Brush.OnBrandHeroMuted}"
+                                                     IsVisible="{Binding HasPreferredBalanceText}"
+                                                     HorizontalAlignment="Right" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <TextBlock Text="{Binding ExchangeRateProvenanceText}" Classes="Caption" TextWrapping="Wrap" />
+            <Grid x:Name="ActionGrid"
+                  ColumnDefinitions="*,*,Auto"
+                  RowDefinitions="Auto"
+                  ColumnSpacing="8"
+                  RowSpacing="8">
+                <Button x:Name="AddTransactionButton"
+                        Classes="PrimaryButton"
+                        Content="Add transaction"
+                        Command="{Binding AddTransactionCommand}"
+                        CommandParameter="{Binding}"
+                        IsEnabled="{Binding CanChangeActiveAccount}"
+                        HorizontalAlignment="Stretch" />
+                <Button x:Name="EditAccountButton"
+                        Grid.Column="1"
+                        Content="Edit account"
+                        Command="{Binding EditAccountCommand}"
+                        CommandParameter="{Binding}"
+                        HorizontalAlignment="Stretch" />
+                <Button x:Name="RestoreButton"
+                        Grid.Column="2"
+                        Content="Restore"
+                        Command="{Binding RestoreCommand}"
+                        CommandParameter="{Binding}"
+                        IsVisible="{Binding CanRestore}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel>
+                    <TextBlock Text="Balance trend" Classes="SubHeader" />
+                    <TextBlock Text="{Binding TrendPeriodText}" Classes="Caption" />
+                </StackPanel>
+                <ComboBox x:Name="AccountRange" Grid.Column="1"
+                          ItemsSource="{Binding RangeChoices}"
+                          SelectedItem="{Binding SelectedRangeChoice}"
+                          MinWidth="140"
+                          AutomationProperties.Name="Balance trend period">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate x:DataType="vm:AccountTrendRangeChoice">
+                            <TextBlock Text="{Binding Label}" />
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </Grid>
+
+            <controls:BalanceTrendChart x:Name="AccountTrend"
+                                        Stroke="{DynamicResource InnvtAccentBrush}"
+                                        AccentBrush="{DynamicResource InnvtAccentBrush}"
+                                        GridStroke="{DynamicResource Brush.OutlineVariant}"
+                                        Height="180"
+                                        MinWidth="160" />
+
+            <Grid x:Name="TrendStatsGrid"
+                  ColumnDefinitions="*,*,*"
+                  RowDefinitions="Auto"
+                  ColumnSpacing="8"
+                  RowSpacing="8">
+                <Border x:Name="OpeningStat" Classes="Card">
+                    <StackPanel>
+                        <TextBlock Text="Period opening" Classes="Label" />
+                        <controls:SensitiveTextBlock SensitiveText="{Binding OpeningBalanceText}" Classes="Amount" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="ClosingStat" Grid.Column="1" Classes="Card">
+                    <StackPanel>
+                        <TextBlock Text="Through today" Classes="Label" />
+                        <controls:SensitiveTextBlock SensitiveText="{Binding ClosingBalanceText}" Classes="Amount" />
+                    </StackPanel>
+                </Border>
+                <Border x:Name="ChangeStat" Grid.Column="2" Classes="Card">
+                    <StackPanel>
+                        <TextBlock Text="Net change" Classes="Label" />
+                        <controls:SensitiveTextBlock SensitiveText="{Binding NetChangeText}" Classes="Amount" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+            <controls:SensitiveTextBlock SensitiveText="{Binding RangeText}"
+                                         Classes="Caption"
+                                         TextWrapping="Wrap" />
+            <TextBlock Text="{Binding FutureDatedStatusText}"
+                       Classes="Caption"
+                       TextWrapping="Wrap"
+                       IsVisible="{Binding HasFutureDatedEntries}" />
+
+            <Border BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                    BorderThickness="0,1,0,0"
+                    Padding="0,16,0,0"
+                    IsEnabled="{Binding CanChangeActiveAccount}">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Local balance alerts" Classes="SubHeader" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding ThresholdStateText}"
+                                                 Classes="Body"
+                                                 TextWrapping="Wrap" />
+                    <Grid x:Name="ThresholdGrid"
+                          ColumnDefinitions="*,*"
+                          RowDefinitions="Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="12">
+                        <StackPanel x:Name="MinimumThresholdPanel" Spacing="6">
+                            <ToggleSwitch x:Name="MinimumThresholdToggle" Content="Minimum balance alert"
+                                          IsChecked="{Binding MinimumThresholdEnabled}" />
+                            <TextBox x:Name="MinimumThresholdInput" Text="{Binding MinimumThresholdText}"
+                                     IsEnabled="{Binding MinimumThresholdEnabled}"
+                                     PlaceholderText="Minimum in account currency"
+                                     AutomationProperties.Name="Minimum balance threshold" />
+                        </StackPanel>
+                        <StackPanel x:Name="MaximumThresholdPanel" Grid.Column="1" Spacing="6">
+                            <ToggleSwitch x:Name="MaximumThresholdToggle" Content="Maximum balance alert"
+                                          IsChecked="{Binding MaximumThresholdEnabled}" />
+                            <TextBox x:Name="MaximumThresholdInput" Text="{Binding MaximumThresholdText}"
+                                     IsEnabled="{Binding MaximumThresholdEnabled}"
+                                     PlaceholderText="Maximum in account currency"
+                                     AutomationProperties.Name="Maximum balance threshold" />
+                        </StackPanel>
+                    </Grid>
+                    <Button Content="Save local alerts"
+                            Classes="PrimaryButton"
+                            Command="{Binding SaveThresholdsCommand}"
+                            CommandParameter="{Binding}"
+                            HorizontalAlignment="Left" />
+                    <shared:LiveTextBlock Text="{Binding ThresholdStatusText}"
+                               Classes="Caption"
+                               TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Border>
+
+            <Border BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                    BorderThickness="0,1,0,0"
+                    Padding="0,16,0,0">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="{Binding ActivityStatusText}" Classes="SubHeader" />
+                    <TextBlock Text="No account activity yet."
+                               Classes="EmptyState"
+                               IsVisible="{Binding IsActivityEmpty}" />
+                    <ItemsControl x:Name="AccountActivity"
+                                  IsVisible="{Binding !IsActivityEmpty}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AccountActivityItemViewModel">
+                                <Grid ColumnDefinitions="*,Auto"
+                                      ColumnSpacing="12"
+                                      Margin="0,8">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" Classes="Body" TextWrapping="Wrap" />
+                                        <controls:SensitiveTextBlock SensitiveText="{Binding Subtitle}"
+                                                                     Classes="Caption"
+                                                                     TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding DateText}" Classes="Caption" />
+                                    </StackPanel>
+                                    <controls:SensitiveTextBlock Grid.Column="1"
+                                                                 SensitiveText="{Binding AmountText}"
+                                                                 Classes="Amount"
+                                                                 VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

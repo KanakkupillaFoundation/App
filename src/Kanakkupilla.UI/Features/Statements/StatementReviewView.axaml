@@ -1,0 +1,150 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.StatementReviewView"
+             x:DataType="vm:StatementReviewViewModel"
+             Background="Transparent">
+    <Grid RowDefinitions="*,Auto">
+        <ScrollViewer Grid.Row="0">
+            <StackPanel Classes="WidePageContent"
+                        Margin="{StaticResource Space.Page}"
+                        Spacing="{StaticResource Space.SmMd}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Button Content="{DynamicResource Action.Back}"
+                            Command="{Binding BackCommand}" />
+                    <TextBlock Grid.Column="1"
+                               Text="Statement review"
+                               Classes="PageTitle"
+                               VerticalAlignment="Center" />
+                </Grid>
+
+                <TextBlock Text="Deterministic aliases run only on this device. Every suggestion explains its phrase match, and no transaction changes until you confirm."
+                           Classes="Body"
+                           TextWrapping="Wrap" />
+
+                <Grid x:Name="SearchGrid"
+                      ColumnDefinitions="*,Auto,Auto"
+                      RowDefinitions="Auto"
+                      ColumnSpacing="8"
+                      RowSpacing="8">
+                    <TextBox x:Name="SearchInput"
+                             Text="{Binding SearchText}"
+                             MaxLength="100"
+                             PlaceholderText="Search source, description or account"
+                             AutomationProperties.Name="Search statement review queue" />
+                    <Button x:Name="SearchButton"
+                            Grid.Column="1"
+                            Content="Search"
+                            Command="{Binding SearchCommand}" />
+                    <Button x:Name="ClearSearchButton"
+                            Grid.Column="2"
+                            Content="Clear"
+                            Command="{Binding ClearSearchCommand}" />
+                </Grid>
+
+                <Grid x:Name="QueueActionGrid"
+                      ColumnDefinitions="*,Auto,Auto"
+                      RowDefinitions="Auto"
+                      ColumnSpacing="12"
+                      RowSpacing="8">
+                    <TextBlock x:Name="QueueSummaryText"
+                               Text="{Binding QueueSummary}"
+                               Classes="SubHeader"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center" />
+                    <Button Grid.Column="1"
+                            Content="Ava category hint"
+                            Command="{Binding SuggestSelectedCategoryWithAiCommand}"
+                            IsVisible="{Binding CanSuggestWithAi}"
+                            AutomationProperties.Name="Ask local Ava for an advisory category hint" />
+                    <Button x:Name="BulkApplyButton"
+                            Grid.Column="2"
+                            Content="{Binding BulkActionLabel}"
+                            Classes="PrimaryButton"
+                            Command="{Binding ApplyBulkCommand}"
+                            IsEnabled="{Binding CanApplyBulk}"
+                            AutomationProperties.Name="Apply selected deterministic suggestions" />
+                </Grid>
+
+                <TextBlock Text="No rows match this review queue."
+                           Classes="EmptyState"
+                           IsVisible="{Binding IsEmpty}" />
+
+                <ItemsControl ItemsSource="{Binding Items}"
+                              IsVisible="{Binding !IsEmpty}"
+                              AutomationProperties.Name="Statement review items">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:StatementReviewItemViewModel">
+                            <views:StatementReviewItemView />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      IsVisible="{Binding HasHistory}"
+                      Margin="0,12,0,0">
+                    <TextBlock Text="Recent review decisions" Classes="SubHeader" />
+                    <Button Grid.Column="1"
+                            Content="Undo latest"
+                            Command="{Binding UndoLatestCommand}"
+                            IsEnabled="{Binding CanUndoLatest}" />
+                </Grid>
+                <ItemsControl ItemsSource="{Binding RecentDecisions}"
+                              IsVisible="{Binding HasHistory}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:StatementReviewDecisionItemViewModel">
+                            <Border Classes="Card">
+                                <StackPanel Spacing="2">
+                                    <TextBlock Text="{Binding Title}" Classes="Body" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Detail}" Classes="Caption" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding MatchReason}" Classes="Caption" TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <TextBlock Text="Local merchant aliases"
+                           Classes="SubHeader"
+                           IsVisible="{Binding HasAliases}"
+                           Margin="0,12,0,0" />
+                <ItemsControl ItemsSource="{Binding Aliases}"
+                              IsVisible="{Binding HasAliases}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:MerchantAliasItemViewModel">
+                            <Border Classes="Card">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding AliasText}" Classes="Body" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding MappingText}" Classes="Caption" TextWrapping="Wrap" />
+                                    </StackPanel>
+                                    <Button Grid.Column="1"
+                                            Content="{Binding ActionLabel}"
+                                            Command="{Binding ToggleCommand}"
+                                            CommandParameter="{Binding}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource Brush.SurfaceContainer}"
+                BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                BorderThickness="0,1,0,0"
+                Padding="{StaticResource Space.Page}">
+            <shared:LiveTextBlock Text="{Binding StatusText}"
+                       Classes="Caption"
+                       TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Polite" />
+        </Border>
+    </Grid>
+</UserControl>

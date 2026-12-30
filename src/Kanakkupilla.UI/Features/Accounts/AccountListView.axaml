@@ -1,0 +1,217 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1180" d:DesignHeight="820"
+             x:Class="Kanakkupilla.UI.Views.AccountListView"
+             x:DataType="vm:AccountListViewModel"
+             Background="Transparent">
+    <Grid x:Name="AccountPresentationRoot" x:DataType="vm:AccountListPresentation" DataContext="{x:Null}" RowDefinitions="Auto,Auto,*,Auto">
+        <Grid x:Name="WorkspaceHeader"
+              Grid.Row="0"
+              ColumnDefinitions="*,Auto,Auto"
+              RowDefinitions="Auto"
+              ColumnSpacing="8"
+              RowSpacing="8"
+              Margin="{StaticResource Space.Page}">
+            <StackPanel x:Name="TitlePanel">
+                <TextBlock Text="Accounts" Classes="PageTitle" />
+                <TextBlock Text="{Binding SummaryText}" Classes="Caption" />
+            </StackPanel>
+            <ToggleSwitch x:Name="ArchivedToggle"
+                          Grid.Column="1"
+                          Content="Show archived"
+                          IsChecked="{Binding ShowArchived}"
+                          VerticalAlignment="Center" />
+            <Button x:Name="AddAccountButton"
+                    Grid.Column="2"
+                    Classes="PrimaryButton"
+                    Content="Add account"
+                    Command="{Binding AddAccountCommand}" />
+        </Grid>
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource Brush.SurfaceContainer}"
+                BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                BorderThickness="0,1,0,1"
+                Padding="{StaticResource Space.Page.Horizontal},12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                <StackPanel>
+                    <TextBlock Text="Active account total" Classes="Label" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding TotalBalanceFormatted}"
+                                                 Classes="AmountLarge" />
+                    <TextBlock Text="{Binding ExchangeRateProvenanceText}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+                <TextBlock Grid.Column="1"
+                           Text="{Binding FxCompletenessText}"
+                           Classes="Caption"
+                           TextWrapping="Wrap"
+                           MaxWidth="360"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <Grid x:Name="WorkspaceGrid"
+              Grid.Row="2"
+              ColumnDefinitions="380,*"
+              RowDefinitions="*">
+            <Border x:Name="MasterPane"
+                    BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                    BorderThickness="0,0,1,0">
+                <Grid RowDefinitions="Auto,*">
+                    <Border x:Name="AccountQueryFeedbackBanner"
+                            Grid.Row="0"
+                            IsVisible="{Binding HasQueryError}"
+                            Background="{DynamicResource Brush.SurfaceContainer}"
+                            BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                            BorderThickness="0,0,0,1"
+                            Padding="16,12">
+                        <StackPanel Spacing="8">
+                            <TextBlock Text="{Binding QueryErrorText}"
+                                       Classes="Body"
+                                       TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding QueryFeedbackDetailText}"
+                                       Classes="Caption"
+                                       TextWrapping="Wrap" />
+                            <Button x:Name="RetryAccountsButton"
+                                    Content="Retry"
+                                    Command="{Binding RetryLoadCommand}"
+                                    IsVisible="{Binding CanRetryQuery}" />
+                        </StackPanel>
+                    </Border>
+                    <Panel Grid.Row="1">
+                        <TextBlock Text="Loading accounts..."
+                                   Classes="EmptyState"
+                                   IsVisible="{Binding ShowInitialLoading}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="No accounts yet."
+                                   Classes="EmptyState"
+                                   IsVisible="{Binding IsEmpty}"
+                                   VerticalAlignment="Center" />
+                        <ScrollViewer IsVisible="{Binding HasAccounts}">
+                        <ItemsControl x:Name="AccountGroups"
+                                      Margin="16,12">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:AccountGroupViewModel">
+                                    <StackPanel Spacing="8" Margin="0,0,0,18">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding DisplayName}"
+                                                           Classes="SubHeader" />
+                                                <TextBlock Text="{Binding CompletenessText}"
+                                                           Classes="Caption"
+                                                           TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <controls:SensitiveTextBlock Grid.Column="1"
+                                                                         SensitiveText="{Binding ActiveTotalText}"
+                                                                         Classes="Amount"
+                                                                         VerticalAlignment="Center" />
+                                        </Grid>
+                                        <ItemsControl ItemsSource="{Binding PresentationAccounts}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:AccountCardPresentation">
+                                                    <Border Classes="Card"
+                                                            BorderBrush="{DynamicResource Brush.OutlineVariant}">
+                                                        <Grid RowDefinitions="Auto,Auto,Auto"
+                                                              ColumnDefinitions="*,Auto"
+                                                              ColumnSpacing="12">
+                                                            <StackPanel>
+                                                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                                                    <TextBlock Text="{Binding Card.Name}"
+                                                                               Classes="Body"
+                                                                               FontWeight="SemiBold"
+                                                                               TextWrapping="Wrap" />
+                                                                    <TextBlock Text="Selected"
+                                                                               Classes="Caption"
+                                                                               IsVisible="{Binding IsSelected}" />
+                                                                    <TextBlock Text="Archived"
+                                                                               Classes="Caption"
+                                                                               IsVisible="{Binding Card.IsArchived}" />
+                                                                </StackPanel>
+                                                                <TextBlock Text="{Binding Card.AccountTypeLabel}"
+                                                                           Classes="Caption" />
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="1" HorizontalAlignment="Right">
+                                                                <controls:SensitiveTextBlock SensitiveText="{Binding Card.FormattedBalance}"
+                                                                                             Classes="Amount"
+                                                                                             HorizontalAlignment="Right" />
+                                                                <controls:SensitiveTextBlock SensitiveText="{Binding Card.PreferredBalanceText}"
+                                                                                             Classes="Caption"
+                                                                                             IsVisible="{Binding Card.HasPreferredBalanceText}"
+                                                                                             HorizontalAlignment="Right" />
+                                                            </StackPanel>
+                                                            <TextBlock Grid.Row="1"
+                                                                       Grid.ColumnSpan="2"
+                                                                       Text="{Binding Card.ThresholdStatusText}"
+                                                                       Classes="Caption"
+                                                                       IsVisible="{Binding Card.HasThresholdStatus}"
+                                                                       TextWrapping="Wrap"
+                                                                       Margin="0,8,0,0" />
+                                                            <WrapPanel Grid.Row="2"
+                                                                       Grid.ColumnSpan="2"
+                                                                       Margin="0,10,0,0">
+                                                                <Button Content="Details"
+                                                                        Command="{Binding DetailsCommand}"
+                                                                        Margin="0,0,8,8" />
+                                                                <Button Content="Edit"
+                                                                        Command="{Binding EditCommand}"
+                                                                        Margin="0,0,8,8" />
+                                                                <Button Content="{Binding Card.LifecycleLabel}"
+                                                                        Command="{Binding LifecycleCommand}"
+                                                                        Margin="0,0,8,8" />
+                                                                <Button Content="{Binding DeleteLabel}"
+                                                                        Command="{Binding DeleteCommand}"
+                                                                        Margin="0,0,8,8" />
+                                                            </WrapPanel>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Panel>
+                </Grid>
+            </Border>
+
+            <Border x:Name="DetailPane"
+                    Grid.Column="1"
+                    Background="Transparent">
+                <Grid>
+                    <StackPanel IsVisible="{Binding !HasSelectedAccount}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Spacing="12">
+                        <TextBlock Text="No account selected."
+                                   Classes="EmptyState" />
+                        <Button Content="Add account"
+                                Classes="PrimaryButton"
+                                Command="{Binding AddAccountCommand}"
+                                HorizontalAlignment="Center" />
+                    </StackPanel>
+                    <ContentControl IsVisible="{Binding HasSelectedAccount}">
+                        <views:AccountWorkspaceDetailView x:Name="SelectedAccountDetail" DataContext="{x:Null}" />
+                    </ContentControl>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="3"
+                Background="{DynamicResource Brush.SurfaceContainer}"
+                BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                BorderThickness="0,1,0,0"
+                Padding="{StaticResource Space.Page.Horizontal},10">
+            <shared:LiveTextBlock Text="{Binding AccountActionStatus}"
+                       Classes="Caption"
+                       TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Polite" />
+        </Border>
+    </Grid>
+</UserControl>

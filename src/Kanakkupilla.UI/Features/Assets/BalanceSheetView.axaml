@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1024"
+             d:DesignHeight="900"
+             x:Class="Kanakkupilla.UI.Views.BalanceSheetView"
+             x:DataType="vm:BalanceSheetViewModel"
+             Background="Transparent">
+    <ScrollViewer AutomationProperties.Name="Assets and net worth workspace">
+        <StackPanel Classes="WidePageContent" Margin="16,16,16,32" Spacing="12">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <StackPanel>
+                    <TextBlock Text="Balance sheet" Classes="Caption" />
+                    <TextBlock Text="Assets &amp; Net Worth" Classes="PageTitle" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1"
+                        Content="Refresh"
+                        AutomationProperties.Name="Refresh balance sheet"
+                        Command="{Binding RefreshCommand}" />
+            </Grid>
+
+            <Border Classes="Card" Background="{DynamicResource Brush.BrandHero}">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="Household net worth" Classes="Label" Foreground="{DynamicResource Brush.OnBrandHeroMuted}" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding NetWorthFormatted}" Classes="AmountLarge" Foreground="{DynamicResource Brush.OnBrandHero}" />
+                    <WrapPanel ItemWidth="164" ItemHeight="58">
+                        <StackPanel>
+                            <TextBlock Text="Cash &amp; accounts" Classes="Caption" Foreground="{DynamicResource Brush.OnBrandHeroMuted}" />
+                            <controls:SensitiveTextBlock SensitiveText="{Binding CashFormatted}" Classes="Amount" Foreground="{DynamicResource Brush.OnBrandHero}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Investments" Classes="Caption" Foreground="{DynamicResource Brush.OnBrandHeroMuted}" />
+                            <controls:SensitiveTextBlock SensitiveText="{Binding InvestmentsFormatted}" Classes="Amount" Foreground="{DynamicResource Brush.OnBrandHero}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Other assets" Classes="Caption" Foreground="{DynamicResource Brush.OnBrandHeroMuted}" />
+                            <controls:SensitiveTextBlock SensitiveText="{Binding OtherAssetsFormatted}" Classes="Amount" Foreground="{DynamicResource Brush.OnBrandHero}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="Liabilities" Classes="Caption" Foreground="{DynamicResource Brush.OnBrandHeroMuted}" />
+                            <controls:SensitiveTextBlock SensitiveText="{Binding LiabilitiesFormatted}" Classes="Amount" Foreground="{DynamicResource Brush.OnBrandHero}" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <TextBlock Text="{Binding ExchangeRateStatus}"
+                               Classes="Caption"
+                               Foreground="{DynamicResource Brush.OnBrandHeroMuted}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding ExchangeRateProvenanceText}" Classes="Caption"
+                               Foreground="{DynamicResource Brush.OnBrandHeroMuted}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card"
+                    IsVisible="{Binding IsExchangeRateWarningVisible}"
+                    BorderBrush="{DynamicResource Brush.Warning}">
+                <TextBlock Text="{Binding ExchangeRateStatus}" Classes="Body" TextWrapping="Wrap" />
+            </Border>
+
+            <Border Classes="Card">
+                <views:ExchangeRateEditorView DataContext="{Binding ExchangeRateEditor}" />
+            </Border>
+
+            <TabControl>
+                <TabItem Header="Assets">
+                    <Grid x:Name="AssetWorkspaceGrid" ColumnDefinitions="300,*" ColumnSpacing="12">
+                        <Border x:Name="AssetMasterPane" Grid.Column="0" Classes="Card">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Text="Assets" Classes="SubHeader" />
+                                    <Button Grid.Column="1"
+                                            Content="Add"
+                                            AutomationProperties.Name="Add asset"
+                                            Command="{Binding NewAssetCommand}" />
+                                </Grid>
+                                <ListBox ItemsSource="{Binding Assets}"
+                                         SelectedItem="{Binding SelectedAsset}"
+                                         MaxHeight="480"
+                                         AutomationProperties.Name="Asset list">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:AssetRowViewModel">
+                                            <Grid Margin="4,8" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" Classes="Body" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Category}" Classes="Caption" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding ValuationDate}" Classes="Caption" />
+                                                </StackPanel>
+                                                <controls:SensitiveTextBlock Grid.Column="1" SensitiveText="{Binding Value}" Classes="Amount" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="AssetDetailPane" Grid.Column="1" Classes="Card">
+                            <views:AssetEditorView DataContext="{Binding AssetEditor}" />
+                        </Border>
+                    </Grid>
+                </TabItem>
+
+                <TabItem Header="Liabilities">
+                    <Grid x:Name="LiabilityWorkspaceGrid" ColumnDefinitions="300,*" ColumnSpacing="12">
+                        <Border x:Name="LiabilityMasterPane" Grid.Column="0" Classes="Card">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBlock Text="Liabilities" Classes="SubHeader" />
+                                    <Button Grid.Column="1"
+                                            Content="Add"
+                                            AutomationProperties.Name="Add liability"
+                                            Command="{Binding NewLiabilityCommand}" />
+                                </Grid>
+                                <ListBox ItemsSource="{Binding Liabilities}"
+                                         SelectedItem="{Binding SelectedLiability}"
+                                         MaxHeight="480"
+                                         AutomationProperties.Name="Liability list">
+                                    <ListBox.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:LiabilityRowViewModel">
+                                            <Grid Margin="4,8" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" Classes="Body" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Category}" Classes="Caption" />
+                                                </StackPanel>
+                                                <controls:SensitiveTextBlock Grid.Column="1" SensitiveText="{Binding Amount}" Classes="Amount AmountNegative" VerticalAlignment="Center" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ListBox.ItemTemplate>
+                                </ListBox>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="LiabilityDetailPane" Grid.Column="1" Classes="Card">
+                            <views:LiabilityEditorView DataContext="{Binding LiabilityEditor}" />
+                        </Border>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

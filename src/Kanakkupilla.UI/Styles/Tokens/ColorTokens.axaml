@@ -2,66 +2,92 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--
-        Primitive color palette.
-        Never referenced directly in views — only consumed by ThemeBrushes / FinanceTokens.
+        Primitive color palette — Constitution v3 + Kanakkupilla Brushed Champagne Gold Spatial Glass.
+        Never referenced directly in views — only consumed by ThemeBrushes / FinanceTokens / InnvtThemeBridge.
         Naming: Ref.{Name} — "Ref" = reference / primitive.
     -->
 
-    <!-- Brand -->
-    <Color x:Key="Ref.RoyalBlue">#2E75B6</Color>
-    <Color x:Key="Ref.RoyalBlueLight">#5B9BD5</Color>
+    <!-- Brand: Jewelry-grade Brushed Champagne Gold (#E0B44A Dark / #996E0F WCAG-AA Burnished Gold Light). -->
+    <Color x:Key="Ref.BrandInk">#14120A</Color>
+    <Color x:Key="Ref.BrandInkSoft">#1C1910</Color>
+    <Color x:Key="Ref.BrandCream">#FAFBFD</Color>
+    <Color x:Key="Ref.BrandSoftCream">#F4F5F8</Color>
+    <Color x:Key="Ref.BrandGold">#E0B44A</Color>
+    <Color x:Key="Ref.BrandGoldLight">#996E0F</Color>
+    <Color x:Key="Ref.BrandGoldDark">#996E0F</Color>
+    <Color x:Key="Ref.BrandGoldMuted">#EAD48B</Color>
+    <Color x:Key="Ref.InfoBlue">#1976D2</Color>
     <!--
-        Gold/AccentGold on WarmWhite has low edge contrast (~1.3:1).
-        Gold elements MUST always have: (a) dark text ON gold, OR (b) a shadow/border
-        for edge visibility. Never use gold text on light backgrounds.
+        Gold accents: #14120A Dark OnAccent on #E0B44A (9.63:1) and #FFFFFF Light OnAccent on #996E0F (4.57:1).
     -->
-    <Color x:Key="Ref.Gold">#D4A843</Color>
-    <Color x:Key="Ref.AccentGold">#FFD700</Color>
-    <Color x:Key="Ref.GoldDark">#CA8A04</Color>
-    <Color x:Key="Ref.GoldWarm">#FEFCE8</Color>
+    <Color x:Key="Ref.Gold">#E0B44A</Color>
+    <Color x:Key="Ref.AccentGold">#E0B44A</Color>
+    <Color x:Key="Ref.GoldDark">#996E0F</Color>
+    <Color x:Key="Ref.GoldWarm">#FDF6E3</Color>
+    <Color x:Key="Ref.LightGoldTint">#1C9E7312</Color>
+    <Color x:Key="Ref.DarkGoldTint">#24E0B44A</Color>
+    <Color x:Key="Ref.GoldRimLight">#479E7312</Color>
+    <Color x:Key="Ref.GoldRimDark">#57E0B44A</Color>
+    <Color x:Key="Ref.AmbientOrbLight">#38E0B44A</Color>
+    <Color x:Key="Ref.AmbientOrbDark">#3DE0B44A</Color>
 
-    <!-- Neutrals -->
+    <!-- Neutrals (Constitution v2) -->
     <Color x:Key="Ref.White">#FFFFFF</Color>
-    <Color x:Key="Ref.WarmWhite">#FFFCF2</Color>
-    <Color x:Key="Ref.Gray50">#F8F9FA</Color>
-    <Color x:Key="Ref.Gray100">#F1F3F5</Color>
-    <Color x:Key="Ref.Gray200">#E5E7EB</Color>
-    <Color x:Key="Ref.Gray300">#D1D5DB</Color>
-    <Color x:Key="Ref.Gray400">#9CA3AF</Color>
-    <Color x:Key="Ref.Gray500">#6B7280</Color>
-    <Color x:Key="Ref.Gray600">#4B5563</Color>
-    <Color x:Key="Ref.Gray700">#374151</Color>
-    <Color x:Key="Ref.Gray800">#1F2937</Color>
-    <Color x:Key="Ref.Gray900">#0F0F0F</Color>
+    <Color x:Key="Ref.WarmWhite">#F5F6FA</Color>
+    <Color x:Key="Ref.LightElevated">#FAFBFD</Color>
+    <Color x:Key="Ref.Gray50">#F8F9FC</Color>
+    <Color x:Key="Ref.Gray100">#F4F5F8</Color>
+    <Color x:Key="Ref.Gray200">#14000000</Color>
+    <Color x:Key="Ref.Gray300">#1F000000</Color>
+    <Color x:Key="Ref.Gray400">#9EA4B3</Color>
+    <Color x:Key="Ref.Gray500">#5F6575</Color>
+    <Color x:Key="Ref.Gray600">#525866</Color>
+    <Color x:Key="Ref.Gray700">#24FFFFFF</Color>
+    <Color x:Key="Ref.Gray800">#17FFFFFF</Color>
+    <Color x:Key="Ref.Gray900">#14161F</Color>
+    <Color x:Key="Ref.DarkTextSecondary">#9EA4B3</Color>
+    <Color x:Key="Ref.DarkTextMuted">#858B99</Color>
+    <Color x:Key="Ref.DarkDisabled">#525663</Color>
+    <Color x:Key="Ref.LightDisabled">#9CA3AF</Color>
 
-    <!-- Dark surfaces -->
-    <Color x:Key="Ref.DarkSurface">#1E1E2E</Color>
-    <Color x:Key="Ref.DarkSurfaceContainer">#2A2A3C</Color>
+    <!-- Dark Obsidian surfaces (Constitution v2) -->
+    <Color x:Key="Ref.DarkSurface">#09090B</Color>
+    <Color x:Key="Ref.DarkSurfaceContainer">#121216</Color>
+    <Color x:Key="Ref.DarkSurfaceElevated">#1A1A21</Color>
+    <Color x:Key="Ref.DarkFieldFill">#17181F</Color>
 
-    <!-- Gradient primitives (onboarding card, overlays, spinner) -->
-    <Color x:Key="Ref.GoldDeep">#8B6914</Color>
-    <Color x:Key="Ref.GoldMid">#C4952A</Color>
-    <Color x:Key="Ref.GoldBright">#E8C547</Color>
+    <!-- Real Skia Spatial Glass v3 translucent frost (64% shell alpha) & whisper borders -->
+    <Color x:Key="Ref.GlassLight">#A3FFFFFF</Color>
+    <Color x:Key="Ref.GlassSolidLight">#FFFFFF</Color>
+    <Color x:Key="Ref.GlassDark">#A30F1117</Color>
+    <Color x:Key="Ref.GlassSolidDark">#121216</Color>
+    <Color x:Key="Ref.GlassShadowLight">#140F172A</Color>
+    <Color x:Key="Ref.GlassShadowDark">#5C000000</Color>
+    <Color x:Key="Ref.HoverLight">#0C0F172A</Color>
+    <Color x:Key="Ref.HoverDark">#0EFFFFFF</Color>
+
+    <!-- Gradient primitives (onboarding / hero / overlays / spinner) -->
+    <Color x:Key="Ref.GoldDeep">#5C4308</Color>
+    <Color x:Key="Ref.GoldMid">#9E7312</Color>
+    <Color x:Key="Ref.GoldBright">#E0B44A</Color>
     <Color x:Key="Ref.Transparent">#00000000</Color>
     <Color x:Key="Ref.Scrim40">#40000000</Color>
     <Color x:Key="Ref.SpinnerFade">#0D0F0F0F</Color>
     <Color x:Key="Ref.SpinnerTail">#050F0F0F</Color>
 
-    <!-- Financial -->
-    <Color x:Key="Ref.Green">#2D8F4E</Color>
-    <Color x:Key="Ref.GreenLight">#4CAF50</Color>
-    <Color x:Key="Ref.Red">#C0392B</Color>
-    <Color x:Key="Ref.RedLight">#EF5350</Color>
-    <Color x:Key="Ref.Orange">#E67E22</Color>
-    <Color x:Key="Ref.OrangeLight">#FF9800</Color>
-    <Color x:Key="Ref.Blue">#1976D2</Color>
+    <!-- Financial (Constitution v3 honest semantic polarity) -->
+    <Color x:Key="Ref.Green">#047857</Color>
+    <Color x:Key="Ref.GreenLight">#34D399</Color>
+    <Color x:Key="Ref.Red">#BE123C</Color>
+    <Color x:Key="Ref.RedLight">#FB7185</Color>
+    <Color x:Key="Ref.Orange">#B45309</Color>
+    <Color x:Key="Ref.OrangeLight">#FBBF24</Color>
 
     <!-- Dark theme specific -->
-    <Color x:Key="Ref.DarkGoldContainer">#2A2416</Color>
+    <Color x:Key="Ref.DarkGoldContainer">#1F1A10</Color>
 
-    <!-- WCAG AA accessible variants (4.5:1+ contrast on white/WarmWhite) -->
-    <Color x:Key="Ref.RoyalBlueAccessible">#1B5E9E</Color>    <!-- 5.2:1 vs white (was 3.9:1) -->
-    <Color x:Key="Ref.GreenAccessible">#1E7A3A</Color>        <!-- 5.0:1 vs white (was 4.2:1) -->
-    <Color x:Key="Ref.OrangeAccessible">#C4610C</Color>       <!-- 4.6:1 vs white (was 2.8:1) -->
+    <!-- WCAG AA accessible variants (4.5:1+ contrast on Light canvas & white cards) -->
+    <Color x:Key="Ref.GreenAccessible">#047857</Color>
+    <Color x:Key="Ref.OrangeAccessible">#B45309</Color>
 
 </ResourceDictionary>

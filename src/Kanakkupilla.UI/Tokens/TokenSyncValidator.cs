@@ -33,6 +33,11 @@ public static class TokenSyncValidator
             }
         }
 
+        var overlayResult = KanakkupillaDesignTokenBridge.EvaluateBrandOverlay();
+        Debug.Assert(
+            overlayResult.IsValid,
+            $"[TokenSync] Brand overlay contrast/schema failed: {overlayResult.RefusalReason}");
+
         Debug.WriteLine("[Kanakkupilla] Token sync validation passed.");
     }
 

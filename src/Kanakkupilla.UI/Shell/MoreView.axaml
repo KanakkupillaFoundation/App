@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             x:Class="Kanakkupilla.UI.Views.MoreView"
+             x:DataType="vm:MoreViewModel"
+             Background="Transparent">
+    <ScrollViewer>
+        <StackPanel Classes="WidePageContent" Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.SmMd}">
+            <TextBlock Text="More" Classes="PageTitle WrapText" />
+            <TextBlock Text="All local finance features, grouped from the workbook model." Classes="Body" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding Categories}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FeatureCategoryViewModel">
+                        <Border Classes="Card" Margin="0,0,0,10">
+                            <StackPanel Spacing="{StaticResource Space.Sm}">
+                                <TextBlock Text="{Binding Category}" Classes="SubHeader WrapText" />
+                                <ItemsControl ItemsSource="{Binding Features}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:FeatureActionViewModel">
+                                            <Button Command="{Binding OpenCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    AutomationProperties.Name="{Binding Label}"
+                                                    HorizontalContentAlignment="Stretch"
+                                                    HorizontalAlignment="Stretch"
+                                                    Margin="0,3">
+                                                <Grid ColumnDefinitions="*,Auto">
+                                                    <StackPanel Grid.Column="0">
+                                                        <TextBlock Text="{Binding Label}" Classes="Body WrapText" FontWeight="SemiBold" />
+                                                        <TextBlock Text="{Binding Description}" Classes="Caption" TextWrapping="Wrap" />
+                                                    </StackPanel>
+                                                    <TextBlock Grid.Column="1" Text=">" Classes="Body" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </Button>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,350 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.PlanView"
+             x:DataType="vm:PlanViewModel"
+             Background="Transparent">
+    <Grid RowDefinitions="Auto,*">
+        <Border Margin="{StaticResource Space.Page}">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Grid.Column="0" Text="{DynamicResource Phase1.Plan.Title}" Classes="PageTitle" />
+                <Button Grid.Column="1"
+                        Classes="NavTab"
+                        Content="{DynamicResource Action.Refresh}"
+                        Command="{Binding RefreshCommand}" />
+            </Grid>
+        </Border>
+        <TabControl x:Name="PlanSections" Grid.Row="1">
+            <TabItem x:Name="AgendaTab" Header="{DynamicResource Agenda.Title}">
+                <views:UnifiedAgendaView DataContext="{Binding Agenda}" Margin="{StaticResource Space.Page}" />
+            </TabItem>
+            <TabItem x:Name="PlanDetailsTab" Header="{DynamicResource Phase1.Plan.Title}"
+                     AutomationProperties.Name="Plan forms and projections">
+            <ScrollViewer x:Name="PlanDetailsScrollViewer" Padding="0,0,0,28">
+        <StackPanel Classes="WidePageContent" Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.SmMd}">
+            <TextBlock Text="{Binding ExchangeRateProvenanceText}" Classes="Caption" TextWrapping="Wrap" />
+
+            <Border Classes="Card"
+                    IsVisible="{Binding IsCurrencyWarningVisible}"
+                    BorderBrush="{DynamicResource Brush.Warning}">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{Binding CurrencyWarningText}" Classes="Body" TextWrapping="Wrap" />
+                    <Button Classes="PrimaryButton"
+                            Content="Manage exchange rates"
+                            AutomationProperties.Name="Manage exchange rates"
+                            Command="{Binding ManageExchangeRatesCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Plan.EmiManager}" Classes="SubHeader" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding EmiSummary}" Classes="Body" />
+                    <ItemsControl ItemsSource="{Binding EmiItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlanItemViewModel">
+                                <views:PlanItemView />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{DynamicResource Phase1.Plan.AddEmi}" Classes="Label" />
+                    <TextBox Text="{Binding LoanName}"
+                             AutomationProperties.Name="{DynamicResource Phase1.Plan.LoanName}"
+                             PlaceholderText="{DynamicResource Phase1.Plan.LoanName}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Outstanding}" Classes="Label" />
+                            <TextBox Text="{Binding LoanOutstandingText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Outstanding}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.EmiAmount}" Classes="Label" />
+                            <TextBox Text="{Binding LoanEmiAmountText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.EmiAmount}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.MonthsLeft}" Classes="Label" />
+                            <TextBox Text="{Binding LoanRemainingMonthsText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.MonthsLeft}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.DueDay}" Classes="Label" />
+                            <TextBox Text="{Binding LoanDueDayText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.DueDay}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.InterestRate}" Classes="Label" />
+                            <TextBox x:Name="LoanInterestRateInput"
+                                     Text="{Binding LoanInterestRateText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.InterestRate}" />
+                        </StackPanel>
+                        <WrapPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,4,0,0">
+                            <Button x:Name="AddLoanEmiButton"
+                                    Classes="PrimaryButton"
+                                    Content="{Binding LoanActionButtonText}"
+                                    Command="{Binding AddLoanEmiCommand}" />
+                            <Button Content="{DynamicResource Action.Cancel}"
+                                    Command="{Binding CancelLoanEditCommand}" />
+                        </WrapPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding LoanStatus}" Classes="Caption" Foreground="{DynamicResource Brush.Error}" TextWrapping="Wrap" />
+                    <TextBlock Text="{DynamicResource Phase1.Plan.LoanGuidance}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Plan.SubscriptionManager}" Classes="SubHeader" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding SubscriptionSummary}" Classes="Body" />
+                    <ItemsControl ItemsSource="{Binding SubscriptionItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlanItemViewModel">
+                                <views:PlanItemView />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{DynamicResource Phase1.Plan.AddSubscription}" Classes="Label" />
+                    <TextBox Text="{Binding SubscriptionName}"
+                             AutomationProperties.Name="{DynamicResource Phase1.Plan.Name}"
+                             PlaceholderText="{DynamicResource Phase1.Plan.Name}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Category}" Classes="Label" />
+                            <TextBox Text="{Binding SubscriptionCategory}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Category}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Amount}" Classes="Label" />
+                            <TextBox Text="{Binding SubscriptionAmountText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Amount}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Frequency}" Classes="Label" />
+                            <ComboBox ItemsSource="{Binding FrequencyChoices}"
+                                      SelectedItem="{Binding SelectedSubscriptionFrequency}"
+                                      AutomationProperties.Name="{DynamicResource Phase1.Plan.Frequency}"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:FrequencyChoice">
+                                        <TextBlock Text="{Binding Label}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.NextDate}" Classes="Label" />
+                            <TextBox Text="{Binding SubscriptionNextBillingDateText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.NextDate}"
+                                     PlaceholderText="{DynamicResource Phase1.Setup.DateWatermark}" />
+                        </StackPanel>
+                        <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2" Content="{DynamicResource Phase1.Plan.Essential}" IsChecked="{Binding SubscriptionIsEssential}" Margin="0,0,0,8" />
+                        <WrapPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,4,0,0">
+                            <Button Classes="PrimaryButton"
+                                    Content="{Binding SubscriptionActionButtonText}"
+                                    Command="{Binding AddSubscriptionCommand}" />
+                            <Button Content="{DynamicResource Action.Cancel}"
+                                    Command="{Binding CancelSubscriptionEditCommand}" />
+                        </WrapPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding SubscriptionStatus}" Classes="Caption" Foreground="{DynamicResource Brush.Error}" TextWrapping="Wrap" />
+                    <TextBlock Text="{DynamicResource Phase1.Plan.SubscriptionGuidance}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Plan.RecurringExpenses}" Classes="SubHeader" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding RecurringExpenseSummary}" Classes="Body" />
+                    <ItemsControl ItemsSource="{Binding RecurringExpenseItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlanItemViewModel">
+                                <views:PlanItemView />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{DynamicResource Phase1.Plan.AddRecurringExpense}" Classes="Label" />
+                    <TextBox Text="{Binding RecurringExpenseName}"
+                             AutomationProperties.Name="{DynamicResource Phase1.Plan.Name}"
+                             PlaceholderText="{DynamicResource Phase1.Plan.Name}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Category}" Classes="Label" />
+                            <controls:CategoryPicker ItemsSource="{Binding ExpenseCategoryChoices}"
+                                                     SelectedCanonicalKey="{Binding RecurringExpenseCategory}"
+                                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Category}"
+                                                     HorizontalAlignment="Stretch">
+                                <controls:CategoryPicker.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TransactionCategoryChoice">
+                                        <controls:CategoryChoiceContent />
+                                    </DataTemplate>
+                                </controls:CategoryPicker.ItemTemplate>
+                            </controls:CategoryPicker>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Amount}" Classes="Label" />
+                            <TextBox Text="{Binding RecurringExpenseAmountText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Amount}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Frequency}" Classes="Label" />
+                            <ComboBox ItemsSource="{Binding FrequencyChoices}"
+                                      SelectedItem="{Binding SelectedRecurringFrequency}"
+                                      AutomationProperties.Name="{DynamicResource Phase1.Plan.Frequency}"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:FrequencyChoice">
+                                        <TextBlock Text="{Binding Label}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.DueDay}" Classes="Label" />
+                            <TextBox Text="{Binding RecurringExpenseDueDayText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.DueDay}" />
+                        </StackPanel>
+                        <WrapPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,4,0,0">
+                            <Button Classes="PrimaryButton"
+                                    Content="{Binding RecurringExpenseActionButtonText}"
+                                    Command="{Binding AddRecurringExpenseCommand}" />
+                            <Button Content="{DynamicResource Action.Cancel}"
+                                    Command="{Binding CancelRecurringExpenseEditCommand}" />
+                        </WrapPanel>
+                    </Grid>
+                    <TextBlock Text="{Binding RecurringExpenseStatus}" Classes="Caption" Foreground="{DynamicResource Brush.Error}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Plan.GoalPlanner}" Classes="SubHeader" />
+                    <ItemsControl ItemsSource="{Binding GoalItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PlanItemViewModel">
+                                <views:PlanItemView />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{DynamicResource Phase1.Plan.AddGoal}" Classes="Label" />
+                    <TextBlock Text="{DynamicResource Goal.Immutable.Help}" Classes="Caption" TextWrapping="Wrap" IsVisible="{Binding IsGoalEditing}" />
+                    <TextBox Text="{Binding GoalName}"
+                             IsEnabled="{Binding !IsGoalEditing}"
+                             AutomationProperties.Name="{DynamicResource Phase1.Plan.GoalName}"
+                             PlaceholderText="{DynamicResource Phase1.Plan.GoalName}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Target}" Classes="Label" />
+                            <TextBox Text="{Binding GoalTargetAmountText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Target}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Saved}" Classes="Label" />
+                            <TextBox Text="{Binding GoalManualSavedAmountText}"
+                                     IsEnabled="{Binding !IsGoalEditing}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Saved}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,0,0,8" Spacing="4">
+                            <ToggleSwitch IsChecked="{Binding GoalHasTargetDate}"
+                                          Content="{DynamicResource Phase1.Plan.TargetDate}"
+                                          AutomationProperties.Name="{DynamicResource Phase1.Plan.TargetDate}" />
+                            <DatePicker SelectedDate="{Binding GoalTargetDate}"
+                                        IsVisible="{Binding GoalHasTargetDate}"
+                                        AutomationProperties.Name="{DynamicResource Phase1.Plan.TargetDate}" />
+                        </StackPanel>
+                        <WrapPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,4,0,0">
+                            <Button Classes="PrimaryButton"
+                                    Content="{Binding GoalActionButtonText}"
+                                    Command="{Binding AddGoalCommand}" />
+                            <Button Content="{DynamicResource Action.Cancel}"
+                                    Command="{Binding CancelGoalEditCommand}" />
+                        </WrapPanel>
+                    </Grid>
+                    <TextBlock Text="Manual progress is user-declared and does not create an account transaction. Confirmed linked contributions are added separately."
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding GoalStatus}" Classes="Caption" Foreground="{DynamicResource Brush.Error}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Plan.FinancialProjection}" Classes="SubHeader" />
+                    <TextBlock Text="{Binding GuidanceText}" Classes="Caption" TextWrapping="Wrap" />
+                    <ItemsControl ItemsSource="{Binding ProjectionPoints}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:SensitiveTextBlock SensitiveText="{Binding}" Classes="Body" Margin="0,2" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <shared:LiveTextBlock Text="{Binding ScenarioStatus}" Classes="Caption" TextWrapping="Wrap"
+                                            AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{DynamicResource Phase1.Plan.WhatIfScenario}" Classes="SubHeader" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.IncomeChange}" Classes="Label" />
+                            <TextBox Text="{Binding MonthlyIncomeChangeText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.IncomeChange}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.ExpenseChange}" Classes="Label" />
+                            <TextBox Text="{Binding MonthlyExpenseChangeText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.ExpenseChange}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.OneTimeExpense}" Classes="Label" />
+                            <TextBox Text="{Binding OneTimeExpenseText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.OneTimeExpense}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.ExtraSavings}" Classes="Label" />
+                            <TextBox Text="{Binding ExtraSavingsText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.ExtraSavings}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,0,4,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.ExtraEmiPayment}" Classes="Label" />
+                            <TextBox Text="{Binding ExtraEmiPaymentText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.ExtraEmiPayment}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="2" Grid.Column="1" Margin="4,0,0,8">
+                            <TextBlock Text="{DynamicResource Phase1.Plan.Months}" Classes="Label" />
+                            <TextBox Text="{Binding ProjectionMonthsText}"
+                                     AutomationProperties.Name="{DynamicResource Phase1.Plan.Months}" />
+                        </StackPanel>
+                        <Button Grid.Row="3"
+                                Grid.Column="0"
+                                Classes="PrimaryButton"
+                                Content="{DynamicResource Action.Run}"
+                                Command="{Binding RunScenarioCommand}"
+                                Margin="0,8,4,0" />
+                        <Button Grid.Row="3"
+                                Grid.Column="1"
+                                Content="{DynamicResource Action.Reset}"
+                                Command="{Binding ResetScenarioCommand}"
+                                Margin="4,8,0,0" />
+                        <TextBlock Grid.Row="4"
+                                   Grid.ColumnSpan="2"
+                                   Text="{Binding ScenarioStatus}"
+                                   Classes="Caption"
+                                   TextWrapping="Wrap"
+                                   Margin="0,8,0,0" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+            </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

@@ -1,0 +1,97 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.AddEditBudgetView"
+             x:DataType="vm:AddEditBudgetViewModel"
+             Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Classes="FormPageContent"
+                    Spacing="{StaticResource Space.Sm}"
+                    Margin="{StaticResource Space.Page}">
+            <controls:FormRecoveryPanel DataContext="{Binding DraftRecovery}" />
+
+
+            <TextBlock Text="{Binding Title}"
+                       Classes="PageTitle" />
+
+            <!-- Category -->
+            <TextBlock Text="{DynamicResource Transaction.Category}" Classes="Label" />
+            <controls:CategoryPicker ItemsSource="{Binding AvailableCategories}"
+                                     SelectedItem="{Binding SelectedCategory}"
+                                     IsEnabled="{Binding !IsEditing}"
+                                     AutomationProperties.Name="{DynamicResource Transaction.Category}"
+                                     HorizontalAlignment="Stretch">
+                <controls:CategoryPicker.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TransactionCategoryChoice">
+                        <controls:CategoryChoiceContent />
+                    </DataTemplate>
+                </controls:CategoryPicker.ItemTemplate>
+            </controls:CategoryPicker>
+
+            <!-- Limit amount -->
+            <TextBlock Text="{DynamicResource Budget.Limit}" Classes="Label" />
+            <TextBox Text="{Binding LimitAmountText}"
+                     AutomationProperties.Name="{DynamicResource Budget.Limit}" />
+
+            <TextBlock Text="Currency" Classes="Label" />
+            <ComboBox ItemsSource="{Binding AvailableCurrencies}"
+                      SelectedItem="{Binding Currency}"
+                      IsEnabled="{Binding !IsEditing}"
+                      AutomationProperties.Name="Budget currency" />
+
+            <TextBlock Text="{DynamicResource Phase1.Plan.Frequency}" Classes="Label" />
+            <ComboBox ItemsSource="{Binding AvailableFrequencies}"
+                      SelectedItem="{Binding Frequency}"
+                      AutomationProperties.Name="{DynamicResource Phase1.Plan.Frequency}" />
+
+            <shared:DateTimeField x:Name="BudgetStartDateField">
+                <shared:DateTimeField.Header>
+                    <TextBlock Text="Start date" Classes="Label" />
+                </shared:DateTimeField.Header>
+                <shared:DateTimeField.DateInput>
+                    <CalendarDatePicker SelectedDate="{Binding StartDate, Converter={StaticResource DateTimeOffsetToDateTimeConverter}}"
+                                        IsEnabled="{Binding !IsEditing}"
+                                        AutomationProperties.Name="Budget start date" />
+                </shared:DateTimeField.DateInput>
+            </shared:DateTimeField>
+
+            <ToggleSwitch IsChecked="{Binding HasEndDate}"
+                          Content="End date"
+                          AutomationProperties.Name="Use budget end date" />
+            <shared:DateTimeField x:Name="BudgetEndDateField"
+                                  IsVisible="{Binding HasEndDate}">
+                <shared:DateTimeField.DateInput>
+                    <CalendarDatePicker SelectedDate="{Binding EndDate, Converter={StaticResource DateTimeOffsetToDateTimeConverter}}"
+                                        AutomationProperties.Name="Budget end date" />
+                </shared:DateTimeField.DateInput>
+            </shared:DateTimeField>
+
+            <shared:LiveTextBlock Text="{Binding StatusText}"
+                       Classes="Caption"
+                       Foreground="{DynamicResource Brush.Error}"
+                       AutomationProperties.LiveSetting="Polite"
+                       TextWrapping="Wrap" />
+
+            <!-- Action buttons -->
+            <Grid ColumnDefinitions="*,*" Margin="0,16,0,0">
+                <Button Grid.Column="0"
+                        Content="{DynamicResource Action.Cancel}"
+                        Command="{Binding CancelCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,4,0" />
+                <Button Grid.Column="1"
+                        Classes="PrimaryButton"
+                        Content="{DynamicResource Action.Save}"
+                        Command="{Binding SaveCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="4,0,0,0" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

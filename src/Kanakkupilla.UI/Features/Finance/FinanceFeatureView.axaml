@@ -1,0 +1,582 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             x:Class="Kanakkupilla.UI.Views.FinanceFeatureView"
+             x:DataType="vm:FinanceFeatureViewModel"
+             Background="Transparent">
+    <ScrollViewer Padding="0,0,0,28">
+        <StackPanel Classes="FormPageContent" Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.SmMd}">
+            <controls:FormRecoveryPanel DataContext="{Binding DraftRecovery}" />
+
+            <Grid x:Name="HeaderGrid" ColumnDefinitions="*,0" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="8">
+                <StackPanel>
+                    <TextBlock x:Name="HeaderTitle" Text="{Binding Title}" Classes="PageTitle WrapText" />
+                    <TextBlock Text="{Binding Description}" Classes="Body" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button x:Name="RefreshButton" Grid.Row="1" Content="Refresh" Command="{Binding RefreshCommand}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+            </Grid>
+
+            <TextBlock Text="{Binding ExchangeRateProvenanceText}" Classes="Caption" TextWrapping="Wrap" />
+
+            <Border Classes="Card"
+                    IsVisible="{Binding IsCurrencyWarningVisible}"
+                    BorderBrush="{DynamicResource Brush.Warning}">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{Binding CurrencyWarningText}" Classes="Body" TextWrapping="Wrap" />
+                    <Button Classes="PrimaryButton"
+                            Content="Manage exchange rates"
+                            AutomationProperties.Name="Manage exchange rates"
+                            Command="{Binding ManageExchangeRatesCommand}" />
+                </StackPanel>
+            </Border>
+
+            <Border Classes="Card" IsVisible="{Binding IsAddFormVisible}" IsEnabled="{Binding !IsBusy}">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="{Binding FormTitle}" Classes="SubHeader" TextWrapping="Wrap" />
+                    <TextBlock Text="Name" Classes="Label" />
+                    <TextBox Text="{Binding NameText}"
+                             AutomationProperties.Name="Name"
+                             PlaceholderText="Name" />
+                    <TextBlock Text="Expense category"
+                               Classes="Label"
+                               IsVisible="{Binding IsRecurringExpense}" />
+                    <controls:CategoryPicker ItemsSource="{Binding ExpenseCategoryChoices}"
+                                             SelectedCanonicalKey="{Binding CategoryText}"
+                                             AutomationProperties.Name="Expense category"
+                                             HorizontalAlignment="Stretch"
+                                             IsVisible="{Binding IsRecurringExpense}">
+                        <controls:CategoryPicker.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TransactionCategoryChoice">
+                                <controls:CategoryChoiceContent />
+                            </DataTemplate>
+                        </controls:CategoryPicker.ItemTemplate>
+                    </controls:CategoryPicker>
+                    <TextBlock Text="Category or asset class"
+                               Classes="Label"
+                               IsVisible="{Binding !IsRecurringExpense}" />
+                    <TextBox Text="{Binding CategoryText}"
+                             AutomationProperties.Name="Category or asset class"
+                             PlaceholderText="Optional"
+                             IsVisible="{Binding !IsRecurringExpense}" />
+                    <TextBlock Text="{Binding AccountLabel}" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding AccountChoices}"
+                              SelectedItem="{Binding SelectedAccount}"
+                              AutomationProperties.Name="Account"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AccountChoice">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding Balance}" Classes="Caption" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <StackPanel IsVisible="{Binding IsRecurringSaving}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Source account" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding SourceAccountChoices}"
+                                  SelectedItem="{Binding SelectedSourceAccount}"
+                                  AutomationProperties.Name="Saving source account"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:AccountChoice">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                        <controls:SensitiveTextBlock SensitiveText="{Binding Balance}" Classes="Caption" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <Button Content="Manage accounts"
+                            AutomationProperties.Name="Manage accounts"
+                            Command="{Binding ManageAccountsCommand}" />
+                    <TextBlock Text="{Binding AmountLabel}" Classes="Label" />
+                    <TextBox Text="{Binding AmountText}"
+                             AutomationProperties.Name="{Binding AmountLabel}"
+                             PlaceholderText="0" />
+                    <StackPanel IsVisible="{Binding IsIncome}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Gross amount (optional)" Classes="Label" />
+                        <TextBox Text="{Binding GrossAmountText}"
+                                 AutomationProperties.Name="Gross amount"
+                                 PlaceholderText="Optional" />
+                        <TextBlock Text="Tax withheld (optional)" Classes="Label" />
+                        <TextBox Text="{Binding TaxWithheldAmountText}"
+                                 AutomationProperties.Name="Tax withheld"
+                                 PlaceholderText="Optional" />
+                        <TextBlock Text="Recorded values only. Kanakkupilla does not calculate tax."
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsIncome}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Frequency" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding IncomeFrequencyChoices}"
+                                  SelectedItem="{Binding SelectedIncomeFrequency}"
+                                  AutomationProperties.Name="Income frequency"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FrequencyChoice">
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsScheduleFrequencyVisible}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Frequency" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding ScheduleFrequencyChoices}"
+                                  SelectedItem="{Binding SelectedScheduleFrequency}"
+                                  AutomationProperties.Name="Schedule frequency"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:FrequencyChoice">
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <TextBlock Text="Every N months"
+                               Classes="Label"
+                               IsVisible="{Binding IsRecurrenceIntervalVisible}" />
+                    <TextBox Text="{Binding EveryNMonthsText}"
+                             AutomationProperties.Name="Every N months"
+                             PlaceholderText="1"
+                             IsVisible="{Binding IsRecurrenceIntervalVisible}" />
+                    <StackPanel IsVisible="{Binding IsDueDayVisible}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Due day (1-31)" Classes="Label" />
+                        <TextBox Text="{Binding DueDayText}"
+                                 AutomationProperties.Name="Schedule due day"
+                                 PlaceholderText="1" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsLoanDetailsVisible}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Outstanding balance" Classes="Label" />
+                        <TextBox Text="{Binding OutstandingAmountText}"
+                                 AutomationProperties.Name="Loan outstanding balance"
+                                 PlaceholderText="0" />
+                        <TextBlock Text="Use the current principal balance from your loan statement."
+                                   Classes="Label"
+                                   TextWrapping="Wrap" />
+                        <TextBlock Text="Remaining months" Classes="Label" />
+                        <TextBox Text="{Binding RemainingMonthsText}"
+                                 AutomationProperties.Name="Loan remaining months"
+                                 PlaceholderText="12" />
+                        <TextBlock Text="Annual interest rate %" Classes="Label" />
+                        <TextBox Text="{Binding AnnualInterestRateText}"
+                                 AutomationProperties.Name="Loan annual interest rate"
+                                 PlaceholderText="0" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsNextBillingDateVisible}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Next billing date" Classes="Label" />
+                        <DatePicker SelectedDate="{Binding NextBillingDate}"
+                                    AutomationProperties.Name="Subscription next billing date" />
+                    </StackPanel>
+                    <ToggleSwitch IsVisible="{Binding IsEssentialVisible}"
+                                  IsChecked="{Binding IsEssential}"
+                                  Content="Essential subscription"
+                                  AutomationProperties.Name="Essential subscription" />
+                    <StackPanel IsVisible="{Binding IsSubscriptionLifecycleVisible}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <ToggleSwitch IsChecked="{Binding IsAutoRenewing}"
+                                      Content="Renews automatically"
+                                      AutomationProperties.Name="Subscription renews automatically" />
+                        <ToggleSwitch IsChecked="{Binding HasTrial}"
+                                      Content="Has a trial period"
+                                      AutomationProperties.Name="Subscription has trial period" />
+                        <DatePicker SelectedDate="{Binding TrialEndDate}"
+                                    IsVisible="{Binding HasTrial}"
+                                    AutomationProperties.Name="Subscription trial end date" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsSubscriptionPriceChangeVisible}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Price change evidence"
+                                   Classes="Label" />
+                        <DatePicker SelectedDate="{Binding PriceChangeEffectiveDate}"
+                                    AutomationProperties.Name="Subscription price change effective date" />
+                        <TextBox Text="{Binding PriceChangeReasonText}"
+                                 PlaceholderText="Optional reason"
+                                 AutomationProperties.Name="Subscription price change reason" />
+                        <TextBlock Text="A price-history entry is added only when amount or currency changes."
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsScheduleDateRangeVisible}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Start date" Classes="Label" />
+                        <DatePicker SelectedDate="{Binding StartDate}"
+                                    AutomationProperties.Name="Schedule start date" />
+                        <ToggleSwitch IsChecked="{Binding HasEndDate}"
+                                      Content="End date"
+                                      AutomationProperties.Name="Use schedule end date" />
+                        <DatePicker SelectedDate="{Binding EndDate}"
+                                    IsVisible="{Binding HasEndDate}"
+                                    AutomationProperties.Name="Schedule end date" />
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsRecurringInvestment}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Investment instrument" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding InvestmentInstrumentChoices}"
+                                  SelectedItem="{Binding SelectedInvestmentInstrument}"
+                                  AutomationProperties.Name="Investment instrument"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:InvestmentInstrumentChoice">
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="Instrument name" Classes="Label" />
+                        <TextBox Text="{Binding InstrumentNameText}"
+                                 AutomationProperties.Name="Instrument name"
+                                 PlaceholderText="Fund, plan, or security name" />
+                        <TextBlock Text="Linked asset" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding AssetChoices}"
+                                  SelectedItem="{Binding SelectedAsset}"
+                                  AutomationProperties.Name="Linked investment asset"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PlanLinkChoice">
+                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsRecurringSaving}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Saving instrument" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding SavingInstrumentChoices}"
+                                  SelectedItem="{Binding SelectedSavingInstrument}"
+                                  AutomationProperties.Name="Saving instrument"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:SavingInstrumentChoice">
+                                    <TextBlock Text="{Binding Label}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel IsVisible="{Binding IsContributionPlan}"
+                                Spacing="{StaticResource Space.Sm}">
+                        <TextBlock Text="Linked goal" Classes="Label" />
+                        <ComboBox ItemsSource="{Binding GoalChoices}"
+                                  SelectedItem="{Binding SelectedGoal}"
+                                  AutomationProperties.Name="Linked goal"
+                                  HorizontalAlignment="Stretch">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PlanLinkChoice">
+                                    <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
+                        <TextBlock Text="Expected annual return % (optional)" Classes="Label" />
+                        <TextBox Text="{Binding ExpectedReturnText}"
+                                 AutomationProperties.Name="Expected annual return percent"
+                                 PlaceholderText="No return assumed" />
+                        <TextBlock Text="Nominal monthly compounding before fees, tax, and inflation. This is a user assumption, not a guarantee."
+                                   Classes="Caption"
+                                   TextWrapping="Wrap" />
+                    </StackPanel>
+                    <WrapPanel>
+                        <Button Classes="PrimaryButton"
+                                Content="{Binding ActionButtonText}"
+                                Command="{Binding AddCommand}" />
+                        <Button Content="{DynamicResource Action.Cancel}"
+                                IsVisible="{Binding IsEditing}"
+                                Command="{Binding CancelEditCommand}" />
+                    </WrapPanel>
+                    <TextBlock Text="{Binding Status}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Rows}" IsEnabled="{Binding !IsBusy}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FeatureRowViewModel">
+                        <Border Classes="Card" Margin="0,0,0,8">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+                                <StackPanel Grid.Row="0" Grid.Column="0">
+                                    <TextBlock Text="{Binding Title}" Classes="Body" FontWeight="SemiBold" />
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding Subtitle}" Classes="Caption" TextWrapping="Wrap" />
+                                </StackPanel>
+                                <controls:SensitiveTextBlock Grid.Row="0"
+                                           Grid.Column="1"
+                                           SensitiveText="{Binding Amount}"
+                                           Classes="Amount"
+                                           TextWrapping="Wrap"
+                                           HorizontalAlignment="Right" />
+                                <WrapPanel Grid.Row="1"
+                                           Grid.ColumnSpan="2"
+                                           Margin="0,6,0,0"
+                                           IsVisible="{Binding CanManage}">
+                                    <Button Content="{DynamicResource Action.Edit}"
+                                            IsVisible="{Binding CanEdit}"
+                                            Command="{Binding EditCommand}"
+                                            CommandParameter="{Binding}" />
+                                    <Button Content="{DynamicResource Action.Pause}"
+                                            IsVisible="{Binding CanPause}"
+                                            Command="{Binding ToggleActiveCommand}"
+                                            CommandParameter="{Binding}" />
+                                    <Button Content="{DynamicResource Action.Resume}"
+                                            IsVisible="{Binding CanResume}"
+                                            Command="{Binding ToggleActiveCommand}"
+                                            CommandParameter="{Binding}" />
+                                    <Button Content="{DynamicResource Action.RecordContribution}"
+                                            IsVisible="{Binding CanRecordContribution}"
+                                            Command="{Binding RecordContributionCommand}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="Record due contribution" />
+                                    <Button Content="{DynamicResource Action.RecordRenewal}"
+                                            IsVisible="{Binding CanRecordSubscriptionRenewal}"
+                                            Command="{Binding RequestSubscriptionRenewalCommand}"
+                                            AutomationProperties.Name="Record subscription renewal as paid" />
+                                    <Button Content="{DynamicResource Action.RecordEmiPayment}"
+                                            IsVisible="{Binding CanRecordLoanPayment}"
+                                            Command="{Binding RequestLoanPaymentCommand}"
+                                            AutomationProperties.Name="Record due EMI payment" />
+                                    <Button Content="{DynamicResource Action.PrepayLoan}"
+                                            IsVisible="{Binding CanPrepayLoan}"
+                                            Command="{Binding RequestLoanPrepaymentCommand}"
+                                            AutomationProperties.Name="Record principal prepayment" />
+                                    <Button Content="{DynamicResource Action.ChangeLoanRate}"
+                                            IsVisible="{Binding CanChangeLoanRate}"
+                                            Command="{Binding RequestLoanRateChangeCommand}"
+                                            AutomationProperties.Name="Record loan interest rate change" />
+                                    <Button Content="{DynamicResource Action.MarkSettled}"
+                                            IsVisible="{Binding CanCloseLoanExternally}"
+                                            Command="{Binding RequestLoanExternalClosureCommand}"
+                                            AutomationProperties.Name="Mark loan settled outside app" />
+                                    <Button Content="{DynamicResource Action.ReopenLoan}"
+                                            IsVisible="{Binding CanReopenLoan}"
+                                            Command="{Binding RequestLoanReopenCommand}"
+                                            AutomationProperties.Name="Reopen externally settled loan" />
+                                    <Button Content="{DynamicResource Action.SkipOccurrence}"
+                                            IsVisible="{Binding CanSkipOccurrence}"
+                                            Command="{Binding SkipOccurrenceCommand}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="Skip next occurrence" />
+                                    <Button Content="{DynamicResource Action.UndoSkip}"
+                                            IsVisible="{Binding CanUndoSkip}"
+                                            Command="{Binding UndoSkipCommand}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="Restore latest skipped occurrence" />
+                                    <Button Content="{DynamicResource Action.CancelRenewal}"
+                                            IsVisible="{Binding CanCancelSubscription}"
+                                            Command="{Binding RequestSubscriptionCancellationCommand}"
+                                            AutomationProperties.Name="Cancel subscription at renewal" />
+                                    <Button Content="{DynamicResource Action.RestoreRenewal}"
+                                            IsVisible="{Binding CanUndoSubscriptionCancellation}"
+                                            Command="{Binding UndoSubscriptionCancellationCommand}"
+                                            CommandParameter="{Binding}"
+                                            AutomationProperties.Name="Restore subscription renewal" />
+                                    <Button Content="{DynamicResource Action.Archive}"
+                                            Command="{Binding ArchiveCommand}"
+                                            CommandParameter="{Binding}" />
+                                    <Button Content="{DynamicResource Action.Delete}"
+                                            IsVisible="{Binding CanDelete}"
+                                            Command="{Binding RequestDeleteCommand}" />
+                                </WrapPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsLoanPaymentConfirmationVisible}">
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding LoanPaymentPrompt}"
+                                               Classes="Body"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.RecordEmiPayment}"
+                                                Command="{Binding ConfirmLoanPaymentCommand}"
+                                                AutomationProperties.Name="Confirm local EMI expense" />
+                                        <Button Content="{DynamicResource Action.KeepUnpaid}"
+                                                Command="{Binding CancelLoanActionCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsLoanPrepaymentEditorVisible}">
+                                    <controls:SensitiveTextBlock SensitiveText="{Binding LoanOutstandingLabel}" Classes="Body" />
+                                    <TextBlock Text="This records principal paid outside the app. It does not contact or instruct the lender."
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+                                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+                                        <TextBox Grid.Row="0"
+                                                 Grid.Column="0"
+                                                 Text="{Binding LoanPrepaymentAmountText}"
+                                                 PlaceholderText="Principal amount"
+                                                 AutomationProperties.Name="Loan prepayment principal amount" />
+                                        <DatePicker Grid.Row="0"
+                                                    Grid.Column="1"
+                                                    SelectedDate="{Binding LoanActionDate}"
+                                                    AutomationProperties.Name="Loan prepayment effective date" />
+                                        <ComboBox Grid.Row="1"
+                                                  Grid.Column="0"
+                                                  ItemsSource="{Binding LoanPrepaymentStrategies}"
+                                                  SelectedItem="{Binding SelectedLoanPrepaymentStrategy}"
+                                                  AutomationProperties.Name="Loan prepayment strategy">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:LoanPrepaymentStrategyChoice">
+                                                    <TextBlock Text="{Binding Label}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBox Grid.Row="1"
+                                                 Grid.Column="1"
+                                                 Text="{Binding LoanPrepaymentNoteText}"
+                                                 PlaceholderText="Note (optional)"
+                                                 AutomationProperties.Name="Loan prepayment note" />
+                                    </Grid>
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.PrepayLoan}"
+                                                Command="{Binding ConfirmLoanPrepaymentCommand}"
+                                                AutomationProperties.Name="Confirm local principal prepayment" />
+                                        <Button Content="{DynamicResource Action.Cancel}"
+                                                Command="{Binding CancelLoanActionCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsLoanRateEditorVisible}">
+                                    <TextBlock Text="Record the lender's revised annual rate and choose which repayment term remains fixed."
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+                                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="6">
+                                        <TextBox Grid.Row="0"
+                                                 Grid.Column="0"
+                                                 Text="{Binding LoanNewAnnualRateText}"
+                                                 PlaceholderText="Annual rate %"
+                                                 AutomationProperties.Name="New annual loan interest rate" />
+                                        <DatePicker Grid.Row="0"
+                                                    Grid.Column="1"
+                                                    SelectedDate="{Binding LoanActionDate}"
+                                                    AutomationProperties.Name="Loan rate effective date" />
+                                        <ComboBox Grid.Row="1"
+                                                  Grid.Column="0"
+                                                  ItemsSource="{Binding LoanRateChangeStrategies}"
+                                                  SelectedItem="{Binding SelectedLoanRateChangeStrategy}"
+                                                  AutomationProperties.Name="Loan rate change strategy">
+                                            <ComboBox.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:LoanRateChangeStrategyChoice">
+                                                    <TextBlock Text="{Binding Label}" />
+                                                </DataTemplate>
+                                            </ComboBox.ItemTemplate>
+                                        </ComboBox>
+                                        <TextBox Grid.Row="1"
+                                                 Grid.Column="1"
+                                                 Text="{Binding LoanRateReasonText}"
+                                                 PlaceholderText="Reason (optional)"
+                                                 AutomationProperties.Name="Loan rate change reason" />
+                                    </Grid>
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.ChangeLoanRate}"
+                                                Command="{Binding ConfirmLoanRateChangeCommand}"
+                                                AutomationProperties.Name="Confirm local loan rate change" />
+                                        <Button Content="{DynamicResource Action.Cancel}"
+                                                Command="{Binding CancelLoanActionCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsLoanClosureConfirmationVisible}">
+                                    <TextBlock Text="Mark this loan settled outside the app? The outstanding snapshot becomes zero. No payment or lender instruction is created."
+                                               Classes="Body"
+                                               TextWrapping="Wrap" />
+                                    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                        <DatePicker Grid.Column="0"
+                                                    SelectedDate="{Binding LoanActionDate}"
+                                                    AutomationProperties.Name="External loan settlement date" />
+                                        <TextBox Grid.Column="1"
+                                                 Text="{Binding LoanClosureReasonText}"
+                                                 PlaceholderText="Settlement reason (optional)"
+                                                 AutomationProperties.Name="External loan settlement reason" />
+                                    </Grid>
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.MarkSettled}"
+                                                Command="{Binding ConfirmLoanExternalClosureCommand}"
+                                                AutomationProperties.Name="Confirm external loan settlement" />
+                                        <Button Content="{DynamicResource Action.Cancel}"
+                                                Command="{Binding CancelLoanActionCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsLoanReopenConfirmationVisible}">
+                                    <TextBlock Text="Reopen this loan from its exact snapshot before external settlement?"
+                                               Classes="Body"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.ReopenLoan}"
+                                                Command="{Binding ConfirmLoanReopenCommand}"
+                                                AutomationProperties.Name="Confirm reopen externally settled loan" />
+                                        <Button Content="{DynamicResource Action.Cancel}"
+                                                Command="{Binding CancelLoanActionCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsSubscriptionRenewalConfirmationVisible}">
+                                    <TextBlock Text="{Binding SubscriptionRenewalOccurrenceDate, StringFormat='Record renewal paid on {0:dd MMM yyyy}? This creates a local expense only and does not contact or charge the merchant.'}"
+                                               Classes="Body"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.RecordRenewal}"
+                                                Command="{Binding ConfirmSubscriptionRenewalCommand}"
+                                                AutomationProperties.Name="Confirm local subscription renewal expense" />
+                                        <Button Content="{DynamicResource Action.KeepUnpaid}"
+                                                Command="{Binding CancelSubscriptionRenewalCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsSubscriptionCancellationConfirmationVisible}">
+                                    <TextBlock Text="{Binding SubscriptionCancellationDate, StringFormat='Stop renewal on {0:dd MMM yyyy}? No charge or refund is created.'}"
+                                               Classes="Body"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.CancelRenewal}"
+                                                Command="{Binding ConfirmSubscriptionCancellationCommand}"
+                                                AutomationProperties.Name="Confirm subscription cancellation" />
+                                        <Button Content="{DynamicResource Action.KeepRenewal}"
+                                                Command="{Binding CancelSubscriptionCancellationCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                                <StackPanel Grid.Row="2"
+                                            Grid.ColumnSpan="2"
+                                            Margin="0,8,0,0"
+                                            Spacing="6"
+                                            IsVisible="{Binding IsDeleteConfirmationVisible}">
+                                    <TextBlock Text="Delete this local planning item? This cannot be undone."
+                                               Classes="Body"
+                                               TextWrapping="Wrap" />
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.Delete}"
+                                                Command="{Binding ConfirmDeleteCommand}"
+                                                AutomationProperties.Name="Confirm delete local planning item" />
+                                        <Button Content="{DynamicResource Action.Cancel}"
+                                                Command="{Binding CancelDeleteCommand}" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

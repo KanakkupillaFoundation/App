@@ -1,0 +1,182 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1180" d:DesignHeight="820"
+             x:Class="Kanakkupilla.UI.Views.CategoryPresentationView"
+             x:DataType="vm:CategoryPresentationViewModel"
+             Background="Transparent">
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+        <Grid x:Name="HeaderGrid"
+              Grid.Row="0"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="12"
+              Margin="{StaticResource Space.Page}">
+            <StackPanel>
+                <TextBlock Text="{DynamicResource Category.Title}"
+                           Classes="PageTitle"
+                           TextWrapping="Wrap" />
+                <TextBlock Text="{Binding SummaryText}" Classes="Caption" />
+            </StackPanel>
+            <Button x:Name="RefreshButton"
+                    Grid.Column="1"
+                    Content="{DynamicResource Category.Refresh}"
+                    Command="{Binding RefreshCommand}"
+                    VerticalAlignment="Center" />
+        </Grid>
+
+        <Grid Grid.Row="1"
+              Classes="CaptureSegmentGroup"
+              ColumnDefinitions="*,*,*"
+              Margin="{StaticResource Space.Page.Horizontal},0,0,12">
+            <ToggleButton Grid.Column="0"
+                          Classes="CaptureSegment"
+                          Content="{DynamicResource Category.Type.Expense}"
+                          IsChecked="{Binding IsExpenseSelected}"
+                          Command="{Binding SelectExpenseCommand}" />
+            <ToggleButton Grid.Column="1"
+                          Classes="CaptureSegment"
+                          Content="{DynamicResource Category.Type.Income}"
+                          IsChecked="{Binding IsIncomeSelected}"
+                          Command="{Binding SelectIncomeCommand}" />
+            <ToggleButton Grid.Column="2"
+                          Classes="CaptureSegment"
+                          Content="{DynamicResource Category.Type.Transfer}"
+                          IsChecked="{Binding IsTransferSelected}"
+                          Command="{Binding SelectTransferCommand}" />
+        </Grid>
+
+        <Grid x:Name="FilterBar"
+              Grid.Row="2"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="12"
+              RowSpacing="8"
+              Margin="{StaticResource Space.Page.Horizontal},0,0,12">
+            <TextBox x:Name="SearchBox"
+                     Text="{Binding SearchText, Mode=TwoWay}"
+                     PlaceholderText="{DynamicResource Category.Search.Watermark}"
+                     MaxLength="60"
+                     MinHeight="44"
+                     AutomationProperties.Name="{DynamicResource Category.Search.Watermark}" />
+            <ToggleSwitch x:Name="HiddenToggle"
+                          Grid.Column="1"
+                          Content="{DynamicResource Category.ShowHidden}"
+                          IsChecked="{Binding ShowHidden}"
+                          VerticalAlignment="Center" />
+        </Grid>
+
+        <Grid x:Name="WorkspaceGrid"
+              Grid.Row="3"
+              ColumnDefinitions="420,*">
+            <Border x:Name="MasterPane"
+                    BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                    BorderThickness="0,1,1,0">
+                <Panel>
+                    <TextBlock Text="{DynamicResource Category.Empty}"
+                               Classes="EmptyState"
+                               IsVisible="{Binding IsEmpty}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                    <ScrollViewer IsVisible="{Binding !IsEmpty}">
+                        <ItemsControl ItemsSource="{Binding Groups}"
+                                      Margin="12,12,12,24">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:CategoryPresentationGroupViewModel">
+                                    <StackPanel Spacing="6" Margin="0,0,0,18">
+                                        <TextBlock Text="{Binding DisplayName}"
+                                                   Classes="SubHeader"
+                                                   Margin="8,0,8,4" />
+                                        <ItemsControl ItemsSource="{Binding Categories}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate x:DataType="vm:CategoryPresentationListItemViewModel">
+                                                    <Button Command="{Binding OpenCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            HorizontalContentAlignment="Stretch"
+                                                            HorizontalAlignment="Stretch"
+                                                            MinHeight="64"
+                                                            Padding="8"
+                                                            Margin="0,0,0,2"
+                                                            AutomationProperties.Name="{Binding DisplayName}">
+                                                        <Grid ColumnDefinitions="44,*,Auto"
+                                                              ColumnSpacing="10">
+                                                            <Border Width="40"
+                                                                    Height="40"
+                                                                    CornerRadius="6"
+                                                                    Background="{Binding ColorBrush}"
+                                                                    VerticalAlignment="Center">
+                                                                <controls:CategoryIcon IconKey="{Binding IconKey}"
+                                                                                       Width="22"
+                                                                                       Height="22"
+                                                                                       Fill="White"
+                                                                                       HorizontalAlignment="Center"
+                                                                                       VerticalAlignment="Center" />
+                                                            </Border>
+                                                            <StackPanel Grid.Column="1"
+                                                                        VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding DisplayName}"
+                                                                           Classes="Body"
+                                                                           FontWeight="SemiBold"
+                                                                           TextWrapping="Wrap" />
+                                                                <TextBlock Text="{Binding CanonicalKey}"
+                                                                           Classes="Caption" />
+                                                            </StackPanel>
+                                                            <StackPanel Grid.Column="2"
+                                                                        HorizontalAlignment="Right"
+                                                                        VerticalAlignment="Center">
+                                                                <TextBlock Text="{Binding NatureLabel}"
+                                                                           Classes="Caption"
+                                                                           IsVisible="{Binding HasNature}" />
+                                                                <TextBlock Text="{Binding VisibilityLabel}"
+                                                                           Classes="Caption"
+                                                                           IsVisible="{Binding IsHidden}" />
+                                                                <TextBlock Text="{DynamicResource Category.Selected}"
+                                                                           Classes="Caption"
+                                                                           IsVisible="{Binding IsSelected}" />
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Button>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </Panel>
+            </Border>
+
+            <Border x:Name="DetailPane"
+                    Grid.Column="1"
+                    BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <TextBlock Text="{DynamicResource Category.NoSelection}"
+                               Classes="EmptyState"
+                               IsVisible="{Binding !HasSelectedCategory}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center" />
+                    <ContentControl IsVisible="{Binding HasSelectedCategory}">
+                        <views:CategoryPresentationEditorView DataContext="{Binding SelectedCategory}" />
+                    </ContentControl>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="4"
+                Background="{DynamicResource Brush.SurfaceContainer}"
+                BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                BorderThickness="0,1,0,0"
+                Padding="{StaticResource Space.Page.Horizontal},10"
+                IsVisible="{Binding HasStatusMessage}">
+            <shared:LiveTextBlock Text="{Binding StatusMessage}"
+                       Classes="Caption"
+                       TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Polite" />
+        </Border>
+    </Grid>
+</UserControl>

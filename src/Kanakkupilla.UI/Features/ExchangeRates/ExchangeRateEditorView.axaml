@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             x:Class="Kanakkupilla.UI.Views.ExchangeRateEditorView"
+             x:DataType="vm:ExchangeRateEditorViewModel">
+    <StackPanel Spacing="10">
+        <TextBlock Text="Manual exchange rates" Classes="SubHeader" TextWrapping="Wrap" />
+
+        <TextBlock Text="Currency" Classes="Label" />
+        <ComboBox ItemsSource="{Binding CurrencyChoices}"
+                  SelectedItem="{Binding SelectedCurrency}"
+                  AutomationProperties.Name="Exchange rate currency">
+            <ComboBox.ItemTemplate>
+                <DataTemplate x:CompileBindings="False">
+                    <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="INR per unit" Classes="Label" />
+        <TextBlock Text="{Binding CachedPreviewText}" Classes="Caption" TextWrapping="Wrap" />
+        <Button Content="Use cached quote in this form"
+                IsEnabled="{Binding HasCachedQuote}"
+                Command="{Binding UseCachedQuoteCommand}"
+                HorizontalAlignment="Stretch"
+                AutomationProperties.Name="Preview cached exchange rate before saving" />
+        <TextBox Text="{Binding RateToInrText}"
+                 PlaceholderText="For example, 83.25"
+                 AutomationProperties.Name="INR value per currency unit" />
+
+        <TextBlock Text="Source / provenance" Classes="Label" />
+        <TextBox Text="{Binding ProvenanceNotes}"
+                 PlaceholderText="Bank quote, statement, or other source"
+                 MaxLength="200"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 MinHeight="64"
+                 AutomationProperties.Name="Exchange rate source or provenance" />
+
+        <WrapPanel>
+            <Button Classes="PrimaryButton"
+                    Content="Save rate"
+                    IsEnabled="{Binding !IsSaving}"
+                    Command="{Binding SaveCommand}"
+                    AutomationProperties.Name="Save manual exchange rate" />
+        </WrapPanel>
+        <TextBlock Text="{Binding StatusText}" Classes="Caption" TextWrapping="Wrap" />
+
+        <TextBlock Text="Saved rates" Classes="Label" Margin="0,4,0,0" />
+        <ItemsControl ItemsSource="{Binding Rates}" AutomationProperties.Name="Saved exchange rates">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ExchangeRateRowViewModel">
+                    <Grid Margin="0,6" ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <TextBlock Text="{Binding Currency}" Classes="Amount" VerticalAlignment="Top" />
+                        <StackPanel Grid.Column="1" Spacing="2">
+                            <controls:SensitiveTextBlock SensitiveText="{Binding RateDisplay}" Classes="Body" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding ProvenanceNotes}" Classes="Caption" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding RecordedAtDisplay}" Classes="Caption" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</UserControl>

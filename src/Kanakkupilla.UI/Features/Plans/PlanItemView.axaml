@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             x:Class="Kanakkupilla.UI.Views.PlanItemView"
+             x:DataType="vm:PlanItemViewModel">
+    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" Margin="0,4">
+        <StackPanel Grid.Row="0" Grid.Column="0">
+            <TextBlock Text="{Binding Title}" Classes="Body" TextWrapping="Wrap" />
+            <controls:SensitiveTextBlock SensitiveText="{Binding Subtitle}" Classes="Caption" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Grid.Row="0" Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
+            <controls:SensitiveTextBlock SensitiveText="{Binding Amount}" Classes="Amount" TextWrapping="Wrap" />
+            <Button Content="{DynamicResource Action.Edit}"
+                    Command="{Binding EditCommand}"
+                    CommandParameter="{Binding}" />
+            <Button Content="{DynamicResource Action.Pause}"
+                    IsVisible="{Binding CanPause}"
+                    Command="{Binding ToggleActiveCommand}"
+                    CommandParameter="{Binding}" />
+            <Button Content="{DynamicResource Action.Resume}"
+                    IsVisible="{Binding CanResume}"
+                    Command="{Binding ToggleActiveCommand}"
+                    CommandParameter="{Binding}" />
+            <Button Content="{DynamicResource Action.Archive}"
+                    Command="{Binding ArchiveCommand}"
+                    CommandParameter="{Binding}" />
+            <Button Content="{DynamicResource Action.Delete}"
+                    IsVisible="{Binding CanDelete}"
+                    Command="{Binding RequestDeleteCommand}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    Grid.ColumnSpan="2"
+                    Margin="0,8,0,0"
+                    Spacing="6"
+                    IsVisible="{Binding IsDeleteConfirmationVisible}">
+            <TextBlock Text="{DynamicResource Phase1.Plan.DeleteConfirmation}"
+                       Classes="Body"
+                       TextWrapping="Wrap" />
+            <WrapPanel>
+                <Button Content="{DynamicResource Action.Delete}"
+                        Command="{Binding ConfirmDeleteCommand}"
+                        AutomationProperties.Name="{DynamicResource Phase1.Plan.ConfirmDelete}" />
+                <Button Content="{DynamicResource Action.Cancel}"
+                        Command="{Binding CancelDeleteCommand}" />
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -6,26 +6,95 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Kanakkupilla.UI.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <!-- Physical owners change; compiled Views/Strings resource IDs remain compatible. -->
+  <ItemGroup>
+    <AvaloniaXaml Update="Features\Accounts\AccountDetailView.axaml" Link="Views\AccountDetailView.axaml" />
+    <AvaloniaXaml Update="Features\Accounts\AccountListView.axaml" Link="Views\AccountListView.axaml" />
+    <AvaloniaXaml Update="Features\Accounts\AccountWorkspaceDetailView.axaml" Link="Views\AccountWorkspaceDetailView.axaml" />
+    <AvaloniaXaml Update="Features\Accounts\AddEditAccountView.axaml" Link="Views\AddEditAccountView.axaml" />
+    <AvaloniaXaml Update="Features\Budgets\AddEditBudgetView.axaml" Link="Views\AddEditBudgetView.axaml" />
+    <AvaloniaXaml Update="Features\Budgets\BudgetListView.axaml" Link="Views\BudgetListView.axaml" />
+    <AvaloniaXaml Update="Features\Goals\AddEditGoalView.axaml" Link="Views\AddEditGoalView.axaml" />
+    <AvaloniaXaml Update="Features\Goals\GoalListView.axaml" Link="Views\GoalListView.axaml" />
+    <AvaloniaXaml Update="Features\Transactions\AddEditTransactionView.axaml" Link="Views\AddEditTransactionView.axaml" />
+    <AvaloniaXaml Update="Features\Transactions\TransactionListView.axaml" Link="Views\TransactionListView.axaml" />
+    <AvaloniaXaml Update="Features\Statements\StatementImportView.axaml" Link="Views\StatementImportView.axaml" />
+    <AvaloniaXaml Update="Features\Statements\StatementReviewView.axaml" Link="Views\StatementReviewView.axaml" />
+    <AvaloniaXaml Update="Features\Statements\StatementReviewItemView.axaml" Link="Views\StatementReviewItemView.axaml" />
+    <AvaloniaXaml Update="Features\Assets\AssetDecisionView.axaml" Link="Views\AssetDecisionView.axaml" />
+    <AvaloniaXaml Update="Features\Assets\AssetEditorView.axaml" Link="Views\AssetEditorView.axaml" />
+    <AvaloniaXaml Update="Features\Assets\BalanceSheetView.axaml" Link="Views\BalanceSheetView.axaml" />
+    <AvaloniaXaml Update="Features\Assets\LiabilityEditorView.axaml" Link="Views\LiabilityEditorView.axaml" />
+    <AvaloniaXaml Update="Features\Automation\CashFlowAutomationView.axaml" Link="Views\CashFlowAutomationView.axaml" />
+    <AvaloniaXaml Update="Features\Categories\CategoryPresentationView.axaml" Link="Views\CategoryPresentationView.axaml" />
+    <AvaloniaXaml Update="Features\Categories\CategoryPresentationEditorView.axaml" Link="Views\CategoryPresentationEditorView.axaml" />
+    <AvaloniaXaml Update="Features\ExchangeRates\ExchangeRateEditorView.axaml" Link="Views\ExchangeRateEditorView.axaml" />
+    <AvaloniaXaml Update="Features\ExchangeRates\LiveExchangeRateSettingsView.axaml" Link="Views\LiveExchangeRateSettingsView.axaml" />
+    <AvaloniaXaml Update="Features\Gateway\GatewayConnectionSettingsView.axaml" Link="Views\GatewayConnectionSettingsView.axaml" />
+    <AvaloniaXaml Update="Features\LocalAssistant\LocalAssistantView.axaml" Link="Views\LocalAssistantView.axaml" />
+    <AvaloniaXaml Update="Features\Alerts\AlertsCenterView.axaml" Link="Views\AlertsCenterView.axaml" />
+    <AvaloniaXaml Update="Features\Home\HomeView.axaml" Link="Views\HomeView.axaml" />
+    <AvaloniaXaml Update="Features\Plans\PlanView.axaml" Link="Views\PlanView.axaml" />
+    <AvaloniaXaml Update="Features\Plans\PlanItemView.axaml" Link="Views\PlanItemView.axaml" />
+    <AvaloniaXaml Update="Features\Finance\FinanceFeatureView.axaml" Link="Views\FinanceFeatureView.axaml" />
+    <AvaloniaXaml Update="Features\Reports\ReportsView.axaml" Link="Views\ReportsView.axaml" />
+    <AvaloniaXaml Update="Features\Settings\SettingsView.axaml" Link="Views\SettingsView.axaml" />
+    <AvaloniaXaml Update="Features\Setup\SetupWizardView.axaml" Link="Views\SetupWizardView.axaml" />
+    <AvaloniaXaml Update="Features\Onboarding\OnboardingView.axaml" Link="Views\OnboardingView.axaml" />
+    <AvaloniaXaml Update="Features\Lock\LockView.axaml" Link="Views\LockView.axaml" />
+    <AvaloniaXaml Update="Features\Agenda\UnifiedAgendaView.axaml" Link="Views\UnifiedAgendaView.axaml" />
+    <AvaloniaXaml Update="Shell\DashboardView.axaml" Link="Views\DashboardView.axaml" />
+    <AvaloniaXaml Update="Shell\MoreView.axaml" Link="Views\MoreView.axaml" />
+    <AvaloniaXaml Update="Shell\NavCustomizationView.axaml" Link="Views\NavCustomizationView.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.as.axaml" Link="Strings\Strings.as.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.bn.axaml" Link="Strings\Strings.bn.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.en.axaml" Link="Strings\Strings.en.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.gateway.en.axaml" Link="Strings\Strings.gateway.en.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.gu.axaml" Link="Strings\Strings.gu.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.hi.axaml" Link="Strings\Strings.hi.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.kn.axaml" Link="Strings\Strings.kn.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.ml.axaml" Link="Strings\Strings.ml.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.mr.axaml" Link="Strings\Strings.mr.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.or.axaml" Link="Strings\Strings.or.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.pa.axaml" Link="Strings\Strings.pa.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.ta.axaml" Link="Strings\Strings.ta.axaml" />
+    <AvaloniaXaml Update="Localization\Strings.te.axaml" Link="Strings\Strings.te.axaml" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Avalonia" />
     <PackageReference Include="Avalonia.Themes.Fluent" />
     <PackageReference Include="Avalonia.Fonts.Inter" />
-    <PackageReference Include="Avalonia.Diagnostics">
-      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
-      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
-    </PackageReference>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging" />
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" />
     <PackageReference Include="FluentAvaloniaUI" />
+    <PackageReference Include="Innvt.Framework.Contracts"
+                      Condition="'$(InnvtFrameworkMode)' != 'LocalSource'" />
+    <PackageReference Include="Innvt.Framework.Contracts.Avalonia"
+                      Condition="'$(InnvtFrameworkMode)' != 'LocalSource'" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Kanakkupilla.Domain\Kanakkupilla.Domain.csproj" />
     <ProjectReference Include="..\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Core/Innvt.Framework.Core.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Calendar.Core/Innvt.Framework.Calendar.Core.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Design/Innvt.Framework.Design.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Avalonia/Innvt.Framework.Avalonia.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Modules.Chat/Innvt.Framework.Modules.Chat.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Modules.Calendar/Innvt.Framework.Modules.Calendar.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts/Innvt.Framework.Contracts.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts.Avalonia/Innvt.Framework.Contracts.Avalonia.csproj" />
   </ItemGroup>
 </Project>

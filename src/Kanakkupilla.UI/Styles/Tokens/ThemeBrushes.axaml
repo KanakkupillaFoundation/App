@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!--
-        Semantic brushes via ThemeDictionaries.
+        Semantic brushes via ThemeDictionaries (Constitution v2 + Luxury Gold).
         All views reference these via DynamicResource (mandatory for theme switching).
         Naming: Brush.{Role} — matches M3 color roles.
     -->
@@ -15,22 +15,37 @@
             <!-- Surface hierarchy -->
             <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Ref.WarmWhite}" />
             <SolidColorBrush x:Key="Brush.SurfaceContainer" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="Brush.SurfaceElevated" Color="{StaticResource Ref.LightElevated}" />
 
             <!-- Content on Surface -->
             <SolidColorBrush x:Key="Brush.OnSurface" Color="{StaticResource Ref.Gray900}" />
             <SolidColorBrush x:Key="Brush.OnSurfaceVariant" Color="{StaticResource Ref.Gray600}" />
-            <SolidColorBrush x:Key="Brush.OnSurfaceMuted" Color="{StaticResource Ref.Gray400}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceMuted" Color="{StaticResource Ref.Gray500}" />
             <SolidColorBrush x:Key="Brush.OnSurfaceSubtle" Color="{StaticResource Ref.Gray500}" />
 
-            <!-- Primary (Royal Blue — accessible variant for WCAG AA 4.5:1 on white) -->
-            <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Ref.RoyalBlueAccessible}" />
+            <!-- Brand/action roles: Burnished Gold (#996E0F) with pure White ink (#FFFFFF). -->
+            <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Ref.BrandGoldLight}" />
             <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="Brush.ActionPrimary" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="Brush.ActionPrimaryBorder" Color="{StaticResource Ref.BrandGoldDark}" />
+            <SolidColorBrush x:Key="Brush.OnActionPrimary" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="Brush.BrandHero" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="Brush.OnBrandHero" Color="{StaticResource Ref.Gray900}" />
+            <SolidColorBrush x:Key="Brush.OnBrandHeroMuted" Color="{StaticResource Ref.Gray600}" />
+            <SolidColorBrush x:Key="Brush.BrandAccent" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="Brush.OnBrandAccent" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="Brush.BrandInk" Color="{StaticResource Ref.BrandInk}" />
+            <SolidColorBrush x:Key="Brush.GoldHighlight" Color="{StaticResource Ref.BrandGoldDark}" />
+            <SolidColorBrush x:Key="Brush.GoldSubtleTint" Color="{StaticResource Ref.LightGoldTint}" />
+            <SolidColorBrush x:Key="Brush.GoldBorderGlow" Color="{StaticResource Ref.GoldRimLight}" />
+            <SolidColorBrush x:Key="Brush.AmbientOrb" Color="{StaticResource Ref.AmbientOrbLight}" />
+            <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Ref.InfoBlue}" />
 
             <!-- Secondary (Gold) -->
-            <SolidColorBrush x:Key="Brush.Secondary" Color="{StaticResource Ref.Gold}" />
-            <SolidColorBrush x:Key="Brush.SecondaryBright" Color="{StaticResource Ref.AccentGold}" />
-            <SolidColorBrush x:Key="Brush.SecondaryDark" Color="{StaticResource Ref.GoldDark}" />
-            <SolidColorBrush x:Key="Brush.OnSecondary" Color="{StaticResource Ref.Gray900}" />
+            <SolidColorBrush x:Key="Brush.Secondary" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="Brush.SecondaryBright" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="Brush.SecondaryDark" Color="{StaticResource Ref.BrandGoldDark}" />
+            <SolidColorBrush x:Key="Brush.OnSecondary" Color="{StaticResource Ref.White}" />
             <SolidColorBrush x:Key="Brush.SecondaryContainer" Color="{StaticResource Ref.GoldWarm}" />
 
             <!-- Outline -->
@@ -42,25 +57,40 @@
         <!-- ==================== DARK ==================== -->
         <ResourceDictionary x:Key="Dark">
 
-            <!-- Surface hierarchy -->
+            <!-- Surface hierarchy (Deep Obsidian) -->
             <SolidColorBrush x:Key="Brush.Surface" Color="{StaticResource Ref.DarkSurface}" />
             <SolidColorBrush x:Key="Brush.SurfaceContainer" Color="{StaticResource Ref.DarkSurfaceContainer}" />
+            <SolidColorBrush x:Key="Brush.SurfaceElevated" Color="{StaticResource Ref.DarkSurfaceElevated}" />
 
             <!-- Content on Surface -->
             <SolidColorBrush x:Key="Brush.OnSurface" Color="{StaticResource Ref.Gray100}" />
-            <SolidColorBrush x:Key="Brush.OnSurfaceVariant" Color="{StaticResource Ref.Gray400}" />
-            <SolidColorBrush x:Key="Brush.OnSurfaceMuted" Color="{StaticResource Ref.Gray500}" />
-            <SolidColorBrush x:Key="Brush.OnSurfaceSubtle" Color="{StaticResource Ref.Gray500}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceVariant" Color="{StaticResource Ref.DarkTextSecondary}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceMuted" Color="{StaticResource Ref.DarkTextMuted}" />
+            <SolidColorBrush x:Key="Brush.OnSurfaceSubtle" Color="{StaticResource Ref.DarkTextMuted}" />
 
-            <!-- Primary (lighter blue on dark backgrounds) -->
-            <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Ref.RoyalBlueLight}" />
-            <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Ref.White}" />
+            <!-- Brand/action roles: Brushed Champagne Gold (#E0B44A) with Obsidian Ink (#14120A). -->
+            <SolidColorBrush x:Key="Brush.Primary" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="Brush.OnPrimary" Color="{StaticResource Ref.BrandInk}" />
+            <SolidColorBrush x:Key="Brush.ActionPrimary" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="Brush.ActionPrimaryBorder" Color="{StaticResource Ref.AccentGold}" />
+            <SolidColorBrush x:Key="Brush.OnActionPrimary" Color="{StaticResource Ref.BrandInk}" />
+            <SolidColorBrush x:Key="Brush.BrandHero" Color="{StaticResource Ref.DarkSurfaceContainer}" />
+            <SolidColorBrush x:Key="Brush.OnBrandHero" Color="{StaticResource Ref.Gray100}" />
+            <SolidColorBrush x:Key="Brush.OnBrandHeroMuted" Color="{StaticResource Ref.DarkTextSecondary}" />
+            <SolidColorBrush x:Key="Brush.BrandAccent" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="Brush.OnBrandAccent" Color="{StaticResource Ref.BrandInk}" />
+            <SolidColorBrush x:Key="Brush.BrandInk" Color="{StaticResource Ref.BrandInk}" />
+            <SolidColorBrush x:Key="Brush.GoldHighlight" Color="{StaticResource Ref.AccentGold}" />
+            <SolidColorBrush x:Key="Brush.GoldSubtleTint" Color="{StaticResource Ref.DarkGoldTint}" />
+            <SolidColorBrush x:Key="Brush.GoldBorderGlow" Color="{StaticResource Ref.GoldRimDark}" />
+            <SolidColorBrush x:Key="Brush.AmbientOrb" Color="{StaticResource Ref.AmbientOrbDark}" />
+            <SolidColorBrush x:Key="Brush.Info" Color="{StaticResource Ref.InfoBlue}" />
 
             <!-- Secondary (Gold) -->
-            <SolidColorBrush x:Key="Brush.Secondary" Color="{StaticResource Ref.Gold}" />
+            <SolidColorBrush x:Key="Brush.Secondary" Color="{StaticResource Ref.BrandGold}" />
             <SolidColorBrush x:Key="Brush.SecondaryBright" Color="{StaticResource Ref.AccentGold}" />
-            <SolidColorBrush x:Key="Brush.SecondaryDark" Color="{StaticResource Ref.GoldDark}" />
-            <SolidColorBrush x:Key="Brush.OnSecondary" Color="{StaticResource Ref.Gray900}" />
+            <SolidColorBrush x:Key="Brush.SecondaryDark" Color="{StaticResource Ref.BrandGoldDark}" />
+            <SolidColorBrush x:Key="Brush.OnSecondary" Color="{StaticResource Ref.BrandInk}" />
             <SolidColorBrush x:Key="Brush.SecondaryContainer" Color="{StaticResource Ref.DarkGoldContainer}" />
 
             <!-- Outline -->

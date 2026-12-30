@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             x:Class="Kanakkupilla.UI.Controls.CategoryChoiceContent"
+             x:DataType="vm:TransactionCategoryChoice"
+             IsHitTestVisible="False">
+    <Grid ColumnDefinitions="32,*" ColumnSpacing="10" MinHeight="38">
+        <Border Width="30"
+                Height="30"
+                CornerRadius="4"
+                Background="{Binding ColorBrush}"
+                VerticalAlignment="Center">
+            <controls:CategoryIcon IconKey="{Binding IconKey}"
+                                   Width="17"
+                                   Height="17"
+                                   Fill="White"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding SecondaryLabel}"
+                       Classes="Caption"
+                       IsVisible="{Binding HasSecondaryLabel}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+    </Grid>
+</UserControl>

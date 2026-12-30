@@ -1,0 +1,160 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.StatementImportView"
+             x:DataType="vm:StatementImportViewModel"
+             Background="Transparent">
+    <ScrollViewer>
+        <StackPanel Classes="WidePageContent"
+                    Margin="{StaticResource Space.Page}"
+                    Spacing="{StaticResource Space.SmMd}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                <Button Content="{DynamicResource Action.Back}"
+                        Command="{Binding BackCommand}" />
+                <TextBlock Grid.Column="1"
+                           Text="{DynamicResource StatementImport.Title}"
+                           Classes="PageTitle"
+                           VerticalAlignment="Center" />
+            </Grid>
+
+            <TextBlock Text="{DynamicResource StatementImport.ReconcileDisclosure}"
+                       Classes="Body"
+                       TextWrapping="Wrap" />
+            <TextBlock x:Name="StatementSchemaCodeText"
+                       Classes="code"
+                       Text="kanakkupilla-statement-csv-v1 · ofx-sgml-v1 · ofx-xml-v2"
+                       AutomationProperties.Name="Supported local statement schema identifiers" />
+
+            <Grid x:Name="ImportFormGrid"
+                  IsEnabled="{Binding !IsBusy}"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="8">
+                <StackPanel x:Name="FormatPanel" Grid.ColumnSpan="2">
+                    <TextBlock Text="File format" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding FormatChoices}"
+                              SelectedItem="{Binding SelectedFormat}"
+                              AutomationProperties.Name="Statement file format">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:StatementImportFormatChoice">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel x:Name="AccountPanel" Grid.Row="1" Grid.ColumnSpan="2">
+                    <TextBlock Text="{DynamicResource StatementImport.Account}" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding AccountChoices}"
+                              SelectedItem="{Binding SelectedAccount}"
+                              AutomationProperties.Name="{DynamicResource StatementImport.Account}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AccountChoice">
+                                <TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+                <StackPanel x:Name="PeriodStartPanel" Grid.Row="2">
+                    <TextBlock Text="{DynamicResource StatementImport.PeriodStart}" Classes="Label" />
+                    <TextBox Text="{Binding PeriodStartText}"
+                             PlaceholderText="YYYY-MM-DD"
+                             IsEnabled="{Binding IsCsvFormat}"
+                             AutomationProperties.Name="{DynamicResource StatementImport.PeriodStart}" />
+                </StackPanel>
+                <StackPanel x:Name="PeriodEndPanel" Grid.Row="2" Grid.Column="1">
+                    <TextBlock Text="{DynamicResource StatementImport.PeriodEnd}" Classes="Label" />
+                    <TextBox Text="{Binding PeriodEndText}"
+                             PlaceholderText="YYYY-MM-DD"
+                             IsEnabled="{Binding IsCsvFormat}"
+                             AutomationProperties.Name="{DynamicResource StatementImport.PeriodEnd}" />
+                </StackPanel>
+                <StackPanel x:Name="OpeningBalancePanel" Grid.Row="3">
+                    <TextBlock Text="{DynamicResource StatementImport.OpeningBalance}" Classes="Label" />
+                    <TextBox Text="{Binding OpeningBalanceText}"
+                             IsVisible="{Binding IsCsvFormat}"
+                             AutomationProperties.Name="{DynamicResource StatementImport.OpeningBalance}" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding OpeningBalanceText}"
+                                                 IsVisible="{Binding !IsCsvFormat}"
+                                                 Classes="Body" />
+                </StackPanel>
+                <StackPanel x:Name="ClosingBalancePanel" Grid.Row="3" Grid.Column="1">
+                    <TextBlock Text="{DynamicResource StatementImport.ClosingBalance}" Classes="Label" />
+                    <TextBox Text="{Binding ClosingBalanceText}"
+                             IsVisible="{Binding IsCsvFormat}"
+                             AutomationProperties.Name="{DynamicResource StatementImport.ClosingBalance}" />
+                    <controls:SensitiveTextBlock SensitiveText="{Binding ClosingBalanceText}"
+                                                 IsVisible="{Binding !IsCsvFormat}"
+                                                 Classes="Body" />
+                </StackPanel>
+                <Grid x:Name="FilePickerPanel"
+                      Grid.Row="4"
+                      Grid.ColumnSpan="2"
+                      ColumnDefinitions="Auto,*"
+                      ColumnSpacing="12">
+                    <Button Content="{DynamicResource StatementImport.ChooseFile}"
+                            Command="{Binding PreviewFileCommand}" />
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding SelectedFileName}"
+                               Classes="Caption"
+                               TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </Grid>
+
+            <StackPanel IsVisible="{Binding HasPreview}" Spacing="{StaticResource Space.Xs}">
+                <TextBlock Text="{DynamicResource StatementImport.Preview}" Classes="SubHeader" />
+                <TextBlock Text="{Binding SourceDetailText}" Classes="Caption" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding CategoryDisclosureText}"
+                           Classes="Body"
+                           TextWrapping="Wrap"
+                           IsVisible="{Binding HasFallbackCategories}" />
+                <controls:SensitiveTextBlock SensitiveText="{Binding StatementMovementText}" Classes="Body" TextWrapping="Wrap" />
+                <controls:SensitiveTextBlock SensitiveText="{Binding LedgerOpeningText}" Classes="Body" TextWrapping="Wrap" />
+                <controls:SensitiveTextBlock SensitiveText="{Binding ProjectedClosingText}" Classes="Body" TextWrapping="Wrap" />
+                <controls:SensitiveTextBlock SensitiveText="{Binding ResolutionSummary}" Classes="Caption" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <ItemsControl ItemsSource="{Binding PreviewRows}" IsVisible="{Binding HasPreview}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:StatementImportRowItemViewModel">
+                        <Border Classes="Card">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+                                <TextBlock Text="{Binding Reference}" Classes="SubHeader" TextTrimming="CharacterEllipsis" />
+                                <controls:SensitiveTextBlock Grid.Column="1" SensitiveText="{Binding AmountText}" Classes="Amount" />
+                                <TextBlock Grid.Row="1"
+                                           Text="{Binding DateText}"
+                                           Classes="Caption" />
+                                <TextBlock Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Resolution}"
+                                           Classes="Caption" />
+                                <StackPanel Grid.Row="2" Grid.ColumnSpan="2">
+                                    <TextBlock Text="{Binding Category}" Classes="Body" />
+                                    <TextBlock Text="{Binding Note}" Classes="Caption" TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding ResolutionMessage}"
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <shared:LiveTextBlock Text="{Binding StatusText}"
+                       Classes="Body"
+                       TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Polite" />
+            <Button Content="{DynamicResource StatementImport.Confirm}"
+                    Classes="PrimaryButton"
+                    Command="{Binding ConfirmImportCommand}"
+                    IsEnabled="{Binding CanConfirm}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

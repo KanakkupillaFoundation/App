@@ -1,0 +1,43 @@
+Bundled font notices
+
+The following font files retain their original binary contents and embedded
+copyright/license metadata. Complete distribution license texts accompany this
+notice. The application source license does not replace these font licenses.
+
+NotoSansBengali-Regular.ttf
+Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
+
+NotoSansDevanagari-Regular.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+
+NotoSansGujaratiUI-Regular.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gujarati)
+
+NotoSansGurmukhi-Regular.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gurmukhi)
+
+NotoSansKannadaUI-Regular.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
+
+NotoSansMalayalam.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
+
+NotoSansOriya-Regular.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)
+
+NotoSansTelugu-Regular.ttf
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
+
+These eight Noto files are licensed under the SIL Open Font License, Version 1.1.
+See OFL-1.1.txt. The license body is preserved from the official text:
+https://openfontlicense.org/documents/OFL.txt
+The example copyright placeholders are replaced with the embedded notices above.
+
+Roboto-Regular.ttf
+Copyright 2015 Google Inc. All Rights Reserved.
+Licensed under the Apache License, Version 2.0. See Apache-2.0.txt.
+The complete license text is preserved from:
+https://www.apache.org/licenses/LICENSE-2.0.txt
+
+Avalonia.Fonts.Inter is supplied by its NuGet package and is covered separately
+by the generated .NET dependency notices and package metadata.

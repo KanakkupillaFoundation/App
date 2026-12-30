@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.AddEditAccountView"
+             x:DataType="vm:AddEditAccountViewModel"
+             Background="Transparent">
+
+    <ScrollViewer>
+        <StackPanel Classes="FormPageContent"
+                    Spacing="{StaticResource Space.Sm}"
+                    Margin="{StaticResource Space.Page}">
+            <controls:FormRecoveryPanel DataContext="{Binding DraftRecovery}" />
+
+
+            <TextBlock Text="{Binding Title}"
+                       Classes="PageTitle" />
+
+            <!-- Account name -->
+            <TextBlock Text="{DynamicResource Account.Name}" Classes="Label" />
+            <TextBox Text="{Binding Name}"
+                     AutomationProperties.Name="{DynamicResource Account.Name}" />
+
+            <!-- Account type -->
+            <TextBlock Text="{DynamicResource Account.Type}" Classes="Label" />
+            <ComboBox ItemsSource="{Binding AccountTypeChoices}"
+                      SelectedItem="{Binding SelectedAccountTypeChoice}"
+                      AutomationProperties.Name="{DynamicResource Account.Type}"
+                      HorizontalAlignment="Stretch">
+                <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:AccountTypeChoice">
+                        <TextBlock Text="{Binding Label}" />
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <!-- Initial balance -->
+            <TextBlock Text="{DynamicResource Account.InitialBalance}" Classes="Label"
+                       IsVisible="{Binding !IsEditing}" />
+            <TextBox Text="{Binding InitialBalanceText}"
+                     IsVisible="{Binding !IsEditing}"
+                     AutomationProperties.Name="{DynamicResource Account.InitialBalance}" />
+
+            <TextBlock Text="{Binding StatusText}"
+                       Classes="Caption"
+                       Foreground="{DynamicResource Brush.Error}"
+                       TextWrapping="Wrap" />
+
+            <!-- Action buttons -->
+            <Grid ColumnDefinitions="*,*" Margin="0,16,0,0">
+                <Button Grid.Column="0"
+                        Content="{DynamicResource Action.Cancel}"
+                        Command="{Binding CancelCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="0,0,4,0" />
+                <Button Grid.Column="1"
+                        Classes="PrimaryButton"
+                        Content="{DynamicResource Action.Save}"
+                        Command="{Binding SaveCommand}"
+                        HorizontalAlignment="Stretch"
+                        Margin="4,0,0,0" />
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

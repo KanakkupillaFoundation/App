@@ -1,0 +1,197 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.BudgetListView"
+             x:DataType="vm:BudgetListViewModel"
+             Background="Transparent">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+
+        <StackPanel Grid.Row="0" Margin="{StaticResource Space.Page}" Spacing="6">
+            <TextBlock Text="{DynamicResource Budget.Title}" Classes="PageTitle" />
+            <TextBlock Text="{Binding ExchangeRateProvenanceText}" Classes="Caption" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Panel Grid.Row="1">
+            <TextBlock Text="{DynamicResource Budget.Empty}"
+                       Classes="EmptyState"
+                       IsVisible="{Binding IsEmpty}"
+                       VerticalAlignment="Center" />
+
+            <ScrollViewer IsVisible="{Binding !IsEmpty}">
+                <ItemsControl ItemsSource="{Binding Budgets}"
+                              MaxWidth="1040"
+                              HorizontalAlignment="Stretch"
+                              Margin="{StaticResource Space.Page.Horizontal}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:BudgetCardViewModel">
+                            <Border Classes="Card" Margin="0,0,0,12">
+                                <StackPanel Spacing="12">
+                                    <StackPanel Spacing="4">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding CategoryDisplayName}"
+                                                       Classes="SubHeader"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding PeriodLabel}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <WrapPanel>
+                                            <TextBlock Text="{Binding FrequencyLabel}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap"
+                                                       Margin="0,0,12,0" />
+                                            <TextBlock Text="{Binding StateLabel}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                        </WrapPanel>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{DynamicResource Budget.Usage.Title}"
+                                               Classes="Caption" />
+                                    <ProgressBar Minimum="0"
+                                                 Maximum="1"
+                                                 Value="{Binding ProgressValue}"
+                                                 Height="8"
+                                                 AutomationProperties.Name="{DynamicResource Budget.Usage.Automation}" />
+                                    <TextBlock Text="{Binding UsageLabel}"
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+
+                                    <WrapPanel ItemWidth="150">
+                                        <StackPanel Width="142">
+                                            <TextBlock Text="{DynamicResource Budget.Spent}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedSpent}"
+                                                                         Classes="Body"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Width="142">
+                                            <TextBlock Text="{DynamicResource Budget.Limit}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedLimit}"
+                                                                         Classes="Body"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Width="142">
+                                            <TextBlock Text="{DynamicResource Budget.Remaining}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedRemaining}"
+                                                                         Classes="Body"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </WrapPanel>
+
+                                    <Button Content="{DynamicResource Budget.Evidence.Current}"
+                                            Command="{Binding CurrentEvidenceCommand}"
+                                            CommandParameter="{Binding}"
+                                            HorizontalAlignment="Left" />
+
+                                    <TextBlock Text="{DynamicResource Budget.Pacing.Title}"
+                                               FontWeight="SemiBold" />
+                                    <ProgressBar Minimum="0"
+                                                 Maximum="1"
+                                                 Value="{Binding ElapsedProgressValue}"
+                                                 Height="8"
+                                                 AutomationProperties.Name="{DynamicResource Budget.Pacing.Automation}" />
+                                    <TextBlock Text="{Binding PeriodProgressLabel}"
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding ThresholdExplanation}"
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+
+                                    <Border BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                                            BorderThickness="0,1,0,0"
+                                            Padding="0,12,0,0"
+                                            IsVisible="{Binding HasPreviousPeriod}">
+                                        <StackPanel Spacing="8">
+                                            <TextBlock Text="{DynamicResource Budget.Comparison.Title}"
+                                                       FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding PreviousPeriodLabel}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <StackPanel>
+                                                <TextBlock Text="{DynamicResource Budget.Comparison.Spent}"
+                                                           Classes="Caption" />
+                                                <controls:SensitiveTextBlock SensitiveText="{Binding FormattedPreviousSpent}"
+                                                                             Classes="Body"
+                                                                             TextWrapping="Wrap" />
+                                            </StackPanel>
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding PreviousComparisonLabel}"
+                                                                         Classes="Caption"
+                                                                         TextWrapping="Wrap" />
+                                            <Button Content="{DynamicResource Budget.Evidence.Previous}"
+                                                    Command="{Binding PreviousEvidenceCommand}"
+                                                    CommandParameter="{Binding}"
+                                                    HorizontalAlignment="Left" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <TextBlock Text="{Binding MethodLabel}"
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+
+                                    <ItemsControl ItemsSource="{Binding HistoryItems}"
+                                                  IsVisible="{Binding IsHistoryVisible}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <controls:SensitiveTextBlock SensitiveText="{Binding}"
+                                                           Classes="Caption"
+                                                           TextWrapping="Wrap"
+                                                           Margin="0,2" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.Edit}"
+                                                Command="{Binding EditCommand}"
+                                                CommandParameter="{Binding}"
+                                                Margin="0,0,8,8" />
+                                        <Button Content="{Binding HistoryLabel}"
+                                                Command="{Binding HistoryCommand}"
+                                                CommandParameter="{Binding}"
+                                                Margin="0,0,8,8" />
+                                        <Button Content="{DynamicResource Budget.ManualRate.Action}"
+                                                Command="{Binding RateCommand}"
+                                                CommandParameter="{Binding}"
+                                                IsVisible="{Binding IsRateActionVisible}"
+                                                Margin="0,0,8,8" />
+                                        <Button Content="{Binding ArchiveLabel}"
+                                                Command="{Binding ArchiveCommand}"
+                                                CommandParameter="{Binding}"
+                                                Margin="0,0,8,8" />
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Panel>
+
+        <shared:LiveTextBlock Grid.Row="2"
+                   Text="{Binding BudgetActionStatus}"
+                   Classes="Caption"
+                   TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite"
+                   HorizontalAlignment="Center"
+                   Margin="{StaticResource Space.Page.Horizontal}" />
+
+        <Button Grid.Row="3"
+                Classes="PrimaryButton"
+                Command="{Binding AddBudgetCommand}"
+                Content="{DynamicResource Budget.Add}"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,16" />
+    </Grid>
+</UserControl>

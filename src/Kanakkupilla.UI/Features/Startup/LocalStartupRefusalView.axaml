@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             x:Class="Kanakkupilla.UI.Views.LocalStartupRefusalView"
+             Background="Transparent"
+             AutomationProperties.Name="Kanakkupilla local startup recovery">
+    <shared:GlassSurface Classes="spatial-window" BorderThickness="1" CornerRadius="20">
+    <Panel Background="Transparent">
+        <!-- Subtle ambient obsidian-gold glow behind calm recovery glass card -->
+        <Border IsHitTestVisible="False"
+                Width="520" Height="520"
+                CornerRadius="999"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,-180,0,0">
+            <Border.Background>
+                <RadialGradientBrush Center="50%,50%" RadiusX="50%" RadiusY="50%">
+                    <GradientStop Offset="0.0" Color="{StaticResource Ref.DarkGoldTint}" />
+                    <GradientStop Offset="1.0" Color="{StaticResource Ref.Transparent}" />
+                </RadialGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <ScrollViewer x:Name="StartupRecoveryScrollViewer"
+                      HorizontalScrollBarVisibility="Disabled">
+            <Grid MinHeight="520" Margin="24,48,24,32">
+                <Border x:Name="StartupRefusalHeroCard"
+                        Classes="welcome-hero-card"
+                        MaxWidth="560"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Padding="32">
+                    <StackPanel Classes="FormPageContent"
+                                Spacing="16">
+                        <Border Classes="glass-pill-badge"
+                                HorizontalAlignment="Left">
+                            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Ellipse Width="8" Height="8" Fill="{DynamicResource InnvtAccentBrush}" />
+                                <TextBlock Text="PRIVATE VAULT PROTECTION"
+                                           Classes="micro"
+                                           Foreground="{DynamicResource Brush.GoldHighlight}" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock x:Name="StartupRefusalHeading"
+                                   Text="Your local data couldn't be opened"
+                                   Classes="PageTitle WrapText"
+                                   Margin="0,4,0,4"
+                                   AutomationProperties.Name="Local data needs attention" />
+
+                        <shared:GlassSurface CornerRadius="14"
+                                             Padding="18"
+                                             BorderThickness="1">
+                            <StackPanel Spacing="12">
+                                <TextBlock x:Name="StartupFailureSummary"
+                                           Text="Kanakkupilla couldn't safely start this local profile."
+                                           Classes="Body WrapText"
+                                           FontWeight="Medium" />
+                                <TextBlock x:Name="StartupFailureNextStep"
+                                           Text="Close other copies of Kanakkupilla, then reopen this app."
+                                           Classes="Body WrapText"
+                                           Foreground="{DynamicResource Brush.OnSurfaceVariant}" />
+                                <TextBlock x:Name="StartupFailureRecoveryAdvice"
+                                           Text="If it still cannot open, recover access to your device's protected storage or arrange restoration from an authenticated backup."
+                                           Classes="Body WrapText"
+                                           Foreground="{DynamicResource Brush.OnSurfaceVariant}" />
+                            </StackPanel>
+                        </shared:GlassSurface>
+
+                        <TextBlock x:Name="StartupRecoveryPreservationText"
+                                   Text="Keep your existing local data and backups while recovery is arranged."
+                                   Classes="Caption WrapText" />
+                    </StackPanel>
+                </Border>
+
+                <StackPanel x:Name="DatabaseKeyRecoveryActionsPanel"
+                            IsVisible="False"
+                            MaxWidth="560"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Spacing="10" />
+            </Grid>
+        </ScrollViewer>
+    </Panel>
+    </shared:GlassSurface>
+</UserControl>

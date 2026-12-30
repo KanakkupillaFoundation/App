@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:views="using:Kanakkupilla.UI.Views"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.AccountDetailView"
+             x:DataType="vm:AccountDetailViewModel"
+             Background="Transparent">
+    <Grid RowDefinitions="Auto,*" Classes="WidePageContent">
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto,*"
+              ColumnSpacing="12"
+              Margin="{StaticResource Space.Page}">
+            <Button Content="{DynamicResource Action.Back}"
+                    Command="{Binding BackCommand}" />
+            <TextBlock Grid.Column="1"
+                       Text="Account detail"
+                       Classes="PageTitle"
+                       VerticalAlignment="Center" />
+        </Grid>
+        <views:AccountWorkspaceDetailView Grid.Row="1"
+                                          DataContext="{Binding Detail}" />
+    </Grid>
+</UserControl>

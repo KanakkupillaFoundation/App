@@ -1,0 +1,81 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!--
+        Host palette adapter for the shared Design theme. Load after DesignTokens,
+        ColorTokens and the app's semantic brushes. Existing Brush.* resources and
+        financial roles remain available to product views without changing colour.
+        Frosted blurred Glass is the default in Light & Dark; IsSolid / ReducedTransparency /
+        HighContrast flip GlassSurface back to opaque InnvtSolidGlassBrush, with tint opt-in only.
+    -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="InnvtBackgroundBrush" Color="{StaticResource Ref.WarmWhite}" />
+            <SolidColorBrush x:Key="InnvtSurfaceBrush" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="InnvtRaisedSurfaceBrush" Color="{StaticResource Ref.LightElevated}" />
+            <SolidColorBrush x:Key="InnvtGlassBrush" Color="{StaticResource Ref.GlassLight}" />
+            <SolidColorBrush x:Key="InnvtSolidGlassBrush" Color="{StaticResource Ref.GlassSolidLight}" />
+            <SolidColorBrush x:Key="InnvtBorderBrush" Color="{StaticResource Ref.Gray200}" />
+            <SolidColorBrush x:Key="InnvtFieldBorderBrush" Color="{StaticResource Ref.Gray300}" />
+            <SolidColorBrush x:Key="InnvtTextBrush" Color="{StaticResource Ref.Gray900}" />
+            <SolidColorBrush x:Key="InnvtSecondaryTextBrush" Color="{StaticResource Ref.Gray600}" />
+            <SolidColorBrush x:Key="InnvtMutedTextBrush" Color="{StaticResource Ref.Gray500}" />
+            <SolidColorBrush x:Key="InnvtAccentBrush" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="InnvtOnAccentBrush" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="InnvtSuccessBrush" Color="{StaticResource Ref.GreenAccessible}" />
+            <SolidColorBrush x:Key="InnvtWarningBrush" Color="{StaticResource Ref.OrangeAccessible}" />
+            <SolidColorBrush x:Key="InnvtErrorBrush" Color="{StaticResource Ref.Red}" />
+            <SolidColorBrush x:Key="InnvtFocusBrush" Color="{StaticResource Ref.BrandGoldDark}" />
+            <SolidColorBrush x:Key="InnvtDisabledBrush" Color="{StaticResource Ref.LightDisabled}" />
+            <SolidColorBrush x:Key="InnvtOverlayBrush" Color="{StaticResource Ref.Scrim40}" />
+            <SolidColorBrush x:Key="InnvtFieldBrush" Color="{StaticResource Ref.White}" />
+            <SolidColorBrush x:Key="InnvtHoverBrush" Color="{StaticResource Ref.HoverLight}" />
+            <SolidColorBrush x:Key="InnvtShadowBrush" Color="{StaticResource Ref.GlassShadowLight}" />
+            <Color x:Key="SystemAccentColor">#996E0F</Color>
+            <SolidColorBrush x:Key="PivotHeaderItemSelectedPipeFill" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFill" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPointerOver" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPressed" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillFocused" Color="{StaticResource Ref.BrandGoldLight}" />
+            <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="{StaticResource Ref.BrandGoldLight}" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="InnvtBackgroundBrush" Color="{StaticResource Ref.DarkSurface}" />
+            <SolidColorBrush x:Key="InnvtSurfaceBrush" Color="{StaticResource Ref.DarkSurfaceContainer}" />
+            <SolidColorBrush x:Key="InnvtRaisedSurfaceBrush" Color="{StaticResource Ref.DarkSurfaceElevated}" />
+            <SolidColorBrush x:Key="InnvtGlassBrush" Color="{StaticResource Ref.GlassDark}" />
+            <SolidColorBrush x:Key="InnvtSolidGlassBrush" Color="{StaticResource Ref.GlassSolidDark}" />
+            <SolidColorBrush x:Key="InnvtBorderBrush" Color="{StaticResource Ref.Gray800}" />
+            <SolidColorBrush x:Key="InnvtFieldBorderBrush" Color="{StaticResource Ref.Gray700}" />
+            <SolidColorBrush x:Key="InnvtTextBrush" Color="{StaticResource Ref.Gray100}" />
+            <SolidColorBrush x:Key="InnvtSecondaryTextBrush" Color="{StaticResource Ref.DarkTextSecondary}" />
+            <SolidColorBrush x:Key="InnvtMutedTextBrush" Color="{StaticResource Ref.DarkTextMuted}" />
+            <SolidColorBrush x:Key="InnvtAccentBrush" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="InnvtOnAccentBrush" Color="{StaticResource Ref.BrandInk}" />
+            <SolidColorBrush x:Key="InnvtSuccessBrush" Color="{StaticResource Ref.GreenLight}" />
+            <SolidColorBrush x:Key="InnvtWarningBrush" Color="{StaticResource Ref.OrangeLight}" />
+            <SolidColorBrush x:Key="InnvtErrorBrush" Color="{StaticResource Ref.RedLight}" />
+            <SolidColorBrush x:Key="InnvtFocusBrush" Color="{StaticResource Ref.AccentGold}" />
+            <SolidColorBrush x:Key="InnvtDisabledBrush" Color="{StaticResource Ref.DarkDisabled}" />
+            <SolidColorBrush x:Key="InnvtOverlayBrush" Color="{StaticResource Ref.Scrim40}" />
+            <SolidColorBrush x:Key="InnvtFieldBrush" Color="{StaticResource Ref.DarkFieldFill}" />
+            <SolidColorBrush x:Key="InnvtHoverBrush" Color="{StaticResource Ref.HoverDark}" />
+            <SolidColorBrush x:Key="InnvtShadowBrush" Color="{StaticResource Ref.GlassShadowDark}" />
+            <Color x:Key="SystemAccentColor">#E0B44A</Color>
+            <SolidColorBrush x:Key="PivotHeaderItemSelectedPipeFill" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFill" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPointerOver" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPressed" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillFocused" Color="{StaticResource Ref.BrandGold}" />
+            <SolidColorBrush x:Key="SystemControlHighlightAccentBrush" Color="{StaticResource Ref.BrandGold}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- Baselines preserve existing M3 scale plus Wave 16 Micro/BodyDesktop roles. -->
+    <x:Double x:Key="InnvtFontMicro">11</x:Double>
+    <x:Double x:Key="InnvtFontCaption">12</x:Double>
+    <x:Double x:Key="InnvtFontBodyDesktop">14</x:Double>
+    <x:Double x:Key="InnvtFontBody">16</x:Double>
+    <x:Double x:Key="InnvtFontSection">24</x:Double>
+    <x:Double x:Key="InnvtFontHeading">28</x:Double>
+    <x:Double x:Key="InnvtFontDisplay">57</x:Double>
+</ResourceDictionary>

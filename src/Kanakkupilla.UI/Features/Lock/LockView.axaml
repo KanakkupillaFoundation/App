@@ -1,0 +1,45 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="390" d:DesignHeight="844"
+             x:Class="Kanakkupilla.UI.Views.LockView"
+             x:DataType="vm:LockViewModel"
+             Background="Transparent">
+    <shared:GlassSurface Classes="spatial-window" BorderThickness="1" CornerRadius="20">
+    <Grid RowDefinitions="*,Auto,*" Margin="{StaticResource Space.Page}">
+        <Border Grid.Row="1"
+                Classes="Card"
+                MaxWidth="{StaticResource Size.Content.Form.MaxWidth}"
+                HorizontalAlignment="Stretch">
+            <StackPanel Spacing="{StaticResource Space.SmMd}">
+                <TextBlock Text="{DynamicResource App.Name}" Classes="Caption" />
+                <TextBlock Text="{DynamicResource Phase1.Lock.Title}" Classes="PageTitle" />
+                <TextBlock Text="{Binding StatusText}" Classes="Body" TextWrapping="Wrap" />
+                <TextBlock Text="{DynamicResource Phase1.Lock.LocalPin}" Classes="Label" />
+                <controls:SecureTextBox Text="{Binding Pin}"
+                         AutomationProperties.Name="{DynamicResource Phase1.Lock.LocalPin}"
+                         PasswordChar="*"
+                         MaxLength="8"
+                         TextInputOptions.ContentType="Digits"
+                         TextInputOptions.IsSensitive="True"
+                         TextInputOptions.ShowSuggestions="False" />
+                <Button Classes="PrimaryButton"
+                        Content="{DynamicResource Action.Unlock}"
+                        Command="{Binding UnlockCommand}"
+                        HorizontalAlignment="Stretch" />
+                <Button Content="{DynamicResource Action.UseBiometricUnlock}"
+                        Command="{Binding UnlockWithBiometricCommand}"
+                        IsVisible="{Binding IsBiometricVisible}"
+                        HorizontalAlignment="Stretch" />
+                <TextBlock Text="{Binding BiometricStatusText}"
+                           Classes="Caption"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </Grid>
+    </shared:GlassSurface>
+</UserControl>

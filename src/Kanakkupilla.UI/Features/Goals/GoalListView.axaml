@@ -1,0 +1,212 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
+             x:Class="Kanakkupilla.UI.Views.GoalListView"
+             x:DataType="vm:GoalListViewModel"
+             Background="Transparent">
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+
+        <TextBlock Grid.Row="0" Text="{DynamicResource Goal.Title}"
+                   Classes="PageTitle"
+                   Margin="{StaticResource Space.Page}" />
+
+        <Panel Grid.Row="1">
+            <TextBlock Text="{DynamicResource Goal.Empty}"
+                       Classes="EmptyState"
+                       IsVisible="{Binding IsEmpty}"
+                       VerticalAlignment="Center" />
+
+            <ScrollViewer IsVisible="{Binding !IsEmpty}">
+                <ItemsControl ItemsSource="{Binding Goals}"
+                              MaxWidth="1040"
+                              HorizontalAlignment="Stretch"
+                              Margin="{StaticResource Space.Page.Horizontal}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:GoalCardViewModel">
+                            <Border Classes="Card" Margin="0,0,0,12">
+                                <StackPanel Spacing="12">
+                                    <Grid ColumnDefinitions="Auto,*"
+                                          RowDefinitions="Auto,Auto"
+                                          ColumnSpacing="12"
+                                          RowSpacing="8">
+                                        <Border Width="40"
+                                                Height="40"
+                                                Grid.RowSpan="2"
+                                                CornerRadius="4"
+                                                Background="{DynamicResource Brush.SurfaceContainer}"
+                                                AutomationProperties.Name="{Binding IconAutomationLabel}"
+                                                VerticalAlignment="Top">
+                                            <controls:CategoryIcon IconKey="{Binding DisplayIconKey}"
+                                                                   Width="23"
+                                                                   Height="23"
+                                                                   Fill="{DynamicResource Brush.Primary}"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Grid.Row="0" Spacing="2">
+                                            <TextBlock Text="{Binding Name}"
+                                                       Classes="SubHeader"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding TargetDateLabel}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding StateLabel}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Grid.Row="1" HorizontalAlignment="Left">
+                                            <TextBlock Text="{DynamicResource Goal.TargetAmount}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedTarget}"
+                                                                         Classes="Amount"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <ProgressBar Minimum="0"
+                                                 Maximum="1"
+                                                 Value="{Binding ProgressValue}"
+                                                 Height="8"
+                                                 AutomationProperties.Name="{DynamicResource Goal.Progress.Automation}" />
+                                    <TextBlock Text="{Binding ProgressLabel}"
+                                               Classes="Caption"
+                                               TextWrapping="Wrap" />
+
+                                    <WrapPanel ItemWidth="240">
+                                        <StackPanel Width="232">
+                                            <TextBlock Text="{DynamicResource Goal.TotalProgress}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedSaved}"
+                                                                         Classes="Body"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Width="232">
+                                            <TextBlock Text="{DynamicResource Goal.Manual.Label}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedManual}"
+                                                                         Classes="Body"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Width="232">
+                                            <TextBlock Text="{DynamicResource Goal.RecordedContributions}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedRecorded}"
+                                                                         Classes="Body"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                        <StackPanel Width="232">
+                                            <TextBlock Text="{DynamicResource Goal.Remaining}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding FormattedRemaining}"
+                                                                         Classes="Body"
+                                                                         TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </WrapPanel>
+
+                                    <Border BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                                            BorderThickness="0,1,0,0"
+                                            Padding="0,12,0,0">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock Text="{DynamicResource Goal.Pace.Title}"
+                                                       FontWeight="SemiBold"
+                                                       TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding RequiredDailyLabel}"
+                                                                         Classes="Caption"
+                                                                         TextWrapping="Wrap" />
+                                            <controls:SensitiveTextBlock SensitiveText="{Binding RequiredMonthlyLabel}"
+                                                                         Classes="Caption"
+                                                                         TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding MethodLabel}"
+                                                       Classes="Caption"
+                                                       TextWrapping="Wrap" />
+                                        </StackPanel>
+                                    </Border>
+
+                                    <StackPanel Spacing="4">
+                                        <TextBlock Text="{DynamicResource Goal.Sources.Title}"
+                                                   FontWeight="SemiBold"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding SourceIncludedLabel}"
+                                                   Classes="Caption"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{Binding SourceExcludedLabel}"
+                                                   Classes="Caption"
+                                                   TextWrapping="Wrap" />
+                                    </StackPanel>
+
+                                    <WrapPanel>
+                                        <Button Content="{DynamicResource Action.Edit}"
+                                                Command="{Binding EditCommand}"
+                                                CommandParameter="{Binding}"
+                                                Margin="0,0,8,8" />
+                                        <Button Content="{Binding DetailsLabel}"
+                                                Command="{Binding DetailsCommand}"
+                                                CommandParameter="{Binding}"
+                                                Margin="0,0,8,8" />
+                                        <Button Content="{Binding ArchiveLabel}"
+                                                Command="{Binding ArchiveCommand}"
+                                                CommandParameter="{Binding}"
+                                                Margin="0,0,8,8" />
+                                    </WrapPanel>
+
+                                    <StackPanel IsVisible="{Binding AreDetailsVisible}" Spacing="6">
+                                        <TextBlock Text="{DynamicResource Goal.Details.DefinitionHistory}"
+                                                   Classes="Label"
+                                                   TextWrapping="Wrap" />
+                                        <ItemsControl ItemsSource="{Binding HistoryItems}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <controls:SensitiveTextBlock SensitiveText="{Binding}" Classes="Caption" TextWrapping="Wrap" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                        <TextBlock Text="{DynamicResource Goal.Details.ContributionEvidence}"
+                                                   Classes="Label"
+                                                   TextWrapping="Wrap" />
+                                        <TextBlock Text="{DynamicResource Goal.Details.NoContributions}"
+                                                   Classes="Caption"
+                                                   TextWrapping="Wrap"
+                                                   IsVisible="{Binding HasNoContributions}" />
+                                        <ItemsControl ItemsSource="{Binding ContributionItems}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <controls:SensitiveTextBlock SensitiveText="{Binding}" Classes="Caption" TextWrapping="Wrap" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Panel>
+
+        <shared:LiveTextBlock Grid.Row="2"
+                   Text="{Binding GoalActionStatus}"
+                   Classes="Caption"
+                   TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite"
+                   HorizontalAlignment="Center"
+                   Margin="{StaticResource Space.Page.Horizontal}" />
+
+        <Button Grid.Row="3"
+                Classes="PrimaryButton"
+                Command="{Binding AddGoalCommand}"
+                Content="{DynamicResource Goal.Add}"
+                HorizontalAlignment="Center"
+                Margin="0,0,0,16" />
+    </Grid>
+</UserControl>

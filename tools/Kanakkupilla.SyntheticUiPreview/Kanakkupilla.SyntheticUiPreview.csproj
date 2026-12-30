@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Kanakkupilla.SyntheticUiPreview</AssemblyName>
+    <ApplicationTitle>Kanakkupilla Synthetic UI Preview</ApplicationTitle>
+    <!-- Source identity declaration, not a verified packaged/signed macOS bundle. -->
+    <ApplicationId>com.kanakkupilla.synthetic-ui-preview</ApplicationId>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <ProjectReference Include="../../src/Kanakkupilla.UI/Kanakkupilla.UI.csproj" />
+    <!-- Managed lifetime only: do not reference/register Infrastructure or platform startup. -->
+    <Compile Include="../../src/Kanakkupilla.Infrastructure/Services/Operations/AppWorkLifetime.cs"
+             Link="OriginalSource/AppWorkLifetime.cs" />
+  </ItemGroup>
+</Project>

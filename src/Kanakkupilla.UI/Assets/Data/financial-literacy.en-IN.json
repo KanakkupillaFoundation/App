@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "2026.7.1",
+  "locale": "en-IN",
+  "status": "approved",
+  "reviewedOn": "2026-07-19",
+  "reviewOwner": "Kanakkupilla maintainers",
+  "adviceBoundary": "General financial education only; no personalized recommendation, product selection, return promise, or legal or tax advice.",
+  "sources": [
+    {
+      "id": "sebi-budgeting",
+      "publisher": "Securities and Exchange Board of India",
+      "title": "Financial Goals and Budgeting",
+      "url": "https://investor.sebi.gov.in/moneymatters-budandfinangoal.html",
+      "accessedOn": "2026-07-19"
+    },
+    {
+      "id": "sebi-income-expenses",
+      "publisher": "Securities and Exchange Board of India",
+      "title": "Management of Income and Expenses",
+      "url": "https://investor.sebi.gov.in/moneymatters-inc-exp.html",
+      "accessedOn": "2026-07-19"
+    },
+    {
+      "id": "rbi-fame-budgeting",
+      "publisher": "Reserve Bank of India",
+      "title": "Financial Awareness Messages: Budgeting, Saving and Responsible Borrowing",
+      "url": "https://www.rbi.org.in/commonman/images/FAME%20Booklet%20second%20edition/FAME%20Booklet%20English/FAME30072020.pdf",
+      "accessedOn": "2026-07-19"
+    }
+  ],
+  "items": [
+    {
+      "id": 1,
+      "category": "budgeting",
+      "title": "Compare your plan with actual spending",
+      "content": "A budget records expected income and expenses. Compare it with what actually happened so you can see which assumptions need updating.",
+      "sourceIds": ["sebi-budgeting", "rbi-fame-budgeting"],
+      "contextKeys": ["budget", "report"]
+    },
+    {
+      "id": 2,
+      "category": "saving",
+      "title": "Name the goal and timeframe",
+      "content": "A specific amount and target date make progress easier to measure. Review the goal when your income, expenses, or priorities change.",
+      "sourceIds": ["sebi-budgeting"],
+      "contextKeys": ["goal", "plan"]
+    },
+    {
+      "id": 3,
+      "category": "emergency_fund",
+      "title": "Plan for unexpected expenses",
+      "content": "An emergency fund is money set aside for unexpected expenses or financial setbacks. Choose an amount and access method that fit your circumstances.",
+      "sourceIds": ["sebi-income-expenses"],
+      "contextKeys": ["account", "goal"]
+    },
+    {
+      "id": 4,
+      "category": "debt",
+      "title": "Review borrowing in your full budget",
+      "content": "Before taking on debt, compare the payment with income, essential expenses, existing commitments, and possible changes in your circumstances.",
+      "sourceIds": ["sebi-budgeting", "rbi-fame-budgeting"],
+      "contextKeys": ["emi", "plan"]
+    }
+  ]
+}

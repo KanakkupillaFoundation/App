@@ -1,0 +1,307 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="800"
+             x:Class="Kanakkupilla.UI.Views.OnboardingView"
+             x:DataType="vm:OnboardingViewModel"
+             Background="Transparent">
+
+    <shared:GlassSurface Classes="spatial-window" BorderThickness="1" CornerRadius="20">
+    <Panel Background="Transparent"
+           TextElement.FontFamily="{StaticResource Type.Family.Regular}">
+
+        <!-- Ambient Gold-in-Black atmospheric aura -->
+        <Border IsHitTestVisible="False"
+                Width="680" Height="680"
+                CornerRadius="999"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top"
+                Margin="0,-240,0,0">
+            <Border.Background>
+                <RadialGradientBrush Center="50%,50%" RadiusX="50%" RadiusY="50%">
+                    <GradientStop Offset="0.0" Color="{StaticResource Ref.AmbientOrbDark}" />
+                    <GradientStop Offset="1.0" Color="{StaticResource Ref.Transparent}" />
+                </RadialGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto">
+            <Grid x:Name="OnboardingOuterGrid" MinHeight="640" Margin="24,44,24,32">
+                <Border x:Name="WelcomeHeroCard"
+                        Classes="welcome-hero-card"
+                        MaxWidth="640"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Padding="32">
+                    <StackPanel Spacing="22">
+
+                        <!-- Top Emblem + Identity Header -->
+                        <StackPanel HorizontalAlignment="Center" Spacing="10">
+                            <Panel HorizontalAlignment="Center">
+                                <Border Width="88" Height="88" CornerRadius="999">
+                                    <Border.Background>
+                                        <RadialGradientBrush Center="50%,50%" RadiusX="50%" RadiusY="50%">
+                                            <GradientStop Offset="0.0" Color="{StaticResource Ref.GoldRimDark}" />
+                                            <GradientStop Offset="1.0" Color="{StaticResource Ref.Transparent}" />
+                                        </RadialGradientBrush>
+                                    </Border.Background>
+                                </Border>
+                                <Border Width="62" Height="62"
+                                        CornerRadius="18"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Background="#FAF4E4"
+                                        BorderBrush="{DynamicResource Brush.GoldBorderGlow}"
+                                        BorderThickness="1"
+                                        Padding="8"
+                                        AutomationProperties.Name="Kanakkupilla logo">
+                                    <Image Source="avares://Kanakkupilla.UI/Assets/logo.png"
+                                           Stretch="Uniform" />
+                                </Border>
+                            </Panel>
+
+                            <Border Classes="glass-pill-badge" HorizontalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <Ellipse Width="6" Height="6" Fill="{DynamicResource InnvtAccentBrush}" />
+                                    <TextBlock Text="PRIVATE PERSONAL ACCOUNTANT"
+                                               Classes="micro"
+                                               Foreground="{DynamicResource Brush.GoldHighlight}"
+                                               TextAlignment="Center"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <TextBlock Text="{DynamicResource App.Name}"
+                                       FontSize="32"
+                                       FontWeight="Bold"
+                                       LetterSpacing="-0.8"
+                                       Foreground="{DynamicResource Brush.OnSurface}"
+                                       HorizontalAlignment="Center"
+                                       AutomationProperties.Name="Application name" />
+
+                            <TextBlock Text="&#x0D15;&#x0D23;&#x0D15;&#x0D4D;&#x0D15;&#x0D41;&#x0D2A;&#x0D3F;&#x0D33;&#x0D33;"
+                                       FontFamily="{StaticResource Type.Family.Malayalam}"
+                                       FontSize="15"
+                                       Foreground="{DynamicResource Brush.GoldHighlight}"
+                                       HorizontalAlignment="Center" />
+
+                            <TextBlock Text="Your personal accountant, privately on device."
+                                       FontSize="16"
+                                       Foreground="{DynamicResource Brush.OnSurfaceVariant}"
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <!-- 3 Calm Philosophy Highlights -->
+                        <Grid x:Name="PhilosophyGrid"
+                              ColumnDefinitions="*,*,*"
+                              RowDefinitions="Auto"
+                              ColumnSpacing="10"
+                              RowSpacing="10">
+                            <Border x:Name="PhilosophyCard0"
+                                    Grid.Column="0"
+                                    Grid.Row="0"
+                                    CornerRadius="14"
+                                    Padding="14"
+                                    Background="{DynamicResource InnvtRaisedSurfaceBrush}"
+                                    BorderBrush="{DynamicResource InnvtBorderBrush}"
+                                    BorderThickness="1">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="01 · CLARITY"
+                                               Classes="micro"
+                                               Foreground="{DynamicResource Brush.GoldHighlight}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="Progress Over Balance"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.OnSurface}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="Assets, debt, and savings trajectory together."
+                                               Classes="caption"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="PhilosophyCard1"
+                                    Grid.Column="1"
+                                    Grid.Row="0"
+                                    CornerRadius="14"
+                                    Padding="14"
+                                    Background="{DynamicResource InnvtRaisedSurfaceBrush}"
+                                    BorderBrush="{DynamicResource InnvtBorderBrush}"
+                                    BorderThickness="1">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="02 · RHYTHM"
+                                               Classes="micro"
+                                               Foreground="{DynamicResource Brush.GoldHighlight}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="2–3× Weekly Calm"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.OnSurface}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="Intentional check-ins without noisy feeds."
+                                               Classes="caption"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+
+                            <Border x:Name="PhilosophyCard2"
+                                    Grid.Column="2"
+                                    Grid.Row="0"
+                                    CornerRadius="14"
+                                    Padding="14"
+                                    Background="{DynamicResource InnvtRaisedSurfaceBrush}"
+                                    BorderBrush="{DynamicResource InnvtBorderBrush}"
+                                    BorderThickness="1">
+                                <StackPanel Spacing="6">
+                                    <TextBlock Text="03 · SOVEREIGNTY"
+                                               Classes="micro"
+                                               Foreground="{DynamicResource Brush.GoldHighlight}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="100% Local &amp; Private"
+                                               FontSize="13"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.OnSurface}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="Encrypted on your hardware. Zero telemetry."
+                                               Classes="caption"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+
+                        <!-- Financial Tip Luxury Strip (preserves GradientBackground + CategoryIcon bindings) -->
+                        <Border CornerRadius="16"
+                                Background="{DynamicResource InnvtRaisedSurfaceBrush}"
+                                BorderBrush="{DynamicResource Brush.GoldBorderGlow}"
+                                BorderThickness="1"
+                                Padding="16"
+                                AutomationProperties.Name="Financial tip card">
+                            <Grid x:Name="FinancialTipGrid"
+                                  ColumnDefinitions="Auto,*,Auto"
+                                  RowDefinitions="Auto"
+                                  ColumnSpacing="14"
+                                  RowSpacing="10">
+                                <Border x:Name="GradientBackground"
+                                        Grid.Column="0"
+                                        Grid.Row="0"
+                                        Width="42" Height="42"
+                                        CornerRadius="12"
+                                        VerticalAlignment="Top">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0%,100%" EndPoint="100%,0%">
+                                            <GradientStop Color="{StaticResource Ref.GoldDeep}" Offset="0" />
+                                            <GradientStop Color="{StaticResource Ref.Gold}" Offset="0.6" />
+                                            <GradientStop Color="{StaticResource Ref.GoldBright}" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Viewbox Width="20" Height="20"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center">
+                                        <controls:CategoryIcon x:Name="CategoryIcon"
+                                                               IconKey="IconFinancialLiteracy"
+                                                               Fill="{DynamicResource Brush.BrandInk}" />
+                                    </Viewbox>
+                                </Border>
+
+                                <StackPanel x:Name="FinancialTipContent"
+                                            Grid.Column="1"
+                                            Grid.Row="0"
+                                            MinWidth="0"
+                                            Spacing="4">
+                                    <TextBlock Text="{DynamicResource Onboarding.DefaultCategory}"
+                                               Classes="micro"
+                                               Foreground="{DynamicResource Brush.GoldHighlight}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding CurrentTip.Title, FallbackValue='Educate, Empower, Elevate'}"
+                                               FontSize="15"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource Brush.OnSurface}"
+                                               TextWrapping="Wrap" />
+                                    <TextBlock Text="{Binding CurrentTip.Content, FallbackValue='Track your daily cashflow intentionally. Small disciplined habits compound over time.'}"
+                                               FontSize="13"
+                                               Foreground="{DynamicResource Brush.OnSurfaceVariant}"
+                                               TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <Border x:Name="CurrencyBadge"
+                                        Grid.Column="2"
+                                        Grid.Row="0"
+                                        Classes="glass-pill-badge"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Right">
+                                    <TextBlock Text="₹ INR · $ USD · € EUR"
+                                               Classes="micro"
+                                               Foreground="{DynamicResource Brush.GoldHighlight}"
+                                               TextWrapping="Wrap" />
+                                </Border>
+                            </Grid>
+                        </Border>
+
+                        <!-- CTA & Loading State -->
+                        <StackPanel Spacing="12" HorizontalAlignment="Stretch">
+                            <Button x:Name="OpenDashboardButton"
+                                    Classes="PrimaryButton"
+                                    Content="Open Dashboard"
+                                    Command="{Binding RetryCommand}"
+                                    IsVisible="{Binding !IsStarting}"
+                                    HorizontalAlignment="Center"
+                                    MinWidth="220"
+                                    AutomationProperties.Name="Open Dashboard" />
+
+                            <StackPanel x:Name="LoadingFeedback"
+                                        IsVisible="{Binding IsStarting}"
+                                        HorizontalAlignment="Stretch"
+                                        MaxWidth="320"
+                                        Spacing="{StaticResource Space.SmMd}">
+                                <ProgressBar x:Name="LoadingBar"
+                                             Classes="innvt-loading-progress"
+                                             Height="3"
+                                             HorizontalAlignment="Stretch"
+                                             AutomationProperties.Name="{DynamicResource Onboarding.Preparing}" />
+                                <TextBlock x:Name="PreparingStatus"
+                                           Text="{DynamicResource Onboarding.Preparing}"
+                                           Classes="micro"
+                                           Foreground="{DynamicResource Brush.OnSurfaceVariant}"
+                                           HorizontalAlignment="Center"
+                                           TextWrapping="Wrap"
+                                           AutomationProperties.Name="{DynamicResource Onboarding.Preparing}" />
+                            </StackPanel>
+
+                            <StackPanel IsVisible="{Binding HasStartupError}"
+                                        HorizontalAlignment="Center"
+                                        MaxWidth="420"
+                                        Spacing="{StaticResource Space.Md}">
+                                <shared:LiveTextBlock Text="{Binding StartupErrorMessage}"
+                                                      FontSize="{DynamicResource Type.BodyMedium}"
+                                                      Foreground="{DynamicResource Brush.Error}"
+                                                      TextAlignment="Center"
+                                                      TextWrapping="Wrap"
+                                                      AutomationProperties.LiveSetting="Assertive" />
+                                <Button Content="{DynamicResource Common.Retry}"
+                                        Command="{Binding RetryCommand}"
+                                        HorizontalAlignment="Center"
+                                        AutomationProperties.Name="Retry local startup" />
+                            </StackPanel>
+
+                            <!-- Regulatory disclaimer -->
+                            <TextBlock Text="{DynamicResource App.Disclaimer}"
+                                       Classes="caption"
+                                       HorizontalAlignment="Center"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </ScrollViewer>
+    </Panel>
+    </shared:GlassSurface>
+</UserControl>

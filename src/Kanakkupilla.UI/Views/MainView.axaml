@@ -1,13 +1,89 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d" d:DesignWidth="375" d:DesignHeight="812"
              x:Class="Kanakkupilla.UI.Views.MainView"
+             x:Name="MainRoot"
              x:DataType="vm:MainViewModel"
-             Background="{DynamicResource Brush.Surface}">
+             FontSize="{DynamicResource InnvtFontBody}"
+             controls:PrivacyPresentation.AreAmountsHidden="{Binding PrivacyPresentation.AreAmountsHidden}"
+             Background="Transparent">
 
-    <!-- Full-screen content, no margin, no chrome -->
-    <ContentControl Content="{Binding CurrentPage}" />
+    <UserControl.Styles>
+        <Style Selector="ContentControl.back-navigation">
+            <Setter Property="Margin" Value="0,52,0,0" />
+        </Style>
+        <Style Selector="Button.ShellBackButton">
+            <Setter Property="Width" Value="44" />
+            <Setter Property="Height" Value="44" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FontSize" Value="28" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+        <ContentControl Content="{Binding CurrentPage}"
+                        Classes.back-navigation="{Binding CanGoBack}"
+                        IsEnabled="{Binding !NativeAccessRationale.IsVisible}" />
+
+        <Button x:Name="ShellBackButton" Classes="glass icon-only ShellBackButton"
+                IsVisible="{Binding CanGoBack}"
+                IsEnabled="{Binding !NativeAccessRationale.IsVisible}"
+                Command="{Binding GoBackCommand}"
+                CommandParameter="{Binding #MainRoot}"
+                Content="&#x2190;"
+                AutomationProperties.Name="{DynamicResource Action.Back}"
+                ToolTip.Tip="{DynamicResource Action.Back}"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="16,46,0,0" />
+
+        <Border IsVisible="{Binding NativeAccessRationale.IsVisible}"
+                Background="#99000000"
+                Padding="24"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                AutomationProperties.Name="{Binding NativeAccessRationale.Title}">
+            <shared:GlassSurface x:Name="NativeAccessRationaleSurface"
+                    BorderThickness="1"
+                    CornerRadius="{DynamicResource InnvtCornerMedium}"
+                    Padding="24"
+                    MaxWidth="560"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <StackPanel Spacing="{StaticResource Space.SmMd}">
+                    <shared:LiveTextBlock Text="{Binding NativeAccessRationale.Title}"
+                               Classes="SubHeader"
+                               TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Assertive" />
+                    <TextBlock Text="{Binding NativeAccessRationale.Body}"
+                               Classes="Body"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding NativeAccessRationale.PrivacyNote}"
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                    <WrapPanel Orientation="Horizontal"
+                               HorizontalAlignment="Right">
+                        <Button Content="{Binding NativeAccessRationale.CancelLabel}"
+                                Command="{Binding NativeAccessRationale.CancelCommand}"
+                                AutomationProperties.Name="{Binding NativeAccessRationale.CancelLabel}"
+                                MinWidth="120"
+                                Margin="0,0,8,0" />
+                        <Button x:Name="NativeAccessContinueButton"
+                                Classes="PrimaryButton"
+                                Content="{Binding NativeAccessRationale.ContinueLabel}"
+                                Command="{Binding NativeAccessRationale.ContinueCommand}"
+                                AutomationProperties.Name="{Binding NativeAccessRationale.ContinueLabel}"
+                                MinWidth="120" />
+                    </WrapPanel>
+                </StackPanel>
+            </shared:GlassSurface>
+        </Border>
+    </Grid>
 </UserControl>

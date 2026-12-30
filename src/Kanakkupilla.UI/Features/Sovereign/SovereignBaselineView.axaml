@@ -1,0 +1,76 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             x:Class="Kanakkupilla.UI.Views.SovereignBaselineView"
+             x:DataType="vm:SovereignBaselineViewModel"
+             Background="Transparent">
+    <Border Classes="Card">
+        <StackPanel Spacing="{StaticResource Space.Sm}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock Text="Open-Core &amp; Self-Hosting Baseline"
+                           Classes="SubHeader WrapText"
+                           VerticalAlignment="Center" />
+                <shared:StatusTag Grid.Column="1"
+                                  x:Name="SovereignStatusPill"
+                                  Text="{Binding StatusBadgeText}"
+                                  Tone="{Binding StatusBadgeTone}"
+                                  Density="Compact" />
+            </Grid>
+
+            <TextBlock x:Name="SovereignSummaryText"
+                       Text="{Binding BaselineSummary}"
+                       Classes="Body WrapText" />
+
+            <TextBlock x:Name="SovereignFormatsCodeText"
+                       Classes="code"
+                       Text="{Binding HeadlineCode}"
+                       AutomationProperties.Name="Open-core data formats and interop identifiers" />
+
+            <TextBlock x:Name="SovereignPreflightText"
+                       Text="{Binding PreflightSummary}"
+                       Classes="Caption WrapText" />
+
+            <shared:ResponsiveTable x:Name="SovereignDisclosureTable"
+                                    Columns="{Binding TableColumns}"
+                                    Rows="{Binding TableRows}"
+                                    State="{Binding TableState}"
+                                    ViewportWidth="{Binding ViewportWidth}"
+                                    RetryCommand="{Binding ToggleMatrixViewCommand}"
+                                    AutomationProperties.Name="Privacy disclosure and data-exit baseline matrix" />
+
+            <WrapPanel Orientation="Horizontal">
+                <Button Content="{Binding ToggleMatrixLabel}"
+                        Command="{Binding ToggleMatrixViewCommand}"
+                        AutomationProperties.Name="Switch sovereign baseline matrix view"
+                        Margin="0,0,8,8" />
+                <Button Content="Inspect self-host guard"
+                        Command="{Binding OpenModeTransitionReviewCommand}"
+                        CommandParameter="personal"
+                        AutomationProperties.Name="Inspect optional self-host transition guard"
+                        Margin="0,0,8,8" />
+                <shared:CopyActionButton x:Name="CopySovereignPreflightButton"
+                                         Label="Copy redacted baseline"
+                                         State="{Binding CopyState}"
+                                         CopyCommand="{Binding CopyPreflightSummaryCommand}"
+                                         AccessibleLabel="Copy redacted open-core baseline summary"
+                                         IsCompact="True"
+                                         Margin="0,0,8,8" />
+            </WrapPanel>
+
+            <shared:DialogSurface x:Name="SovereignModeDialogSurface"
+                                  IsVisible="{Binding IsModeDialogOpen}"
+                                  Tone="{Binding ModeDialogTone}"
+                                  Title="{Binding ModeDialogTitle}"
+                                  Body="{Binding ModeDialogBody}"
+                                  ErrorMessage="{Binding ModeDialogError}"
+                                  PrimaryLabel="{Binding ModeDialogPrimaryLabel}"
+                                  PrimaryCommand="{Binding ConfirmModeDialogCommand}"
+                                  SecondaryLabel="{DynamicResource Action.Cancel}"
+                                  SecondaryCommand="{Binding CancelModeDialogCommand}"
+                                  CloseCommand="{Binding CancelModeDialogCommand}"
+                                  ViewportWidth="{Binding ViewportWidth}"
+                                  AutomationProperties.Name="Sovereign hosting transition guard review" />
+        </StackPanel>
+    </Border>
+</UserControl>

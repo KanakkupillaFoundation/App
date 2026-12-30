@@ -1,0 +1,65 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             x:Class="Kanakkupilla.UI.Views.NavCustomizationView"
+             x:DataType="vm:NavCustomizationViewModel"
+             Background="Transparent">
+    <ScrollViewer>
+        <StackPanel Classes="FormPageContent" Margin="{StaticResource Space.Page}" Spacing="{StaticResource Space.SmMd}">
+            <TextBlock Text="Customization" Classes="PageTitle" />
+            <TextBlock Text="Choose the four quick buttons. More remains locked as the last button." Classes="Body" TextWrapping="Wrap" />
+
+            <Border Classes="Card">
+                <StackPanel Spacing="{StaticResource Space.Sm}">
+                    <TextBlock Text="Slot 1" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding AssignableFeatures}"
+                              SelectedItem="{Binding Slot1}"
+                              AutomationProperties.Name="Slot 1"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FeatureCatalogItem">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Slot 2" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding AssignableFeatures}"
+                              SelectedItem="{Binding Slot2}"
+                              AutomationProperties.Name="Slot 2"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FeatureCatalogItem">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Slot 3, larger center button" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding AssignableFeatures}"
+                              SelectedItem="{Binding Slot3}"
+                              AutomationProperties.Name="Slot 3, larger center button"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FeatureCatalogItem">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Text="Slot 4" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding AssignableFeatures}"
+                              SelectedItem="{Binding Slot4}"
+                              AutomationProperties.Name="Slot 4"
+                              HorizontalAlignment="Stretch">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:FeatureCatalogItem">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <Button Classes="PrimaryButton" Content="Save layout" Command="{Binding SaveCommand}" />
+                    <Button Content="Reset defaults" Command="{Binding ResetDefaultsCommand}" />
+                    <TextBlock Text="{Binding Status}" Classes="Caption" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

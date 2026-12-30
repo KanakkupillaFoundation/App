@@ -1,112 +1,409 @@
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:Kanakkupilla.UI.Controls"
+        xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+        xmlns:primitives="using:Avalonia.Controls.Primitives"
+        xmlns:automation="using:Avalonia.Automation">
 
-    <!--
-        Component styles — all values reference design tokens.
-        Loaded AFTER FluentAvaloniaTheme, so these override theme defaults.
-        Roboto Regular (400) everywhere — no bold/semibold/medium weights.
-    -->
+    <!-- Component styles — Spatial Glassmorphism v3 aligned with InnvtTheme + Brushed Champagne Gold -->
 
-    <!-- ============ Global Font Override ============ -->
+    <Styles.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="PivotHeaderItemSelectedPipeFill" Color="{StaticResource Ref.BrandGoldLight}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFill" Color="{StaticResource Ref.BrandGoldLight}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPointerOver" Color="{StaticResource Ref.BrandGoldLight}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPressed" Color="{StaticResource Ref.BrandGoldLight}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillFocused" Color="{StaticResource Ref.BrandGoldLight}" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="PivotHeaderItemSelectedPipeFill" Color="{StaticResource Ref.BrandGold}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFill" Color="{StaticResource Ref.BrandGold}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPointerOver" Color="{StaticResource Ref.BrandGold}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillPressed" Color="{StaticResource Ref.BrandGold}" />
+                    <SolidColorBrush x:Key="TabItemHeaderSelectedPipeFillFocused" Color="{StaticResource Ref.BrandGold}" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+            <controls:DatePickerActionNameConverter x:Key="DatePickerActionNameConverter" />
+            <controls:DateTimeOffsetToDateTimeConverter x:Key="DateTimeOffsetToDateTimeConverter" />
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- Shared Frosted Blurred Glass controls flip solid under ReducedTransparency (.solid-surface) or .high-contrast. -->
+    <Style Selector=":is(TopLevel).solid-surface, :is(TopLevel).high-contrast">
+        <Setter Property="controls:SolidSurfaceAdaptation.IsSolidEffective" Value="True" />
+    </Style>
+
+    <!-- ============ Global Font Family & Privacy Defaults ============ -->
     <Style Selector="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
-        <Setter Property="FontWeight" Value="Normal" />
     </Style>
     <Style Selector="AccessText">
         <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
-        <Setter Property="FontWeight" Value="Normal" />
     </Style>
     <Style Selector="TextBox">
         <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
-        <Setter Property="FontWeight" Value="Normal" />
+    </Style>
+    <Style Selector="controls|SensitiveTextBlock">
+        <Setter Property="HiddenText" Value="{DynamicResource Privacy.AmountHidden}" />
+    </Style>
+    <Style Selector="AutoCompleteBox">
+        <Setter Property="MinHeight" Value="{DynamicResource InnvtMinTouchSize}" />
     </Style>
     <Style Selector="Button">
         <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
-        <Setter Property="FontWeight" Value="Normal" />
-        <Setter Property="MinHeight" Value="{StaticResource Size.TouchTarget.Min}" />
+    </Style>
+    <Style Selector="ProgressBar">
+        <Setter Property="Background" Value="{DynamicResource InnvtHoverBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InnvtAccentBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtBorderBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="999" />
+    </Style>
+    <Style Selector=".high-contrast ProgressBar">
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtTextBrush}" />
     </Style>
 
-    <!-- ============ Card Styles ============ -->
+    <!-- Removed v2 NavigationBar overrides; InnvtSpatialShell + InnvtTheme v3 own shell styling cleanly. -->
 
-    <!-- Card style for panels/sections -->
+    <!-- Name the focusable date action, whose themed content is a visual grid. -->
+    <Style Selector="DatePicker /template/ Button#PART_FlyoutButton">
+        <Setter Property="AutomationProperties.Name"
+                Value="{TemplateBinding Property={x:Static automation:AutomationProperties.NameProperty}, Mode=OneWay, Converter={StaticResource DatePickerActionNameConverter}}" />
+    </Style>
+
+    <!-- Name the date popup actions with the shared localized labels. -->
+    <Style Selector="DatePickerPresenter /template/ Button#PART_AcceptButton">
+        <Setter Property="AutomationProperties.Name" Value="{DynamicResource Action.Save}" />
+    </Style>
+    <Style Selector="DatePickerPresenter /template/ Button#PART_DismissButton">
+        <Setter Property="AutomationProperties.Name" Value="{DynamicResource Action.Cancel}" />
+    </Style>
+
+    <!-- ============ Responsive Page Measures ============ -->
+
+    <Style Selector="StackPanel.FormPageContent">
+        <Setter Property="MaxWidth" Value="{DynamicResource InnvtFormMaxWidth}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <Style Selector="StackPanel.WidePageContent">
+        <Setter Property="MaxWidth" Value="{DynamicResource InnvtContentMaxWidth}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Grid.WidePageContent">
+        <Setter Property="MaxWidth" Value="{DynamicResource InnvtContentMaxWidth}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- ============ Card & Spatial Glassmorphism v3 Surfaces ============ -->
+
     <Style Selector="Border.Card">
-        <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
-        <Setter Property="CornerRadius" Value="{StaticResource Corner.Md}" />
-        <Setter Property="Padding" Value="{StaticResource Space.Card.Padding}" />
-        <Setter Property="Margin" Value="{StaticResource Space.Card.Margin}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
-        <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thin.Border}" />
+        <Setter Property="Background" Value="{DynamicResource InnvtCardGlassBrush}" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BoxShadow" Value="{DynamicResource InnvtCardShadow}" />
+    </Style>
+    <Style Selector="Border.gold-hero-card">
+        <Setter Property="Background" Value="{DynamicResource InnvtCardGlassBrush}" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BoxShadow" Value="{DynamicResource InnvtCardShadow}" />
+    </Style>
+    <Style Selector="Border.glass-pill-badge">
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="Background" Value="{DynamicResource Brush.GoldSubtleTint}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.GoldBorderGlow}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Border.wealth-progress-track">
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Height" Value="6" />
+        <Setter Property="Background" Value="{DynamicResource InnvtBorderBrush}" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style Selector="Border.wealth-progress-fill">
+        <Setter Property="CornerRadius" Value="3" />
+        <Setter Property="Background" Value="{DynamicResource InnvtAccentBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
     </Style>
 
     <!-- ============ Typography Styles ============ -->
 
+    <!-- Opt in where enlarged text must remain readable, including privacy text. -->
+    <Style Selector=":is(TextBlock).WrapText">
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="TextTrimming" Value="None" />
+    </Style>
+
     <!-- Page title (H1) -->
     <Style Selector="TextBlock.PageTitle">
-        <Setter Property="FontSize" Value="{DynamicResource Type.HeadlineMedium}" />
-        <Setter Property="Margin" Value="0,0,0,16" />
+        <Setter Property="FontSize" Value="{DynamicResource InnvtFontHeading}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="LetterSpacing" Value="-0.5" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
+        <Setter Property="Margin" Value="0,0,0,12" />
     </Style>
 
     <!-- Section header (H2) -->
     <Style Selector="TextBlock.SectionHeader">
-        <Setter Property="FontSize" Value="{DynamicResource Type.HeadlineSmall}" />
+        <Setter Property="FontSize" Value="{DynamicResource InnvtFontSection}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="LetterSpacing" Value="-0.3" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
         <Setter Property="Margin" Value="{StaticResource Space.Section.Margin}" />
     </Style>
 
     <!-- Sub-section header -->
     <Style Selector="TextBlock.SubHeader">
         <Setter Property="FontSize" Value="{DynamicResource Type.TitleMedium}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
         <Setter Property="Margin" Value="{StaticResource Space.Section.MarginVertical}" />
+    </Style>
+
+    <Style Selector="TextBlock.SectionTitle">
+        <Setter Property="FontSize" Value="{DynamicResource Type.TitleMedium}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
     </Style>
 
     <!-- Body text -->
     <Style Selector="TextBlock.Body">
-        <Setter Property="FontSize" Value="{DynamicResource Type.BodyLarge}" />
+        <Setter Property="FontSize" Value="{DynamicResource InnvtFontBody}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
     </Style>
 
     <!-- Caption text -->
     <Style Selector="TextBlock.Caption">
-        <Setter Property="FontSize" Value="{DynamicResource Type.BodySmall}" />
-        <Setter Property="Opacity" Value="{StaticResource Opacity.Subtle}" />
+        <Setter Property="FontSize" Value="{DynamicResource InnvtFontCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurfaceVariant}" />
     </Style>
 
     <!-- Financial amount display -->
-    <Style Selector="TextBlock.Amount">
+    <Style Selector=":is(TextBlock).Amount">
         <Setter Property="FontSize" Value="{DynamicResource Type.Amount}" />
         <Setter Property="FontFamily" Value="{StaticResource Type.Family.Mono}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
     </Style>
 
-    <!-- Large amount (for hero cards) -->
-    <Style Selector="TextBlock.AmountLarge">
+    <!-- Large amount (for hero cards): crisp geometric Inter numerals -->
+    <Style Selector=":is(TextBlock).AmountLarge">
         <Setter Property="FontSize" Value="{DynamicResource Type.AmountLarge}" />
-        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Mono}" />
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Regular}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="LetterSpacing" Value="-1.2" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
     </Style>
 
-    <!-- Financial amount colors -->
-    <Style Selector="TextBlock.AmountPositive">
-        <Setter Property="Foreground" Value="{DynamicResource Brush.Positive}" />
+    <!-- Financial amount colors (Constitution v3 honest polarity) -->
+    <Style Selector=":is(TextBlock).AmountPositive, :is(TextBlock).CashflowPositive">
+        <Setter Property="Foreground" Value="{DynamicResource InnvtSuccessBrush}" />
     </Style>
-    <Style Selector="TextBlock.AmountNegative">
-        <Setter Property="Foreground" Value="{DynamicResource Brush.Negative}" />
+    <Style Selector=":is(TextBlock).AmountNegative, :is(TextBlock).CashflowNegative">
+        <Setter Property="Foreground" Value="{DynamicResource InnvtErrorBrush}" />
     </Style>
-    <Style Selector="TextBlock.AmountWarning">
-        <Setter Property="Foreground" Value="{DynamicResource Brush.Warning}" />
+    <Style Selector=":is(TextBlock).CashflowNeutral">
+        <Setter Property="Foreground" Value="{DynamicResource InnvtMutedTextBrush}" />
+    </Style>
+    <Style Selector=":is(TextBlock).AmountWarning">
+        <Setter Property="Foreground" Value="{DynamicResource InnvtWarningBrush}" />
+    </Style>
+    <Style Selector=":is(TextBlock).AmountGold">
+        <Setter Property="Foreground" Value="{DynamicResource InnvtAccentBrush}" />
     </Style>
 
     <!-- Label (subtle) -->
     <Style Selector="TextBlock.Label">
         <Setter Property="FontSize" Value="{DynamicResource Type.LabelMedium}" />
-        <Setter Property="Opacity" Value="{StaticResource Opacity.Muted}" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurfaceVariant}" />
         <Setter Property="Margin" Value="0,0,0,2" />
     </Style>
 
     <!-- ============ Button Styles ============ -->
 
-    <!-- Primary action button -->
+    <!-- Primary action button: 8px architectural squircle (zero oval eggs) -->
     <Style Selector="Button.PrimaryButton">
-        <Setter Property="Background" Value="{DynamicResource Brush.Primary}" />
-        <Setter Property="Foreground" Value="{DynamicResource Brush.OnPrimary}" />
-        <Setter Property="Padding" Value="{StaticResource Space.Button.Padding}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnActionPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtPrimaryButtonBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="Button.PrimaryButton:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnActionPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtPrimaryButtonBorderBrush}" />
+        <Setter Property="Opacity" Value="0.93" />
+    </Style>
+    <Style Selector="Button.PrimaryButton:pressed">
+        <Setter Property="Background" Value="{DynamicResource Brush.SecondaryDark}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnActionPrimary}" />
+        <Setter Property="Opacity" Value="0.86" />
+    </Style>
+
+    <!-- Product button classes keep their host palette/state setters at the themed part.
+         Generic disabled and keyboard-focus boundaries continue to come from InnvtTheme. -->
+    <Style Selector="Button.PrimaryButton:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter, Button.HomeOverviewTile:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter, Button.NavTab:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{TemplateBinding Property={x:Static primitives:TemplatedControl.BackgroundProperty}}" />
+        <Setter Property="Foreground" Value="{TemplateBinding Property={x:Static primitives:TemplatedControl.ForegroundProperty}}" />
+        <Setter Property="CornerRadius" Value="{TemplateBinding Property={x:Static primitives:TemplatedControl.CornerRadiusProperty}}" />
+    </Style>
+    <Style Selector="Button.PrimaryButton:not(:disabled):not(:focus-visible) /template/ ContentPresenter#PART_ContentPresenter, Button.HomeOverviewTile:not(:disabled):not(:focus-visible) /template/ ContentPresenter#PART_ContentPresenter, Button.NavTab:not(:disabled):not(:focus-visible) /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{TemplateBinding Property={x:Static primitives:TemplatedControl.BorderBrushProperty}}" />
+        <Setter Property="BorderThickness" Value="{TemplateBinding Property={x:Static primitives:TemplatedControl.BorderThicknessProperty}}" />
+    </Style>
+
+    <Style Selector="Grid.CaptureSegmentGroup">
+        <Setter Property="MinHeight" Value="{DynamicResource InnvtMinTouchSize}" />
+    </Style>
+    <Style Selector="ToggleButton.CaptureSegment">
+        <Setter Property="MinHeight" Value="{DynamicResource InnvtMinTouchSize}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="{DynamicResource Brush.SurfaceContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurfaceVariant}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Outline}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thin.Border}" />
         <Setter Property="CornerRadius" Value="{StaticResource Corner.Sm}" />
+    </Style>
+    <Style Selector="ToggleButton.CaptureSegment:checked">
+        <Setter Property="Background" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnActionPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.ActionPrimaryBorder}" />
+    </Style>
+    <Style Selector="Border.CalculatorSurface">
+        <Setter Property="Background" Value="{DynamicResource Brush.SurfaceContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thin.Border}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Md}" />
+        <Setter Property="Padding" Value="12" />
+    </Style>
+    <Style Selector="TextBox.CalculatorDisplay">
+        <Setter Property="FontFamily" Value="{StaticResource Type.Family.Mono}" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.AmountLarge}" />
+        <Setter Property="MinHeight" Value="64" />
+    </Style>
+    <Style Selector="Button.CalculatorKey">
+        <Setter Property="MinWidth" Value="{DynamicResource InnvtMinTouchSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource InnvtMinTouchSize}" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.TitleMedium}" />
+        <Setter Property="Padding" Value="4" />
+    </Style>
+    <Style Selector="Border.CaptureTemplate">
+        <Setter Property="Background" Value="{DynamicResource Brush.SurfaceContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thin.Border}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Sm}" />
+        <Setter Property="Padding" Value="10" />
+        <Setter Property="Margin" Value="0,0,8,8" />
+        <Setter Property="MinWidth" Value="220" />
+        <Setter Property="MaxWidth" Value="340" />
+    </Style>
+    <Style Selector="Border.CaptureConfirmation">
+        <Setter Property="Background" Value="{DynamicResource Brush.SurfaceContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="BorderThickness" Value="3,0,0,0" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Sm}" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="MaxWidth" Value="620" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="controls|SensitiveTextBlock.HeroAmount">
+        <Setter Property="FontFamily" Value="{DynamicResource InnvtUiFontFamily}" />
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="LetterSpacing" Value="-0.9" />
+        <Setter Property="Foreground" Value="{DynamicResource InnvtTextBrush}" />
+    </Style>
+
+    <Style Selector="Button.HomeOverviewTile">
+        <Setter Property="Background" Value="{DynamicResource InnvtCardGlassBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource InnvtTextBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtCardBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="14" />
+        <Setter Property="Padding" Value="16" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Button.HomeOverviewTile:pointerover">
+        <Setter Property="Background" Value="{DynamicResource Brush.GoldSubtleTint}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.GoldBorderGlow}" />
+    </Style>
+    <Style Selector="Button.HomeOverviewTile:pressed">
+        <Setter Property="Background" Value="{DynamicResource Brush.GoldSubtleTint}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtAccentBrush}" />
+    </Style>
+
+    <Style Selector="Border.HomeListRow">
+        <Setter Property="Padding" Value="0,10" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+
+    <Style Selector="Border.AgendaSurface">
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Md}" />
+        <Setter Property="Padding" Value="{StaticResource Space.Card.Padding}" />
+        <Setter Property="Margin" Value="{StaticResource Space.Card.Margin}" />
+    </Style>
+    <Style Selector="Border.AgendaRow">
+        <Setter Property="Padding" Value="4,12" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="Border.AgendaConfirmation">
+        <Setter Property="Background" Value="{DynamicResource Brush.SecondaryContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="BorderThickness" Value="3,0,0,0" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Sm}" />
+    </Style>
+    <Style Selector="Border.AgendaStatus">
+        <Setter Property="Background" Value="{DynamicResource Brush.SecondaryContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thin.Border}" />
+        <Setter Property="Padding" Value="12" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Sm}" />
+    </Style>
+    <Style Selector="Grid.AgendaSegmentGroup">
+        <Setter Property="MinHeight" Value="{DynamicResource InnvtMinTouchSize}" />
+    </Style>
+    <Style Selector="ToggleButton.AgendaSegment">
+        <Setter Property="MinHeight" Value="{DynamicResource InnvtMinTouchSize}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Background" Value="{DynamicResource Brush.SurfaceContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurfaceVariant}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.Outline}" />
+        <Setter Property="BorderThickness" Value="{StaticResource Stroke.Thin.Border}" />
+        <Setter Property="CornerRadius" Value="{StaticResource Corner.Sm}" />
+    </Style>
+    <Style Selector="ToggleButton.AgendaSegment:checked">
+        <Setter Property="Background" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnActionPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.ActionPrimaryBorder}" />
+    </Style>
+    <Style Selector="Button.AgendaIconButton">
+        <Setter Property="MinWidth" Value="{DynamicResource InnvtMinTouchSize}" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontSize" Value="{DynamicResource Type.TitleMedium}" />
     </Style>
 
     <!-- ============ Navigation Tab Styles ============ -->
@@ -118,10 +415,48 @@
         <Setter Property="HorizontalAlignment" Value="Stretch" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="0,6" />
-        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="CornerRadius" Value="8" />
         <Setter Property="BorderThickness" Value="0" />
-        <Setter Property="MinHeight" Value="{StaticResource Size.TouchTarget.Min}" />
+        <Setter Property="MinHeight" Value="{DynamicResource InnvtMinTouchSize}" />
+    </Style>
+    <Style Selector="Button.NavTab.active">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurface}" />
+    </Style>
+    <Style Selector="Viewbox.RailBrandLabel">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="MaxHeight" Value="32" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="StretchDirection" Value="DownOnly" />
+    </Style>
+    <Style Selector="Viewbox.RailBrandLabel > TextBlock">
+        <Setter Property="TextAlignment" Value="Left" />
+        <Setter Property="TextTrimming" Value="None" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+    <Style Selector="Viewbox.HeroAmountLabel">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="StretchDirection" Value="DownOnly" />
+    </Style>
+    <Style Selector="Viewbox.HeroAmountLabel > TextBlock">
+        <Setter Property="TextTrimming" Value="None" />
+        <Setter Property="TextWrapping" Value="NoWrap" />
+    </Style>
+
+    <!-- Product forwards must not erase shared high-contrast part boundaries.
+         Disabled and keyboard-focus colours continue to come from InnvtTheme. -->
+    <Style Selector=".high-contrast Button.PrimaryButton:not(:disabled):not(:focus-visible) /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtOnAccentBrush}" />
+        <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector=".high-contrast Button.HomeOverviewTile:not(:disabled):not(:focus-visible) /template/ ContentPresenter#PART_ContentPresenter, .high-contrast Button.NavTab:not(:disabled):not(:focus-visible) /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{DynamicResource InnvtTextBrush}" />
+        <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <!-- A selected edge remains distinguishable without colour, including while focused. -->
+    <Style Selector=".high-contrast Button.NavTab.active:not(:disabled) /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderThickness" Value="2,2,2,4" />
     </Style>
 
     <!-- ============ Empty State Styles ============ -->
@@ -129,11 +464,13 @@
     <!-- Empty state message -->
     <Style Selector="TextBlock.EmptyState">
         <Setter Property="FontSize" Value="{DynamicResource Type.BodyMedium}" />
+        <Setter Property="LineHeight" Value="22" />
+        <Setter Property="Padding" Value="0,2,0,4" />
         <Setter Property="Foreground" Value="{DynamicResource Brush.OnSurfaceVariant}" />
         <Setter Property="HorizontalAlignment" Value="Center" />
         <Setter Property="TextAlignment" Value="Center" />
         <Setter Property="TextWrapping" Value="Wrap" />
-        <Setter Property="Margin" Value="32,48" />
+        <Setter Property="Margin" Value="24,20" />
     </Style>
 
     <!-- ============ Utility Styles ============ -->
@@ -148,6 +485,48 @@
     <Style Selector="Border.Badge">
         <Setter Property="CornerRadius" Value="{StaticResource Corner.Lg}" />
         <Setter Property="Padding" Value="{StaticResource Space.Badge.Padding}" />
-        <Setter Property="Background" Value="{DynamicResource Brush.Primary}" />
+        <Setter Property="Background" Value="{DynamicResource Brush.BrandAccent}" />
+    </Style>
+    <Style Selector="Border.Badge TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnBrandAccent}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+    <Style Selector="ListBox.innvt-calendar-agenda ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="6,2" />
+    </Style>
+
+    <!-- Sovereign Gold overrides for Fluent/FluentAvalonia accent controls (Agenda mode, TabItem, Slider) -->
+    <Style Selector="ToggleButton.AgendaSegment:checked, ToggleButton.AgendaSegment:checked:pointerover, ToggleButton.AgendaSegment:checked:pressed">
+        <Setter Property="Background" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="Foreground" Value="{DynamicResource Brush.OnActionPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.ActionPrimaryBorder}" />
+    </Style>
+    <Style Selector="ToggleButton.AgendaSegment:checked /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.AgendaSegment:checked:pointerover /template/ ContentPresenter#PART_ContentPresenter, ToggleButton.AgendaSegment:checked:pressed /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource Brush.ActionPrimary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource Brush.ActionPrimaryBorder}" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource Brush.OnActionPrimary}" />
+    </Style>
+    <Style Selector="TabItem:selected /template/ Border#PART_SelectedPipe, TabItem:selected:pointerover /template/ Border#PART_SelectedPipe, TabItem:selected:pressed /template/ Border#PART_SelectedPipe, TabItem:selected:focus /template/ Border#PART_SelectedPipe, TabItem:selected:focus-visible /template/ Border#PART_SelectedPipe, TabItem:selected:pointerover:focus /template/ Border#PART_SelectedPipe, TabStripItem:selected /template/ Border#PART_SelectedPipe, TabStripItem:selected:pointerover /template/ Border#PART_SelectedPipe, TabStripItem:selected:pressed /template/ Border#PART_SelectedPipe, TabStripItem:selected:focus /template/ Border#PART_SelectedPipe">
+        <Setter Property="Background" Value="{DynamicResource InnvtAccentBrush}" />
+    </Style>
+    <Style Selector="TabItem:selected /template/ Rectangle#PART_SelectedPipe, TabItem:selected:pointerover /template/ Rectangle#PART_SelectedPipe, TabItem:selected:pressed /template/ Rectangle#PART_SelectedPipe, TabItem:selected:focus /template/ Rectangle#PART_SelectedPipe, TabItem:selected:focus-visible /template/ Rectangle#PART_SelectedPipe, TabItem:selected:pointerover:focus /template/ Rectangle#PART_SelectedPipe, TabStripItem:selected /template/ Rectangle#PART_SelectedPipe, TabStripItem:selected:pointerover /template/ Rectangle#PART_SelectedPipe, TabStripItem:selected:pressed /template/ Rectangle#PART_SelectedPipe, TabStripItem:selected:focus /template/ Rectangle#PART_SelectedPipe">
+        <Setter Property="Fill" Value="{DynamicResource InnvtAccentBrush}" />
+    </Style>
+    <Style Selector="Slider">
+        <Setter Property="Foreground" Value="{DynamicResource InnvtAccentBrush}" />
+    </Style>
+    <Style Selector="Slider /template/ RepeatButton#PART_DecreaseButton">
+        <Setter Property="Background" Value="{DynamicResource InnvtAccentBrush}" />
+    </Style>
+    <Style Selector="Slider /template/ Thumb">
+        <Setter Property="Background" Value="{DynamicResource InnvtAccentBrush}" />
+    </Style>
+
+    <!-- Ensure .reduce-motion always overrides InnvtTheme Button:pressed scale transform regardless of selector order -->
+    <Style Selector=":is(TopLevel).reduce-motion :is(Button), :is(TopLevel).reduce-motion :is(Button):pressed, :is(TopLevel).reduce-motion :is(ToggleButton), :is(TopLevel).reduce-motion :is(ToggleButton):pressed">
+        <Setter Property="Transitions" Value="{x:Null}" />
+        <Setter Property="RenderTransform" Value="none" />
     </Style>
 </Styles>

@@ -13,9 +13,11 @@
         Global fallback chain: Roboto for Latin, then Indic Noto Sans variants.
         SkiaSharp walks the chain per-glyph, so mixed-script text renders correctly.
     -->
-    <FontFamily x:Key="Type.Family.Regular">avares://Kanakkupilla.UI/Assets/Fonts/Roboto-Regular.ttf#Roboto, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansMalayalam.ttf#Noto Sans Malayalam, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansDevanagari-Regular.ttf#Noto Sans Devanagari, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansBengali-Regular.ttf#Noto Sans Bengali, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansTelugu-Regular.ttf#Noto Sans Telugu, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansKannadaUI-Regular.ttf#Noto Sans Kannada UI, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansGujaratiUI-Regular.ttf#Noto Sans Gujarati UI, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansOriya-Regular.ttf#Noto Sans Oriya, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansGurmukhi-Regular.ttf#Noto Sans Gurmukhi</FontFamily>
+    <FontFamily x:Key="Type.Family.Regular">fonts:Inter, avares://Kanakkupilla.UI/Assets/Fonts/Roboto-Regular.ttf#Roboto, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansMalayalam.ttf#Noto Sans Malayalam, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansDevanagari-Regular.ttf#Noto Sans Devanagari, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansBengali-Regular.ttf#Noto Sans Bengali, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansTelugu-Regular.ttf#Noto Sans Telugu, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansKannadaUI-Regular.ttf#Noto Sans Kannada UI, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansGujaratiUI-Regular.ttf#Noto Sans Gujarati UI, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansOriya-Regular.ttf#Noto Sans Oriya, avares://Kanakkupilla.UI/Assets/Fonts/NotoSansGurmukhi-Regular.ttf#Noto Sans Gurmukhi</FontFamily>
     <FontFamily x:Key="Type.Family.Malayalam">avares://Kanakkupilla.UI/Assets/Fonts/NotoSansMalayalam.ttf#Noto Sans Malayalam</FontFamily>
-    <FontFamily x:Key="Type.Family.Mono">Noto Sans Mono, Cascadia Mono, Consolas, monospace</FontFamily>
+    <FontFamily x:Key="Type.Family.Mono">SF Mono, Menlo, Noto Sans Mono, Cascadia Mono, Consolas, monospace</FontFamily>
+
+    <sys:Double x:Key="App.AppliedFontScale">1</sys:Double>
 
     <!-- ============ M3 Type Scale (5 roles x 3 sizes = 15 tokens) ============ -->
 
@@ -51,7 +53,7 @@
     <sys:Double x:Key="Type.TipTitle">17</sys:Double>
     <sys:Double x:Key="Type.TipContent">14</sys:Double>
     <sys:Double x:Key="Type.Amount">20</sys:Double>
-    <sys:Double x:Key="Type.AmountLarge">32</sys:Double>
+    <sys:Double x:Key="Type.AmountLarge">36</sys:Double>
     <sys:Double x:Key="Type.MalayalamIcon">36</sys:Double>
 
     <!-- ============ Line heights ============ -->

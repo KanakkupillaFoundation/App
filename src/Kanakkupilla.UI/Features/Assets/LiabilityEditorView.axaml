@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             x:Class="Kanakkupilla.UI.Views.LiabilityEditorView"
+             x:DataType="vm:LiabilityEditorViewModel">
+    <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+            <TextBlock Text="{Binding Title}" Classes="SubHeader" TextWrapping="Wrap" />
+            <Button Grid.Column="1"
+                    Content="Archive"
+                    IsVisible="{Binding CanArchive}"
+                    AutomationProperties.Name="Archive liability"
+                    Command="{Binding ArchiveCommand}" />
+        </Grid>
+
+        <TextBlock Text="Liability name" Classes="Label" />
+        <TextBox Text="{Binding Name}" AutomationProperties.Name="Liability name" IsEnabled="{Binding !IsArchived}" />
+
+        <TextBlock Text="Category" Classes="Label" />
+        <ComboBox ItemsSource="{Binding CategoryChoices}" SelectedItem="{Binding SelectedCategory}" AutomationProperties.Name="Liability category" IsEnabled="{Binding !IsArchived}">
+            <ComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+            <StackPanel>
+                <TextBlock Text="Outstanding amount" Classes="Label" />
+                <TextBox Text="{Binding OutstandingAmountText}" AutomationProperties.Name="Outstanding liability amount" IsEnabled="{Binding !IsArchived}" />
+            </StackPanel>
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Currency" Classes="Label" />
+                <ComboBox ItemsSource="{Binding CurrencyChoices}" SelectedItem="{Binding SelectedCurrency}" AutomationProperties.Name="Liability currency" IsEnabled="{Binding !IsArchived}">
+                    <ComboBox.ItemTemplate><DataTemplate x:CompileBindings="False"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="Annual interest rate (%)" Classes="Label" />
+        <TextBox Text="{Binding AnnualInterestRateText}" AutomationProperties.Name="Annual interest rate" IsEnabled="{Binding !IsArchived}" />
+
+        <TextBlock Text="Secured asset" Classes="Label" />
+        <ComboBox ItemsSource="{Binding AssetChoices}" SelectedItem="{Binding SelectedAsset}" AutomationProperties.Name="Secured asset" IsEnabled="{Binding !IsArchived}">
+            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:AssetLinkChoice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Linked EMI" Classes="Label" />
+        <ComboBox ItemsSource="{Binding LoanChoices}" SelectedItem="{Binding SelectedLoan}" AutomationProperties.Name="Linked EMI" IsEnabled="{Binding !IsArchived}">
+            <ComboBox.ItemTemplate><DataTemplate x:DataType="vm:LoanLinkChoice"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock Text="Notes" Classes="Label" />
+        <TextBox Text="{Binding Notes}" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="72" AutomationProperties.Name="Liability notes" IsEnabled="{Binding !IsArchived}" />
+
+        <WrapPanel>
+            <Button Classes="PrimaryButton"
+                    Content="{Binding SaveLabel}"
+                    IsEnabled="{Binding !IsArchived}"
+                    AutomationProperties.Name="Save liability"
+                    Command="{Binding SaveCommand}" />
+        </WrapPanel>
+        <TextBlock Text="{Binding StatusText}" Classes="Caption" TextWrapping="Wrap" />
+    </StackPanel>
+</UserControl>

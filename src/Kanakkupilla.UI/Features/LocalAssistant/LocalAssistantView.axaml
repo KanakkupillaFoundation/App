@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:services="using:Kanakkupilla.UI.Services"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:chat="using:Innvt.Framework.Modules.Chat"
+             x:Class="Kanakkupilla.UI.Views.LocalAssistantView"
+             x:DataType="vm:LocalAssistantViewModel"
+             Background="Transparent">
+    <UserControl.Resources>
+        <DataTemplate x:Key="HelperMessageTemplate" x:DataType="services:LocalAssistantChatMessage">
+            <Border Classes="Card" Margin="0,0,0,6">
+                <controls:SensitiveTextBlock SensitiveText="{Binding Source.Text}"
+                    MaskWhenHidden="{Binding Source.IsSensitive}" Classes="Body" TextWrapping="Wrap" />
+            </Border>
+        </DataTemplate>
+        <DataTemplate x:Key="HelperStatusTemplate" x:DataType="services:LocalAssistantChatPresentation">
+            <controls:SensitiveTextBlock SensitiveText="{Binding Owner.Status}"
+                MaskWhenHidden="{Binding Owner.IsStatusSensitive}" Classes="Body" TextWrapping="Wrap" />
+        </DataTemplate>
+        <DataTemplate x:Key="HelperComposerTemplate" x:DataType="services:LocalAssistantChatPresentation">
+            <StackPanel Spacing="{StaticResource Space.Xs}">
+                <TextBox Text="{Binding Owner.InputText}"
+                    MaxLength="65536" AutomationProperties.Name="{Binding Text.DraftLabel}"
+                    PlaceholderText="{Binding Text.DraftPlaceholder}" />
+                <WrapPanel>
+                    <Button Classes="PrimaryButton" Content="{Binding Text.SendLabel}"
+                        Command="{Binding SendCommand}" Margin="0,0,8,8" />
+                    <Button Content="{Binding ConfirmLabel}" Command="{Binding GuardedConfirmCommand}"
+                        IsVisible="{Binding Owner.HasPendingConfirmation}" Margin="0,0,8,8" />
+                    <ToggleButton Content="Local Ava Q&amp;A"
+                        IsChecked="{Binding Owner.IsLocalAiOptedIn, Mode=OneWay}"
+                        Command="{Binding Owner.ToggleLocalAiOptInCommand}"
+                        IsVisible="{Binding Owner.IsLocalAiConfigured}"
+                        AutomationProperties.Name="Opt in to local Ava ledger Q&amp;A"
+                        Margin="0,0,8,8" />
+                </WrapPanel>
+                <TextBlock Text="{Binding Owner.AiProvenanceText}" Classes="Caption"
+                    IsVisible="{Binding Owner.HasAiProvenance}" TextWrapping="Wrap" />
+                <shared:CopyActionButton x:Name="CopyAiProvenanceButton"
+                    Label="Copy provenance"
+                    State="{Binding Owner.CopyProvenanceState}"
+                    CopyCommand="{Binding Owner.CopyProvenanceCommand}"
+                    IsVisible="{Binding Owner.HasAiProvenance}"
+                    IsCompact="True"
+                    AccessibleLabel="Copy non-sensitive local Ava provenance" />
+                <TextBlock Text="{Binding DisclosureText}" Classes="Caption" TextWrapping="Wrap" />
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="HelperChatTemplate" x:DataType="services:LocalAssistantChatPresentation">
+            <chat:ChatView Presentation="{Binding}" AppliedFontScale="{DynamicResource App.AppliedFontScale}" />
+        </DataTemplate>
+    </UserControl.Resources>
+    <!-- Canonical wrapper owns ancestor visibility and fresh control custody; the host owns admission. -->
+    <shared:ExplicitTemplatePresenter x:Name="HelperHost" Margin="{StaticResource Space.Page}" />
+</UserControl>

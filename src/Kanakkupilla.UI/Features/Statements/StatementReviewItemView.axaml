@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             x:Class="Kanakkupilla.UI.Views.StatementReviewItemView"
+             x:DataType="vm:StatementReviewItemViewModel">
+    <Border Classes="Card">
+        <StackPanel Spacing="{StaticResource Space.Sm}">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                <CheckBox IsChecked="{Binding IsSelected}"
+                          IsEnabled="{Binding HasSuggestion}"
+                          AutomationProperties.Name="Select suggested statement review" />
+                <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock Text="{Binding SourceReference}"
+                               Classes="SubHeader"
+                               TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding AccountAndDate}"
+                               Classes="Caption"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+                <controls:SensitiveTextBlock Grid.Column="2"
+                                             SensitiveText="{Binding AmountText}"
+                                             Classes="Amount"
+                                             VerticalAlignment="Center" />
+            </Grid>
+
+            <TextBlock Text="{Binding SourceText}" Classes="Body" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding CurrentChoiceText}" Classes="Caption" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding SuggestionText}" Classes="Body" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding MatchReason}" Classes="Caption" TextWrapping="Wrap" />
+            <shared:LiveTextBlock Text="{Binding UnavailableReason}" Classes="Body" TextWrapping="Wrap"
+                       IsVisible="{Binding !IsReviewEligible}" AutomationProperties.LiveSetting="Polite" />
+
+            <Grid x:Name="EditorGrid"
+                  IsEnabled="{Binding IsReviewEligible}"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="8">
+                <StackPanel x:Name="CategoryPanel">
+                    <TextBlock Text="Category" Classes="Label" />
+                    <controls:CategoryPicker ItemsSource="{Binding CategoryChoices}"
+                                             SelectedItem="{Binding SelectedCategory}"
+                                             AutomationProperties.Name="Reviewed category">
+                        <controls:CategoryPicker.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TransactionCategoryChoice">
+                                <controls:CategoryChoiceContent />
+                            </DataTemplate>
+                        </controls:CategoryPicker.ItemTemplate>
+                    </controls:CategoryPicker>
+                </StackPanel>
+                <StackPanel x:Name="LabelsPanel" Grid.Column="1">
+                    <TextBlock Text="Labels" Classes="Label" />
+                    <TextBox Text="{Binding LabelsText}"
+                             MaxLength="500"
+                             PlaceholderText="Comma-separated local labels"
+                             AutomationProperties.Name="Reviewed labels" />
+                </StackPanel>
+                <CheckBox x:Name="SaveAliasPanel"
+                          Grid.Row="1"
+                          Content="Save this phrase as a local alias"
+                          IsChecked="{Binding SaveAlias}"
+                          VerticalAlignment="Center" />
+                <StackPanel x:Name="AliasPanel" Grid.Row="1" Grid.Column="1">
+                    <TextBlock Text="Alias phrase" Classes="Label" />
+                    <TextBox Text="{Binding AliasText}"
+                             MaxLength="120"
+                             IsEnabled="{Binding SaveAlias}"
+                             AutomationProperties.Name="Local merchant alias phrase" />
+                </StackPanel>
+            </Grid>
+
+            <WrapPanel Orientation="Horizontal">
+                <Button Content="{Binding ApplyActionLabel}"
+                        Classes="PrimaryButton"
+                        Command="{Binding ApplyCommand}"
+                        CommandParameter="{Binding}"
+                        IsEnabled="{Binding CanApply}"
+                        Margin="0,0,8,0" />
+                <Button Content="{Binding DismissActionLabel}"
+                        IsEnabled="{Binding CanDismiss}"
+                        Command="{Binding DismissCommand}"
+                        CommandParameter="{Binding}" />
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

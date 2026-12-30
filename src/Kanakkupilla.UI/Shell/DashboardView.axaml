@@ -1,0 +1,86 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:local="using:Kanakkupilla.UI"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="Kanakkupilla.UI.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel"
+             Background="Transparent">
+
+    <UserControl.Resources>
+        <local:ViewLocator x:Key="DashboardPrimaryTemplate" />
+    </UserControl.Resources>
+
+    <shared:InnvtSpatialShell x:Name="SpatialShell"
+                              AppName="Kanakkupilla"
+                              AppIconId="home"
+                              ActiveNavId="{Binding ActiveSpatialNavId, Mode=OneWay}"
+                              ActiveSectionTitle="{Binding ActiveSpatialSectionTitle, Mode=OneWay}"
+                              SearchPlaceholder="Search accounts, cashflow, or ask Ava…"
+                              SearchCommand="{Binding OpenSearchCommand}"
+                              PrimaryNavHeader="WORKSPACE"
+                              PrimaryNavItems="{Binding SpatialPrimaryNavItems}"
+                              CollectionsTitle="ACCOUNTS"
+                              CollectionItems="{Binding SpatialCollectionItems}"
+                              AskAvaLabel="Ask Ava"
+                              AskAvaBadge="50/50"
+                              AskAvaCommand="{Binding OpenAskAvaCommand}"
+                              IsAskAvaActive="{Binding IsAskAvaActive, Mode=OneWay}"
+                              SettingsLabel="Settings"
+                              SettingsCommand="{Binding OpenSettingsCommand}"
+                              IsSettingsActive="{Binding IsSettingsActive, Mode=OneWay}"
+                              WorkspaceName="Personal Workspace"
+                              WorkspaceStatus="Encrypted · Local"
+                              WorkspaceInitials="JP"
+                              WorkspaceCommand="{Binding OpenWorkspaceCommand}">
+        <shared:InnvtSpatialShell.TopActions>
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Button x:Name="MaskAmountButton"
+                        Classes="subtle"
+                        IsVisible="{Binding !IsCompactViewport}"
+                        Command="{Binding ToggleAmountMaskCommand}"
+                        AutomationProperties.Name="Toggle amount visibility mask">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <shared:IconView IconId="eye" IconSize="14" IsDecorative="True" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding PrivacyToggleLabel}" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="ThemeToggleButton"
+                        Classes="subtle icon-only"
+                        IsVisible="{Binding !IsCompactViewport}"
+                        Command="{Binding ToggleThemeCommand}"
+                        ToolTip.Tip="Toggle Light and Dark Glass"
+                        AutomationProperties.Name="Toggle light and dark theme">
+                    <shared:IconView IconId="appearance" IconSize="14" IsDecorative="True" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Button>
+                <Button x:Name="AddEntryButton"
+                        Classes="primary"
+                        Command="{Binding AddEntryCommand}"
+                        AutomationProperties.Name="{DynamicResource Action.AddTransaction}">
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <shared:IconView IconId="plus"
+                                         IconSize="14"
+                                         IsDecorative="True"
+                                         Foreground="{DynamicResource InnvtOnAccentBrush}"
+                                         VerticalAlignment="Center" />
+                        <TextBlock Text="Add Entry"
+                                   IsVisible="{Binding !IsCompactViewport}"
+                                   Foreground="{DynamicResource InnvtOnAccentBrush}"
+                                   VerticalAlignment="Center" />
+                        <TextBlock Text="Add"
+                                   IsVisible="{Binding IsCompactViewport}"
+                                   Foreground="{DynamicResource InnvtOnAccentBrush}"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </shared:InnvtSpatialShell.TopActions>
+
+        <ContentControl x:Name="DashboardActiveContent"
+                        Content="{Binding ActiveTab}"
+                        ContentTemplate="{StaticResource DashboardPrimaryTemplate}" />
+    </shared:InnvtSpatialShell>
+</UserControl>

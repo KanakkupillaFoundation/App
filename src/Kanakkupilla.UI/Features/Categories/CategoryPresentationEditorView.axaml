@@ -1,0 +1,176 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Kanakkupilla.UI.ViewModels"
+             xmlns:controls="using:Kanakkupilla.UI.Controls"
+             xmlns:shared="using:Innvt.Framework.Avalonia.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="760" d:DesignHeight="820"
+             x:Class="Kanakkupilla.UI.Views.CategoryPresentationEditorView"
+             x:DataType="vm:CategoryPresentationEditorViewModel"
+             Background="Transparent">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Grid.Row="0"
+                    Margin="{StaticResource Space.Page}"
+                    Spacing="3">
+            <TextBlock Text="{Binding CanonicalDisplayName}"
+                       Classes="PageTitle"
+                       TextWrapping="Wrap" />
+            <TextBlock Text="{Binding CanonicalKey}"
+                       Classes="Caption" />
+        </StackPanel>
+
+        <ScrollViewer x:Name="EditorScrollViewer" Grid.Row="1">
+            <Grid x:Name="FormGrid"
+                  ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                  ColumnSpacing="16"
+                  RowSpacing="16"
+                  Margin="{StaticResource Space.Page.Horizontal},0,0,24">
+                <StackPanel x:Name="DisplayNameField" Grid.Row="0" Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.DisplayName}" Classes="Label" />
+                    <TextBox Text="{Binding DisplayNameOverride, Mode=TwoWay}"
+                             MaxLength="60"
+                             AutomationProperties.Name="{DynamicResource Category.Editor.DisplayName}"
+                             PlaceholderText="{DynamicResource Category.Editor.DisplayNameWatermark}" />
+                </StackPanel>
+
+                <StackPanel x:Name="GroupField" Grid.Row="0" Grid.Column="1" Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.Group}" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding GroupChoices}"
+                              SelectedItem="{Binding SelectedGroup}"
+                              AutomationProperties.Name="{DynamicResource Category.Editor.Group}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CategoryOptionViewModel">
+                                <TextBlock Text="{Binding DisplayName}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel x:Name="IconField" Grid.Row="1" Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.Icon}" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding IconChoices}"
+                              SelectedItem="{Binding SelectedIcon}"
+                              AutomationProperties.Name="{DynamicResource Category.Editor.Icon}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CategoryOptionViewModel">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <controls:CategoryIcon IconKey="{Binding Key}"
+                                                           Width="20"
+                                                           Height="20"
+                                                           Fill="{DynamicResource Brush.OnSurface}" />
+                                    <TextBlock Text="{Binding DisplayName}"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel x:Name="VisibilityField" Grid.Row="1" Grid.Column="1" Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.Visibility}" Classes="Label" />
+                    <ToggleSwitch Content="{DynamicResource Category.Editor.VisibleInPickers}"
+                                  IsChecked="{Binding IsVisible}" />
+                </StackPanel>
+
+                <StackPanel x:Name="ColorField"
+                            Grid.Row="2"
+                            Grid.ColumnSpan="2"
+                            Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.Color}" Classes="Label" />
+                    <ListBox ItemsSource="{Binding ColorChoices}"
+                             SelectedItem="{Binding SelectedColor}"
+                             SelectionMode="Single"
+                             MaxHeight="96"
+                             AutomationProperties.Name="{DynamicResource Category.Editor.Color}">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem" x:DataType="vm:CategoryColorOptionViewModel">
+                                <Setter Property="AutomationProperties.Name" Value="{Binding Hex}" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel />
+                            </ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CategoryColorOptionViewModel">
+                                <Border Width="34"
+                                        Height="34"
+                                        CornerRadius="4"
+                                        Background="{Binding Brush}"
+                                        BorderBrush="{DynamicResource Brush.Outline}"
+                                        BorderThickness="1"
+                                        ToolTip.Tip="{Binding Hex}"
+                                        AutomationProperties.Name="{Binding Hex}" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+
+                <StackPanel x:Name="NatureField"
+                            Grid.Row="3"
+                            IsVisible="{Binding ShowNature}"
+                            Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.Nature}" Classes="Label" />
+                    <ComboBox ItemsSource="{Binding NatureChoices}"
+                              SelectedItem="{Binding SelectedNature}"
+                              AutomationProperties.Name="{DynamicResource Category.Editor.Nature}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:CategoryNatureOptionViewModel">
+                                <TextBlock Text="{Binding DisplayName}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </StackPanel>
+
+                <StackPanel x:Name="SortField" Grid.Row="3" Grid.Column="1" Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.Order}" Classes="Label" />
+                    <NumericUpDown Value="{Binding SortOrder}"
+                                   Minimum="0"
+                                   Maximum="999"
+                                   Increment="10"
+                                   FormatString="0"
+                                   ShowButtonSpinner="False"
+                                   AutomationProperties.Name="{DynamicResource Category.Editor.Order}" />
+                </StackPanel>
+
+                <StackPanel x:Name="AliasesField"
+                            Grid.Row="4"
+                            Grid.ColumnSpan="2"
+                            Spacing="6">
+                    <TextBlock Text="{DynamicResource Category.Editor.Aliases}" Classes="Label" />
+                    <TextBox Text="{Binding AliasesText, Mode=TwoWay}"
+                             AcceptsReturn="True"
+                             TextWrapping="Wrap"
+                             MinHeight="96"
+                             MaxLength="503"
+                             AutomationProperties.Name="{DynamicResource Category.Editor.Aliases}"
+                             PlaceholderText="{DynamicResource Category.Editor.AliasesWatermark}" />
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource Brush.SurfaceContainer}"
+                BorderBrush="{DynamicResource Brush.OutlineVariant}"
+                BorderThickness="0,1,0,0"
+                Padding="{StaticResource Space.Page.Horizontal},10">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <shared:LiveTextBlock Text="{Binding StatusMessage}"
+                           Classes="Caption"
+                           TextWrapping="Wrap"
+                           VerticalAlignment="Center"
+                           AutomationProperties.LiveSetting="Polite" />
+                <Button Grid.Column="1"
+                        Content="{Binding ResetButtonText}"
+                        Command="{Binding ResetCommand}" />
+                <Button Grid.Column="2"
+                        Classes="PrimaryButton"
+                        Content="{DynamicResource Category.Editor.Save}"
+                        Command="{Binding SaveCommand}" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
