@@ -3,13 +3,14 @@ using Kanakkupilla.Domain.Enums;
 namespace Kanakkupilla.Application.Interfaces;
 
 /// <summary>
-/// Application service for managing recurring transaction rules and generating transactions.
+/// Legacy recurring-rule maintenance and batch materialization API.
+/// It is retained for compatibility testing but is not registered in the production app.
 /// </summary>
 public interface IRecurringTransactionService
 {
     /// <summary>
-    /// Generates all pending transactions for active recurring rules up to <paramref name="upToDate"/>.
-    /// Should be called on app startup and periodically to catch up on missed days.
+    /// Materializes pending transactions for an explicit maintenance caller.
+    /// Production UI and startup paths must use <see cref="ICashFlowAutomationService"/> instead.
     /// </summary>
     Task<int> GeneratePendingTransactionsAsync(DateOnly upToDate, CancellationToken ct = default);
 
@@ -32,4 +33,3 @@ public interface IRecurringTransactionService
     Task DeactivateRuleAsync(Guid id, CancellationToken ct = default);
     Task DeleteRuleAsync(Guid id, CancellationToken ct = default);
 }
-

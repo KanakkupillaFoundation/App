@@ -7,8 +7,43 @@
     <ProjectReference Include="..\Kanakkupilla.Domain\Kanakkupilla.Domain.csproj" />
     <ProjectReference Include="..\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
   </ItemGroup>
+  <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'LocalSource'">
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Core/Innvt.Framework.Core.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.AI.Ava/Innvt.Framework.AI.Ava.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts/Innvt.Framework.Contracts.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Contracts.Crypto/Innvt.Framework.Contracts.Crypto.csproj" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite.Core" />
-    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlcipher" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="BouncyCastle.Cryptography" />
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
+    <PackageReference Include="SQLitePCLRaw.core" />
+    <PackageReference Include="SQLitePCLRaw.provider.dynamic_cdecl" />
+    <PackageReference Include="SQLitePCLRaw.provider.internal" />
+    <PackageReference Include="Innvt.Framework.Contracts"
+                      Condition="'$(InnvtFrameworkMode)' != 'LocalSource'" />
+    <PackageReference Include="Innvt.Framework.Contracts.Crypto"
+                      Condition="'$(InnvtFrameworkMode)' != 'LocalSource'" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- Runtime selection is explicit. Excluding auto-discovery keeps repeated
+         generation anchored to the canonical OnModelCreating configuration. -->
+    <Compile Remove="Data/CompiledModels/KanakkupillaDbContextAssemblyAttributes.cs" />
+  </ItemGroup>
+  <!-- An EF major upgrade must generate its model without compiling the previous
+       EF version's generated implementation. Only the explicit generation build
+       uses the design-time model; ordinary and shipping builds require the model. -->
+  <PropertyGroup Condition="'$(KanakkupillaGenerateCompiledModel)' == 'true'">
+    <DefineConstants>$(DefineConstants);KANAKKUPILLA_GENERATE_COMPILED_MODEL</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(KanakkupillaGenerateCompiledModel)' == 'true'">
+    <Compile Remove="Data/CompiledModels/**/*.cs" />
+  </ItemGroup>
+  <!-- Only the explicit generation startup needs a host payload copied beside it. -->
+  <Import Project="../../eng/SqlCipher.Native.targets"
+          Condition="'$(KanakkupillaGenerateCompiledModel)' == 'true'" />
 </Project>

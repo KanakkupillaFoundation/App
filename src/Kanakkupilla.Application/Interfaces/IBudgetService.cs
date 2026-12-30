@@ -10,6 +10,7 @@ public interface IBudgetService
 {
     Task<IReadOnlyList<BudgetStatusDto>> GetAllStatusAsync(CancellationToken ct = default);
     Task<BudgetStatusDto?> GetStatusByIdAsync(Guid id, CancellationToken ct = default);
+    Task<IReadOnlyList<BudgetRevisionDto>> GetHistoryAsync(Guid id, CancellationToken ct = default);
 
     Task<Guid> AddAsync(
         string category, decimal limitAmount,
@@ -25,6 +26,6 @@ public interface IBudgetService
         DateOnly? endDate = null,
         CancellationToken ct = default);
 
-    Task DeleteAsync(Guid id, CancellationToken ct = default);
+    /// <summary>Archives the budget and preserves its immutable revision history.</summary>
+    Task ArchiveAsync(Guid id, CancellationToken ct = default);
 }
-

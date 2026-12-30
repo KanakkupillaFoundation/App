@@ -1,0 +1,42 @@
+using Innvt.Framework.Calendar.Core;
+using Kanakkupilla.Application.DTOs;
+
+namespace Kanakkupilla.Application.Services;
+
+public static class AgendaDateRangeCalculator
+{
+    private static readonly CalendarCivilConfiguration Configuration = new(
+        weekStart: DayOfWeek.Monday,
+        monthCursor: CalendarMonthCursorPolicy.PreserveClampedDay,
+        boundary: CalendarBoundaryPolicy.Throw,
+        monthGrid: false,
+        agendaNavigationDays: 1,
+        agendaLookBehindDays: 0,
+        agendaForwardExclusiveDays: 1,
+        maximumRows: 512,
+        selectableTruncated: true);
+
+    public static AgendaDateRangeDto GetRange(DateOnly anchorDate, AgendaPeriod period)
+    {
+        var plan = CalendarCivilPlanner.Plan(CreateRequest(anchorDate, period));
+        return new AgendaDateRangeDto(plan.QueryStart, plan.QueryEnd);
+    }
+
+    public static DateOnly Move(DateOnly anchorDate, AgendaPeriod period, int direction)
+    {
+        if (direction is not (-1 or 1))
+            throw new ArgumentOutOfRangeException(nameof(direction), direction, "Direction must be -1 or 1.");
+
+        return CalendarCivilPlanner.Move(CreateRequest(anchorDate, period), direction)
+            ?? throw new InvalidOperationException("The required agenda navigation date was unavailable.");
+    }
+
+    public static CalendarCivilRequest CreateRequest(DateOnly anchorDate, AgendaPeriod period)
+        => new(anchorDate, period switch
+        {
+            AgendaPeriod.Day => CalendarCivilMode.Day,
+            AgendaPeriod.Week => CalendarCivilMode.Week,
+            AgendaPeriod.Month => CalendarCivilMode.Month,
+            _ => throw new ArgumentOutOfRangeException(nameof(period), period, "Unknown agenda period."),
+        }, singleDay: false, Configuration);
+}

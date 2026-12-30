@@ -44,9 +44,43 @@ public sealed class Transaction
     /// </summary>
     public Guid? RecurringTransactionId { get; set; }
 
+    /// <summary>
+    /// True only for the immutable transaction generated from an account's declared opening balance.
+    /// Opening balances are balance-sheet provenance, not reportable income or spending.
+    /// </summary>
+    public bool IsOpeningBalance { get; set; }
+
+    /// <summary>
+    /// Set only on an immutable counter-entry that exactly reverses this referenced transaction.
+    /// </summary>
+    public Guid? ReversalOfTransactionId { get; set; }
+
+    /// <summary>
+    /// Set only on an immutable replacement entry created by correcting this referenced transaction.
+    /// </summary>
+    public Guid? SupersedesTransactionId { get; set; }
+
+    /// <summary>User-provided reason preserved on appended correction evidence.</summary>
+    public string? CorrectionReason { get; set; }
+
+    /// <summary>UTC instant shared by the reversal and optional replacement.</summary>
+    public DateTime? CorrectionRecordedAtUtc { get; set; }
+
     // Navigation properties
     public Account Account { get; set; } = null!;
     public Account? TransferToAccount { get; set; }
     public RecurringTransaction? RecurringTransaction { get; set; }
+    public RecurringContribution? RecurringContribution { get; set; }
+    public SubscriptionRenewal? SubscriptionRenewal { get; set; }
+    public LoanEmiServicingEvent? LoanEmiServicingEvent { get; set; }
+    public Transaction? ReversalOfTransaction { get; set; }
+    public Transaction? ReversalTransaction { get; set; }
+    public Transaction? SupersededTransaction { get; set; }
+    public Transaction? ReplacementTransaction { get; set; }
     public ICollection<TransactionTag> TransactionTags { get; set; } = new List<TransactionTag>();
+    public ICollection<TransactionSplit> Splits { get; set; } = new List<TransactionSplit>();
+    public ICollection<LedgerEntry> LedgerEntries { get; set; } = new List<LedgerEntry>();
+    public ICollection<StatementImportRow> StatementImportRows { get; set; } = new List<StatementImportRow>();
+    public ICollection<StatementReviewDecision> StatementReviewDecisions { get; set; } =
+        new List<StatementReviewDecision>();
 }

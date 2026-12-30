@@ -1,16 +1,19 @@
 using Kanakkupilla.Domain.Entities;
 using Kanakkupilla.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Kanakkupilla.Infrastructure.Services.Operations;
 
 namespace Kanakkupilla.Infrastructure.Data.Repositories;
 
 public sealed class TagRepository : ITagRepository
 {
     private readonly KanakkupillaDbContext _context;
+    private readonly DatabaseRequestConnection? _request;
 
-    public TagRepository(KanakkupillaDbContext context)
+    public TagRepository(KanakkupillaDbContext context, DatabaseRequestConnection? request = null)
     {
         _context = context;
+        _request = request;
     }
 
     public async Task<Tag?> GetByIdAsync(Guid id, CancellationToken ct = default)
@@ -38,12 +41,14 @@ public sealed class TagRepository : ITagRepository
     public async Task AddAsync(Tag tag, CancellationToken ct = default)
     {
         await _context.Tags.AddAsync(tag, ct);
+        _request?.RevalidateAtEffect();
         await _context.SaveChangesAsync(ct);
     }
 
     public async Task UpdateAsync(Tag tag, CancellationToken ct = default)
     {
         _context.Tags.Update(tag);
+        _request?.RevalidateAtEffect();
         await _context.SaveChangesAsync(ct);
     }
 
@@ -53,6 +58,7 @@ public sealed class TagRepository : ITagRepository
         if (tag is not null)
         {
             _context.Tags.Remove(tag);
+            _request?.RevalidateAtEffect();
             await _context.SaveChangesAsync(ct);
         }
     }

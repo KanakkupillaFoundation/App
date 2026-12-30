@@ -35,6 +35,9 @@ public static class CurrencyFormatter
     /// <returns>Formatted string, e.g., "₹1,23,456.78" or "$123,456.78".</returns>
     public static string Format(decimal amount, Currency currency, int decimals = 2)
     {
+        ArgumentOutOfRangeException.ThrowIfNegative(decimals);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(decimals, 28);
+        amount = decimal.Round(amount, decimals, MidpointRounding.AwayFromZero);
         var symbol = GetSymbol(currency);
         var formatted = currency == Currency.INR
             ? FormatIndian(amount, decimals)
@@ -78,18 +81,15 @@ public static class CurrencyFormatter
 
     /// <summary>
     /// Formats using Indian numbering: groups of 2 after the first group of 3.
-    /// E.g., 12345678 → "1,23,45,678" (but standard is 1,23,45,678).
-    /// Correct: 1,23,45,678 → actually: 12,34,56,78 for the integer portion.
     /// Indian system: rightmost 3 digits, then groups of 2.
     /// 123456789 → 12,34,56,789.
     /// </summary>
     private static string FormatIndian(decimal amount, int decimals)
     {
         var abs = Math.Abs(amount);
-        var integerPart = (long)Math.Truncate(abs);
-        var decimalPart = abs - Math.Truncate(abs);
-
-        var intStr = integerPart.ToString(CultureInfo.InvariantCulture);
+        var fixedAmount = abs.ToString($"F{decimals}", CultureInfo.InvariantCulture);
+        var dotIndex = fixedAmount.IndexOf('.');
+        var intStr = dotIndex >= 0 ? fixedAmount[..dotIndex] : fixedAmount;
 
         string grouped;
         if (intStr.Length <= 3)
@@ -119,11 +119,8 @@ public static class CurrencyFormatter
         if (decimals <= 0)
             return grouped;
 
-        var decStr = decimalPart.ToString($"F{decimals}", CultureInfo.InvariantCulture);
-        // decStr is like "0.78" — take from the dot onward
-        var dotIndex = decStr.IndexOf('.');
         return dotIndex >= 0
-            ? grouped + decStr[dotIndex..]
+            ? grouped + fixedAmount[dotIndex..]
             : grouped;
     }
 
@@ -133,4 +130,3 @@ public static class CurrencyFormatter
         return abs.ToString($"N{decimals}", CultureInfo.InvariantCulture);
     }
 }
-

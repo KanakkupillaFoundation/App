@@ -13,5 +13,7 @@ public enum TransactionType
 
     /// <summary>Money moved between own accounts (not income/expense).</summary>
     Transfer = 2,
-}
 
+    /// <summary>Money contributed to an investment instrument (not household spending).</summary>
+    Investment = 3,
+}

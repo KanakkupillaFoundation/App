@@ -1,6 +1,7 @@
 using Kanakkupilla.Domain.Entities;
 using Kanakkupilla.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
+using Kanakkupilla.Infrastructure.Services.Operations;
 
 namespace Kanakkupilla.Infrastructure.Data.Repositories;
 
@@ -9,9 +10,13 @@ public sealed class FinancialTipRepository : IFinancialTipRepository
     private readonly KanakkupillaDbContext _context;
     private DbSet<FinancialTip> DbSet => _context.FinancialTips;
 
-    public FinancialTipRepository(KanakkupillaDbContext context)
+    private readonly DatabaseRequestConnection? _request;
+
+    public FinancialTipRepository(KanakkupillaDbContext context,
+        DatabaseRequestConnection? request = null)
     {
         _context = context;
+        _request = request;
     }
 
     public async Task<int> GetCountAsync(CancellationToken ct = default)
@@ -71,13 +76,38 @@ public sealed class FinancialTipRepository : IFinancialTipRepository
             tip.ShownDate = date;
         }
 
-        await _context.SaveChangesAsync(ct);
+        await SaveChangesAsync(ct);
     }
 
     public async Task BulkInsertAsync(IEnumerable<FinancialTip> tips, CancellationToken ct = default)
     {
         await DbSet.AddRangeAsync(tips, ct);
-        await _context.SaveChangesAsync(ct);
+        await SaveChangesAsync(ct);
+    }
+
+    public async Task SynchronizeAsync(
+        IEnumerable<FinancialTip> approvedTips,
+        CancellationToken ct = default)
+    {
+        var approvedById = approvedTips.ToDictionary(tip => tip.Id);
+        var existing = await DbSet.ToListAsync(ct);
+
+        foreach (var tip in existing)
+        {
+            if (!approvedById.Remove(tip.Id, out var approved))
+            {
+                DbSet.Remove(tip);
+                continue;
+            }
+
+            // A content revision must not erase the user's daily display history.
+            tip.Category = approved.Category;
+            tip.Title = approved.Title;
+            tip.Content = approved.Content;
+        }
+
+        await DbSet.AddRangeAsync(approvedById.Values, ct);
+        await SaveChangesAsync(ct);
     }
 
     public async Task ResetAllShownAsync(CancellationToken ct = default)
@@ -89,6 +119,12 @@ public sealed class FinancialTipRepository : IFinancialTipRepository
             tip.IsShown = false;
             tip.ShownDate = null;
         }
-        await _context.SaveChangesAsync(ct);
+        await SaveChangesAsync(ct);
+    }
+
+    private Task<int> SaveChangesAsync(CancellationToken ct)
+    {
+        _request?.RevalidateAtEffect();
+        return _context.SaveChangesAsync(ct);
     }
 }

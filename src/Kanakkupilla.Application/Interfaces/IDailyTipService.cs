@@ -8,5 +8,5 @@ public interface IDailyTipService
     const int TipsPerDay = 3;
 
     Task<IReadOnlyList<DailyTipDto>> GetTodaysTipsAsync(CancellationToken ct = default);
-    Task SeedTipsIfNeededAsync(Stream jsonStream, CancellationToken ct = default);
+    Task SynchronizeApprovedContentAsync(Stream manifestStream, CancellationToken ct = default);
 }

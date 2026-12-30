@@ -11,7 +11,7 @@ public sealed class TagConfiguration : IEntityTypeConfiguration<Tag>
         builder.HasKey(t => t.Id);
         builder.Property(t => t.Id).ValueGeneratedNever();
 
-        builder.Property(t => t.Name).HasMaxLength(50).IsRequired();
+        builder.Property(t => t.Name).HasMaxLength(50).UseCollation("NOCASE").IsRequired();
         builder.Property(t => t.ColorHex).HasMaxLength(9); // #AARRGGBB
         builder.Property(t => t.CreatedAtUtc).IsRequired();
 

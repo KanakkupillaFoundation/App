@@ -20,12 +20,28 @@ public sealed class RecurringTransactionConfiguration : IEntityTypeConfiguration
         builder.Property(r => r.StartDate).IsRequired();
         builder.Property(r => r.CreatedAtUtc).IsRequired();
 
+        builder.ToTable(table =>
+        {
+            table.HasCheckConstraint(
+                "CK_RecurringTransactions_Amount_Positive",
+                "\"Amount\" > 0");
+            table.HasCheckConstraint(
+                "CK_RecurringTransactions_DayOfMonth",
+                "\"DayOfMonth\" IS NULL OR (\"DayOfMonth\" >= 1 AND \"DayOfMonth\" <= 28)");
+            table.HasCheckConstraint(
+                "CK_RecurringTransactions_DateRange",
+                "\"EndDate\" IS NULL OR \"EndDate\" >= \"StartDate\"");
+            table.HasCheckConstraint(
+                "CK_RecurringTransactions_NoTransfer",
+                "\"TransactionType\" <> 'Transfer'");
+        });
+
         builder.HasIndex(r => r.AccountId);
         builder.HasIndex(r => r.IsActive);
 
         builder.HasOne(r => r.Account)
             .WithMany()
             .HasForeignKey(r => r.AccountId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

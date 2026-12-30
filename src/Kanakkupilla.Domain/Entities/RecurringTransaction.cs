@@ -3,9 +3,9 @@ using Kanakkupilla.Domain.Enums;
 namespace Kanakkupilla.Domain.Entities;
 
 /// <summary>
-/// A rule for automatically generating transactions on a recurring schedule.
-/// Examples: monthly rent, salary credit, SIP investment, EMI payment.
-/// The app generates <see cref="Transaction"/> records from this template.
+/// A reusable schedule template for recurring ledger activity.
+/// The production cash-flow workflow presents due occurrences as suggestions and records a
+/// <see cref="Transaction"/> only after explicit confirmation.
 /// </summary>
 public sealed class RecurringTransaction
 {
@@ -27,7 +27,7 @@ public sealed class RecurringTransaction
     /// <summary>Optional end date. Null means indefinite recurrence.</summary>
     public DateOnly? EndDate { get; set; }
 
-    /// <summary>Date of the last auto-generated transaction (for scheduling).</summary>
+    /// <summary>Date of the last recorded occurrence used by the scheduling cursor.</summary>
     public DateOnly? LastGeneratedDate { get; set; }
 
     /// <summary>

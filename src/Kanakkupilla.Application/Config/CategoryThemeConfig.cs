@@ -1,3 +1,5 @@
+using Kanakkupilla.Domain.Enums;
+
 namespace Kanakkupilla.Application.Config;
 
 /// <summary>
@@ -22,7 +24,7 @@ public static class CategoryThemeConfig
     /// Keys are lowercase snake_case identifiers used as the Category field
     /// on <c>Transaction</c>, <c>Budget</c>, and <c>FinancialTip</c> entities.
     /// </summary>
-    public static readonly Dictionary<string, CategoryTheme> Categories = new()
+    public static readonly Dictionary<string, CategoryTheme> Categories = new(StringComparer.OrdinalIgnoreCase)
     {
         // ── Tip / Educational categories (20) ──────────────────────────
         ["budgeting"] = new("Budgeting", "#6B4C1E", "#C8A94E", "IconBudgeting"),
@@ -74,28 +76,46 @@ public static class CategoryThemeConfig
         ["refund"] = new("Refund", "#2E7D32", "#81C784", "IconRefund"),
         ["other_income"] = new("Other Income", "#37474F", "#78909C", "IconOtherIncome"),
 
+        // ── Internal movement ──────────────────────────────────────────
+        ["transfer"] = new("Account Transfer", "#455A64", "#90A4AE", "IconGeneral"),
+        ["split"] = new("Split transaction", "#37474F", "#78909C", "IconGeneral"),
+
         // ── General / catch-all (2) ───────────────────────────────────
         ["gifts"] = new("Gifts & Donations", "#C2185B", "#F06292", "IconGifts"),
         ["other"] = new("Other", "#546E7A", "#90A4AE", "IconOther"),
     };
 
-    /// <summary>
-    /// Keys that are valid for transaction categorization (expense + income + general).
-    /// Tip-only categories (e.g., "upi_safety", "credit_score") are excluded.
-    /// </summary>
-    public static readonly HashSet<string> TransactionCategoryKeys = new(StringComparer.OrdinalIgnoreCase)
-    {
-        // Expense
+    public static readonly IReadOnlyList<string> ExpenseTransactionCategoryKeys =
+    [
         "food", "groceries", "rent", "transport", "fuel", "utilities",
         "mobile_recharge", "shopping", "entertainment", "health", "education",
         "travel", "emi", "household", "personal_care", "subscriptions",
         "insurance", "debt", "gold", "sip", "real_estate",
         "epf_ppf", "nps", "fd_rd", "stock_market",
-        // Income
-        "salary", "freelance", "interest", "dividend", "rental_income",
-        "cashback", "refund", "other_income",
-        // General
         "gifts", "other",
+    ];
+
+    public static readonly IReadOnlyList<string> IncomeTransactionCategoryKeys =
+    [
+        "salary", "freelance", "interest", "dividend", "rental_income",
+        "cashback", "refund", "gifts", "other_income",
+    ];
+
+    /// <summary>
+    /// Keys that are valid for transaction categorization (expense + income + general).
+    /// Tip-only and reserved split-parent categories are excluded.
+    /// </summary>
+    public static readonly HashSet<string> TransactionCategoryKeys = new(
+        ExpenseTransactionCategoryKeys
+            .Concat(IncomeTransactionCategoryKeys)
+            .Append("transfer"),
+        StringComparer.OrdinalIgnoreCase);
+
+    public static IReadOnlyList<string> GetTransactionCategoryKeys(TransactionType type) => type switch
+    {
+        TransactionType.Income => IncomeTransactionCategoryKeys,
+        TransactionType.Transfer => ["transfer"],
+        _ => ExpenseTransactionCategoryKeys,
     };
 
     /// <summary>

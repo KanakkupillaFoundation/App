@@ -1,9 +1,10 @@
 namespace Kanakkupilla.Application.Interfaces;
 
 /// <summary>
-/// Encapsulates database initialization: schema creation and seed data loading.
+/// Encapsulates schema initialization and reference-data seeding.
 /// </summary>
 public interface IDatabaseInitializationService
 {
-    Task InitializeAsync(Stream? seedDataStream = null, CancellationToken ct = default);
+    Task InitializeSchemaAsync(CancellationToken ct = default);
+    Task SynchronizeReferenceDataAsync(Stream manifestStream, CancellationToken ct = default);
 }

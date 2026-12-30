@@ -13,5 +13,6 @@ public interface IFinancialTipRepository
     Task<IReadOnlyList<FinancialTip>> GetRandomUnshownExcludingAsync(int count, IEnumerable<int> excludeIds, CancellationToken ct = default);
     Task MarkAsShownAsync(IEnumerable<int> tipIds, DateOnly date, CancellationToken ct = default);
     Task BulkInsertAsync(IEnumerable<FinancialTip> tips, CancellationToken ct = default);
+    Task SynchronizeAsync(IEnumerable<FinancialTip> approvedTips, CancellationToken ct = default);
     Task ResetAllShownAsync(CancellationToken ct = default);
 }

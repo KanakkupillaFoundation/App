@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Kanakkupilla.Application.Config;
@@ -55,26 +56,28 @@ public partial class DailyTipService : IDailyTipService
         return selected.Select(MapToDto).ToList();
     }
 
-    public async Task SeedTipsIfNeededAsync(Stream jsonStream, CancellationToken ct = default)
+    public async Task SynchronizeApprovedContentAsync(
+        Stream manifestStream,
+        CancellationToken ct = default)
     {
-        var count = await _repository.GetCountAsync(ct);
-        if (count > 0)
-            return; // Already seeded
+        var manifest = await JsonSerializer.DeserializeAsync(
+            manifestStream,
+            ContentJsonContext.Default.FinancialLiteracyManifest,
+            ct) ?? throw new InvalidOperationException(
+                "Failed to deserialize the financial-literacy manifest.");
+        ValidateManifest(manifest);
 
-        var seedTips = await JsonSerializer.DeserializeAsync(jsonStream, SeedJsonContext.Default.ListSeedTip, ct)
-            ?? throw new InvalidOperationException("Failed to deserialize financial tips JSON.");
-
-        var entities = seedTips.Select(s => new FinancialTip
+        var entities = manifest.Items.Select(item => new FinancialTip
         {
-            Id = s.Id,
-            Category = s.Category,
-            Title = s.Title,
-            Content = s.Content,
+            Id = item.Id,
+            Category = item.Category,
+            Title = item.Title,
+            Content = item.Content,
             IsShown = false,
             ShownDate = null
         });
 
-        await _repository.BulkInsertAsync(entities, ct);
+        await _repository.SynchronizeAsync(entities, ct);
     }
 
     private static DailyTipDto MapToDto(FinancialTip tip)
@@ -92,13 +95,116 @@ public partial class DailyTipService : IDailyTipService
             theme.IconKey);
     }
 
-    private record SeedTip(int Id, string Category, string Title, string Content);
+    private static void ValidateManifest(FinancialLiteracyManifest manifest)
+    {
+        if (manifest.SchemaVersion != 1)
+            throw InvalidManifest("schemaVersion must be 1");
+        if (!Version.TryParse(manifest.ContentVersion, out _))
+            throw InvalidManifest("contentVersion must be a numeric semantic version");
+        if (!string.Equals(manifest.Locale, "en-IN", StringComparison.Ordinal))
+            throw InvalidManifest("locale must be en-IN for this manifest");
+        if (!string.Equals(manifest.Status, "approved", StringComparison.Ordinal))
+            throw InvalidManifest("status must be approved");
+        if (!DateOnly.TryParseExact(
+                manifest.ReviewedOn,
+                "yyyy-MM-dd",
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.None,
+                out _))
+        {
+            throw InvalidManifest("reviewedOn must use yyyy-MM-dd");
+        }
+        if (string.IsNullOrWhiteSpace(manifest.ReviewOwner))
+            throw InvalidManifest("reviewOwner is required");
+        if (string.IsNullOrWhiteSpace(manifest.AdviceBoundary))
+            throw InvalidManifest("adviceBoundary is required");
+        if (manifest.Sources is not { Count: > 0 } sources)
+            throw InvalidManifest("at least one source is required");
+        if (manifest.Items is not { Count: > 0 } items)
+            throw InvalidManifest("at least one approved item is required");
+
+        var sourceIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var source in sources)
+        {
+            if (string.IsNullOrWhiteSpace(source.Id) || !sourceIds.Add(source.Id))
+                throw InvalidManifest("source IDs must be non-empty and unique");
+            if (string.IsNullOrWhiteSpace(source.Title)
+                || string.IsNullOrWhiteSpace(source.Publisher)
+                || !Uri.TryCreate(source.Url, UriKind.Absolute, out var sourceUri)
+                || sourceUri.Scheme != Uri.UriSchemeHttps)
+            {
+                throw InvalidManifest("every source requires a title, publisher, and HTTPS URL");
+            }
+            if (!DateOnly.TryParseExact(
+                    source.AccessedOn,
+                    "yyyy-MM-dd",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.None,
+                    out _))
+            {
+                throw InvalidManifest("every source accessedOn value must use yyyy-MM-dd");
+            }
+        }
+
+        var itemIds = new HashSet<int>();
+        foreach (var item in items)
+        {
+            if (item.Id <= 0 || !itemIds.Add(item.Id))
+                throw InvalidManifest("item IDs must be positive and unique");
+            if (string.IsNullOrWhiteSpace(item.Category)
+                || !CategoryThemeConfig.Categories.ContainsKey(item.Category))
+                throw InvalidManifest($"item {item.Id} has an unknown category");
+            if (string.IsNullOrWhiteSpace(item.Title) || item.Title.Length > 200)
+                throw InvalidManifest($"item {item.Id} title must contain 1-200 characters");
+            if (string.IsNullOrWhiteSpace(item.Content) || item.Content.Length > 1000)
+                throw InvalidManifest($"item {item.Id} content must contain 1-1000 characters");
+            if (item.SourceIds is not { Count: > 0 }
+                || item.SourceIds.Any(sourceId => !sourceIds.Contains(sourceId)))
+            {
+                throw InvalidManifest($"item {item.Id} must reference only declared sources");
+            }
+            if (item.ContextKeys is not { Count: > 0 }
+                || item.ContextKeys.Any(string.IsNullOrWhiteSpace))
+            {
+                throw InvalidManifest($"item {item.Id} must declare at least one context key");
+            }
+        }
+    }
+
+    private static InvalidOperationException InvalidManifest(string reason)
+        => new($"Financial-literacy manifest is invalid: {reason}.");
+
+    private sealed record FinancialLiteracyManifest(
+        int SchemaVersion,
+        string ContentVersion,
+        string Locale,
+        string Status,
+        string ReviewedOn,
+        string ReviewOwner,
+        string AdviceBoundary,
+        List<ContentSource> Sources,
+        List<ContentItem> Items);
+
+    private sealed record ContentSource(
+        string Id,
+        string Publisher,
+        string Title,
+        string Url,
+        string AccessedOn);
+
+    private sealed record ContentItem(
+        int Id,
+        string Category,
+        string Title,
+        string Content,
+        List<string> SourceIds,
+        List<string> ContextKeys);
 
     /// <summary>
-    /// AOT/trimmer-safe JSON source generator for seed data deserialization.
+    /// AOT/trimmer-safe JSON source generator for approved content deserialization.
     /// Eliminates reflection-based serialization at publish time.
     /// </summary>
-    [JsonSerializable(typeof(List<SeedTip>))]
+    [JsonSerializable(typeof(FinancialLiteracyManifest))]
     [JsonSourceGenerationOptions(PropertyNameCaseInsensitive = true)]
-    private partial class SeedJsonContext : JsonSerializerContext;
+    private partial class ContentJsonContext : JsonSerializerContext;
 }

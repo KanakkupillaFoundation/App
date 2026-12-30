@@ -18,6 +18,12 @@ public interface IBudgetRepository
 
     Task AddAsync(Budget budget, CancellationToken ct = default);
     Task UpdateAsync(Budget budget, CancellationToken ct = default);
-    Task DeleteAsync(Guid id, CancellationToken ct = default);
 }
 
+public interface IBudgetRevisionRepository
+{
+    Task<IReadOnlyList<BudgetRevision>> GetByBudgetIdAsync(
+        Guid budgetId,
+        CancellationToken ct = default);
+    Task AddAsync(BudgetRevision revision, CancellationToken ct = default);
+}

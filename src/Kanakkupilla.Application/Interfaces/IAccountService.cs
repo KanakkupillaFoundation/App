@@ -23,9 +23,14 @@ public interface IAccountService
         CancellationToken ct = default);
 
     Task ArchiveAsync(Guid id, CancellationToken ct = default);
-    Task DeleteAsync(Guid id, CancellationToken ct = default);
+    Task<AccountDeletionResult> DeleteAsync(Guid id, CancellationToken ct = default);
 
     /// <summary>Returns the total balance across all active accounts.</summary>
     Task<decimal> GetTotalBalanceAsync(CancellationToken ct = default);
 }
 
+public enum AccountDeletionResult
+{
+    Deleted,
+    Archived,
+}

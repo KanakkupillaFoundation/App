@@ -15,6 +15,8 @@ public interface ITransactionService
         DateOnly from, DateOnly to,
         Guid? accountId = null,
         TransactionType? type = null,
+        string? category = null,
+        string? searchText = null,
         CancellationToken ct = default);
 
     Task<Guid> AddAsync(
@@ -23,16 +25,19 @@ public interface ITransactionService
         string? note = null,
         Guid? transferToAccountId = null,
         IEnumerable<string>? tagNames = null,
+        IReadOnlyList<TransactionSplitInput>? splits = null,
         CancellationToken ct = default);
 
-    Task UpdateAsync(
-        Guid id, decimal amount, TransactionType type,
-        string category, DateOnly date,
+    Task CorrectAsync(
+        Guid id, Guid accountId, decimal amount, TransactionType type,
+        string category, DateOnly date, string correctionReason,
         string? note = null,
+        Guid? transferToAccountId = null,
         IEnumerable<string>? tagNames = null,
+        IReadOnlyList<TransactionSplitInput>? splits = null,
         CancellationToken ct = default);
 
-    Task DeleteAsync(Guid id, CancellationToken ct = default);
+    Task VoidAsync(Guid id, string reason, CancellationToken ct = default);
 
     /// <summary>
     /// Returns spending grouped by category for the given period.
@@ -40,4 +45,3 @@ public interface ITransactionService
     Task<IReadOnlyList<CategorySummaryDto>> GetSpendingBreakdownAsync(
         DateOnly from, DateOnly to, CancellationToken ct = default);
 }
-

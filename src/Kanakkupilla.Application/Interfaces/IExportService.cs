@@ -2,7 +2,7 @@ namespace Kanakkupilla.Application.Interfaces;
 
 /// <summary>
 /// Application service for exporting transaction data to common formats.
-/// All processing happens on-device (DPDPA 2023 compliant).
+/// All processing happens on-device.
 /// </summary>
 public interface IExportService
 {
@@ -17,7 +17,7 @@ public interface IExportService
 
     /// <summary>
     /// Exports transactions for a date range to PDF format.
-    /// Includes SEBI-compliant disclaimer for investment-related categories.
+    /// Includes an educational financial disclaimer for investment-related categories.
     /// </summary>
     Task ExportToPdfAsync(
         Stream destination,
