@@ -48,7 +48,7 @@ implementation stay intact.
 
 | Component | Exact target |
 | --- | --- |
-| Hosted runner | `xcode-27` (Public Preview image; stable selected Xcode) |
+| Hosted runner | `macos-26` (standard GitHub-hosted runner; stable selected Xcode) |
 | Xcode | `27.0` (`27A266a`) |
 | Hosted developer directory | `/Applications/Xcode_27.0.app/Contents/Developer` |
 | iOS simulator SDK build | `24A430` |
@@ -160,7 +160,7 @@ stapling, and Gatekeeper acceptance remain production distribution gates.
 
 ## CI
 
-The coherently admitted Apple 27 workflow selects the `xcode-27` Public Preview hosted image and
+The coherently admitted Apple 27 workflow selects the `macos-26` hosted image and
 stable Xcode 27.0 explicitly for both Release jobs. Native validators and the pinned disposable
 smoke remain unchanged; the iOS notice check retains
 `--source-components packaging/licenses/shared-source-components.json`. The owned Framework/feed

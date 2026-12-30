@@ -20,7 +20,7 @@ jobs:
   ios-simulator-release:
     name: iOS simulator Release
     if: github.event_name != 'pull_request' && vars.INNVT_FRAMEWORK_PACKAGE_FEED != ''
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 180
 
     env:
@@ -57,7 +57,8 @@ jobs:
 
       - name: Audit iOS/iPadOS NuGet dependency graph
         run: |
-          export DOTNET_EXE="$(command -v dotnet)"
+          export DOTNET_EXE
+          DOTNET_EXE="$(command -v dotnet)"
           python3 scripts/quality/audit-nuget.py \
             src/Kanakkupilla.Platform.iOS/Kanakkupilla.Platform.iOS.csproj \
             --target-framework net10.0-ios --runtime-identifier iossimulator-arm64
@@ -111,7 +112,7 @@ jobs:
           {
             echo "### Apple simulator Release"
             echo
-            echo "- Runner: \`xcode-27\`"
+            echo "- Runner: \`macos-26\`"
             echo "- Xcode: \`$(xcodebuild -version | tr '\n' ' ')\`"
             echo "- Executable SHA-256: \`$(shasum -a 256 "$executable" | awk '{ print $1 }')\`"
           } >> "$GITHUB_STEP_SUMMARY"
@@ -119,7 +120,7 @@ jobs:
   macos-native-release:
     name: macOS native Release
     if: github.event_name != 'pull_request' && vars.INNVT_FRAMEWORK_PACKAGE_FEED != ''
-    runs-on: xcode-27
+    runs-on: macos-26
     timeout-minutes: 90
 
     env:

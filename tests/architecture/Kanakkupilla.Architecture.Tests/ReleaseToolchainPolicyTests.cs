@@ -57,7 +57,7 @@ public sealed class ReleaseToolchainPolicyTests
         var xcode = root.GetProperty("xcode");
         var workflow = RepositoryFiles.Read(".github/workflows/apple-ci.yml");
 
-        Assert.Equal("xcode-27", root.GetProperty("runner").GetString());
+        Assert.Equal("macos-26", root.GetProperty("runner").GetString());
         Assert.Equal("27.2", xcode.GetProperty("version").GetString());
         Assert.Equal("27B52", xcode.GetProperty("build").GetString());
         Assert.Equal("24B8118", root.GetProperty("iosSimulatorSdkBuild").GetString());
@@ -68,7 +68,7 @@ public sealed class ReleaseToolchainPolicyTests
             root.GetProperty("iosSmokeDeviceType").GetString());
         Assert.Equal("27.2.10029", root.GetProperty("dotnetIosManifest").GetString());
         Assert.Equal("27.2.10029", root.GetProperty("dotnetMacosManifest").GetString());
-        Assert.Contains("runs-on: xcode-27", workflow, StringComparison.Ordinal);
+        Assert.Contains("runs-on: macos-26", workflow, StringComparison.Ordinal);
         Assert.Contains(
             $"DEVELOPER_DIR: {xcode.GetProperty("developerDirectory").GetString()}",
             workflow,
