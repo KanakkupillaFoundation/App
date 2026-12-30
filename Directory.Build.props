@@ -1,8 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
 <Project>
+  <!-- Deterministic 3-Mode Framework Boundary: OpenSource | OfficialPackage | LocalSource -->
+  <PropertyGroup>
+    <InnvtConsumerRepoRoot Condition="'$(InnvtConsumerRepoRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)'))</InnvtConsumerRepoRoot>
+    <InnvtConsumerName>Kanakkupilla</InnvtConsumerName>
+    <InnvtApplicationDisplayName>Kanakkupilla</InnvtApplicationDisplayName>
+    <InnvtEnforceAppIdentity>true</InnvtEnforceAppIdentity>
+    <_KanakkupillaSiblingFramework>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../Framework'))</_KanakkupillaSiblingFramework>
+    <_KanakkupillaConsumerModeProps Condition="'$(InnvtFrameworkRoot)' != '' And Exists('$(InnvtFrameworkRoot)/eng/Innvt.ConsumerMode.props')">$([System.IO.Path]::GetFullPath('$(InnvtFrameworkRoot)/eng/Innvt.ConsumerMode.props'))</_KanakkupillaConsumerModeProps>
+    <_KanakkupillaConsumerModeProps Condition="'$(_KanakkupillaConsumerModeProps)' == '' And Exists('$(_KanakkupillaSiblingFramework)/eng/Innvt.ConsumerMode.props')">$(_KanakkupillaSiblingFramework)/eng/Innvt.ConsumerMode.props</_KanakkupillaConsumerModeProps>
+    <InnvtFrameworkRoot Condition="'$(InnvtFrameworkRoot)' == '' And '$(_KanakkupillaConsumerModeProps)' != ''">$(_KanakkupillaSiblingFramework)</InnvtFrameworkRoot>
+  </PropertyGroup>
+
+  <Import Project="$(_KanakkupillaConsumerModeProps)"
+          Condition="'$(_KanakkupillaConsumerModeProps)' != '' And Exists('$(_KanakkupillaConsumerModeProps)')" />
+
+  <!-- Self-contained fail-closed fallback when sibling Framework checkout is absent (CI / public OSS clones). -->
+  <PropertyGroup Condition="'$(_KanakkupillaConsumerModeProps)' == ''">
+    <InnvtFrameworkMode Condition="'$(InnvtFrameworkMode)' == '' And ('$(GITHUB_ACTIONS)' == 'true' Or '$(CI)' == 'true')">OpenSource</InnvtFrameworkMode>
+    <InnvtFrameworkMode Condition="'$(InnvtFrameworkMode)' == ''">OpenSource</InnvtFrameworkMode>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_KanakkupillaConsumerModeProps)' == '' And '$(InnvtFrameworkMode)' == 'OpenSource'">
+    <DefineConstants>$(DefineConstants);INNVT_FRAMEWORK_OPENSOURCE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_KanakkupillaConsumerModeProps)' == '' And '$(InnvtFrameworkMode)' == 'OfficialPackage'">
+    <DefineConstants>$(DefineConstants);INNVT_FRAMEWORK_OFFICIAL</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_KanakkupillaConsumerModeProps)' == '' And '$(InnvtFrameworkMode)' == 'LocalSource'">
+    <DefineConstants>$(DefineConstants);INNVT_FRAMEWORK_LOCALSOURCE</DefineConstants>
+  </PropertyGroup>
+
+  <Target Name="KanakkupillaValidateFrameworkModeFallback"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(_KanakkupillaConsumerModeProps)' == '' And '$(DesignTimeBuild)' != 'true' And '$(IsCrossTargetingBuild)' != 'true'">
+    <Error Condition="'$(InnvtFrameworkMode)' != 'OpenSource' And '$(InnvtFrameworkMode)' != 'OfficialPackage' And '$(InnvtFrameworkMode)' != 'LocalSource'"
+           Code="INNVT001"
+           Text="Unsupported InnvtFrameworkMode '$(InnvtFrameworkMode)'. Allowed values: OpenSource, OfficialPackage, LocalSource." />
+    <Error Condition="('$(GITHUB_ACTIONS)' == 'true' Or '$(CI)' == 'true') And '$(InnvtFrameworkMode)' == 'LocalSource'"
+           Code="INNVT002"
+           Text="LocalSource mode is forbidden inside CI (GITHUB_ACTIONS or CI=true). Public CI must use OpenSource (or gated OfficialPackage for official releases)." />
+    <Error Condition="'$(InnvtFrameworkMode)' == 'LocalSource'"
+           Code="INNVT003"
+           Text="LocalSource mode requires sibling private Framework checkout at $(_KanakkupillaSiblingFramework)/eng/Innvt.ConsumerMode.props." />
+    <ItemGroup Condition="'$(InnvtFrameworkMode)' == 'OpenSource'">
+      <_KanakkupillaForbiddenOpenSourceBinary Include="$(InnvtConsumerRepoRoot)/**/libava_mobile_ffi.*"
+                                              Exclude="$(InnvtConsumerRepoRoot)/**/.git/**;$(InnvtConsumerRepoRoot)/**/bin/**;$(InnvtConsumerRepoRoot)/**/obj/**;$(InnvtConsumerRepoRoot)/**/.artifacts/**;$(InnvtConsumerRepoRoot)/**/artifacts/**" />
+    </ItemGroup>
+    <Error Condition="'$(InnvtFrameworkMode)' == 'OpenSource' And (Exists('$(InnvtConsumerRepoRoot)/Dependencies/InnvtFramework') Or '@(_KanakkupillaForbiddenOpenSourceBinary)' != '')"
+           Code="INNVT004"
+           Text="OpenSource mode detected forbidden private Dependencies/InnvtFramework directory or libava_mobile_ffi.* binary inside the repository tree." />
+  </Target>
+
   <PropertyGroup>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
+    <!-- Cross-platform app version defaults. Release automation may override these
+         properties, but every platform host must derive its metadata from them. -->
+    <AppDisplayVersion>0.2.2</AppDisplayVersion>
+    <AppVersionCode>100202000</AppVersionCode>
   </PropertyGroup>
 
   <!-- Enforce zero-warning discipline in Release builds -->

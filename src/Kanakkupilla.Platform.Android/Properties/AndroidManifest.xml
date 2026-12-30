@@ -1,9 +1,16 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
-	<!-- No permissions required: app is fully offline with local-only data -->
+	<!-- Direct HTTPS access is optional and used only for the user-enabled exchange-rate provider. -->
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.USE_BIOMETRIC" />
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 	<application
 		android:label="Kanakkupilla"
 		android:icon="@mipmap/ic_launcher"
+		android:enableOnBackInvokedCallback="true"
 		android:allowBackup="false"
-		android:fullBackupContent="false" />
+		android:usesCleartextTraffic="false"
+		android:fullBackupContent="false"
+		android:dataExtractionRules="@xml/data_extraction_rules" />
 </manifest>

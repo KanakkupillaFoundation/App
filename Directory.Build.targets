@@ -1,0 +1,11 @@
+<!-- SPDX-License-Identifier: MIT -->
+<Project>
+  <!-- Shared Apple SDK/Xcode policy; deployment minima remain product-owned. -->
+  <Import Project="$(InnvtFrameworkRoot)/eng/AppleToolchain.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/AppleToolchain.targets') And ('$(TargetPlatformIdentifier)' == 'ios' Or '$(TargetPlatformIdentifier)' == 'macos')" />
+  <!-- Host data only. The shared owner captures late evaluated output metadata. -->
+  <Import Project="$(MSBuildThisFileDirectory)eng/Kanakkupilla.SdkBuildArtifacts.targets"
+          Condition="'$(InnvtSdkBuildOutputManifest)' != ''" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/SdkBuildArtifacts.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And '$(InnvtSdkBuildOutputManifest)' != '' And Exists('$(InnvtFrameworkRoot)/eng/SdkBuildArtifacts.targets')" />
+</Project>

@@ -2,10 +2,11 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-ios</TargetFramework>
-    <SupportedOSPlatformVersion>16.0</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>18.0</SupportedOSPlatformVersion>
     <RootNamespace>Kanakkupilla.Platform.iOS</RootNamespace>
-    <!-- Skip Xcode version check when minor version differs (e.g., Xcode 26.3 vs SDK expecting 26.2) -->
-    <ValidateXcodeVersion>false</ValidateXcodeVersion>
+    <ApplicationId>com.kanakkupilla.kanakkupilla</ApplicationId>
+    <ApplicationVersion>$(AppVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(AppDisplayVersion)</ApplicationDisplayVersion>
   </PropertyGroup>
 
   <!-- Debug: disable trimming and AOT, use interpreter for fast iteration and stable simulator runs.
@@ -13,22 +14,53 @@
        UseInterpreter=true runs managed code via the mono interpreter instead of AOT on the simulator,
        avoiding load_aot_module crashes caused by stale or mismatched AOT data. -->
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <ApplicationId>com.kanakkupilla.kanakkupilla.development</ApplicationId>
+    <DefineConstants>$(DefineConstants);KANAKKUPILLA_MOBILE_DEVELOPMENT</DefineConstants>
     <MtouchLink>None</MtouchLink>
     <UseInterpreter>true</UseInterpreter>
     <MtouchInterpreter>all</MtouchInterpreter>
   </PropertyGroup>
 
-  <!-- Release: suppress trim analysis warnings for EF Core + Avalonia (neither fully supports trimming).
-       We root our assemblies below so no critical types are stripped.
-       IL2026 = RequiresUnreferencedCode usage (EF Core, Avalonia internals)
-       IL2104 = Assembly produced trim warnings (third-party: EF Core, Avalonia, FluentAvalonia) -->
+  <!-- EF Core's query pipeline requires dynamic-code support on iOS. Keep every
+       assembly AOT-compiled while retaining Mono's interpreter as that bridge.
+       Trim analysis stays enabled. The two framework-only warnings caused by interpreter
+       retention are suppressed at their exact CoreLib methods in the link-attributes file. -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-    <SuppressTrimAnalysisWarnings>true</SuppressTrimAnalysisWarnings>
-    <NoWarn>$(NoWarn);IL2026;IL2104</NoWarn>
+    <DefineConstants>$(DefineConstants);KANAKKUPILLA_MOBILE_INSTALLED</DefineConstants>
+    <!-- Keep first-party compiler debug records out of the release bundle. -->
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <NoSymbolStrip>false</NoSymbolStrip>
+    <AotCompileMaxDegreeOfParallelism>1</AotCompileMaxDegreeOfParallelism>
+    <MtouchInterpreter>-all</MtouchInterpreter>
+    <SuppressTrimAnalysisWarnings>false</SuppressTrimAnalysisWarnings>
+    <TrimmerSingleWarn>false</TrimmerSingleWarn>
+    <CustomResourceTypesSupport>false</CustomResourceTypesSupport>
+    <_EnableConsumingManagedCodeFromNativeHosting>false</_EnableConsumingManagedCodeFromNativeHosting>
+    <_ExtraTrimmerArgs>$(_ExtraTrimmerArgs) --link-attributes &quot;$(MSBuildProjectDirectory)/Trimming/RuntimeWarningSuppressions.xml&quot;</_ExtraTrimmerArgs>
+  </PropertyGroup>
+
+  <!-- iOS Simulator builds run under Mono's interpreter without device AOT or LLVM so
+       simulator iteration stays ~30-40s while physical ios-arm64 Release retains AOT. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == 'iossimulator-arm64' Or '$(RuntimeIdentifier)' == 'iossimulator-x64'">
+    <MtouchLink>None</MtouchLink>
+    <UseInterpreter>true</UseInterpreter>
+    <MtouchInterpreter>all</MtouchInterpreter>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <MtouchUseLlvm>false</MtouchUseLlvm>
   </PropertyGroup>
 
   <!-- Prevent the linker from stripping EF Core entity types, configurations, and services -->
+  <ItemGroup Condition="'$(Configuration)' == 'Debug'">
+    <PartialAppManifest Include="Info.Development.plist" Overwrite="true" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../Mobile/CompiledMobileStorageIdentity.cs" Link="CompiledMobileStorageIdentity.cs" />
+  </ItemGroup>
+
   <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <LinkDescription Include="Trimming/RuntimeRoots.xml" />
     <TrimmerRootAssembly Include="Kanakkupilla.Domain" />
     <TrimmerRootAssembly Include="Kanakkupilla.Infrastructure" />
   </ItemGroup>
@@ -45,11 +77,33 @@
     <BundleResource Include="Resources\launch_logo.png" />
     <BundleResource Include="Resources\launch_logo@2x.png" />
     <BundleResource Include="Resources\launch_logo@3x.png" />
+    <BundleResource Include="../../packaging/licenses/THIRD-PARTY-NOTICES.txt"
+                    LogicalName="dependency-licenses/THIRD-PARTY-NOTICES.txt" />
+    <BundleResource Include="../Kanakkupilla.UI/Assets/Fonts/Licenses/*.txt"
+                    LogicalName="font-licenses/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Kanakkupilla.Platform.Apple\Kanakkupilla.Platform.Apple.csproj" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Platform.iOS/Innvt.Framework.Platform.iOS.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
     <ProjectReference Include="..\Kanakkupilla.UI\Kanakkupilla.UI.csproj" />
     <ProjectReference Include="..\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
     <ProjectReference Include="..\Kanakkupilla.Infrastructure\Kanakkupilla.Infrastructure.csproj" />
   </ItemGroup>
+  <!-- Release defaults also cover SDK-added transitive project references. -->
+  <ItemDefinitionGroup Condition="'$(Configuration)' == 'Release'">
+    <ProjectReference>
+      <AdditionalProperties>%(ProjectReference.AdditionalProperties);DebugType=None;DebugSymbols=false</AdditionalProperties>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <PropertyGroup>
+    <InnvtPackageAvaIosNative Condition="'$(InnvtPackageAvaIosNative)' == ''">true</InnvtPackageAvaIosNative>
+    <InnvtPackageProfileIosNative Condition="'$(InnvtPackageProfileIosNative)' == ''">true</InnvtPackageProfileIosNative>
+  </PropertyGroup>
+  <Import Project="../../eng/SqlCipher.Native.targets" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets')" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
 </Project>

@@ -1,0 +1,11 @@
+<linker>
+  <!-- Interpreter-retained EventSource code reflects over these attributes at runtime. -->
+  <assembly fullname="System.Private.CoreLib">
+    <type fullname="System.Diagnostics.Tracing.EventAttribute" preserve="all" />
+    <type fullname="System.Diagnostics.Tracing.EventDataAttribute" preserve="all" />
+    <type fullname="System.Diagnostics.Tracing.EventFieldAttribute" preserve="all" />
+    <type fullname="System.Diagnostics.Tracing.EventIgnoreAttribute" preserve="all" />
+    <type fullname="System.Diagnostics.Tracing.EventSourceAttribute" preserve="all" />
+    <type fullname="System.Diagnostics.Tracing.NonEventAttribute" preserve="all" />
+  </assembly>
+</linker>

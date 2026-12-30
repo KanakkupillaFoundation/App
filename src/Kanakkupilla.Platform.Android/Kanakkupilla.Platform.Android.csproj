@@ -2,34 +2,65 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0-android</TargetFramework>
-    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <SupportedOSPlatformVersion>31</SupportedOSPlatformVersion>
     <RootNamespace>Kanakkupilla.Platform.Android</RootNamespace>
     <ApplicationId>com.kanakkupilla.kanakkupilla</ApplicationId>
-    <ApplicationVersion>1</ApplicationVersion>
-    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>$(AppVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(AppDisplayVersion)</ApplicationDisplayVersion>
     <AndroidPackageFormat>apk</AndroidPackageFormat>
     <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <ApplicationId>com.kanakkupilla.kanakkupilla.development</ApplicationId>
+    <DefineConstants>$(DefineConstants);KANAKKUPILLA_MOBILE_DEVELOPMENT</DefineConstants>
+    <EmbedAssembliesIntoApk>true</EmbedAssembliesIntoApk>
+  </PropertyGroup>
+
   <!-- Release builds: AAB for Play Store, profiled AOT for startup performance -->
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DefineConstants>$(DefineConstants);KANAKKUPILLA_MOBILE_INSTALLED</DefineConstants>
     <AndroidPackageFormat>aab</AndroidPackageFormat>
     <AndroidEnableProfiledAot>true</AndroidEnableProfiledAot>
-    <!-- XA0141: SkiaSharp native library 16KB page-size warning (upstream dependency, not actionable) -->
-    <NoWarn>$(NoWarn);XA0141</NoWarn>
+    <!-- Complete the SDK's 16 KB AOT linker settings so GNU RELRO ends on a 16 KB boundary. -->
+    <AndroidAotAdditionalArguments>ld-options=-z%20common-page-size=16384</AndroidAotAdditionalArguments>
   </PropertyGroup>
 
   <!-- Adaptive icon resources are auto-included from Resources/mipmap-* folders -->
 
   <ItemGroup>
+    <Compile Include="../Mobile/CompiledMobileStorageIdentity.cs" Link="CompiledMobileStorageIdentity.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidAsset Include="../../packaging/licenses/THIRD-PARTY-NOTICES.txt"
+                  LogicalName="dependency-licenses/THIRD-PARTY-NOTICES.txt" />
+    <AndroidAsset Include="../Kanakkupilla.UI/Assets/Fonts/Licenses/*.txt"
+                  LogicalName="font-licenses/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="Xamarin.AndroidX.AppCompat" />
     <PackageReference Include="Xamarin.AndroidX.Core.SplashScreen" />
+    <!-- Upgrade-only reader for values written by pre-envelope releases. -->
     <PackageReference Include="Xamarin.AndroidX.Security.SecurityCrypto" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Platform.Android/Innvt.Framework.Platform.Android.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
     <ProjectReference Include="..\Kanakkupilla.UI\Kanakkupilla.UI.csproj" />
     <ProjectReference Include="..\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
     <ProjectReference Include="..\Kanakkupilla.Infrastructure\Kanakkupilla.Infrastructure.csproj" />
   </ItemGroup>
+  <PropertyGroup>
+    <InnvtPackageAvaAndroidNative Condition="'$(InnvtPackageAvaAndroidNative)' == ''">true</InnvtPackageAvaAndroidNative>
+    <InnvtPackageProfileAndroidNative Condition="'$(InnvtPackageProfileAndroidNative)' == ''">true</InnvtPackageProfileAndroidNative>
+  </PropertyGroup>
+  <Import Project="../../eng/SqlCipher.Native.targets" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Ava.Native.Mobile.targets')" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
 </Project>

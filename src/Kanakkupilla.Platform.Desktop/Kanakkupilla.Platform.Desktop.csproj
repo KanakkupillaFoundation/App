@@ -1,0 +1,160 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <DesktopPlatform Condition="'$(DesktopPlatform)' == ''">generic</DesktopPlatform>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Kanakkupilla</AssemblyName>
+    <RootNamespace>Kanakkupilla.Platform.Desktop</RootNamespace>
+    <RuntimeIdentifiers>osx-arm64;osx-x64;win-arm64;win-x64</RuntimeIdentifiers>
+    <Version>$(AppDisplayVersion)</Version>
+    <Product>Kanakkupilla</Product>
+    <Authors>Kanakkupilla Contributors</Authors>
+    <Copyright>Copyright (c) Kanakkupilla Contributors</Copyright>
+    <AppHostDotNetSearch>AppLocal</AppHostDotNetSearch>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(DesktopPlatform)' == 'macos'">
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-macos</TargetFramework>
+    <RuntimeIdentifiers Condition="'$(DesktopRuntimeIdentifier)' == ''">osx-arm64;osx-x64</RuntimeIdentifiers>
+    <RuntimeIdentifiers Condition="'$(DesktopRuntimeIdentifier)' != ''" />
+    <RuntimeIdentifier Condition="'$(DesktopRuntimeIdentifier)' != ''">$(DesktopRuntimeIdentifier)</RuntimeIdentifier>
+    <SupportedOSPlatformVersion>14.0</SupportedOSPlatformVersion>
+    <ApplicationId>com.kanakkupilla.kanakkupilla</ApplicationId>
+    <ApplicationVersion>$(AppVersionCode)</ApplicationVersion>
+    <ApplicationDisplayVersion>$(AppDisplayVersion)</ApplicationDisplayVersion>
+    <ApplicationManifest>..\..\packaging\macos\Info.plist</ApplicationManifest>
+    <EnableCodeSigning>false</EnableCodeSigning>
+    <LinkMode>None</LinkMode>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(DesktopPlatform)' == 'windows'">
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <RuntimeIdentifiers Condition="'$(DesktopRuntimeIdentifier)' == ''">win-arm64;win-x64</RuntimeIdentifiers>
+    <RuntimeIdentifiers Condition="'$(DesktopRuntimeIdentifier)' != ''">$(DesktopRuntimeIdentifier)</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(DesktopRuntimeIdentifier)' != ''">$(DesktopRuntimeIdentifier)</RuntimeIdentifier>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <ApplicationIcon>..\..\packaging\windows\Kanakkupilla.ico</ApplicationIcon>
+    <ApplicationManifest>..\..\packaging\windows\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.WindowsAppSDK"
+                      Condition="'$(DesktopPlatform)' == 'windows'" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DesktopPlatform)' == 'macos'">
+    <Compile Remove="Services\Windows\**\*.cs" />
+    <BundleResource Include="../../packaging/licenses/THIRD-PARTY-NOTICES.txt"
+                    LogicalName="dependency-licenses/THIRD-PARTY-NOTICES.txt" />
+    <BundleResource Include="../Kanakkupilla.UI/Assets/Fonts/Licenses/*.txt"
+                    LogicalName="font-licenses/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DesktopPlatform)' != 'macos'">
+    <Content Include="../../packaging/licenses/THIRD-PARTY-NOTICES.txt"
+             Link="dependency-licenses/THIRD-PARTY-NOTICES.txt"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../Kanakkupilla.UI/Assets/Fonts/Licenses/*.txt"
+             Link="font-licenses/%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(DesktopPlatform)' == 'windows'">
+    <Compile Remove="Services\MacOS\**\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Kanakkupilla.Platform.Apple\Kanakkupilla.Platform.Apple.csproj"
+                      Condition="'$(DesktopPlatform)' == 'macos'" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Avalonia.Desktop/Innvt.Framework.Avalonia.Desktop.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Platform.Desktop/Innvt.Framework.Platform.Desktop.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
+    <ProjectReference Include="$(InnvtFrameworkRoot)/src/Innvt.Framework.Profile.Desktop/Innvt.Framework.Profile.Desktop.csproj"
+                      Condition="'$(InnvtFrameworkMode)' == 'LocalSource'" />
+    <ProjectReference Include="..\Kanakkupilla.UI\Kanakkupilla.UI.csproj" />
+    <ProjectReference Include="..\Kanakkupilla.Application\Kanakkupilla.Application.csproj" />
+    <ProjectReference Include="..\Kanakkupilla.Infrastructure\Kanakkupilla.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <!-- The Apple SDK appends -b after forwarding TrimmerRemoveSymbols.
+       Apply the requested symbol removal at invocation for Release CoreCLR shipping builds. -->
+  <Target Name="RemoveMacosShippingManagedSymbols"
+          BeforeTargets="_RunILLink"
+          Condition="'$(DesktopPlatform)' == 'macos' And
+                     '$(Configuration)' == 'Release' And
+                     '$(TrimmerRemoveSymbols)' == 'true' And
+                     '$(_XamarinRuntime)' == 'CoreCLR' And
+                     '$(_UseNativeAot)' != 'true'">
+    <PropertyGroup>
+      <_ExtraTrimmerArgs>$(_ExtraTrimmerArgs) -b false</_ExtraTrimmerArgs>
+    </PropertyGroup>
+  </Target>
+  <!-- macOS loads SQLCipher dynamically via libe_sqlcipher.dylib; LinkMode=None retains
+       SQLitePCLRaw.provider.internal (used only by StaticIos), whose __Internal sqlite3_*
+       P/Invokes are not statically linked into the macOS launcher executable. -->
+  <Target Name="ExcludeStaticSqliteReferenceSymbolsOnMacos"
+          AfterTargets="_LoadLinkerOutput"
+          BeforeTargets="_ComputeLinkNativeExecutableInputs"
+          Condition="'$(DesktopPlatform)' == 'macos'">
+    <ItemGroup>
+      <_ProcessedReferenceNativeSymbol Remove="@(_ProcessedReferenceNativeSymbol)"
+                                       Condition="$([System.String]::Copy('%(Identity)').StartsWith('_sqlite3_'))" />
+    </ItemGroup>
+  </Target>
+  <PropertyGroup>
+    <!-- Bundle libinnvt_profile_darwin.dylib and profile-native-manifest.json for Darwin desktop launches. -->
+    <InnvtStageProfileDarwinNative Condition="'$(InnvtStageProfileDarwinNative)' == '' And ('$(DesktopPlatform)' == 'macos' Or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'macos' Or $([MSBuild]::IsOSPlatform('OSX'))) And '$(DesktopPlatform)' != 'windows' And '$(RuntimeIdentifier)' != 'win-x64' And '$(RuntimeIdentifier)' != 'win-arm64' And '$(RuntimeIdentifier)' != 'linux-x64' And '$(RuntimeIdentifier)' != 'linux-arm64'">true</InnvtStageProfileDarwinNative>
+  </PropertyGroup>
+  <Import Project="../../eng/SqlCipher.Native.targets" />
+  <Import Project="$(InnvtFrameworkRoot)/eng/Profile.Native.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/Profile.Native.targets')" />
+  <!-- Route Darwin profile native supplier payload into Contents/MonoBundle (AppContext.BaseDirectory)
+       instead of Contents/Resources, and preserve its manifest-pinned pre-signed bytes from strip/dsymutil. -->
+  <Target Name="RouteProfileDarwinNativeAssetsToMonoBundle"
+          BeforeTargets="_SetResourceMetadata;_CollectBundleResources;ComputeFilesToPublish"
+          Condition="'$(InnvtStageProfileDarwinNative)' == 'true' And ('$(DesktopPlatform)' == 'macos' Or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'macos')">
+    <ItemGroup>
+      <_KanakkupillaProfileDarwinDylibContent Remove="@(_KanakkupillaProfileDarwinDylibContent)" />
+      <_KanakkupillaProfileDarwinDylibContent Include="@(Content)"
+                                              Condition="'%(Content.Filename)%(Content.Extension)' == 'libinnvt_profile_darwin.dylib'" />
+      <Content Update="@(_KanakkupillaProfileDarwinDylibContent)">
+        <PublishFolderType>PluginLibrary</PublishFolderType>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </Content>
+      <_KanakkupillaProfileDarwinManifestContent Remove="@(_KanakkupillaProfileDarwinManifestContent)" />
+      <_KanakkupillaProfileDarwinManifestContent Include="@(Content)"
+                                                 Condition="'%(Content.Filename)%(Content.Extension)' == 'profile-native-manifest.json'" />
+      <Content Update="@(_KanakkupillaProfileDarwinManifestContent)">
+        <PublishFolderType>Assembly</PublishFolderType>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </Content>
+    </ItemGroup>
+  </Target>
+  <Target Name="PreserveProfileDarwinNativeSignatureOnMacos"
+          AfterTargets="_CollectItemsForPostProcessing;_PreparePostProcessing"
+          BeforeTargets="_NativeStripFiles;_GenerateDSymFiles"
+          Condition="'$(InnvtStageProfileDarwinNative)' == 'true' And ('$(DesktopPlatform)' == 'macos' Or $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'macos')">
+    <ItemGroup>
+      <_PostProcessingItem Update="@(_PostProcessingItem)"
+                           Condition="'%(_PostProcessingItem.Filename)%(_PostProcessingItem.Extension)' == 'libinnvt_profile_darwin.dylib'">
+        <NoSymbolStrip>true</NoSymbolStrip>
+        <NoDSymUtil>true</NoDSymUtil>
+      </_PostProcessingItem>
+      <_NativeStripItems Remove="@(_NativeStripItems)"
+                         Condition="'%(_NativeStripItems.Filename)%(_NativeStripItems.Extension)' == 'libinnvt_profile_darwin.dylib'" />
+      <_GenerateDSymItems Remove="@(_GenerateDSymItems)"
+                          Condition="'%(_GenerateDSymItems.Filename)%(_GenerateDSymItems.Extension)' == 'libinnvt_profile_darwin.dylib'" />
+    </ItemGroup>
+  </Target>
+</Project>

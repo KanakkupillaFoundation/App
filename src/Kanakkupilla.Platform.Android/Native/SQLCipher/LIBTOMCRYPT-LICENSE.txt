@@ -1,0 +1,6 @@
+LibTomCrypt is licensed under dual licensing terms. This distribution uses
+the public-domain option:
+
+LibTomCrypt is public domain. As should all quality software be.
+
+Tom St Denis

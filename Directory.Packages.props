@@ -2,43 +2,79 @@
     <!-- https://learn.microsoft.com/en-us/nuget/consume-packages/central-package-management -->
     <PropertyGroup>
         <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+        <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+        <_KanakkupillaFrameworkRoot Condition="'$(InnvtFrameworkRoot)' != ''">$(InnvtFrameworkRoot)</_KanakkupillaFrameworkRoot>
+        <_KanakkupillaFrameworkRoot Condition="'$(_KanakkupillaFrameworkRoot)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../Framework'))</_KanakkupillaFrameworkRoot>
+        <_KanakkupillaUseFrameworkPackages Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(_KanakkupillaFrameworkRoot)/eng/Packages.props')">true</_KanakkupillaUseFrameworkPackages>
     </PropertyGroup>
+    <Import Project="$(_KanakkupillaFrameworkRoot)/eng/Packages.props"
+            Condition="'$(_KanakkupillaUseFrameworkPackages)' == 'true'" />
+    <!-- Standalone public-source and OfficialPackage pins when sibling Framework Packages.props is unavailable. -->
+    <ItemGroup Condition="'$(_KanakkupillaUseFrameworkPackages)' != 'true'">
+        <PackageVersion Include="Avalonia" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.Skia" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.HarfBuzz" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.Desktop" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.Android" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.iOS" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.Headless" Version="12.1.4" />
+        <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.1.4" />
+        <PackageVersion Include="FluentAvaloniaUI" Version="3.1.0" />
+        <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
+        <PackageVersion Include="Microsoft.Data.Sqlite.Core" Version="10.0.16" />
+        <PackageVersion Include="SQLitePCLRaw.core" Version="[3.0.6-innvt.owned2]" />
+        <PackageVersion Include="SQLitePCLRaw.provider.dynamic_cdecl" Version="3.0.5" />
+        <PackageVersion Include="SQLitePCLRaw.provider.internal" Version="3.0.5" />
+        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.10.1" />
+        <PackageVersion Include="coverlet.collector" Version="10.1.0" />
+        <PackageVersion Include="xunit" Version="2.9.3" />
+        <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+        <!-- CVE-2026-63569 + .NET 10.0.16 security pins -->
+        <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
+        <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
+    </ItemGroup>
     <ItemGroup>
-        <!-- Avalonia packages -->
-        <PackageVersion Include="Avalonia" Version="11.3.12" />
-        <PackageVersion Include="Avalonia.Themes.Fluent" Version="11.3.12" />
-        <PackageVersion Include="Avalonia.Fonts.Inter" Version="11.3.12" />
-        <PackageVersion Include="Avalonia.Diagnostics" Version="11.3.12" />
+        <!-- Public Framework contracts (Apache-2.0) -->
+        <PackageVersion Include="Innvt.Framework.Contracts"
+                        Version="$(InnvtContractsVersion)"
+                        Condition="'$(InnvtContractsVersion)' != ''" />
+        <PackageVersion Include="Innvt.Framework.Contracts"
+                        Version="0.1.0-alpha.1"
+                        Condition="'$(InnvtContractsVersion)' == ''" />
+        <PackageVersion Include="Innvt.Framework.Contracts.Crypto"
+                        Version="$(InnvtContractsVersion)"
+                        Condition="'$(InnvtContractsVersion)' != ''" />
+        <PackageVersion Include="Innvt.Framework.Contracts.Crypto"
+                        Version="0.1.0-alpha.1"
+                        Condition="'$(InnvtContractsVersion)' == ''" />
+        <PackageVersion Include="Innvt.Framework.Contracts.Avalonia"
+                        Version="$(InnvtContractsVersion)"
+                        Condition="'$(InnvtContractsVersion)' != ''" />
+        <PackageVersion Include="Innvt.Framework.Contracts.Avalonia"
+                        Version="0.1.0-alpha.1"
+                        Condition="'$(InnvtContractsVersion)' == ''" />
 
-        <PackageVersion Include="Avalonia.Android" Version="11.3.12" />
-        <PackageVersion Include="Avalonia.iOS" Version="11.3.12" />
-
-        <!-- MVVM -->
-        <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.0" />
-
-        <!-- Dependency Injection -->
-        <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="9.0.3" />
-
-        <!-- Logging -->
-        <PackageVersion Include="Microsoft.Extensions.Logging" Version="9.0.3" />
-        <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="9.0.3" />
-
-        <!-- EF Core + SQLCipher (encrypted SQLite) -->
-        <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite.Core" Version="9.0.3" />
-        <PackageVersion Include="SQLitePCLRaw.bundle_e_sqlcipher" Version="2.1.11" />
-
-        <!-- Enhanced Avalonia Controls -->
-        <PackageVersion Include="FluentAvaloniaUI" Version="2.2.0" />
+        <!-- Native Windows desktop integration -->
+        <PackageVersion Include="Microsoft.WindowsAppSDK" Version="2.1.3" />
 
         <!-- Android -->
-        <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.15" />
-        <PackageVersion Include="Xamarin.AndroidX.Security.SecurityCrypto" Version="1.1.0.1" />
-
-        <!-- Testing -->
-        <PackageVersion Include="coverlet.collector" Version="6.0.4" />
-        <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-        <PackageVersion Include="xunit" Version="2.9.3" />
-        <PackageVersion Include="xunit.runner.visualstudio" Version="3.1.4" />
-        <PackageVersion Include="Microsoft.EntityFrameworkCore.InMemory" Version="9.0.3" />
+        <PackageVersion Include="Xamarin.AndroidX.AppCompat" Version="1.8.0" />
+        <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.2.0.3" />
+        <PackageVersion Include="Xamarin.AndroidX.Security.SecurityCrypto" Version="1.1.0.3" />
     </ItemGroup>
 </Project>

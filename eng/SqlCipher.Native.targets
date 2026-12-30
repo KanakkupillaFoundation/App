@@ -1,0 +1,28 @@
+<Project>
+  <!-- Thin Kanakkupilla aliases and historical Android exclusions only. -->
+  <PropertyGroup>
+    <_KanakkupillaSqlCipherPlatform>$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)'))</_KanakkupillaSqlCipherPlatform>
+    <InnvtSqlCipherNativeRoot Condition="'$(InnvtSqlCipherNativeRoot)' == ''">$(KanakkupillaSqlCipherNativeRoot)</InnvtSqlCipherNativeRoot>
+    <InnvtSqlCipherLinuxArchitecture Condition="'$(InnvtSqlCipherLinuxArchitecture)' == ''">$(KanakkupillaSqlCipherLinuxArchitecture)</InnvtSqlCipherLinuxArchitecture>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(_KanakkupillaSqlCipherPlatform)' == 'android'">
+    <DefaultItemExcludes>$(DefaultItemExcludes);Native/SQLCipher/**/*.so;$(MSBuildProjectDirectory)/Native/SQLCipher/**/*.so</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_KanakkupillaSqlCipherPlatform)' == 'android'">
+    <AndroidNativeLibrary Remove="Native/SQLCipher/**/*.so;$(MSBuildProjectDirectory)/Native/SQLCipher/**/*.so" />
+    <None Remove="Native/SQLCipher/**/*.so;$(MSBuildProjectDirectory)/Native/SQLCipher/**/*.so" />
+  </ItemGroup>
+  <!-- LocalSource uses the sibling Framework SQLCipher targets; OpenSource/OfficialPackage skip local source targets. -->
+  <Import Project="$(InnvtFrameworkRoot)/eng/SqlCipher.Native.targets"
+          Condition="'$(InnvtFrameworkMode)' == 'LocalSource' And Exists('$(InnvtFrameworkRoot)/eng/SqlCipher.Native.targets')" />
+  <Target Name="ValidateKanakkupillaSqlCipherAliases"
+          BeforeTargets="ValidateInnvtSqlCipherNativeInputs"
+          Condition="'$(DesignTimeBuild)' != 'true' And '$(IsCrossTargetingBuild)' != 'true'">
+    <Error Code="KSQL101"
+           Condition="'$(KanakkupillaSqlCipherNativeRoot)' != '' And '$(KanakkupillaSqlCipherNativeRoot)' != '$(InnvtSqlCipherNativeRoot)'"
+           Text="Kanakkupilla and Innvt SQLCipher native-root operands conflict; supply one admitted run." />
+    <Error Code="KSQL102"
+           Condition="'$(KanakkupillaSqlCipherLinuxArchitecture)' != '' And '$(KanakkupillaSqlCipherLinuxArchitecture)' != '$(InnvtSqlCipherLinuxArchitecture)'"
+           Text="Kanakkupilla and Innvt SQLCipher Linux architecture operands conflict." />
+  </Target>
+</Project>

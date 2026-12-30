@@ -1,0 +1,15 @@
+{
+  "$schema": "./apple-toolchain.schema.json",
+  "runner": "xcode-27",
+  "xcode": {
+    "version": "27.2",
+    "build": "27B52",
+    "developerDirectory": "/Applications/Xcode_27.0.app/Contents/Developer"
+  },
+  "iosSimulatorSdkBuild": "24B8118",
+  "iosSimulatorRuntimeVersion": "27.2",
+  "iosSimulatorRuntimeBuild": "24B8117",
+  "iosSmokeDeviceType": "com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro",
+  "dotnetIosManifest": "27.2.10029",
+  "dotnetMacosManifest": "27.2.10029"
+}

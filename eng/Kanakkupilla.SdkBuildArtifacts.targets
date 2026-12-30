@@ -1,0 +1,45 @@
+<!-- SPDX-License-Identifier: MIT -->
+<Project>
+  <!-- The app nominates late evaluated SDK properties. The shared SDK5 owner
+       captures one selected Build/Rebuild/Publish and reads its retained identity. -->
+  <Target Name="KanakkupillaSelectSdkBuildArtifacts" BeforeTargets="InnvtCaptureSdkBuildArtifacts"
+          Condition="'$(InnvtSdkBuildOutputManifest)' != '' And '$(MSBuildProjectFullPath)' == '$(InnvtSdkBuildArtifactProject)' And '$(DesignTimeBuild)' != 'true' And '$(IsCrossTargetingBuild)' != 'true'">
+    <Error Condition="('$(KanakkupillaSdkBuildArtifactProfile)' == 'desktop' And '$(MSBuildProjectName)' != 'Kanakkupilla.Platform.Desktop' And '$(MSBuildProjectFullPath)' != '$([System.IO.Path]::GetFullPath(`$(MSBuildThisFileDirectory)../tools/Kanakkupilla.SyntheticUiPreview/Kanakkupilla.SyntheticUiPreview.csproj`))') Or
+                      ('$(KanakkupillaSdkBuildArtifactProfile)' == 'macos' And '$(MSBuildProjectName)' != 'Kanakkupilla.Platform.Desktop') Or
+                      ('$(KanakkupillaSdkBuildArtifactProfile)' == 'ios' And '$(MSBuildProjectName)' != 'Kanakkupilla.Platform.iOS') Or
+                      (('$(KanakkupillaSdkBuildArtifactProfile)' == 'android-development' Or '$(KanakkupillaSdkBuildArtifactProfile)' == 'android-ci' Or '$(KanakkupillaSdkBuildArtifactProfile)' == 'android-signed-aab') And '$(MSBuildProjectName)' != 'Kanakkupilla.Platform.Android') Or
+                      ('$(KanakkupillaSdkBuildArtifactProfile)' != 'desktop' And '$(KanakkupillaSdkBuildArtifactProfile)' != 'macos' And '$(KanakkupillaSdkBuildArtifactProfile)' != 'ios' And '$(KanakkupillaSdkBuildArtifactProfile)' != 'android-development' And '$(KanakkupillaSdkBuildArtifactProfile)' != 'android-ci' And '$(KanakkupillaSdkBuildArtifactProfile)' != 'android-signed-aab')"
+           Text="The Kanakkupilla SDK artifact profile must name this actual host project." />
+    <Error Condition="('$(KanakkupillaSdkBuildArtifactProfile)' == 'desktop' And '$(InnvtSdkBuildArtifactProfile)' != 'desktop') Or
+                      ('$(KanakkupillaSdkBuildArtifactProfile)' == 'macos' And ('$(InnvtSdkBuildArtifactProfile)' != 'desktop' Or '$(DesktopPlatform)' != 'macos')) Or
+                      ('$(KanakkupillaSdkBuildArtifactProfile)' == 'ios' And '$(InnvtSdkBuildArtifactProfile)' != 'ios') Or
+                      (('$(KanakkupillaSdkBuildArtifactProfile)' == 'android-development' Or '$(KanakkupillaSdkBuildArtifactProfile)' == 'android-ci' Or '$(KanakkupillaSdkBuildArtifactProfile)' == 'android-signed-aab') And '$(InnvtSdkBuildArtifactProfile)' != 'android')"
+           Text="The app artifact selector must match the canonical profile and platform." />
+    <Error Condition="'$(MSBuildProjectFullPath)' == '$([System.IO.Path]::GetFullPath(`$(MSBuildThisFileDirectory)../tools/Kanakkupilla.SyntheticUiPreview/Kanakkupilla.SyntheticUiPreview.csproj`))' And
+                      ('$(TargetFramework)' != 'net10.0' Or '$(Configuration)' != 'Release' Or
+                       $([System.Text.RegularExpressions.Regex]::IsMatch('$(RuntimeIdentifier)', '\A(?:osx|linux|win)-(?:arm64|x64)\z')) != 'true')"
+           Text="Synthetic preview capture requires Release/net10.0 and an explicit desktop RID; actual host admission remains with the original SDK owner." />
+    <Error Condition="'$(KanakkupillaSdkBuildArtifactProfile)' == 'android-development' And ('$(Configuration)' != 'Debug' Or '$(AndroidPackageFormat)' != 'apk' Or ('$(AndroidPackageFormats)' != '' And '$(AndroidPackageFormats)' != 'apk'))"
+           Text="The Development artifact profile requires the original Debug APK configuration." />
+    <Error Condition="'$(KanakkupillaSdkBuildArtifactProfile)' == 'desktop' And !Exists('$(TargetPath)')"
+           Text="The Desktop target is missing after its actual build." />
+    <ItemGroup>
+      <InnvtSdkBuildArtifact Include="output" Condition="'$(KanakkupillaSdkBuildArtifactProfile)' == 'desktop'">
+        <Path>$(TargetDir)</Path>
+        <Kind>directory</Kind>
+      </InnvtSdkBuildArtifact>
+      <InnvtSdkBuildArtifact Include="bundle" Condition="'$(KanakkupillaSdkBuildArtifactProfile)' == 'ios' Or '$(KanakkupillaSdkBuildArtifactProfile)' == 'macos'">
+        <Path>$(AppBundleDir)</Path>
+        <Kind>directory</Kind>
+      </InnvtSdkBuildArtifact>
+      <InnvtSdkBuildArtifact Include="apk" Condition="'$(KanakkupillaSdkBuildArtifactProfile)' == 'android-development' Or '$(KanakkupillaSdkBuildArtifactProfile)' == 'android-ci'">
+        <Path>$(ApkFileSigned)</Path>
+        <Kind>file</Kind>
+      </InnvtSdkBuildArtifact>
+      <InnvtSdkBuildArtifact Include="aab" Condition="'$(KanakkupillaSdkBuildArtifactProfile)' == 'android-ci' Or '$(KanakkupillaSdkBuildArtifactProfile)' == 'android-signed-aab'">
+        <Path>$(_AabFileSigned)</Path>
+        <Kind>file</Kind>
+      </InnvtSdkBuildArtifact>
+    </ItemGroup>
+  </Target>
+</Project>

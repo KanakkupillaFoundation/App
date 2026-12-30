@@ -1,0 +1,25 @@
+<linker>
+  <!--
+    The pinned Microsoft.iOS SDK sets native-host activation and custom resource types to false.
+    Interpreter retention nevertheless keeps these CoreLib methods visible to trim analysis.
+    Runtime configuration and full simulator UI tests are required release evidence for this file.
+  -->
+  <assembly fullname="System.Private.CoreLib">
+    <type fullname="Internal.Runtime.InteropServices.ComponentActivator">
+      <method name="GetFunctionPointer">
+        <attribute fullname="System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute">
+          <argument>ILLink</argument>
+          <argument>IL2026</argument>
+        </attribute>
+      </method>
+    </type>
+    <type fullname="System.Resources.ManifestBasedResourceGroveler">
+      <method name="CreateResourceSet">
+        <attribute fullname="System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessageAttribute">
+          <argument>ILLink</argument>
+          <argument>IL2026</argument>
+        </attribute>
+      </method>
+    </type>
+  </assembly>
+</linker>
