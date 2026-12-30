@@ -1,0 +1,110 @@
+name: Android CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Android Release package
+    if: github.event_name != 'pull_request' && vars.INNVT_FRAMEWORK_PACKAGE_FEED != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OfficialPackage
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Configure official Innvt Framework package feed
+        run: dotnet nuget add source "${{ vars.INNVT_FRAMEWORK_PACKAGE_FEED }}" --name innvt-official
+
+      - name: Setup Java
+        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Test Android native-alignment verifier
+        run: python3 -m unittest discover -s scripts/release/android/tests -v
+
+      - name: Restore Android workload
+        run: dotnet workload restore src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj
+
+      - name: Restore Android project
+        env:
+          KanakkupillaSqlCipherNativeRoot: ${{ vars.KANAKKUPILLA_ANDROID_SQLCIPHER_NATIVE_ROOT }}
+        run: dotnet restore src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj -p:InnvtFrameworkMode=OfficialPackage
+
+      - name: Audit Android NuGet dependency graph
+        env:
+          KanakkupillaSqlCipherNativeRoot: ${{ vars.KANAKKUPILLA_ANDROID_SQLCIPHER_NATIVE_ROOT }}
+        run: python3 scripts/quality/audit-nuget.py src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj
+
+      - name: Check Android dependency redistribution notices
+        run: >
+          python3 scripts/release/generate-dependency-notices.py --check
+          --source-components packaging/licenses/shared-source-components.json
+          --assets android=src/Kanakkupilla.Platform.Android/obj/project.assets.json
+
+      - name: Build Android release package
+        id: android_package
+        env:
+          KanakkupillaSqlCipherNativeRoot: ${{ vars.KANAKKUPILLA_ANDROID_SQLCIPHER_NATIVE_ROOT }}
+        run: |
+          dotnet build src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj \
+            --configuration Release --no-restore \
+            -p:InnvtFrameworkMode=OfficialPackage \
+            -p:AndroidKeyStore=false \
+            -p:AndroidPackageFormat=aab \
+            -p:AndroidPackageFormats=apk \
+            -m:1
+          apk="$(find src/Kanakkupilla.Platform.Android/bin/Release/net10.0-android -name '*-Signed.apk' | head -n 1)"
+          aab="$(find src/Kanakkupilla.Platform.Android/bin/Release/net10.0-android -name '*-Signed.aab' | head -n 1)"
+          test -n "$apk" && test -n "$aab"
+          echo "apk_path=$apk" >> "$GITHUB_OUTPUT"
+          echo "aab_path=$aab" >> "$GITHUB_OUTPUT"
+
+      - name: Verify APK and AAB native alignment
+        run: >
+          python3 scripts/release/android/verify-native-page-alignment.py
+          "${{ steps.android_package.outputs.aab_path }}"
+          "${{ steps.android_package.outputs.apk_path }}"
+
+      - name: Verify APK ZIP alignment
+        run: |
+          apk="${{ steps.android_package.outputs.apk_path }}"
+          zipalign -c -P 16 -v 4 "$apk"
+          python3 scripts/release/verify-distribution-notices.py --layout android-apk "$apk"
+
+      - name: Verify AAB distribution notices
+        run: |
+          python3 scripts/release/verify-distribution-notices.py --layout android-aab \
+            "${{ steps.android_package.outputs.aab_path }}"

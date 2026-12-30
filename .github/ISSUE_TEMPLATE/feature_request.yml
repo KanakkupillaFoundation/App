@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a public App improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user problem should this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change?
+    validations:
+      required: true
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platforms
+      options:
+        - label: Android
+        - label: iOS
+        - label: iPadOS
+        - label: Windows
+        - label: macOS
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional context

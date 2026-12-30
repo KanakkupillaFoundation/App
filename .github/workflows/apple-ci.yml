@@ -1,0 +1,165 @@
+name: Apple CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apple-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-simulator-release:
+    name: iOS simulator Release
+    if: github.event_name != 'pull_request' && vars.INNVT_FRAMEWORK_PACKAGE_FEED != ''
+    runs-on: xcode-27
+    timeout-minutes: 180
+
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OfficialPackage
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pinned .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Configure official Innvt Framework package feed
+        run: dotnet nuget add source "${{ vars.INNVT_FRAMEWORK_PACKAGE_FEED }}" --name innvt-official
+
+      - name: Restore pinned Apple workloads
+        run: |
+          dotnet workload restore src/Kanakkupilla.Platform.Apple/Kanakkupilla.Platform.Apple.csproj
+
+      - name: Validate Apple toolchain
+        run: scripts/release/apple/validate-toolchain.sh
+
+      - name: Restore iOS project
+        run: |
+          dotnet restore src/Kanakkupilla.Platform.iOS/Kanakkupilla.Platform.iOS.csproj \
+            -p:InnvtFrameworkMode=OfficialPackage \
+            -p:TargetFramework=net10.0-ios \
+            -p:RuntimeIdentifier=iossimulator-arm64
+
+      - name: Audit iOS/iPadOS NuGet dependency graph
+        run: |
+          export DOTNET_EXE="$(command -v dotnet)"
+          python3 scripts/quality/audit-nuget.py \
+            src/Kanakkupilla.Platform.iOS/Kanakkupilla.Platform.iOS.csproj \
+            --target-framework net10.0-ios --runtime-identifier iossimulator-arm64
+
+      - name: Check iOS dependency redistribution notices
+        run: >
+          python3 scripts/release/generate-dependency-notices.py --check
+          --source-components packaging/licenses/shared-source-components.json
+          --assets ios=src/Kanakkupilla.Platform.iOS/obj/project.assets.json
+
+      - name: Build iOS simulator Release
+        id: ios_build
+        run: |
+          dotnet build src/Kanakkupilla.Platform.iOS/Kanakkupilla.Platform.iOS.csproj \
+            --configuration Release --no-restore \
+            -p:InnvtFrameworkMode=OfficialPackage \
+            -p:TargetFramework=net10.0-ios \
+            -p:RuntimeIdentifier=iossimulator-arm64 \
+            --property AotCompileMaxDegreeOfParallelism=1 \
+            -m:1
+          bundle="$(find src/Kanakkupilla.Platform.iOS/bin/Release/net10.0-ios/iossimulator-arm64 -maxdepth 2 -name '*.app' -type d | head -n 1)"
+          test -n "$bundle"
+          echo "bundle_path=$bundle" >> "$GITHUB_OUTPUT"
+
+      - name: Validate iOS simulator app
+        env:
+          IOS_APP_BUNDLE: ${{ steps.ios_build.outputs.bundle_path }}
+        run: scripts/release/apple/validate-simulator-app.sh "$IOS_APP_BUNDLE"
+
+      - name: Boot, install, and launch iOS simulator app
+        env:
+          IOS_APP_BUNDLE: ${{ steps.ios_build.outputs.bundle_path }}
+        run: >
+          scripts/release/apple/smoke-simulator-app.sh "$IOS_APP_BUNDLE"
+          artifacts/evidence/apple-ci/iphone-launch.png
+
+      - name: Upload simulator launch evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kanakkupilla-ios-simulator-launch
+          path: artifacts/evidence/apple-ci/iphone-launch.png
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Record artifact identity
+        env:
+          IOS_APP_BUNDLE: ${{ steps.ios_build.outputs.bundle_path }}
+        run: |
+          app="$IOS_APP_BUNDLE"
+          executable="$app/$(plutil -extract CFBundleExecutable raw -o - "$app/Info.plist")"
+          {
+            echo "### Apple simulator Release"
+            echo
+            echo "- Runner: \`xcode-27\`"
+            echo "- Xcode: \`$(xcodebuild -version | tr '\n' ' ')\`"
+            echo "- Executable SHA-256: \`$(shasum -a 256 "$executable" | awk '{ print $1 }')\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  macos-native-release:
+    name: macOS native Release
+    if: github.event_name != 'pull_request' && vars.INNVT_FRAMEWORK_PACKAGE_FEED != ''
+    runs-on: xcode-27
+    timeout-minutes: 90
+
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OfficialPackage
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pinned .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Configure official Innvt Framework package feed
+        run: dotnet nuget add source "${{ vars.INNVT_FRAMEWORK_PACKAGE_FEED }}" --name innvt-official
+
+      - name: Restore pinned Apple workloads
+        run: |
+          dotnet workload restore src/Kanakkupilla.Platform.Apple/Kanakkupilla.Platform.Apple.csproj
+
+      - name: Validate Apple toolchain
+        run: scripts/release/apple/validate-toolchain.sh
+
+      - name: Build and validate native macOS app
+        run: DOTNET="$(command -v dotnet)" scripts/release/desktop/build-macos-app.sh osx-arm64
+
+      - name: Validate macOS app independently
+        run: >
+          scripts/release/desktop/validate-macos-app.sh
+          artifacts/desktop/macos/osx-arm64/Kanakkupilla.app
+          osx-arm64
+
+      - name: Upload native release evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kanakkupilla-macos-osx-arm64
+          path: artifacts/desktop/macos/osx-arm64/Kanakkupilla.app
+          if-no-files-found: error
+          retention-days: 14

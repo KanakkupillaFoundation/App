@@ -1,0 +1,31 @@
+# Native bounded action-leaf source provenance
+
+SPDX-License-Identifier: MIT
+Copyright (c) 2026 Innvt contributors
+
+`macos-native-surface-registration.patch`, the optional neutral
+`Presentation/INativeSurfaceLeafPublicationBackend.cs` contracts and the Desktop
+`Presentation/MacOS/MacNativeSurfaceRegistrationBackend.LeafPublication.cs`
+implementation contain independently authored original Innvt MIT source. Preserve
+all existing SPDX/copyright notices and the complete [root MIT grant](../../LICENSE).
+The generic native leaf collection, bounded indexed framing and same-original
+publication/retirement integration copy no product composer, recovery controller,
+localization catalogue, Apple implementation or SDK header payload.
+
+The patch adds original `InnvtNativeSurfaceLeafPublication.h` and `.mm` source.
+The `.mm` is textually included exactly once AFTER
+`InnvtNativeSurfaceApplicationHooks.mm` in `InnvtNativeSurfaceAbi.mm`, which must
+be included once through the existing pinned `app.mm` translation unit. Never
+also compile included `.mm` bodies independently. Existing Avalonia/product
+notices and native distribution obligations remain required; the mixed Desktop
+MPL-2.0 AND Apache-2.0 AND MIT package expression is unchanged.
+
+See the [source contract, bounds, owners, failure prefixes and twelve unrun
+qualification families](../../README.md#optional-macos-immutable-action-leaf-publication).
+Source availability does not establish patch application, target source-list
+inclusion, managed/native compilation/linking, loaded exports, struct layout,
+signatures, exception personality, ARC/caller return, actual geometry, old-binary
+compatibility, caller funding or successful product adoption. The changed
+managed/native source remains SOURCE_ONLY_UNCOMPILED_UNRUN. The real host owns
+before-mutation withdrawal/Close, source/control/native-view currentness, exact
+root child merge/notification, product commands and physical resource lifetime.

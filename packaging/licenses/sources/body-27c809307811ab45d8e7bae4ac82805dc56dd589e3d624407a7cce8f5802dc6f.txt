@@ -1,0 +1,43 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+# iOS platform source provenance
+
+## Native preference source
+
+[Presentation/IosSystemPresentationPreferencesSource.cs](Presentation/IosSystemPresentationPreferencesSource.cs) derives from Aquavelle-authored public client source. The original source location is `App/src/Aquavelle.Platform.iOS/Services/IosVisualEnvironment.cs`, relative to the Aquavelle Repositories checkout. Its pre-extraction SHA-256 is `f155ebb90c4e954cb39ccdded2a7f6eed49748c5b0c2de0373bfa091a18c29b0`.
+
+The original covered source identifies MPL-2.0. The extracted file retains that identifier and its Aquavelle derivation notice; extraction does not relicense it. See the standard [Mozilla Public License 2.0](../../LICENSES/MPL-2.0.txt). Product branding remains outside this generic implementation.
+
+The extraction keeps supported native system-preference observation and subscription cleanup. Three nullable cached values represent reduced motion, reduced transparency and high contrast where available. Product wording, activity, user choices, storage, private authority and UI effect admission remain host-owned. No system-preference query occurs merely by reading Snapshot. Explicit refresh and native callbacks follow the implementation’s thread and disposal contracts.
+
+Native observer release snapshots and clears the owned token roster before attempting every captured token once. Both partial acquisition and normal disposal use one private finite release routine; it preserves the original acquisition error first, then immediately observed release errors in token order. One failure retains its original type and stack; several are reported together without skipping later tokens. This routine adds no Avalonia dependency or general cleanup protocol. Main-thread admission and dispatch remain unchanged. Closing admission or relinquishing token custody does not establish successful physical unsubscribe; queued release errors are only observable when that queued work runs and are not part of an earlier synchronous Dispose result.
+
+No public VCS release URL has been recorded for the original source; this provenance names the actual source path and bytes rather than inventing one. Consumer distributions must provide version-matched corresponding covered source and retain applicable notices. Source extraction and project declarations do not establish native runtime validation or successful physical unsubscribe.
+
+## iOS native profile call source
+
+[Storage/Native/ios_profile_io.h](Storage/Native/ios_profile_io.h),
+[Storage/Native/ios_profile_io.c](Storage/Native/ios_profile_io.c), and
+[Storage/IosProfileNativeSupplier.cs](Storage/IosProfileNativeSupplier.cs) are
+independently authored common Framework source, Copyright (c) 2026 Innvt
+contributors, under the MIT license ([LICENSES/MIT.txt](../../LICENSES/MIT.txt)
+/ SPDX-License-Identifier: MIT). They are not derived from any third-party or
+Aquavelle product controller, query, or storage backend. Retain their per-file
+MIT headers alongside the MPL-2.0 attribution above; no prior covered source is
+relicensed.
+
+The exact pinned iOS ABI 1 native source inputs are:
+
+- `Storage/Native/ios_profile_io.h`: `3ef8e1b734203cdad8c0aebc467695ccf15a33d2683ecdfdd92e189cc1bbe777`
+- `Storage/Native/ios_profile_io.c`: `47a8cdce8b23bbab8468640d68c799483db3afd9f32169bcca1e2ec336794fb6`
+- `Storage/IosProfileNativeSupplier.cs`: `dd7b60aaf7a4f7b68d726823fca8a50a568e05458501c024ef315290bd8b38f9`
+
+These files mirror the 12-export, 512-byte little-endian ABI 1 profile I/O
+contract for `arm64-apple-ios15.0` (`ios-arm64`) and
+`arm64-apple-ios15.0-simulator` (`iossimulator-arm64`) static archives
+(`libinnvt_profile_ios.a`) linked into iOS consumers via `__Internal` P/Invoke
+declarations (`<NativeReference Kind="Static" ForceLoad="true" SmartLink="false" />`).
+All POSIX/Darwin calls use single-attempt invocation without `EINTR` retry,
+non-symlink (`O_NOFOLLOW`, `AT_SYMLINK_NOFOLLOW`), non-controlling-TTY
+(`O_NOCTTY`), non-blocking (`O_NONBLOCK`), close-on-exec (`O_CLOEXEC`), and
+exclusive creation (`O_CREAT | O_EXCL` with `0600`) semantics; the host caller
+retains all ancestry, ownership, locking, and descriptor lifecycle policy.

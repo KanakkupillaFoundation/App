@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Avalonia Desktop host source provenance
+
+`Innvt.Framework.Avalonia.Desktop` is independently authored original Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve its SPDX headers and [root MIT grant](../../LICENSE).
+
+- `InnvtDesktopBootstrap.cs`: centralizes cross-platform desktop `AppBuilder` configuration (`Application.Name`, `MacOSPlatformOptions { DisableSetProcessName = false }`, `Win32PlatformOptions`, `X11PlatformOptions`) while keeping mobile/browser `Innvt.Framework.Avalonia` free of desktop-only dependencies.
+- `InnvtDesktopLifecycleCoordinator.cs`: coordinates non-blocking `&lt; 200 ms` desktop shutdown (`Cmd+Q`, `Window.Closing`, `ShutdownRequested`) with immediate Keychain-read suppression on `IInnvtSecureStorageController` and bounded async drain participants.
+
+Existing `Avalonia`, `Avalonia.Desktop`, and `Avalonia.Fonts.Inter` packages retain their upstream MIT licenses.

@@ -1,0 +1,193 @@
+name: Android Publish
+
+on:
+  push:
+    branches:
+      - play-internal
+      - play-alpha
+      - play-beta
+      - play-production
+  workflow_dispatch:
+    inputs:
+      track:
+        description: Google Play track
+        required: true
+        default: internal
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      release_notes:
+        description: Release notes shown to testers/users.
+        required: false
+        default: Automated Kanakkupilla Android release.
+        type: string
+      production_rollout_fraction:
+        description: Production staged rollout fraction. Used only for production.
+        required: false
+        default: "0.1"
+        type: string
+      dry_run:
+        description: Validate the Play edit without committing it.
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-publish-${{ github.event_name == 'workflow_dispatch' && inputs.track || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish Android AAB
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    environment: ${{ github.event_name == 'workflow_dispatch' && format('play-{0}', inputs.track) || github.ref_name }}
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OfficialPackage
+      PACKAGE_NAME: com.kanakkupilla.kanakkupilla
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+      KANAKKUPILLA_ANDROID_STORE_PASS: ${{ secrets.ANDROID_KEYSTORE_STORE_PASS }}
+      KANAKKUPILLA_ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEYSTORE_KEY_PASS }}
+      GOOGLE_PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Configure official Innvt Framework package feed
+        run: |
+          : "${{ vars.INNVT_FRAMEWORK_PACKAGE_FEED }}"
+          dotnet nuget add source "${{ vars.INNVT_FRAMEWORK_PACKAGE_FEED }}" --name innvt-official
+
+      - name: Setup Java
+        uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9 # v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Run core quality gate
+        env:
+          InnvtFrameworkMode: OpenSource
+        run: scripts/quality/check-core.sh
+
+      - name: Validate release version, changelog, package, and support metadata
+        run: python3 scripts/release/validate-release-metadata.py --release
+
+      - name: Restore Android workload
+        run: dotnet workload restore src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj
+
+      - name: Restore Android project
+        env:
+          KanakkupillaSqlCipherNativeRoot: ${{ vars.KANAKKUPILLA_ANDROID_SQLCIPHER_NATIVE_ROOT }}
+        run: dotnet restore src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj -p:InnvtFrameworkMode=OfficialPackage
+
+      - name: Check Android dependency redistribution notices
+        run: >
+          python3 scripts/release/generate-dependency-notices.py --check
+          --source-components packaging/licenses/shared-source-components.json
+          --assets android=src/Kanakkupilla.Platform.Android/obj/project.assets.json
+
+      - name: Resolve Play track
+        id: play_track
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then
+            track="${{ inputs.track }}"
+          else
+            case "$GITHUB_REF_NAME" in
+              play-internal) track="internal" ;;
+              play-alpha) track="alpha" ;;
+              play-beta) track="beta" ;;
+              play-production) track="production" ;;
+              *)
+                echo "Unsupported publication branch: $GITHUB_REF_NAME" >&2
+                exit 1
+                ;;
+            esac
+          fi
+
+          echo "track=$track" >> "$GITHUB_OUTPUT"
+          echo "Resolved Play track: $track"
+
+      - name: Read source version defaults
+        id: props
+        run: python3 scripts/release/android/read-version.py --github-output
+
+      - name: Resolve publish version
+        id: version
+        run: |
+          play_highest="$(python3 scripts/release/android/play-edit.py highest-version-code --package-name "$PACKAGE_NAME")"
+          version_code="${{ steps.props.outputs.app_version_code }}"
+          version_name="${{ steps.props.outputs.app_display_version }}"
+          if (( version_code <= play_highest )); then
+            echo "Committed AppVersionCode $version_code must be greater than Play's current $play_highest." >&2
+            echo "Update Directory.Build.props and CHANGELOG.md before publishing." >&2
+            exit 1
+          fi
+
+          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
+          echo "version_name=$version_name" >> "$GITHUB_OUTPUT"
+          echo "Resolved Android version: $version_name ($version_code)"
+
+      - name: Build signed AAB
+        id: build
+        env:
+          KanakkupillaSqlCipherNativeRoot: ${{ vars.KANAKKUPILLA_ANDROID_SQLCIPHER_NATIVE_ROOT }}
+          VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: scripts/release/android/build-signed-aab.sh
+
+      - name: Validate signed AAB
+        env:
+          EXPECTED_PACKAGE_NAME: ${{ env.PACKAGE_NAME }}
+          EXPECTED_VERSION_CODE: ${{ steps.version.outputs.version_code }}
+          EXPECTED_VERSION_NAME: ${{ steps.version.outputs.version_name }}
+        run: scripts/release/android/validate-aab.sh "${{ steps.build.outputs.aab_path }}"
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kanakkupilla-android-${{ steps.play_track.outputs.track }}-${{ steps.version.outputs.version_code }}
+          path: ${{ steps.build.outputs.aab_path }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload to Google Play
+        env:
+          RELEASE_NOTES: ${{ github.event_name == 'workflow_dispatch' && inputs.release_notes || 'Automated Kanakkupilla Android release.' }}
+          PRODUCTION_ROLLOUT_FRACTION: ${{ github.event_name == 'workflow_dispatch' && inputs.production_rollout_fraction || '0.1' }}
+        run: |
+          dry_run_arg=""
+          if [[ "${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}" == "true" ]]; then
+            dry_run_arg="--dry-run"
+          fi
+
+          python3 scripts/release/android/play-edit.py upload \
+            --package-name "$PACKAGE_NAME" \
+            --track "${{ steps.play_track.outputs.track }}" \
+            --aab "${{ steps.build.outputs.aab_path }}" \
+            --version-code "${{ steps.version.outputs.version_code }}" \
+            --version-name "${{ steps.version.outputs.version_name }}" \
+            --release-notes "$RELEASE_NOTES" \
+            --production-rollout-fraction "$PRODUCTION_ROLLOUT_FRACTION" \
+            $dry_run_arg

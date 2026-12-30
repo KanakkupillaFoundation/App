@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: MIT
+# Reference Caddy reverse-proxy / static capabilities endpoint for self-hosting Kanakkupilla (`G066.01`).
+# Zero private Server code; strictly enforces HTTPS, HTTP 426, empty-GET-body checks, and redacted logs.
+
+{
+	admin off
+	auto_https disable_redirects
+}
+
+:80 {
+	@capabilities path /api/v1/capabilities*
+	handle @capabilities {
+		header Content-Type application/json
+		respond `{"code":"httpsRequired"}` 426
+	}
+
+	respond `{"code":"httpsRequired"}` 426
+}
+
+{$KANAKKUPILLA_SELFHOST_ORIGIN:https://finance.local.invalid} {
+	tls {$KANAKKUPILLA_TLS_CERT_PATH:/etc/kanakkupilla/tls/cert.pem} {$KANAKKUPILLA_TLS_KEY_PATH:/etc/kanakkupilla/tls/key.pem}
+
+	log {
+		output stdout
+		format json {
+			time_format iso8601
+		}
+	}
+
+	@health path /health /ready
+	handle @health {
+		header Content-Type application/json
+		header Cache-Control "no-store"
+		respond `{"status":"ready"}` 200
+	}
+
+	@capabilitiesBody {
+		path /api/v1/capabilities
+		not header Content-Length 0
+		header Content-Length *
+	}
+	handle @capabilitiesBody {
+		header Content-Type application/json
+		respond `{"code":"invalidRequest"}` 400
+	}
+
+	@capabilities {
+		method GET
+		path /api/v1/capabilities
+	}
+	handle @capabilities {
+		header Content-Type application/json
+		header Cache-Control "no-store"
+		header Strict-Transport-Security "max-age=31536000"
+		file_server {
+			root /srv/kanakkupilla
+		}
+		rewrite * /capabilities.sample.json
+	}
+
+	handle {
+		respond `{"code":"unavailable"}` 503
+	}
+}

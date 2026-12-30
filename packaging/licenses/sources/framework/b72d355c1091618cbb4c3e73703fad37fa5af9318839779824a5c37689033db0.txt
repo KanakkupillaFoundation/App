@@ -1,0 +1,166 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# AI abstraction provenance
+
+Existing IProviderCapabilitySource and ProviderCapabilityMetadata retain MIT
+Kanakkupilla-derived terms; ProviderModelProvenance retains Aquavelle MPL-2.0.
+Those covered files and their APIs are unchanged.
+
+Frozen02Metadata.cs, Frozen02MetadataValue.cs, Frozen02ValidationContext.cs and
+Internal/Frozen02Reader.cs / Internal/Frozen02Rules.cs derive from Ava's
+frozen EVA metadata 0.2 value-only prototype, schema and fixture rules.
+Copyright 2026 Innvt Foundation and Ava contributors; Apache-2.0.
+Innvt modifications add the closed assignment-only nullable managed context,
+explicit managed-domain Unicode and fixture-transport boundary, strict borrowed
+UTF8 reader, manually authored frozen descriptors, typed immutable status/scope
+and views, fixed refusals, explicit constrained projections and neutral fixtures.
+
+The original source is https://github.com/InnvtFoundation/Ava:
+crates/ava-protocol/src/eva_capabilities.rs and eva_capabilities/{metadata.schema.json,
+public-unresolved.schema.json,registry.json,decoder-corpus.json,tests.rs}.
+The four JSON copies in the non-packable fixture are exact received source bytes.
+The actual source/hash table is recorded below by this extraction; no commit or
+historical binary identity is invented.
+
+Preserve LICENSES/Apache-2.0.txt and exact original NOTICES/Ava.txt.
+The original notice's MCP/GIF/upstream references describe Ava extraction
+history; they do not add Framework package/distribution dependencies. No Rust
+crate, serde implementation or original App/provider/native source is imported
+as a runtime dependency.
+
+The combined AI package expression is MIT AND MPL-2.0 AND Apache-2.0. It retains
+each covered file's terms and does not relicense the MPL model or MIT ports.
+Existing AI→Abstractions reference and shared net10/version/global SDK build
+inputs are retained. Only the non-packable neutral fixture also references
+current Core for its existing action-identifier constructor grammar.
+
+This extraction establishes source correspondence only. Compilation, eligible
+execution, package publication, actual installed source, native resources and
+original product adoption remain separate work. Default serde_json Map order is
+a nominated source-profile inference, not historical feature-resolution/binary
+proof. All 115 tracked condition definitions are UNRUN;21 broader original
+intentions remain unfulfilled.
+
+
+## Received source pins
+
+| Original source | SHA-256 |
+| --- | --- |
+| crates/ava-protocol/src/eva_capabilities.rs | 463c23ee0117c9e5964e5605d8d8a1cdc9540eed9c39ea5bbc814ae3d6f29c8b |
+| crates/ava-protocol/src/eva_capabilities/metadata.schema.json | 25820b3f91ffdf8a97f62b2676e8afb1adc0c4e69b7fbe6d3284141cd51e463b |
+| crates/ava-protocol/src/eva_capabilities/public-unresolved.schema.json | 0f71f39cd4364577a979933689b66997f9d91c0d718884161208eb33fde1c4bc |
+| crates/ava-protocol/src/eva_capabilities/registry.json | 98570eb00852b8e954d6e2cb8e34cc97839b9b7adcb9a30b3fb0094bf158c932 |
+| crates/ava-protocol/src/eva_capabilities/decoder-corpus.json | e1a1adf39aa5a1d6d618dd2ee6232abc9f0fa07b27b3523318a74e4da0719fa5 |
+| crates/ava-protocol/src/eva_capabilities/tests.rs | 5a25bef983a68e133ea5f823c4360d644f7a4f78e445f309123caef5a376cd8e |
+| Cargo.toml | 7616b7074a73405a8132cec517dd779ef94227b42510e620ad425f76e440c15b |
+| crates/ava-protocol/Cargo.toml | 5e27a91df9adced9e2cd984186490ddde9cbf7c2290c45d895d4d90bf7aa9576 |
+| LICENSE | d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc |
+| NOTICE | 3a9f9d32bafbed7fec0480fcc0032544e8a12e6cb24639facaf471139739938e |
+
+
+## Private Harness review values extension
+
+Harness/HarnessReviewPrimitives.cs, Harness/HarnessReviewValues.cs and
+Harness/HarnessReviewProjection.cs are new MIT Innvt source implementing a
+separate typed version1 neutral value/projection contract. They reuse existing
+Frozen02 pure numeric/Unicode checks by call; the frozen schema, reader, value
+registry, CABI1/RPC1 and original Rust sources are unchanged. The existing mixed
+MIT AND MPL-2.0 AND Apache-2.0 package terms and notices remain applicable.
+
+The source basis is the standalone ordinary Ava239 type/ownership projection
+SHA256 2419be5b30cb7ee4c982b5dbf1012d49ec8c7d7e70b65fa5ac57858bc2006125
+and the neutral C1477 nomination. No original runtime implementation, private
+operator or Source58 evidence chain is copied or required. Declarations and
+bounds describe reported data only; actual producers/owned transport and
+authentic issuer/consent/receiver/adoption/native lifetimes remain missing.
+All new source is private, UNCOMPILED/UNRUN and not published or adopted.
+
+
+## Unified Local (Ava Core) + Cloud AI Contracts (Team 1 Wave 1 / Wave 10)
+
+`UnifiedAiRoutingContracts.cs`, `UnifiedAiChatAndEmbeddingContracts.cs`, and
+`UnifiedAiSafetyAndHardwareContracts.cs` are independently authored Innvt
+Framework sources under `// SPDX-License-Identifier: Apache-2.0` (`Copyright
+2026 Innvt contributors`). They extend `Innvt.Framework.AI.Abstractions` (still
+referencing `Innvt.Framework.Abstractions` alone) with app-agnostic, AOT/trim-safe
+contracts for execution routing (`OfflineOnly`, `LocalFirst`, `HybridWithPiiGuard`,
+`CloudFallback`, `ExplicitModel`), streaming chat, tool calling, structured JSON
+output, embeddings, System-1 safety/PII checks, hardware-tier & local model
+availability snapshots, and cancellation-aware service interfaces.
+
+## Shared AI Credential & Profile-Anchored Cache Governance (Team 1 Wave 5 / Wave 11)
+
+`UnifiedAiGovernanceContracts.cs` (`// SPDX-License-Identifier: Apache-2.0`;
+Copyright 2026 Innvt contributors) adds `AiCloudCredentialStatus`,
+`AiCloudCredentialLease`, `IAiCloudCredentialProvider`,
+`NullFailClosedCloudCredentialProvider`, `AiLocalModelCacheLocation`,
+`IAiLocalModelCachePathResolver`, `UnifiedAiServiceOptions`, and
+`UnifiedAiGovernanceRegistration` so consumer applications share one fail-closed
+cloud egress/credential and profile-anchored cache contract.
+
+
+## Local Harness Review Workspace Reducer (`C1477-I02-S01` / Wave 12B)
+
+`Harness/HarnessReviewWorkspaceReducer.cs` is independently authored original
+Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve its SPDX header
+and existing `MIT AND MPL-2.0 AND Apache-2.0` package terms. It supplies a pure
+immutable state/draft/comparison/filter reducer over `HarnessReviewProjection`
+that keeps unsaved local draft configuration orthogonal to incoming projections
+and refuses producer actions when no runtime producer is bound.
+
+
+## Extended Harness Review Intents & Stateless Text Transform Contracts (Wave 12C)
+
+- `Harness/HarnessReviewWorkspaceReducer.cs` (`// SPDX-License-Identifier: MIT`)
+  strictly adds `RequestReconcile`, `RequestLessonCorrection`,
+  `RequestLessonRetraction`, `ConfigureNextReview`, `InspectDetail`,
+  `CloseDetail`, and `RecordLocalDecisionChoice` while preserving all existing
+  members and defaults.
+- `UnifiedAiTextTransformContracts.cs` (`// SPDX-License-Identifier: Apache-2.0`;
+  Copyright 2026 Innvt contributors) supplies `C807` stateless single-shot
+  text-transform request, disclosure, and port contracts.
+
+## ADR-001 Multimodal Media Artifact-Path Contracts (Framework Wave 21)
+
+- `UnifiedAiMediaArtifactContracts.cs` (`// SPDX-License-Identifier: Apache-2.0`;
+  Copyright 2026 Innvt contributors) adds additive ABI-1 media artifact descriptors,
+  MIME/magic/dimension validation (`AiMediaArtifactMediaPolicy`), quota policy,
+  unresolved-ownership-safe `AiMediaArtifactScratchLease`, `IAiMediaArtifactScratchStore`,
+  and `IUnifiedAiMultimodalClient` without altering any existing consumer contracts.
+- `UnifiedAiGovernanceContracts.cs` & `Frozen02ValidationContext.cs` (`R917 / C1422`, Wave 24):
+  adds `AiWorkspaceConsentStatus`, `AiWorkspaceConsentDecision`, `IAiWorkspaceOwnerConsentGate`,
+  `DenyAllWorkspaceConsentGate`, `UnifiedAiGovernanceRegistration.ConsentGate`, and
+  `Frozen02ValidationContext.WithConsentGeneration` / `WorkspaceConsentGeneration` propagation
+  while preserving backwards compatibility when no gate is supplied.
+
+## Stage 2 Language-Track & Hardware-Tier Extensions (Framework Wave 26)
+
+- `UnifiedAiRoutingContracts.cs`, `UnifiedAiSafetyAndHardwareContracts.cs`, and
+  `UnifiedAiMediaArtifactContracts.cs`: add `AiLanguageTrack` (`Unspecified`, `Global`,
+  `Indic`), `AiIndicChampionDescriptor`, optional init-only `LanguageTrack` /
+  `HardwareTier` properties on `AiRoutingPolicy`, `AiMultimodalSpecialistRequest`, and
+  `AiMultimodalCompositeRequest`, plus additive Stage 2 availability properties on
+  `AiRuntimeAvailabilitySnapshot` (`IsStage2Integrated`, `LanguageTracks`,
+  `ActiveLanguageTrack`, `Stage2ModelsCount`, `GlobalModelsCount`, `IndicModelsCount`,
+  `TotalCatalogModels`, `CatalogSource`, `IndicChampions`) with zero breaking changes to
+  existing positional constructors or callers.
+
+## Phase 20 — MemKernel, Owner Publication & Harness Progress Contracts
+
+- `MemKernelContracts.cs` (`// SPDX-License-Identifier: Apache-2.0`; Copyright 2026 Innvt
+  contributors): adds `IMemKernelStore`, `MemKernelTrustRing` (`User = 0 > Tool = 1 > Assistant = 2`),
+  `MemKernelZone`, `MemKernelStoreConfig` (`32 KB – 4 MB`, default `128 KB`), `MemKernelFact`,
+  `MemKernelQuery`, `MemKernelSubagentBrief`, `MemKernelIngestResult`, and `MemKernelSnapshot`.
+- `UnifiedAiOwnerPublicationContracts.cs` & `UnifiedAiTextTransformContracts.cs` (`Apache-2.0`):
+  adds out-of-band `AiOwnerPublicationPermit` (`P07-022`/`C1422`), `AiOwnerCommitReturnReceipt`
+  (`P07-027`), and `AiTextTransformContractDescriptor` (`EVA-081`), plus optional
+  `UnifiedAiGovernanceRegistration.MemKernelStore`.
+- `Harness/HarnessProgressContracts.cs` (`// SPDX-License-Identifier: MIT`; Copyright (c) 2026
+  Innvt contributors): adds bounded `HarnessRunProgressSnapshot` (`EVA-095`).
+
+## Wave 30 — Clean-Room Firecrawl Abstractions (`IFirecrawlEngine`)
+
+- `FirecrawlContracts.cs` & `UnifiedAiGovernanceContracts.cs` (`// SPDX-License-Identifier: Apache-2.0`;
+  Copyright 2026 Innvt contributors): add `IFirecrawlEngine`, `FirecrawlScrapeRequest`,
+  `FirecrawlCrawlRequest`, `FirecrawlMapRequest`, `FirecrawlArchiveBundle`,
+  `FirecrawlMemKernelIngestOptions` (strictly `[T]`/`[A]`, refusing `User` ring), `FirecrawlSsrfPolicy`,
+  response records, and optional `UnifiedAiGovernanceRegistration.FirecrawlEngine`.

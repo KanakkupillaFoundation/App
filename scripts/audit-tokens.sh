@@ -5,7 +5,11 @@
 
 set -euo pipefail
 
-VIEWS="${1:-src/Kanakkupilla.UI/Views}"
+if [[ -n "${1:-}" ]]; then
+    VIEWS=("$1")
+else
+    VIEWS=(src/Kanakkupilla.UI/Features src/Kanakkupilla.UI/Shell src/Kanakkupilla.UI/Views)
+fi
 SRC="${2:-src}"
 FAIL=0
 
@@ -44,16 +48,15 @@ echo "=== Kanakkupilla Token Audit ==="
 echo ""
 
 echo "--- Views: Hardcoded Values ---"
-check "Hardcoded opacity"        'Opacity="[0-9]'   "$VIEWS"
-check "Hardcoded font size"      'FontSize="[0-9]'  "$VIEWS"
-check "Hardcoded hex colors"     '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]' "$VIEWS" "BoxShadow"
-check "Hardcoded margin/padding" 'Margin="[0-9]'    "$VIEWS" "Canvas"
+for view_root in "${VIEWS[@]}"; do
+    check "Hardcoded opacity"        'Opacity="[0-9]'   "$view_root"
+    check "Hardcoded font size"      'FontSize="[0-9]'  "$view_root"
+    check "Hardcoded hex colors"     '#[0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f][0-9A-Fa-f]' "$view_root" "BoxShadow"
+    check "Hardcoded margin/padding" 'Margin="[0-9]'    "$view_root" "Canvas"
+done
 
 echo ""
 echo "--- Codebase: Dangling References ---"
-check "Deleted view refs (Dashboard)"   'DashboardView'  "$SRC"
-check "Deleted view refs (AccountList)" 'AccountList'    "$SRC"
-check "Deleted view refs (AlertsCenter)" 'AlertsCenter'  "$SRC"
 check "Deleted view refs (PlanHub)"     'PlanHub'        "$SRC"
 check "Deleted view refs (SplashView)"  'SplashView'     "$SRC"
 

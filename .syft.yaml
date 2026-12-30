@@ -1,0 +1,18 @@
+check-for-app-update: false
+
+source:
+  base-path: .
+
+exclude:
+  - ./.git/**
+  - ./.dotnet/**
+  - ./artifacts/**
+
+license:
+  content: none
+
+file:
+  metadata:
+    selection: owned-by-package
+    digests:
+      - sha256

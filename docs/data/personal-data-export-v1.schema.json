@@ -1,0 +1,2888 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kanakkupilla personal-data export format 1",
+  "description": "Structural contract for the current explicit format-1 projection. The five documented additive Quick Start fields are optional for earlier exports; other historical producer shapes are not certified. Unknown optional properties remain allowed.",
+  "$comment": "SPDX-License-Identifier: MIT. Copyright (c) 2026 Kanakkupilla contributors. This self-contained schema declares no published $id. It does not prove cross-record references, record-count arithmetic, ledger invariants, absence of secrets, encrypted-backup compatibility or JSON import support. The exporter explicit projection and security verification remain authoritative.",
+  "type": "object",
+  "properties": {
+    "formatVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "exportedAtUtc": {
+      "$ref": "#/$defs/UtcTimestamp"
+    },
+    "appVersion": {
+      "type": "string"
+    },
+    "securityNotice": {
+      "type": "string"
+    },
+    "profile": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Profile"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "data": {
+      "$ref": "#/$defs/DataCollections"
+    },
+    "recordCount": {
+      "type": "integer",
+      "description": "Producer-reported count. Arithmetic correspondence with profile and collection lengths is outside this schema."
+    }
+  },
+  "required": [
+    "formatVersion",
+    "exportedAtUtc",
+    "appVersion",
+    "securityNotice",
+    "profile",
+    "data",
+    "recordCount"
+  ],
+  "additionalProperties": true,
+  "$defs": {
+    "GuidValue": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "Lowercase standard GUID text. The all-zero value is permitted; shape does not establish identity or a referenced record."
+    },
+    "DateValue": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "DateOnly text in yyyy-MM-dd form. Format is an annotation unless the chosen validator enables format assertions."
+    },
+    "UtcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,7})?(?:Z|\\+00:00)$",
+      "description": "UTC ISO 8601 text emitted by the producer. Format is an annotation unless the chosen validator enables format assertions."
+    },
+    "EnumText": {
+      "type": "string",
+      "description": "Source enum ToString representation, including flags combinations or numeric representations. No closed set of values is imposed."
+    },
+    "TextValue": {
+      "type": "string"
+    },
+    "IntegerValue": {
+      "type": "integer"
+    },
+    "NumberValue": {
+      "type": "number",
+      "description": "JSON number; financial decimal values require decimal-preserving handling by consumers."
+    },
+    "BooleanValue": {
+      "type": "boolean"
+    },
+    "NullableGuidValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/GuidValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableDateValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/DateValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableUtcTimestamp": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableEnumText": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/EnumText"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableTextValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/TextValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableIntegerValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableNumberValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NumberValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "NullableBooleanValue": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "DataCollections": {
+      "type": "object",
+      "description": "The current producer emits all 41 collections, including empty arrays. This schema does not establish row ordering, reference integrity or accounting consistency.",
+      "properties": {
+        "householdMembers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/HouseholdMember"
+          }
+        },
+        "accounts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Account"
+          }
+        },
+        "incomeSources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/IncomeSource"
+          }
+        },
+        "loanEmis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LoanEmi"
+          }
+        },
+        "loanEmiServicingHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LoanEmiServicingEvent"
+          }
+        },
+        "subscriptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Subscription"
+          }
+        },
+        "subscriptionPriceHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubscriptionPriceChange"
+          }
+        },
+        "subscriptionLifecycleHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubscriptionLifecycleEvent"
+          }
+        },
+        "subscriptionRenewals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SubscriptionRenewal"
+          }
+        },
+        "recurringExpenses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecurringExpense"
+          }
+        },
+        "recurringInvestments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecurringInvestment"
+          }
+        },
+        "recurringSavings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecurringSaving"
+          }
+        },
+        "recurringContributions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecurringContribution"
+          }
+        },
+        "recurringOccurrenceSkips": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecurringOccurrenceSkip"
+          }
+        },
+        "budgets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Budget"
+          }
+        },
+        "budgetRevisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/BudgetRevision"
+          }
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Goal"
+          }
+        },
+        "goalRevisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/GoalRevision"
+          }
+        },
+        "recurringTransactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/RecurringTransaction"
+          }
+        },
+        "transactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Transaction"
+          }
+        },
+        "transactionSplits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TransactionSplit"
+          }
+        },
+        "statementImports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatementImport"
+          }
+        },
+        "statementImportRows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatementImportRow"
+          }
+        },
+        "merchantAliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/MerchantAlias"
+          }
+        },
+        "categoryPresentationPreferences": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CategoryPresentationPreference"
+          }
+        },
+        "statementReviewDecisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StatementReviewDecision"
+          }
+        },
+        "ledgerEntries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LedgerEntry"
+          }
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Tag"
+          }
+        },
+        "transactionTags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TransactionTag"
+          }
+        },
+        "transactionCaptureDefaults": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TransactionCaptureDefault"
+          }
+        },
+        "transactionCaptureTemplates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TransactionCaptureTemplate"
+          }
+        },
+        "assets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Asset"
+          }
+        },
+        "assetOwnerships": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetOwnership"
+          }
+        },
+        "assetValuationSnapshots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AssetValuationSnapshot"
+          }
+        },
+        "liabilities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Liability"
+          }
+        },
+        "exchangeRates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ExchangeRate"
+          }
+        },
+        "financialAlerts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FinancialAlert"
+          }
+        },
+        "whatIfScenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/WhatIfScenario"
+          }
+        },
+        "auditLogEntries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AuditLogEntry"
+          }
+        },
+        "setupProgress": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SetupProgress"
+          }
+        },
+        "financialTipHistory": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/FinancialTip"
+          }
+        }
+      },
+      "required": [
+        "householdMembers",
+        "accounts",
+        "incomeSources",
+        "loanEmis",
+        "loanEmiServicingHistory",
+        "subscriptions",
+        "subscriptionPriceHistory",
+        "subscriptionLifecycleHistory",
+        "subscriptionRenewals",
+        "recurringExpenses",
+        "recurringInvestments",
+        "recurringSavings",
+        "recurringContributions",
+        "recurringOccurrenceSkips",
+        "budgets",
+        "budgetRevisions",
+        "goals",
+        "goalRevisions",
+        "recurringTransactions",
+        "transactions",
+        "transactionSplits",
+        "statementImports",
+        "statementImportRows",
+        "merchantAliases",
+        "categoryPresentationPreferences",
+        "statementReviewDecisions",
+        "ledgerEntries",
+        "tags",
+        "transactionTags",
+        "transactionCaptureDefaults",
+        "transactionCaptureTemplates",
+        "assets",
+        "assetOwnerships",
+        "assetValuationSnapshots",
+        "liabilities",
+        "exchangeRates",
+        "financialAlerts",
+        "whatIfScenarios",
+        "auditLogEntries",
+        "setupProgress",
+        "financialTipHistory"
+      ],
+      "additionalProperties": true
+    },
+    "Profile": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteProfile. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "displayName": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "preferredCurrency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "preferredLanguage": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "themePreference": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "hasCompletedSetup": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isPinEnabled": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "hasPinCredential": {
+          "$ref": "#/$defs/BooleanValue",
+          "description": "Credential-presence indicator only. Credential material is excluded from the defined projection."
+        },
+        "isBiometricEnabled": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "areLocalNotificationsEnabled": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "areAmountsHidden": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "fontScale": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "bottomNavigationLayout": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "preferredCurrency",
+        "preferredLanguage",
+        "themePreference",
+        "hasCompletedSetup",
+        "isPinEnabled",
+        "hasPinCredential",
+        "isBiometricEnabled",
+        "areLocalNotificationsEnabled",
+        "areAmountsHidden",
+        "fontScale",
+        "bottomNavigationLayout",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "Account": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteAccount. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "ownerId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "accountType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "initialBalance": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "iconKey": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "minimumBalanceThreshold": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "maximumBalanceThreshold": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "sortOrder": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "ownerId",
+        "name",
+        "accountType",
+        "currency",
+        "initialBalance",
+        "iconKey",
+        "minimumBalanceThreshold",
+        "maximumBalanceThreshold",
+        "isArchived",
+        "sortOrder",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "HouseholdMember": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteHouseholdMember. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "sortOrder": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "sortOrder",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "IncomeSource": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteIncomeSource. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "ownerId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "creditAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "grossAmount": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "taxWithheldAmount": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "frequency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "everyNMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "expectedDayOfMonth": {
+          "$ref": "#/$defs/NullableIntegerValue"
+        },
+        "startDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "ownerId",
+        "creditAccountId",
+        "name",
+        "amount",
+        "grossAmount",
+        "taxWithheldAmount",
+        "currency",
+        "frequency",
+        "everyNMonths",
+        "expectedDayOfMonth",
+        "startDate",
+        "endDate",
+        "isActive",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "LoanEmi": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteLoanEmi. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "debitAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "principalAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "outstandingAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "emiAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "annualInterestRate": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "originalTenureMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "remainingMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "dueDayOfMonth": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "startDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "closureDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "closureKind": {
+          "$ref": "#/$defs/NullableEnumText"
+        },
+        "closureReason": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "closedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "debitAccountId",
+        "name",
+        "principalAmount",
+        "outstandingAmount",
+        "emiAmount",
+        "annualInterestRate",
+        "originalTenureMonths",
+        "remainingMonths",
+        "dueDayOfMonth",
+        "currency",
+        "startDate",
+        "endDate",
+        "closureDate",
+        "closureKind",
+        "closureReason",
+        "closedAtUtc",
+        "isActive",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "LoanEmiServicingEvent": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteLoanEmiServicingEvent. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "loanEmiId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "eventType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "effectiveDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "paymentAmount": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "principalComponent": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "interestComponent": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "prepaymentStrategy": {
+          "$ref": "#/$defs/NullableEnumText"
+        },
+        "rateChangeStrategy": {
+          "$ref": "#/$defs/NullableEnumText"
+        },
+        "previousOutstandingAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "newOutstandingAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "previousAnnualInterestRate": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "newAnnualInterestRate": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "previousEmiAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "newEmiAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "previousRemainingMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "newRemainingMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "previousIsActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "newIsActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "note": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "recordedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "loanEmiId",
+        "transactionId",
+        "eventType",
+        "effectiveDate",
+        "paymentAmount",
+        "principalComponent",
+        "interestComponent",
+        "prepaymentStrategy",
+        "rateChangeStrategy",
+        "previousOutstandingAmount",
+        "newOutstandingAmount",
+        "previousAnnualInterestRate",
+        "newAnnualInterestRate",
+        "previousEmiAmount",
+        "newEmiAmount",
+        "previousRemainingMonths",
+        "newRemainingMonths",
+        "previousIsActive",
+        "newIsActive",
+        "note",
+        "recordedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "Subscription": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteSubscription. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "debitAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "billingFrequency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "everyNMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "nextBillingDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "startDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "trialEndDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "isEssential": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isAutoRenewing": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "cancellationEffectiveDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "cancellationReason": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "cancellationRequestedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        },
+        "wasActiveBeforeCancellation": {
+          "$ref": "#/$defs/NullableBooleanValue"
+        },
+        "wasAutoRenewingBeforeCancellation": {
+          "$ref": "#/$defs/NullableBooleanValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "debitAccountId",
+        "name",
+        "category",
+        "amount",
+        "currency",
+        "billingFrequency",
+        "everyNMonths",
+        "nextBillingDate",
+        "startDate",
+        "endDate",
+        "trialEndDate",
+        "isEssential",
+        "isAutoRenewing",
+        "cancellationEffectiveDate",
+        "cancellationReason",
+        "cancellationRequestedAtUtc",
+        "wasActiveBeforeCancellation",
+        "wasAutoRenewingBeforeCancellation",
+        "isActive",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "SubscriptionPriceChange": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteSubscriptionPriceChange. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "subscriptionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "previousAmount": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "previousCurrency": {
+          "$ref": "#/$defs/NullableEnumText"
+        },
+        "newAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "newCurrency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "effectiveDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "reason": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "isInitial": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "recordedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "subscriptionId",
+        "previousAmount",
+        "previousCurrency",
+        "newAmount",
+        "newCurrency",
+        "effectiveDate",
+        "reason",
+        "isInitial",
+        "recordedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "SubscriptionLifecycleEvent": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteSubscriptionLifecycleEvent. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "subscriptionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "eventType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "effectiveDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "note": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "recordedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "subscriptionId",
+        "eventType",
+        "effectiveDate",
+        "note",
+        "recordedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "SubscriptionRenewal": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteSubscriptionRenewal. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "subscriptionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "occurrenceDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "recordedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "subscriptionId",
+        "transactionId",
+        "occurrenceDate",
+        "amount",
+        "currency",
+        "recordedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "RecurringExpense": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteRecurringExpense. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "accountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "frequency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "everyNMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "dueDayOfMonth": {
+          "$ref": "#/$defs/NullableIntegerValue"
+        },
+        "startDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "accountId",
+        "name",
+        "category",
+        "amount",
+        "currency",
+        "frequency",
+        "everyNMonths",
+        "dueDayOfMonth",
+        "startDate",
+        "endDate",
+        "isActive",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "RecurringInvestment": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteRecurringInvestment. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "debitAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "assetClass": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "instrumentType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "instrumentName": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "assetId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "goalId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "expectedAnnualReturnPercent": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "everyNMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "startDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "debitAccountId",
+        "name",
+        "assetClass",
+        "instrumentType",
+        "instrumentName",
+        "assetId",
+        "goalId",
+        "expectedAnnualReturnPercent",
+        "amount",
+        "currency",
+        "everyNMonths",
+        "startDate",
+        "endDate",
+        "isActive",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "RecurringSaving": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteRecurringSaving. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "sourceAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "bankAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "instrumentType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "goalId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "expectedAnnualReturnPercent": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "everyNMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "startDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "sourceAccountId",
+        "bankAccountId",
+        "name",
+        "instrumentType",
+        "goalId",
+        "expectedAnnualReturnPercent",
+        "amount",
+        "currency",
+        "everyNMonths",
+        "startDate",
+        "endDate",
+        "isActive",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "RecurringContribution": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteRecurringContribution. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "recurringInvestmentId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "recurringSavingId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "occurrenceDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "goalId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "goalName": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "goalAmount": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "goalCurrency": {
+          "$ref": "#/$defs/NullableEnumText"
+        },
+        "sourceRateToInr": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "goalRateToInr": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "recurringInvestmentId",
+        "recurringSavingId",
+        "transactionId",
+        "occurrenceDate",
+        "amount",
+        "currency",
+        "goalId",
+        "goalName",
+        "goalAmount",
+        "goalCurrency",
+        "sourceRateToInr",
+        "goalRateToInr",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "RecurringOccurrenceSkip": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteRecurringOccurrenceSkip. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "occurrenceDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "reason": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "skippedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "loanEmiId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "subscriptionId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "recurringExpenseId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "recurringInvestmentId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "recurringSavingId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "occurrenceDate",
+        "reason",
+        "skippedAtUtc",
+        "loanEmiId",
+        "subscriptionId",
+        "recurringExpenseId",
+        "recurringInvestmentId",
+        "recurringSavingId"
+      ],
+      "additionalProperties": true
+    },
+    "Budget": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteBudget. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "limitAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "frequency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "startDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "category",
+        "limitAmount",
+        "currency",
+        "frequency",
+        "startDate",
+        "endDate",
+        "isActive",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "BudgetRevision": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteBudgetRevision. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "budgetId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "sequence": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "revisionKind": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "limitAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "frequency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "startDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "effectiveFromDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "recordedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "budgetId",
+        "userId",
+        "sequence",
+        "revisionKind",
+        "category",
+        "limitAmount",
+        "currency",
+        "frequency",
+        "startDate",
+        "endDate",
+        "isActive",
+        "effectiveFromDate",
+        "recordedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "Goal": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteGoal. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "targetAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "savedAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "manualSavedAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "startDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "targetDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "iconKey": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "isCompleted": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "targetAmount",
+        "savedAmount",
+        "manualSavedAmount",
+        "currency",
+        "startDate",
+        "targetDate",
+        "iconKey",
+        "isCompleted",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "GoalRevision": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteGoalRevision. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "goalId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "sequence": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "revisionKind": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "targetAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "manualSavedAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "startDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "targetDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "iconKey": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "effectiveFromDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "recordedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "goalId",
+        "userId",
+        "sequence",
+        "revisionKind",
+        "name",
+        "targetAmount",
+        "manualSavedAmount",
+        "currency",
+        "startDate",
+        "targetDate",
+        "iconKey",
+        "isArchived",
+        "effectiveFromDate",
+        "recordedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "RecurringTransaction": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteRecurringTransaction. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "transactionType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "note": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "frequency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "startDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "endDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "lastGeneratedDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "dayOfMonth": {
+          "$ref": "#/$defs/NullableIntegerValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "accountId",
+        "amount",
+        "currency",
+        "transactionType",
+        "category",
+        "note",
+        "frequency",
+        "startDate",
+        "endDate",
+        "lastGeneratedDate",
+        "dayOfMonth",
+        "isActive",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "Transaction": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteTransaction. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "transactionType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "note": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "transactionDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "transferToAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "recurringTransactionId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "isOpeningBalance": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "reversalOfTransactionId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "supersedesTransactionId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "correctionReason": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "correctionRecordedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "accountId",
+        "amount",
+        "currency",
+        "transactionType",
+        "category",
+        "note",
+        "transactionDate",
+        "transferToAccountId",
+        "recurringTransactionId",
+        "isOpeningBalance",
+        "reversalOfTransactionId",
+        "supersedesTransactionId",
+        "correctionReason",
+        "correctionRecordedAtUtc",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "LedgerEntry": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteLedgerEntry. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "direction": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "transactionId",
+        "accountId",
+        "direction",
+        "amount",
+        "currency",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "TransactionSplit": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteTransactionSplit. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "sortOrder": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "transactionId",
+        "category",
+        "amount",
+        "sortOrder",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "StatementImport": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteStatementImport. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "sourceFileName": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "contentSha256": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "periodStart": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "periodEnd": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "openingBalance": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "closingBalance": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "statementCredits": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "statementDebits": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "importedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "accountId",
+        "sourceFileName",
+        "contentSha256",
+        "schemaVersion",
+        "currency",
+        "periodStart",
+        "periodEnd",
+        "openingBalance",
+        "closingBalance",
+        "statementCredits",
+        "statementDebits",
+        "importedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "StatementImportRow": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteStatementImportRow. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "statementImportId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "rowNumber": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "sourceReference": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "referenceKey": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "deduplicationKey": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "transactionDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "transactionType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "note": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "tags": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "runningBalance": {
+          "$ref": "#/$defs/NullableNumberValue"
+        },
+        "resolution": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "statementImportId",
+        "accountId",
+        "transactionId",
+        "rowNumber",
+        "sourceReference",
+        "referenceKey",
+        "deduplicationKey",
+        "transactionDate",
+        "transactionType",
+        "amount",
+        "currency",
+        "category",
+        "note",
+        "tags",
+        "runningBalance",
+        "resolution",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "MerchantAlias": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteMerchantAlias. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "aliasText": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "normalizedAlias": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "labels": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "updatedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "transactionType",
+        "aliasText",
+        "normalizedAlias",
+        "category",
+        "labels",
+        "isActive",
+        "createdAtUtc",
+        "updatedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "CategoryPresentationPreference": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteCategoryPresentationPreference. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "canonicalCategoryKey": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "displayNameOverride": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "groupKey": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "iconKey": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "colorHex": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "isVisible": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "nature": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "searchAliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Decoded search aliases. The serialized storage field is not part of this projection."
+        },
+        "sortOrder": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "updatedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "transactionType",
+        "canonicalCategoryKey",
+        "displayNameOverride",
+        "groupKey",
+        "iconKey",
+        "colorHex",
+        "isVisible",
+        "nature",
+        "searchAliases",
+        "sortOrder",
+        "createdAtUtc",
+        "updatedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "StatementReviewDecision": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteStatementReviewDecision. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "statementImportRowId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "action": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "merchantAliasId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "reversesDecisionId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "previousCategory": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "previousLabels": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "selectedCategory": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "selectedLabels": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "matchReason": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "recordedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "statementImportRowId",
+        "transactionId",
+        "action",
+        "merchantAliasId",
+        "reversesDecisionId",
+        "previousCategory",
+        "previousLabels",
+        "selectedCategory",
+        "selectedLabels",
+        "matchReason",
+        "recordedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "Tag": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteTag. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "colorHex": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "colorHex",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "TransactionTag": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteTransactionTag. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "transactionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "tagId": {
+          "$ref": "#/$defs/GuidValue"
+        }
+      },
+      "required": [
+        "transactionId",
+        "tagId"
+      ],
+      "additionalProperties": true
+    },
+    "TransactionCaptureDefault": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteTransactionCaptureDefault. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "transactionType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "transferToAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "updatedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "transactionType",
+        "accountId",
+        "category",
+        "transferToAccountId",
+        "updatedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "TransactionCaptureTemplate": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteTransactionCaptureTemplate. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "transactionType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "category": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "transferToAccountId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "amount",
+        "transactionType",
+        "accountId",
+        "category",
+        "transferToAccountId",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "Asset": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteAsset. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "category": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "notes": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "category",
+        "notes",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "AssetOwnership": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteAssetOwnership. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "assetId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "householdMemberId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "sharePercentage": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "householdMemberId",
+        "sharePercentage",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "AssetValuationSnapshot": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteAssetValuation. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "assetId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "amount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "asOfDate": {
+          "$ref": "#/$defs/DateValue"
+        },
+        "method": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "source": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "confidence": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "notes": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "supersedesSnapshotId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "assetId",
+        "amount",
+        "currency",
+        "asOfDate",
+        "method",
+        "source",
+        "confidence",
+        "notes",
+        "supersedesSnapshotId",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "Liability": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteLiability. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "securedAssetId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "loanEmiId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "category": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "outstandingAmount": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "annualInterestRate": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "notes": {
+          "$ref": "#/$defs/NullableTextValue"
+        },
+        "isArchived": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "securedAssetId",
+        "loanEmiId",
+        "name",
+        "category",
+        "outstandingAmount",
+        "currency",
+        "annualInterestRate",
+        "notes",
+        "isArchived",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "ExchangeRate": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteExchangeRate. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "currency": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "rateToInr": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "notes": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "isActive": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "updatedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "currency",
+        "rateToInr",
+        "notes",
+        "isActive",
+        "createdAtUtc",
+        "updatedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "FinancialAlert": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteFinancialAlert. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "alertType": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "severity": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "title": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "message": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "dueDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        },
+        "relatedEntityId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "isRead": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "isDismissed": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "alertType",
+        "severity",
+        "title",
+        "message",
+        "dueDate",
+        "relatedEntityId",
+        "isRead",
+        "isDismissed",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "WhatIfScenario": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteWhatIfScenario. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "name": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "monthlyIncomeChange": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "monthlyExpenseChange": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "oneTimeExpense": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "extraEmiPayment": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "extraSavings": {
+          "$ref": "#/$defs/NumberValue"
+        },
+        "projectionMonths": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "name",
+        "monthlyIncomeChange",
+        "monthlyExpenseChange",
+        "oneTimeExpense",
+        "extraEmiPayment",
+        "extraSavings",
+        "projectionMonths",
+        "createdAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "AuditLogEntry": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteAuditLogEntry. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "userId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "action": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "entityType": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "entityId": {
+          "$ref": "#/$defs/NullableGuidValue"
+        },
+        "summary": {
+          "$ref": "#/$defs/TextValue"
+        },
+        "createdAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "action",
+        "entityType",
+        "entityId",
+        "summary",
+        "createdAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "SetupProgress": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteSetupProgress. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "userId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "schemaVersion": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "state": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "completedSteps": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "skippedSteps": {
+          "$ref": "#/$defs/EnumText"
+        },
+        "quickStartState": {
+          "$ref": "#/$defs/EnumText",
+          "$comment": "Documented additive format-1 property: earlier exports may omit it; the current producer always emits it."
+        },
+        "quickStartCompletedSteps": {
+          "$ref": "#/$defs/EnumText",
+          "$comment": "Documented additive format-1 property: earlier exports may omit it; the current producer always emits it."
+        },
+        "quickStartMethod": {
+          "$ref": "#/$defs/EnumText",
+          "$comment": "Documented additive format-1 property: earlier exports may omit it; the current producer always emits it."
+        },
+        "quickStartStartedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp",
+          "$comment": "Documented additive format-1 property: earlier exports may omit it; the current producer always emits it."
+        },
+        "quickStartCompletedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp",
+          "$comment": "Documented additive format-1 property: earlier exports may omit it; the current producer always emits it."
+        },
+        "incomeSourceId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "accountId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "recurringExpenseId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "loanEmiId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "subscriptionId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "goalId": {
+          "$ref": "#/$defs/GuidValue"
+        },
+        "startedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        },
+        "completedAtUtc": {
+          "$ref": "#/$defs/NullableUtcTimestamp"
+        },
+        "lastModifiedAtUtc": {
+          "$ref": "#/$defs/UtcTimestamp"
+        }
+      },
+      "required": [
+        "userId",
+        "schemaVersion",
+        "state",
+        "completedSteps",
+        "skippedSteps",
+        "incomeSourceId",
+        "accountId",
+        "recurringExpenseId",
+        "loanEmiId",
+        "subscriptionId",
+        "goalId",
+        "startedAtUtc",
+        "completedAtUtc",
+        "lastModifiedAtUtc"
+      ],
+      "additionalProperties": true
+    },
+    "FinancialTip": {
+      "type": "object",
+      "$comment": "Explicit financial projection in PersonalDataExportService.WriteFinancialTipHistory. Every defined field is written by the current producer; documented additive Quick Start fields remain optional for earlier format-1 files.",
+      "properties": {
+        "tipId": {
+          "$ref": "#/$defs/IntegerValue"
+        },
+        "isShown": {
+          "$ref": "#/$defs/BooleanValue"
+        },
+        "shownDate": {
+          "$ref": "#/$defs/NullableDateValue"
+        }
+      },
+      "required": [
+        "tipId",
+        "isShown",
+        "shownDate"
+      ],
+      "additionalProperties": true
+    }
+  }
+}

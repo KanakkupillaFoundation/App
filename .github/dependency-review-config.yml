@@ -1,0 +1,20 @@
+fail-on-severity: high
+fail-on-scopes:
+  - runtime
+  - development
+  - unknown
+license-check: true
+vulnerability-check: true
+deny-licenses:
+  - AGPL-3.0-only
+  - AGPL-3.0-or-later
+  - GPL-2.0-only
+  - GPL-2.0-or-later
+  - GPL-3.0-only
+  - GPL-3.0-or-later
+  - SSPL-1.0
+comment-summary-in-pr: never
+retry-on-snapshot-warnings: true
+retry-on-snapshot-warnings-timeout: 60
+show-openssf-scorecard: true
+show-patched-versions: true

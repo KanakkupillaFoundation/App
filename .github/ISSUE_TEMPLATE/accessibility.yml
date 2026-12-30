@@ -1,0 +1,52 @@
+name: Accessibility issue
+description: Report a barrier involving assistive technology, input, text, color, motion, or layout
+title: "[Accessibility]: "
+labels: ["accessibility"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - iOS
+        - iPadOS
+        - Windows
+        - macOS
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Device, OS, and app version
+    validations:
+      required: true
+  - type: checkboxes
+    id: context
+    attributes:
+      label: Accessibility context
+      options:
+        - label: TalkBack or VoiceOver
+        - label: Keyboard, switch, or alternative input
+        - label: Text size, zoom, or reflow
+        - label: Color, contrast, or appearance
+        - label: Motion or animation
+        - label: Touch target or gesture
+  - type: textarea
+    id: barrier
+    attributes:
+      label: Barrier
+      description: Describe the task you could not complete and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected accessible behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional evidence
+      description: Remove private financial data from screenshots, recordings, and logs.

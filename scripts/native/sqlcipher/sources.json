@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "sqlcipher": {
+    "repository": "https://github.com/sqlcipher/sqlcipher.git",
+    "tag": "v4.19.0",
+    "commit": "c4b275a47932888216bade83aff2bbc73df0ff85",
+    "version": "4.19.0",
+    "sqliteVersion": "3.53.4",
+    "license": "BSD-3-Clause",
+    "requiredSha256": {
+      "LICENSE.md": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
+      "SQLITE_LICENSE.md": "595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d",
+      "VERSION": "632cf989f3b8c2925dc35a67d06535db480cb97d53f78c14bb159f3de4e9bb04",
+      "src/crypto_cc.c": "8cf8bc772cc7291db1ddfc5a56277bca877caca7f3a5487efd0ee88c50584328",
+      "src/crypto_libtomcrypt.c": "389c700c0d47bb3a2b79c278893a65f9dbdda329d1ad209932f36c81455af899"
+    }
+  },
+  "libtomcrypt": {
+    "repository": "https://github.com/libtom/libtomcrypt.git",
+    "tag": "v1.18.2",
+    "commit": "7e7eb695d581782f04b24dc444cbfde86af59853",
+    "version": "1.18.2",
+    "licenseChoice": "Public-domain option 1; preserve complete original LICENSE",
+    "requiredSha256": {
+      "LICENSE": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
+      "makefile_include.mk": "42d7de2d5b1fc29aedd22066d36368233eefff10c5fa20f4f8ef22934f566bc5",
+      "src/headers/tomcrypt_custom.h": "9307a08ed0a43d4609048a5b5caf85c9650bc9820d6c0731c13a5afce70afdad"
+    }
+  },
+  "ownedEntropy": {
+    "path": "os_entropy.c",
+    "sha256": "b268734275d0a285759d3c4eb6f787a06a8781ffcf59ce9d6cedc06f1af006bc",
+    "excludedUpstreamSource": "src/prngs/rng_get_bytes.c",
+    "maximumRequestBytes": 4096,
+    "maximumInterruptedCalls": 16,
+    "failure": "Zero the accepted request buffer and return 0; no alternate entropy source"
+  },
+  "sqliteDefines": [
+    "SQLITE_HAS_CODEC", "SQLITE_TEMP_STORE=2", "SQLITE_THREADSAFE=1",
+    "SQLITE_EXTRA_INIT=sqlcipher_extra_init", "SQLITE_EXTRA_SHUTDOWN=sqlcipher_extra_shutdown",
+    "SQLITE_ENABLE_COLUMN_METADATA", "SQLITE_ENABLE_FTS3_PARENTHESIS", "SQLITE_ENABLE_FTS4",
+    "SQLITE_ENABLE_FTS5", "SQLITE_ENABLE_JSON1", "SQLITE_ENABLE_MATH_FUNCTIONS",
+    "SQLITE_ENABLE_RTREE", "SQLITE_ENABLE_SNAPSHOT", "SQLITE_DEFAULT_FOREIGN_KEYS=1"
+  ],
+  "libtomcryptDefines": [
+    "LTC_SOURCE", "LTC_NOTHING", "LTC_NO_MATH", "LTC_NO_FILE", "LTC_NO_TEST",
+    "LTC_RIJNDAEL", "LTC_CBC_MODE", "LTC_SHA1", "LTC_SHA256", "LTC_SHA512",
+    "LTC_HASH_HELPERS", "LTC_HMAC", "LTC_PKCS_5", "LTC_FORTUNA", "LTC_RNG_GET_BYTES"
+  ],
+  "featureProvenance": {
+    "source": "https://raw.githubusercontent.com/ericsink/cb/cd2922b8867e4360f0976601414bd24a3ad613d8/bld/cb.cs",
+    "sha256": "cc6796a99a4af6b9614545e31cda6e8e8cca0895e4805d0fe4a9e4dd19e6f58e",
+    "lines": "1246-1257 (shared features); SQLCipher targets invoke this feature set"
+  },
+  "platforms": {
+    "android": { "minimumApi": 31, "ndkRevision": "29.0.14206865", "abis": ["arm64-v8a", "armeabi-v7a", "x86", "x86_64"], "elfPageBytes": 16384, "crypto": "libtomcrypt" },
+    "macos": { "minimumVersion": "14.0", "architectures": ["arm64", "x86_64"], "crypto": "commoncrypto", "consumerFrameworks": ["Security", "CoreFoundation"] },
+    "ios-device": { "minimumVersion": "18.0", "architectures": ["arm64"], "crypto": "commoncrypto", "consumerFrameworks": ["Security", "CoreFoundation"], "linkage": "static; consumer must ForceLoad" },
+    "ios-simulator": { "minimumVersion": "18.0", "architectures": ["arm64", "x86_64"], "crypto": "commoncrypto", "consumerFrameworks": ["Security", "CoreFoundation"], "linkage": "static; consumer must ForceLoad" },
+    "linux": { "architectures": ["arm64", "x86_64"], "crypto": "libtomcrypt", "qualification": "host architecture only; libc compatibility belongs to the selected build host" }
+  },
+  "androidAlignmentGate": { "path": "scripts/release/android/verify-native-page-alignment.py", "sha256": "7771db2c300d112c8f538e29b376bc1d251be39af74e613d4b79ea5a15449750" },
+  "compatibility": "Preserve SQLCipher 4 defaults and existing encrypted connection strings; no implicit migration, rekey or plaintext fallback",
+  "outputQualification": "Unofficial community native builds; actual compiler, package, encrypted-database and runtime acceptance remain separate"
+}

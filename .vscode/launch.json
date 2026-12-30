@@ -2,27 +2,15 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Android: Build, Install & Run",
+      "name": "Desktop: Debug",
       "type": "coreclr",
       "request": "launch",
-      "preLaunchTask": "Run: Install & Launch (Debug)",
-      "program": "${workspaceFolder}/src/Kanakkupilla.Platform.Android/bin/Debug/net10.0-android/com.kanakkupilla.kanakkupilla-Signed.apk",
-      "noDebug": true
-    },
-    {
-      "name": "Android: Clean Install & Run",
-      "type": "coreclr",
-      "request": "launch",
-      "preLaunchTask": "Run: Clean Install (uninstall first, then Debug)",
-      "program": "${workspaceFolder}/src/Kanakkupilla.Platform.Android/bin/Debug/net10.0-android/com.kanakkupilla.kanakkupilla-Signed.apk",
-      "noDebug": true
-    },
-    {
-      "name": "iOS: Build & Run (Simulator)",
-      "type": "coreclr",
-      "request": "launch",
-      "preLaunchTask": "Run: iOS Simulator (Debug)",
-      "noDebug": true
+      "preLaunchTask": "Build: Desktop Debug",
+      "program": "${workspaceFolder}/src/Kanakkupilla.Platform.Desktop/bin/Debug/net10.0/Kanakkupilla.dll",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "KANAKKUPILLA_DEVELOPMENT_HOME": "${env:KANAKKUPILLA_DEVELOPMENT_HOME}"
+      }
     }
   ]
 }

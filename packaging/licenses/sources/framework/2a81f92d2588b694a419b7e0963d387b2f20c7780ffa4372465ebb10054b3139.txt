@@ -1,0 +1,159 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Abstractions source provenance
+
+## Fixed bytes and neutral private diagnostic reads
+
+[Buffers/IFixedCapacityByteBuffer.cs](Buffers/IFixedCapacityByteBuffer.cs) and
+[Storage/ExistingPrivateDiagnosticReadContracts.cs](Storage/ExistingPrivateDiagnosticReadContracts.cs)
+are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE).
+They define synchronous span borrowing, append-only/fixed-capacity byte ports,
+explicit nonpositive-default clear receipts, a bounded pure basename/request
+and neutral attempt/observation/redacted-fact/return contracts. No App/native
+reader, serializer, path policy, caller authority or upstream body is copied.
+
+The request validates its declared name syntax and positive input bound up to
+32 MiB before allocating its request object; it authenticates no actual root or
+allowlist. Default statuses/receipts, raw status/count facts, object identity
+and a terminal managed Task are not native or physical-return proof. Actual
+borrow/copy/owner-thread/callee/constructor/Task/native and product policy
+obligations belong to their genuine implementations and callers. All 31
+selected behavior definitions remain UNRUN in this source preparation; positive
+platform suppliers, original both-pass product integration and focused managed
+validation remain separate. The existing Abstractions MIT project, dependency
+shape and unrelated source headers/grants are unchanged; this section makes no
+new claim about unrelated source derivations.
+
+
+## Original historical migration owner ports
+
+`Lifecycle/OriginalProfileMigrationContracts.cs` is independently authored Innvt
+MIT source, Copyright (c) 2026 Innvt contributors; retain its SPDX header and
+root MIT grant. Its explicit nullable original-input/recovery/mutable-SQL ports
+and descriptive boundary/outcome enums supply no implementation, approving
+callback, SQL runner, resource authority or native/currentness proof. Actual
+original full Tasks, physical owners and all returned/unknown partials remain
+with their original implementations. No product source is copied or relicensed.
+
+## Optional immutable native action-leaf publication
+
+`Presentation/INativeSurfaceLeafPublicationBackend.cs` is independently authored
+original Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve its
+SPDX header and [root MIT grant](../../LICENSE). The additive optional capability
+and immutable publication/result/receipt contracts retain the same original
+registration owner; the original retirement interface is unchanged. No product
+action, persistence, resource funding or runtime authority is supplied. This
+addition is UNCOMPILED_UNRUN; actual managed/native and consumer qualification
+remains separately owned.
+
+## Optional strict text operations for new secure-storage requests
+
+`Security/SecureStorageRequestText.cs` and its accompanying `Security/README.md`
+are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and the [root MIT grant](../../LICENSE).
+They delegate strict UTF-8 counting and encoding to the BCL, without copying a
+product storage algorithm, product source body or Unicode implementation.
+
+Adoption is explicit at each original new-request call site. The addition changes
+no `ISecureStorageService` member or provider default and grants no storage or
+native authority. Original guards, error ordering, Task shape, stored/legacy
+representation rules, native ownership and cleanup remain product-owned.
+The source addition is UNCOMPILED_UNRUN; original adapter compatibility and actual
+provider behavior require separate qualification.
+
+
+## Extended Query Read-Feedback Contracts (`C1480-QUERY-STATE-D01` / Wave 12B)
+
+[Presentation/QueryReadFeedbackContracts.cs](Presentation/QueryReadFeedbackContracts.cs)
+is independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve its SPDX header and [root MIT grant](../../LICENSE).
+It extends the pure host-agnostic query presentation surface without modifying
+`QueryPresentationState`, distinguishing `Unrequested`, `InitialLoading`,
+`RefreshingWithData`, `Ready`, `KnownEmpty` (complete coverage only),
+`FilteredNoMatches`, `PartialCoverage`, `StaleWithData`, `Cancelled`,
+`FailedWithoutData`, and `FailedWithRetainedData` while keeping unrelated domain
+mutation status independent of read transitions.
+
+
+## Window Region Capability, Sovereign Foundation & Productivity Contracts (Wave 12C)
+
+[Presentation/WindowRegionCapabilityContracts.cs](Presentation/WindowRegionCapabilityContracts.cs),
+[Services/SovereignFoundationContracts.cs](Services/SovereignFoundationContracts.cs),
+and [Productivity/TaskAndJournalContracts.cs](Productivity/TaskAndJournalContracts.cs)
+are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE).
+They supply strictly additive pure capability/window-region snapshots
+(`C1480-C01-S01`), sovereign hosting/authority/conflict/exit/consent/interop
+contracts (`C1472-S02..S09`), and portable To-do/Journal workflow contracts
+(`C1171`) with zero changes to existing product or abstraction signatures.
+
+
+## Phase 9 Release, Uninstall, Staged Custody & Retained File Contracts (Wave 12D)
+
+[Lifecycle/AppReleaseUpdateContracts.cs](Lifecycle/AppReleaseUpdateContracts.cs),
+[Lifecycle/AppUninstallContracts.cs](Lifecycle/AppUninstallContracts.cs),
+[Lifecycle/StagedCellRetirementContracts.cs](Lifecycle/StagedCellRetirementContracts.cs),
+and [Storage/RetainedFileHandoffContracts.cs](Storage/RetainedFileHandoffContracts.cs)
+are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE).
+They define strictly additive AOT/trim-safe local/offline update-manifest evaluation,
+fail-closed clean-uninstall footprint planning, quota-safe staged cell retirement/held
+continuations (`C1444-S02`), and bounded retained-file handoff contracts (`C1436-TAPAL-CP018-FILE-HANDOFF-S02`)
+with zero network I/O, zero filesystem mutation side effects, and zero breaking changes
+to existing interfaces or consumer dependencies.
+
+
+## Multi-Device `C1480` Adaptive, Continuity, Glance & Multimodal Contracts (Wave 12E)
+
+[Presentation/AdaptivePostureNavigationContracts.cs](Presentation/AdaptivePostureNavigationContracts.cs),
+[Lifecycle/CrossDeviceContinuityHandoffContracts.cs](Lifecycle/CrossDeviceContinuityHandoffContracts.cs),
+[Presentation/GlanceProjectionContracts.cs](Presentation/GlanceProjectionContracts.cs),
+and [Presentation/MultimodalInputAndMaterialContracts.cs](Presentation/MultimodalInputAndMaterialContracts.cs)
+are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE).
+They supply strictly additive contracts for foldable/spatial list-detail planning (`C1480-A01-S01`),
+monotonic epoch-fenced continuity handoffs (`C1480-H01-S01`), privacy-first glance projections
+(`C1480-G01-S01`), and honest multimodal/visionOS material resolution (`C1480-X01-S01`).
+
+## Query Read Feedback Additive Transitions (Wave 12F / `C1480-QUERY-STATE-D01`)
+
+`Presentation/QueryReadFeedbackContracts.cs` adds opt-in `QueryReadFeedbackState.BeginRead` and
+`QueryReadFeedbackState.ApplyReadCancelled` helpers under the root MIT grant while keeping all
+existing constructor parameters, feedback kinds, and consumer adapters unchanged.
+
+
+## Wave 12G Sovereign, HighContrast & Bounded Raster Contracts
+
+[Services/SovereignWave12GContracts.cs](Services/SovereignWave12GContracts.cs),
+[Presentation/HighContrastPolicyContracts.cs](Presentation/HighContrastPolicyContracts.cs), and
+[Media/BoundedRasterContracts.cs](Media/BoundedRasterContracts.cs) are independently authored original
+Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve their SPDX headers and
+[root MIT grant](../../LICENSE). They define strictly additive open-source self-host baseline,
+topology transition, authority preservation, portable exit, privacy matrix, self-host preflight,
+versioned domain interop, HighContrast geometry, and bounded raster policy contracts with zero
+breaking changes to existing interfaces.
+
+
+## Wave 12H Multi-Device Routing, Paging/Draft, Wrist, Modal & Workspace Linearization Contracts
+
+- `Lifecycle/ContinuityTransportRoutingContracts.cs` (`C1480-G01-TRANSPORT-ROUTING01`)
+- `Lifecycle/WorkspacePrincipalOwnershipContracts.cs` (`C1357`)
+- `Presentation/QueryPagingAndDraftContracts.cs` (`C821-QUERY-PAGING-DRAFT-REUSE01`)
+- `Presentation/WristControlPresentationContracts.cs` (`C1480-T03-D01-WRISTCONTROL01`)
+- `Presentation/ModalOverlayInputPolicyContracts.cs` (`C1365`)
+
+These files are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE). They define strictly
+additive continuity routing, commit-vs-revocation phase, query paging/draft, wrist layout, and modal
+overlay input policy records with zero breaking changes to existing consumer APIs.
+
+
+## Wave 12I Phase 9 Lifecycle Transition & Design Token Manifest Contracts
+
+- `Lifecycle/AppLifecycleTransitionContracts.cs` (`C07` / `C16` / Phase 9)
+- `Presentation/DesignTokenManifestContracts.cs` (`C1160` / `C1174`)
+
+These files are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE). They define strictly
+additive pre-transition drain/backup/rollback gate records and `brand-overlay-v1` / Figma variable
+bridge contracts with zero breaking changes to existing consumer APIs.

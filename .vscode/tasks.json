@@ -1,176 +1,177 @@
 {
   "version": "2.0.0",
   "options": {
-    "env": {
-      "ANDROID_HOME": "${env:HOME}/Library/Android/sdk",
-      "JAVA_HOME": "/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home"
-    }
+    "cwd": "${workspaceFolder}"
   },
   "tasks": [
-    // ═══════════════════════════════════════════
-    //  SIMULATORS
-    // ═══════════════════════════════════════════
     {
-      "label": "iOS: Start All",
-      "type": "shell",
-      "command": "xcrun simctl boot 'iPhone SE (2nd generation)' 2>/dev/null; xcrun simctl boot 'iPhone 17 Pro' 2>/dev/null; open -a Simulator",
+      "label": "iOS: List simulators",
+      "type": "process",
+      "command": "xcrun",
+      "args": [
+        "simctl",
+        "list",
+        "devices",
+        "available"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "iOS: Shutdown selected simulator",
+      "type": "process",
+      "command": "xcrun",
+      "args": [
+        "simctl",
+        "shutdown",
+        "${input:iosUdid}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: List AVDs",
+      "type": "process",
+      "command": "${env:HOME}/Library/Android/sdk/emulator/emulator",
+      "args": [
+        "-list-avds"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "ADB: List connected devices",
+      "type": "process",
+      "command": "${env:HOME}/Library/Android/sdk/platform-tools/adb",
+      "args": [
+        "devices",
+        "-l"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build: Desktop Debug",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/Kanakkupilla.Platform.Desktop/Kanakkupilla.Platform.Desktop.csproj",
+        "-c",
+        "Debug"
+      ],
       "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
+      "group": "build"
     },
     {
-      "label": "iOS: Shutdown All",
-      "type": "shell",
-      "command": "xcrun simctl shutdown all",
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
-    },
-    {
-      "label": "Android: Start All",
-      "type": "shell",
-      "command": "${env:HOME}/Library/Android/sdk/emulator/emulator -avd Galaxy_S7_API24 -no-snapshot-load -gpu host & sleep 5 && ${env:HOME}/Library/Android/sdk/emulator/emulator -avd Pixel_9_Pro -no-snapshot-load -gpu host & wait",
-      "isBackground": true,
-      "problemMatcher": {
-        "pattern": { "regexp": "^$" },
-        "background": {
-          "activeOnStart": true,
-          "beginsPattern": ".",
-          "endsPattern": "^$"
-        }
-      },
-      "presentation": {
-        "reveal": "silent",
-        "panel": "dedicated"
-      }
-    },
-    {
-      "label": "Android: Shutdown All",
-      "type": "shell",
-      "command": "${env:HOME}/Library/Android/sdk/platform-tools/adb emu kill",
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
-    },
-
-    // ═══════════════════════════════════════════
-    //  ADB
-    // ═══════════════════════════════════════════
-    {
-      "label": "ADB: List Connected Devices",
-      "type": "shell",
-      "command": "${env:HOME}/Library/Android/sdk/platform-tools/adb devices -l",
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
-    },
-    {
-      "label": "ADB: Uninstall App",
-      "type": "shell",
-      "command": "${env:HOME}/Library/Android/sdk/platform-tools/adb uninstall com.kanakkupilla.kanakkupilla",
-      "problemMatcher": [],
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
-    },
-
-    // ═══════════════════════════════════════════
-    //  BUILD
-    // ═══════════════════════════════════════════
-    {
-      "label": "Build: Debug",
+      "label": "Build: Android Debug",
       "type": "process",
       "command": "dotnet",
       "args": [
         "build",
         "${workspaceFolder}/src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj",
-        "-c", "Debug"
+        "-c",
+        "Debug"
       ],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "problemMatcher": "$msCompile",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
+      "problemMatcher": [],
+      "group": "build"
     },
     {
-      "label": "Build: Release",
+      "label": "Build: iOS Debug",
       "type": "process",
       "command": "dotnet",
       "args": [
         "build",
-        "${workspaceFolder}/src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj",
-        "-c", "Release"
+        "${workspaceFolder}/src/Kanakkupilla.Platform.iOS/Kanakkupilla.Platform.iOS.csproj",
+        "-c",
+        "Debug",
+        "-r",
+        "iossimulator-arm64"
       ],
-      "group": "build",
-      "problemMatcher": "$msCompile",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
-    },
-
-    // ═══════════════════════════════════════════
-    //  RUN — Individual platform launch tasks
-    //  (referenced by .vscode/launch.json)
-    // ═══════════════════════════════════════════
-    {
-      "label": "Run: Install & Launch (Debug)",
-      "type": "shell",
-      "command": "dotnet build ${workspaceFolder}/src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj -c Debug -t:Install && ${env:HOME}/Library/Android/sdk/platform-tools/adb shell am start -n com.kanakkupilla.kanakkupilla/crc64e1fb321c08285b90.MainActivity",
-      "problemMatcher": "$msCompile",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
+      "problemMatcher": [],
+      "group": "build"
     },
     {
-      "label": "Run: Clean Install (uninstall first, then Debug)",
-      "type": "shell",
-      "command": "${env:HOME}/Library/Android/sdk/platform-tools/adb uninstall com.kanakkupilla.kanakkupilla 2>/dev/null; dotnet build ${workspaceFolder}/src/Kanakkupilla.Platform.Android/Kanakkupilla.Platform.Android.csproj -c Debug -t:Install && ${env:HOME}/Library/Android/sdk/platform-tools/adb shell am start -n com.kanakkupilla.kanakkupilla/crc64e1fb321c08285b90.MainActivity",
-      "problemMatcher": "$msCompile",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
-    },
-    {
-      "label": "Run: iOS Simulator (Debug)",
-      "type": "shell",
-      "command": "dotnet build ${workspaceFolder}/src/Kanakkupilla.Platform.iOS/Kanakkupilla.Platform.iOS.csproj -c Debug -r iossimulator-arm64 -t:Run",
-      "problemMatcher": "$msCompile",
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared"
-      }
-    },
-
-    // ═══════════════════════════════════════════
-    //  RUN (Clean Install & Launch — all devices)
-    // ═══════════════════════════════════════════
-    {
-      "label": "Run: Clean - Build - Install - Launch (All Devices)",
-      "type": "shell",
-      "command": "bash ${workspaceFolder}/.vscode/run-all.sh ${workspaceFolder}",
-      "group": "test",
-      "problemMatcher": "$msCompile",
+      "label": "Run: Android install and launch (preserves app data)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/scripts/dev/run-selected.py",
+        "--workspace",
+        "${workspaceFolder}",
+        "--android",
+        "${input:androidSerial}"
+      ],
+      "problemMatcher": [],
       "presentation": {
         "reveal": "always",
         "panel": "dedicated",
         "clear": true
       }
+    },
+    {
+      "label": "Run: Android clean install (erases selected app data)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/scripts/dev/run-selected.py",
+        "--workspace",
+        "${workspaceFolder}",
+        "--android",
+        "${input:androidSerial}",
+        "--clean"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Run: iOS simulator install and launch (preserves app data)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/scripts/dev/run-selected.py",
+        "--workspace",
+        "${workspaceFolder}",
+        "--ios",
+        "${input:iosUdid}"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Run: iOS simulator clean install (erases selected app data)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/scripts/dev/run-selected.py",
+        "--workspace",
+        "${workspaceFolder}",
+        "--ios",
+        "${input:iosUdid}",
+        "--clean"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "androidSerial",
+      "type": "promptString",
+      "description": "Target Android serial from adb devices (API 31 or later)."
+    },
+    {
+      "id": "iosUdid",
+      "type": "promptString",
+      "description": "Target booted iOS simulator UDID (iOS 18 or later)."
     }
   ]
 }

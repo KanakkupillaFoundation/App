@@ -1,0 +1,86 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Android native profile call source
+
+The Android module contains a source-only native-call ownership boundary. The C2
+header and C source define twelve operations; the internal C3 managed frame owns
+one selected image and its original operation, calls, output storage and descriptor
+receipts. This implementation supplies no profile backend, admission provider,
+default-enabled route or actual native library artifact.
+
+## Original image and call family
+
+The original host nominates an exact absolute native-image path and qualifies its
+actual bytes, dependencies, target ABI, packaging, loader context and lifetime.
+Retain the image owner before its one load attempt. It stores the returned handle
+before resolving twelve Cdecl exports and each address before delegate conversion.
+A partial or unreceived load remains held. There is no fallback soname, retry,
+automatic unload or finalizer; image retention is conservative host-process lifetime.
+Loading is effectful and cannot serve as cached capability discovery.
+
+The original operation retains its actual Android Context reference, image and
+existing Core `OperationLocalExceptionKeeper`. It performs no JNI Context getter.
+It privately issues and roots the exact call use, prospective descriptor and error
+receivers before unmanaged allocation. The 1..4096 source call-slot bound is not a
+physical allocation, native-stack, thread, borrow or whole-host funding grant.
+Every issued slot is once-only; a count does not refund or recycle it.
+
+Leaf operations copy and validate their own 2..256-byte NUL-terminated single-name
+storage before native copying. These are opaque filesystem bytes, not a portable
+path normalizer or a UTF-8 authority. The output is a separately owned 512-byte
+little-endian byte record. Native `stat64` remains inside the C implementation;
+its opaque snapshot is private evidence, never a managed platform struct or log.
+
+Returned control zero means the selected C2 libc operation returned, not that it
+succeeded or that the profile is admitted. Raw library return and `ErrnoValid`
+determine the observed native error. A successful call may retain a stale errno
+scalar without a native failure. Managed exception FIRST and native errno records
+remain separate; neither their capture order nor source counters define one
+physical chronology. On acquisition, raw new descriptor zero is valid and is
+retained before later readback/projection. Nonzero control or an unreceived call
+never makes old or prefilled output a fresh result.
+
+## Returns and retained debt
+
+The original parent receives the actual normal return or raw throw of the call's
+`Invoke` method from outside that method. That receipt is not the parent's own
+outer return, the original registration/full Task, its children, the Core lease
+tail, an actual JNI borrower or the full host return. The original caller retains
+and receives those separately.
+
+Descriptor uses require the same original parent, image and wire-qualified owner.
+Close attaches once to that owner and excludes new unrelated uses. A close attempted
+while another use is active refuses before the delegate and holds the claimed
+binding and invocation. There is no waiter, deferred retry, unlock, reopen, probe
+or descriptor-recycling path. Failed, partial and unknown operations retain their
+original owner graph and funding debt.
+
+Output/leaf retirement requires the original parent call receipt, known delegate
+return, complete wire copying whenever either retained control receipt is zero,
+known allocation returns and one retirement claim. Separate free attempts retain
+their raw pointers, entered/returned flags and failures. Managed snapshots do not
+borrow native pointers. Retiring those call buffers does not return the descriptor,
+image, Context, full original Task or host lifetime.
+
+## Source and qualification limits
+
+The managed project adds one Android-to-Core reference to reuse the existing keeper;
+it does not copy or relicense Core. The existing Android-to-Abstractions reference,
+net10.0-android target and minimum API24 declaration remain. The three reached project
+declarations are source-acyclic; no evaluated package/build graph is certified.
+The C and header are corresponding native source, not a supplied NDK build recipe,
+produced image, packaged binary or automatic build target.
+
+The C2/C3 source contracts and corrected managed lifetime body have been reviewed.
+They remain uncompiled and unrun. All sixteen C2 native cases and eleven C3 cases
+are prospective directions: **UNAUTHORED_UNCOMPILED_UNRUN**. This source cut adds no
+executable test bodies and supplies no native or managed execution result.
+
+Actual native build/package/minimum-OS/image identity, calling convention and loader
+behavior, backend/factory and actual host Context, UID, private ancestry, all old
+and new writers, provider/key, full original returns and physical funding remain
+separate qualification obligations. Source presence, a method return, a raw FD,
+logical projection or a manifest hash supplies none of those permissions.
+
+The new managed/C/header source is MPL-2.0 and retains its per-file notices; the
+existing keeper remains MIT. Preserve the Android module's original mixed
+provenance and all corresponding source and grants. See the [module provenance](../src/Innvt.Framework.Platform.Android/PROVENANCE.md), [MPL-2.0 grant](../LICENSES/MPL-2.0.txt) and [root MIT grant](../LICENSE).

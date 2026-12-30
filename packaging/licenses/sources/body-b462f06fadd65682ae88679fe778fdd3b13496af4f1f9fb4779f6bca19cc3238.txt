@@ -1,0 +1,242 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Profile.Desktop source provenance
+
+C1050 coherent existing-profile bridge retains independently authored original
+Innvt MIT source, Copyright (c) 2026 Innvt contributors. All production files
+retain MIT SPDX headers and the root grant. The new project references existing
+Abstractions/Core/Platform.Desktop public APIs; Core and Desktop remain
+Abstractions-only. No App/SQL package, friend assembly, reflection, native export,
+provider factory default or copied product controller is introduced.
+
+The original Options/Session entry remains MaintenanceExistingEncryptedKey. The
+additive explicit factory/overload and two internal continuing input shapes reuse
+that same actual owner, Namespace/Registry/one Plan/Backend/Core/Frame/provider.
+Returned Inputs is retained before original recovery/operation/fullTask getters,
+with direct raw prefix custody before clones/effects. Normal/observer forwarding
+uses pure owned before/after checks around the exact actual original policy;
+existing C2 source callers retain request/guard/FIRST/Task/partial outcomes. The
+source creates no App body or Task surrogate. Explicit unkeyed mode requires a
+genuine original existing readonly SQL owner and never invokes an early-key port.
+
+Namespace creates the same six cached delegates and existing two public aliases;
+views retain the same private D/G/O shallow clones. Common mode0 owns179+20W
+reference occurrences and224+40W named (242+40W expanded convention) scalars;
+C2 replaces old12ref Inputs by16ref Inputs, producing183+20W references with the
+same scalar count. These are the common9-type model, excluding existing C2
+registry/child/current payload/epoch/native graphs and all runtime/callee costs.
+The keyed derived class adds zero fields. The existing engine Core dead scalar
+correction is outside this common model. No field/source count funds resources.
+
+There are the same W slots/W+5heads/W+4TCS/W+5bodyTasks/13prefix reference
+elements and one added NamespaceStageUse. Constructor chaining and the retained
+initializer add actual body/callee/local/copy/error work; CLR/BCL/Task/async/EC,
+original factory/SQL/native/physical and unreturned constructor partials remain
+real. Original external global/child/consumer full Tasks and all authority stay
+with their genuine owners. Failed handoff never invents an external abort signal,
+successful bootstrap/End or whole-App completion from SessionLifecycle.
+
+The current source is composed from its qualified C937 maintenance-only and
+C958/C759/C885 continuing/family/early components over actual public source,
+with exact C1049 metadata/source corrections. Old acceptance cuts remain dated;
+current composition still requires genuine whole actual different review and
+Root/publication/consumer qualification. Historical229/154/55/72 families and36
+bridge conditions remain separate UNRUN requirements, never aggregate passes.
+Existing referenced mixed-license grants remain with their covered source.
+
+
+The current coherent private assembly additionally retains the exact original-MIT
+guarded same-session borrow and both corrected fresh-schema observers. The
+borrow adds no owned field/object/Task or closer; the observers add two scalar
+cells per actual selected Inputs and call the genuine observer freshly on every
+admitted verification. First actual classification is retained separately from
+fresh evidence; reentry/currentness/failure remains held. Old381 seals and the
+withdrawn success review remain historical. This composition requires genuinely
+different affected whole review; no prior positive review cures the old schema
+defect. Original App provider/SQL/Task/return and real native owners remain
+separate inputs. See the lifetime guide for exact borrow and source limits.
+
+
+## Explicit original migration handoff
+
+The same Session/boundary and zero-field common Inputs bridge are independently
+authored Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve the
+root grant and existing source headers. No product SQL/EF/backup/controller or
+new Task/CTS/runner/lease is copied or introduced. An optional public capability
+on the same actual binding avoids internal-type casts across assemblies.
+
+The extension declares seven Session reference cells and five scalars
+in every instance. First received SQL frame is separate from the mutable scope;
+later getters/arguments use existing scratch and never replace it. The same
+actual Core Task and exact call-only phase bridge precede original getters.
+Known SQL return and unknown cleanup are kept distinct from normal readiness;
+new current resources never rewrite frozen startup/capture state. Original
+barriers, key/mutable SQL/recovery owners and physical authority remain
+unsupplied inputs. The recorded C1301 strict four-production-project plus
+portable-fixture build reports zero host warnings/errors and ten passing managed
+groups; it does not execute the 32 migration conditions or six native-SQL
+corrective discriminants. Actual native migration and product qualification
+remain pending; source distribution is not readiness.
+
+The same reception integer holds nine independent normally-returned-result bits,
+including null; late historical-return Task receipt never fills skipped SQL or
+current results. Only exact prior masks plus original phases/once/currentness
+guards admit the next source stage. A known pending migration producer prevents
+requesting an archive cleanup Task. Existing async-return state-machine locals,
+ExecutionContext/Task/exception/monitor and original resource costs remain real
+and unproved; the seven/five declaration count is not a total heap bound.
+
+The selected migration Session receives shared failure during
+known-return observation, using its existing same-binding pure phase query. Actual
+callback errors remain retained, and no new observation/current work is admitted
+after shared hold. The change is independently authored Innvt MIT source; it adds
+no product SQL, native supplier, task producer, field or dependency. Source-only;
+all 32 selected conditions and the additional N01 source discriminants are unrun.
+
+
+## Explicit verified-new-profile mode
+
+The named `CreateVerifiedNewProfile` Options/Session and new-only completed
+capture borrow, fresh mode3 NoPrior-only schema predicate and same preparation
+Task/result wiring are independently authored original Innvt MIT source.
+Existing0/1/2 shapes, key representations, same Source/Core structural absence
+checks and C2 LiveMode2 remain. No key generation, SQL/VFS/EF or native supplier
+implementation is copied. The seven memory-only fixture cases and their project
+are separately original Innvt MIT work; referenced source keeps its own terms.
+
+Options adds four reference cells and one sentinel-policy scalar on every
+instance; existing mode stores3. Session prefix array13→14 retains the actual
+input preparation Task before later getters. Six existing snapshots remain;
+constructor exceptions/private path checks, extra array capacity/null checks,
+generic await/hoisted locals/EC/BCL and true original resource graphs cost real
+space/work and confer no physical budget or authority. Root actual aliases
+before callbacks/validation and preserve raw FIRST/partial/full Task outcomes.
+
+Bootstrap return precedes all operative C2 child reservation/preparation/
+attachment/token use. Only pending original Task/effect barrier/inert metadata
+may precede it; attachment precedes effect release. No second provider/lease/
+engine or release owner is introduced. Actual pre-mkdir preparation, complete
+absence/all-writer/no-UI/keychain policy and exclusive active NEWDB/schema/ready
+producer remain unsupplied. A unit Task/constructor/enum cannot supply them.
+
+
+The current migration/verified-new source composition preserves the existing
+Profile migration capability and all actual migration receivers and return paths.
+It adds one pure mode3/true-selector refusal before original effects, with no
+new field, callback, Task, array or native use. The independently authored Innvt
+MIT composition does not copy product code or replace the current provider Frame,
+BackendInputs or neutral migration contracts. The seven/thirteen/fifteen retained
+first-use definitions and the additional direct selector-collision discriminant
+remain UNRUN/NOT_COMPILED for this source identity.
+
+
+## Private owned positive first-use composition, C1358/C1359
+
+Historical status note: This section retains the standalone C1358/C1359 and C1380
+source-authoring captions, including “private”, “uncompiled/unrun” and no installed
+or publication claim. They are dated records. The current public419 source and its
+accepted combined419/118 compile-only status are recorded in “Coherent native
+supplier source composition” below. The separate private413/117 generic21 result
+does not execute the native conditions; native, SQL, provider, first-use and App
+readiness remain unqualified.
+
+Original MIT Session source adds one opt-in named factory and exact original
+initialization/SQL/current/return ports. It receives scope, operation and the
+actual pending original initialization Task separately before validation; it
+creates no Task wrapper, RNG, SQL driver or replacement domain lifecycle.
+Actual Backend phase6 raw owner reception is distinct from phase3 Inputs
+initialization; the first receiver, including null, is retained in its existing
+received mask before checks. Full same returned graph correspondence follows
+actual Backend return before Prepare/native effects.
+
+The dormant initializer/enclosing work must remain outside ALL prebootstrap
+old-writer/admission-drain ancestry and same physical-gate waits/holds. Native
+key/DB success, first SQL-frame receipts, fresh live schema/current and both
+source live/retired tuple proofs are separate facts. Terminal Task E is stored
+before fallible return observers. Separate independent SQL return receives
+partial/null operation or Task facts without fabricating them. Held/unknown
+state never becomes Ready or retires resource custody from a flag.
+
+The full existing migration block and original verified-new borrow are retained;
+actual original SQL/key-generation/current/old-writer adapters remain unsupplied.
+All old35+N36 and new22+6 conditions are UNCOMPILED_UNRUN. This private source
+is not compilation, publication, native/SQL qualification or App adoption.
+
+The composed private Platform C1380 retirement predicates retain actual
+expected-absence history without treating that history alone as a new fatal
+outcome. They grant no Session readiness or physical return and leave all
+original SQL/task/child observations mandatory. Their six oracles are UNRUN.
+
+
+## C1348 common readonly SQL construction correspondence (published source; standalone history retained)
+
+`Storage/DarwinReadOnlySqlConstruction.cs` and the related construction/input additions
+are independently authored MIT common source. The same Session validates its cached
+lifecycle and exact owner/backend/namespace/scope; Platform owns native/provider health.
+The actual unkeyed preparation catch retains raw E before the pure Source failure read,
+and only that path may promote the immutable Session marker. The old Profile method slot
+is retained and the new neutral-base default body forwards to it exactly once. Four BCL
+compatibility fixture definitions use real assembly references; none runs native or SQL
+work and none covers the 33 broader integration directions. All were uncompiled/unrun
+at standalone authoring; their later bounded status is recorded below.
+This standalone checker component was prepared against the dated399 migration
+baseline while its partial402 first-use sibling remained separate. The explicit
+C1390/C1391 union below records their later selected common-source composition;
+The published419 cut additionally preserves the complete prior public409 HTTP source.
+
+
+## Coherent native supplier source composition (C1390/C1391)
+
+This 419-file source cut retains the complete prior public 409-file source and its
+separate observed-HTTP source/result, and adds the selected existing-only pre-Open
+SQL checker and owned verified-new-profile source. The 403-file control is dated
+native-branch ancestry, not this source inventory. All native production bodies and
+fixture inputs remain literal to the separately selected private 413-file branch.
+On 18 October 2026, its 21 bounded generic managed cases passed against that
+413-file/117-C# cut: seven memory-only namespace cases, four default-interface
+compatibility cases and ten selector/Core cases. Its real seven-project graph
+received strict Release builds with zero compiler warnings or errors; these are
+managed results, not native or SQL integration results.
+
+The additional HTTP Core source enlarges this combined default-Compile graph to
+118 checked-in C# inputs. A separate compile-only operation on SDK 10.0.401 built
+all three five-project closures, covering the seven unique real projects, with zero
+warnings or errors. Its six restore/build groups and twelve full raw streams
+(8,171 bytes) returned; it executed no fixture and did not replay the 21 cases.
+Retained restore workload-verification/CSSM diagnostics do not qualify workloads
+or native use. The 17 observed-HTTP cases retain their separate public409 result;
+they were not replayed by the combined compile. The private typed coalescer and
+its separate four-duty managed result are not included in this 419-file cut.
+The existing SQL checker remains explicit mode 1 or 2 with a selected existing
+CurrentData member and a positive finite N; old entries and verified-new mode 3
+retain N = 0. The owned path retains raw phase-6 native-owner reception before
+fallible graph work, its actual key and retired-child correspondence, and the
+exact five expected-absence retirement families. Neither path grants original
+SQL, native, provider, key, permission, writer-topology or physical-return authority.
+
+The inherited migration body differs only by the two explicit SQL transition
+guards at the entry to CompleteOriginalMigrationReturnOnce and
+CompleteOriginalMigrationBootstrapOnce, before either once or phase claim.
+The complete new block is 24,804 bytes with SHA-256
+32f1f3797f6a92ec4088637f51655703869d167dd3f1db5e6d008d7caf563802.
+Removing exactly those two added lines restores the entire 24,664-byte
+8078621d82bb99a7d24c95a719efcf7bdce267bca0c357c3261f2ed0ca962c1d
+block; the 1,957-byte verified-new borrow block remains literal exactly once.
+The earlier independent candidates remain unchanged historical source cuts.
+
+All 33 existing-only integration directions, 42 positive-owned directions and the
+retained old 35 plus N36 definitions remain UNRUN. The four partial BCL compatibility
+passes above do not execute those directions. The published serialized-publication
+managed result remains evidence for its separate unchanged component. None of these
+managed results qualifies native/SQL/provider/key operations, Session readiness,
+physical return, App or mobile runtime, workloads or original product adoption.
+The historical failed attempts and source-authoring UNRUN captions remain historical;
+this bounded status does not rewrite their outcomes. Canonical publication and
+original product adoption remain separate work.
+
+## Wave 31 — Unified Desktop `InnvtSecureStorage` Factory
+
+- `Security/InnvtSecureStorage.cs` (`// SPDX-License-Identifier: MIT`, Copyright (c) 2026 Innvt
+  contributors): composes OS Master-KEK providers from `Innvt.Framework.Platform.Desktop` with
+  `Local0600MasterKeyProvider` ad-hoc/POSIX fallback (`DesktopUnavailableFallbackMasterKeyProvider` /
+  `WrapUnavailableFallback` when `MacOsDataProtectionKeychain` `-34018` or `LinuxSecretService` returns
+  `MasterKeyCustodyStatus.Unavailable`) into `InnvtMasterKeyVaultSecureStorage`.

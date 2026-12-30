@@ -1,0 +1,363 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+# Desktop source provenance
+
+[Presentation/DesktopSystemPresentationPreferencesSource.cs](Presentation/DesktopSystemPresentationPreferencesSource.cs) derives from Aquavelle-authored public client source. The original source location is `Shared/src/Aquavelle.Presentation/Preferences/DesktopVisualEnvironment.cs`, relative to the Aquavelle Repositories checkout. Its pre-extraction SHA-256 is `2c77bc83b50d1f63212058b1bd373c015a567c7941316b0e1ba272fe6a3af399`.
+
+The original covered source identifies MPL-2.0. The extracted file retains that identifier and its Aquavelle derivation notice; extraction does not relicense it. See the standard [Mozilla Public License 2.0](../../LICENSES/MPL-2.0.txt). Product branding remains outside this generic implementation.
+
+The extraction keeps supported native system-preference observation and subscription cleanup. Three nullable cached values represent reduced motion, reduced transparency and high contrast where available. Product wording, activity, user choices, storage, private authority and UI effect admission remain host-owned. No system-preference query occurs merely by reading Snapshot. Explicit refresh and native callbacks follow the implementation’s thread and disposal contracts.
+
+No public VCS release URL has been recorded for the original source; this provenance names the actual source path and bytes rather than inventing one. Consumer distributions must provide version-matched corresponding covered source and retain applicable notices. Source extraction and project declarations do not establish native runtime validation or successful physical unsubscribe.
+
+## Windows retained-file storage
+
+[Storage/Windows/WindowsStorageNative.cs](Storage/Windows/WindowsStorageNative.cs) extracts the native ABI, relative-open and retained-handle observation bodies from Tapal App `src/Tapal.Platform/WindowsStorageRelativeOpen.cs`, `WindowsStorageHandleMetadata.cs`, `ProfileManagedBlobSourceRead.cs` and `ProfileManagedBlobSourceRead.Census.cs`. Those original files and the Tapal source grant are Apache-2.0. The generic source retains the original copyright notice and adds the shared namespace and visibility adaptations; the original application declarations and replaced wrapper bodies are retired by the matching Tapal source change.
+
+[Storage/Windows/WindowsFileStagingBackend.cs](Storage/Windows/WindowsFileStagingBackend.cs) is an Apache-2.0 generic physical publication owner authored alongside that extraction. It owns retained Windows handles, bounded native receivers, no-replacement publication and physical retirement. Application commands, funding, authenticated recovery keys, ciphertext digests, typed acknowledgements, history and product policy remain in Tapal. These generic source files contain no application branding or business authority.
+
+Preserve [the original Tapal notice](../../NOTICES/Tapal.txt) and [the full Apache-2.0 grant](../../LICENSES/Apache-2.0.txt). The existing system-preference source remains MPL-2.0; the mixed Desktop package declares MPL-2.0 AND Apache-2.0 AND MIT without relicensing any source family. Source extraction, license declarations and an inert cached observation do not establish successful native publication, physical retirement or platform runtime verification.
+
+## macOS captured-original native surface
+
+`Presentation/MacOS/MacNativeSurfaceRegistrationBackend.cs` is independently authored MIT source, Copyright (c) 2026 Innvt contributors. It retains one captured original native registration and delegates to the generic ABI source in `patches/avalonia-native/macos-native-surface-registration.patch`, relative to the Framework root. That patch adds the MIT registration, ABI, element and application-hook implementation once; the actual application supplies its product tree factory and retirement callback. The existing root MIT grant and this provenance remain with the corresponding source. Host commands, UI dispatch, callback scope, managed lifetime, consent, funding and application shutdown stay consumer-owned. The Desktop package includes this MIT family alongside its retained MPL-2.0 and Apache-2.0 files without relicensing them. These source declarations do not certify the native build, loaded ABI, original callback return, tree removal, release or product runtime behavior.
+
+The native patch now claims the root factory attempt once in the same original Registration and retains the actual returned factory `+1` receiver before validation or association. Reentry is refused, and failed or uncertain acquisition holds the original route closed. Received Objective-C and C++ producer errors are recorded before the later explicit guard cleanup, preserving an already recorded first failure. The known receipt path balances the original root loan before committing Released. These source custody and error-ordering changes do not establish pointer liveness, whole caller return, prior ARC or scoped cleanup, callback or borrow retirement, or exception-capture funding. The actual factory and its `+1` convention, UI serialization, product tree and original callback/work objects remain consumer inputs; the shared native mechanism, image, full-frame and dependency-lifetime qualifications remain separate Framework and host integration work. Publishing the patch provides corresponding source; patch application, native compilation and linking, actual Objective-C++ exception personality and product runtime verification remain separate. The MIT native family and mixed Desktop license expression are unchanged.
+
+## Optional immutable action-leaf publication
+
+`Presentation/MacOS/MacNativeSurfaceRegistrationBackend.LeafPublication.cs` and
+the corresponding additions to the existing backend/native patch are original
+Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve source notices,
+root MIT grant and [corresponding native provenance](../../patches/avalonia-native/macos-native-leaf-publication.PROVENANCE.md).
+The optional immutable bounded action collection uses the same captured
+Registration, original entry/call lease, failure and retirement owners. Product
+actions, original host invalidation, coordinates, notifications, physical
+resources and full native/caller return remain with their actual owners.
+
+The included native leaf implementation .mm belongs exactly once AFTER
+ApplicationHooks.mm in the existing SurfaceAbi/pinned app.mm translation unit;
+it must not also be compiled independently. Old ABI V1 compatibility and
+separate optional-protocol detection are source contracts, not loaded-binary
+qualification. Changed managed/native source is UNCOMPILED_UNRUN. Actual patch,
+build, exports/layout/signatures/exceptions/ARC/geometry and App adoption remain
+separate. Existing MPL-2.0/Apache-2.0 families and mixed Desktop expression are
+unchanged.
+
+## Optional Darwin profile source composition
+
+The twenty-two managed sources under this project's `Storage/Darwin`, four C/header inputs at Framework-root `scripts/native/profile-darwin` and two baseline IO C/header inputs at `src/Innvt.Framework.Platform.Desktop/Storage/Darwin/Native` are independently authored Innvt MIT source, Copyright (c) 2026 Innvt contributors. They preserve their notices and root grant; no product storage/provider/controller, Apple implementation or SDK header payload is extracted or relicensed. The [composition guide](../../docs/darwin-profile-composition.md) describes the common backend, actual original interval and complete selection, same retained call/borrow graph, original Core loan, bounded FIRST/later-error custody, baseline source and opaque entry routes. These Desktop coordinates participate in a twenty-nine-managed-body union with the neutral Abstractions and Core declarations; those separate bodies keep their own MIT notices.
+
+The same source graph supports explicit use cut/join, once call-storage retirement and received image-reference retirement, while the existing Core release arbiter remains sole. The optional `DarwinColdBaselineSource` performs bounded raw census, controlled confidential outputs and retained cursor/transfer/publication histories through the actual neutral/Core original Task. Known cursor stop/notifications precede final parent credit; caught Hold and stop-notification errors retain separate direct phase references before bounded archival. This source ordering supplies no critical/allocator or arbitrary further-error guarantee. Original provider/SQLite/key/namespace/native actor, callback/reader and full caller resources stay with their real owners beyond Task completion where required. There is no default approving factory, duplicate application engine or Desktop-to-Core dependency.
+
+The corresponding conditional recipe uses all six exact source inputs, three C translation units, eight original file receivers and nineteen argv members; its baseline-enabled Image selects nineteen exports within twenty-one raw declarations. Original SDK/compiler/image/ABI/layout/signature/deployment and physical retirement are not qualified by source hashes, pointers, normal returns or loan receipts. Twenty historical composition definitions, fifty-three baseline conditions and the distinct earlier source cohorts remain UNRUN and NOT_COMPILED, with no executable harness or cumulative coverage claim. Actual complete current/legacy/recovery/WAL-SHM roster, distinct credential/provider/metadata resources, approved ancestry/continuous all-writer/current-entry policy, funding, original product adapters and consumer/control/legal/runtime adoption remain required. Existing MPL-2.0 system-preference, Apache-2.0 Windows and MIT native-surface families, project identities and mixed Desktop license expression are unchanged.
+
+## Bounded nested, cooperative provider and directory preparation source
+
+The optional Darwin additions are independently authored Innvt MIT source, Copyright (c) 2026 Innvt contributors: `Storage/Darwin/DarwinBoundedBaselineDiscoveryFrame.cs`, `DarwinProtectedProviderFrame.cs`, `DarwinDirectoryProvisioningSelection.cs`, their precise same-family frame integrations, the neutral discovery/provider declarations, and `Native/profile_protected_provider.c`/`.h`. Existing-entry C/header additions implement one explicit private-directory creation operator. No Apple implementation, SDK header, product storage/provider/Keychain engine or borrowed business policy is copied or relicensed. The root MIT grant remains with these files; Desktop's existing covered MPL-2.0 and mixed source families retain their grants/notices.
+
+The common source jointly freezes a bounded actually discovered file/provider plan, supports only enrolled existing-read provider maintenance, and conditionally prepares explicitly selected directories under an already real original interval. It preserves the same Image/Entry/Call/borrow/Core release graph, raw native FIRST and later errors, complete original Task/readers and once-close/free histories. Owned and borrowed resources remain distinct; no connection/transaction or thread-affine native use crosses an await by source convention. Every constructor/resource/use/error/source-byte bound is source accounting, not a hard CLR/native reservation or physical guarantee.
+
+The [composition guide](../../docs/darwin-profile-composition.md) and [conditional four-translation-unit image recipe](../../scripts/native/profile-darwin/README.md) describe the explicit operands and refusal limits. Eight corresponding own native C/header inputs and twenty-seven selected named exports remain uncompiled/unqualified source. The separate 95 nested, 131 provider and 56 provisioning condition objects plus merged schedules are UNRUN, with no executable fixture added. Genuine App cuts, selected roots/complete grammar and contributions, cooperative writers, privacy/recovery/key usability, namespace/actor/native image/SDK/runtime/full-caller/funding and consumer adoption remain unsupplied obligations. Existing Abstractions-only project reference, packages/version, helper bodies, original legal grants and unrelated source APIs are unchanged.
+
+The minimum protected-provider maintenance return correction is independently authored Innvt MIT source in the existing backend inputs, backend, frame lifetime, retained entry and protected-provider frame. It adds a genuine prebound per-writer membership-return port and raw once-return receipts, early unsupported-operand refusal, and End/Close-only forwarding after the actual final provider/Core/CF/gate outcome. The original same Entry/Core/native producers and retained alias topology remain; no new native export, physical closer, Task, use node or default approving supplier is added. The source census adds five references and seventeen logical scalars per actual actor, one port reference per distinct cut input and two backend scalars; these are logical source occurrences, not CLR layout or physical funding. Forty-two overlapping plan/constraint conditions remain UNRUN and NOT_COMPILED. Actual supplier return protocols, current cleanup context, complete callers/readers, native/image/critical/funding qualification and adoption remain real obligations. Existing grants, project dependencies, source version and unrelated source bodies are unchanged.
+
+
+## Pure unavailable diagnostic-read supplier
+
+[Storage/UnavailableExistingPrivateDiagnosticReadSupplier.cs](Storage/UnavailableExistingPrivateDiagnosticReadSupplier.cs)
+is independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors; retain its header and [root grant](../../LICENSE). It implements
+neutral Abstractions contracts with no new project/package dependency or
+Desktop-to-Core reference. No platform/App native open, privacy/exclusion
+protocol, provider, image, key or positive diagnostic reader is copied or
+supplied. Desktop's MPL-2.0/Apache-2.0/MIT file families retain their terms.
+
+The pure factory returns an unavailable supplier on every OS. Prepare retains
+the actual bounded request in an attempt with its real managed gate, one TCS
+and identical cached Task, raw FIRST, observation and once/completion-prefix
+flags. Observation is once; cancellation retains its actual exception as Held,
+otherwise Unsupported reports zero bytes and zero native facts. Bytes always
+refuse. Return attempts completion once and repeats the SAME Task, recording
+normal ReturnedNoNativeOwnership separately from physical native return.
+Managed constructor/callee/Task/TCS/runtime partials remain real; an unreceived
+completion is not retried or converted to a return certificate. All 31 selected
+behavior definitions remain UNRUN here; actual native-positive inputs and
+original product integration are unimplemented, independently of otherwise
+eligible pure managed validation. No source publication/runtime pass is inferred.
+
+
+## C1050 coherent existing-profile bridge
+
+This cut coherently retains the original-MIT continuing/current-domain engine,
+optional full committed saved family and exact typed mutation policy, early
+existing-key Plan/arena/export, same-body acquisition abort and concrete
+`DarwinColdNamespaceOwner`. The source binding/public facade remains the actual
+same provider; no new provider/native/Task controller or approving supplier is
+introduced. The public cached `OriginalContinuingSelection` alias adds no field,
+delegate, factory or authority. The original paired actor-return/cleanup behavior
+and dynamic child/target/current-payload membership remain with the existing
+source engine. One NamespaceStageUse is added to the exact lifetime seal; it
+never substitutes for continuing child/current-resource closure.
+
+Actual bootstrap returns cold read use/initial references/provider gate while
+Core/sentinel/provider-root stay retained; independent drain joins real original
+global/child/preparation/consumer Tasks before mutable final/current recovery/
+fresh roster and original CF/native/gate closure. Unreceived original custody
+stays unsupported for successful current retirement, even with a raw receipt or
+successful Task. Ordinary callback forwarding does not revive ended SQL scopes,
+certify native ownership or erase earlier FIRST/known return/partial histories.
+The truthful DoesNotReturn annotation describes the already-nonreturning private
+Refuse helper without changing its body/error order. No null-forgiving fallback.
+
+Earlier body-count/export/maintenance-only captions describe their dated cuts.
+The current recipe receives the same eight inputs/four translation units with
+34raw declarations; maintenance27/ordinary31 requirements remain conditional,
+with one additional optional early-key name. This bridge adds no native export.
+Actual SDK/ABI/noUI/credential/privacy/SQL/recovery/host/root/allwriter/current
+resources remain genuine original inputs. Original MIT, MPL-2.0 and Apache-2.0
+file families and package declarations retain all grants/notices; no Apple or
+product body is relicensed. All inherited and36new conditions remain UNRUN;
+source composition is not compiler/native/runtime or product adoption evidence.
+
+
+The coherent private source includes the Root-selected original-MIT explicit
+exact-account-only selector component, after genuinely different component review. Its named factories
+set one retained DraftAccountFamilyEnabled bool false; old routes default true.
+Classifier, binder and draft helpers honor that state before family matching;
+empty prefix is never a wildcard. The exact service/accounts/output bindings
+remain genuine original inputs and copies, not a provider/native supplier. One
+additional ManagedBytes unit per actual provider Plan invoices the scalar; no
+new native count/export or engine is added. Existing cloud/draft semantics and
+source grants remain. Actual provider context, loan and complete selected-key
+roster remain original product duties; three source keys do not prove completeness.
+
+
+## Explicit selected migration bootstrap split
+
+The optional public same-binding capability, pure common-source bridge,
+immutable continuing selector and retained Frame claim/begin/final adaptations
+are independently authored Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve the root grant and source headers; existing MPL-2.0 and
+Apache-2.0 Desktop families and package declarations are unchanged. No App
+SQL/backup/key engine, Apple implementation or native export is copied.
+
+True selection fences old completion before any original getter. One additional
+original use and lifetime array cell are reserved before sealing; the final
+uses the original bootstrap use, without repeating ended Verify/End. Raw
+FIRST/Held, actual CF/gate/context return and existing C2 target/Task/recovery
+policies remain. Source counters are not total CLR/native/funding bounds.
+Actual physical/context/key/mutable SQL/recovery suppliers and product adoption
+remain required; this source distribution establishes no native migration runtime completion.
+
+
+## Original verified-new directory-preparation bridge
+
+The concrete cold Namespace's optional actual preparation aliases, same-Task
+after-join reception, source-owned pre-native resource checks and original loan
+return forwarding, plus Backend's exact concrete same-Namespace resource match,
+are independently authored original Innvt MIT source. Existing direct-cut
+matching, ActorSlot/native/lease/provider engines and all older grants remain.
+No external owner is relabeled; Namespace's one existing CutResult carries the
+exact external resource while the actual preparation selection keeps its owner.
+
+Namespace adds four readonly and three mutable raw reference cells plus one
+signed phase on every instance. Its old overload forwards nulls; old routes
+perform no new original callback or return. Raw callback context return2 and
+resource-body return13 precede later Gate/postcheck errors;13 is NOT admission.
+Only1/3 enter checks, only successful same-call postchecks publish quiescent3,
+only3 starts return, and actual loan-body return7 denies all future resource
+use. Negative/FIRST/Held or swallowed reentry never resets; no finally grants
+credit. Return owner/operation/raw errors remain retained before later checks.
+
+Actual supplied context/resource/return callbacks run outside accounting/native
+entry gates and must support the real caller contexts/membership0. After real
+provider/Core/root cleanup, only actual upstream membership return permits
+physical writer-gate release. Later failure cannot replay that return or use its
+ended resource. Other original supplier/image/context resources needed by later
+retirement remain genuine independent obligations. Source counts/reference
+equality/normal callback return do not prove physical custody, first use,
+exclusive DB, no-UI or native all-writer permission. All native integration and
+seven memory-only fixture definitions remain UNRUN/NOT_COMPILED at authoring.
+
+The new preparation branch also refuses same-Namespace mutation reentry while
+its phase is outside0/1/3: it retains FIRST/Held before throwing even if the
+original callback swallows that exception. This is a narrow original no-reentry
+contract, not arbitrary caller authentication. Thirteen mutation/context routes
+use that zero-field helper. Pure cached getters, genuine failed-prefix
+AbortUnenteredOrJoinCutOnce, constructor-only pre-reception binding helpers and
+Backend's deliberate foreign-caller rejection policy remain separate. A failed
+preparation still permits the actual unused Namespace Task to be aborted/joined;
+neither an abort receipt nor any swallowed return grants native resource credit.
+
+
+## Private explicit owned positive first-use source, C1358/C1359
+
+Historical status note: This section retains the standalone C1358/C1359 and C1380
+source-authoring captions, including “private”, “uncompiled/unrun” and no installed
+or publication claim. They are dated records. The current public419 source and its
+accepted combined419/118 compile-only status are recorded in “Coherent native
+supplier source composition” below. The separate private413/117 generic21 result
+does not execute the native conditions; native, SQL, provider, first-use and App
+readiness remain unqualified.
+
+Original MIT common source adds inert plan/SQL/source ports and an opaque
+same-Backend owner. Actual source acquires the existing parent directory FD
+lock before mkdir, resumes the same walk, prefunds a distinct exclusive-new
+Entry and Q six-bank call graphs, and retains exact native results/partials.
+The managed ExclusiveLock operation routes the ALREADY existing native export
+and 32-byte ABI2 descriptor envelope; old operation ordinals are unchanged.
+The original directory scalar predicate is shared with fresh observations.
+There is no copied native/SQL/provider engine or new export/build step.
+
+The optional same provider Frame capability validates live exact child/op/task
+and actual CreateAbsentExplicit, then separately accepts only the same concrete
+retired Registry/ChildId proof after End. It never looks up cleared books.
+The native owner itself has no new primitive resource role: actual Entry,
+Acquisition, Borrow, Call and Cell instances enter the existing exact census.
+One Backend reference roots the returned raw owner before pure Session receipt
+and graph initialization. Q monotone NextBank ints consume accepted attempts
+before context checks; the separate one-shot prefix has no bank cursor.
+
+Actual original credentials, selected route/writers, namespace/lock support,
+closed cooperative SQL provider/VFS correspondence, source full return and
+physical funding remain conditional genuine inputs. All new conditions are
+UNCOMPILED_UNRUN; no installed/public/native/SQL/App claim follows. The dated
+public399/07c5 and selected partial402/6c8d cuts are component source origins.
+Their later selected native union is now rebased with the complete installed409
+HTTP source; the source origins are not current public inventory captions.
+
+C1380 changes only the opted-in positive owner's expected-absence retirement
+disposition after exact actual known frees/use completion. Both narrow pure
+predicates preserve raw original Call/producer errors and use existing state;
+all five concrete producer families and new-entry close/dependency/loan facts
+are checked. Raw retirement FIRST precedes fallible classification; even a
+classifier throwing SAME E remains fatal. No old null-plan disposition or
+UID/Sentinel/typed-source/provider/image eligibility is bypassed. Two internal
+methods with static local helpers add real query/scan/gate/stack/error costs
+and zero declared fields/native census; six causal conditions remain UNRUN.
+
+
+## C1348 existing readonly SQL same-construction checker (published source; standalone history retained)
+
+`Storage/Darwin/DarwinReadOnlySqlCheckFrame.cs` is independently authored MIT common
+source. Its partial Source, Backend, Host, Provider, Lifetime and IntervalAdapter bodies
+reuse the original native image/entry/acquisition/call/storage/use/diagnostic machinery;
+there is no new native export, SQL engine, scheduler, Task or physical cleanup owner.
+The exact fixed ExistingOnly DATA selection, finite permanent attempt graph and cached
+common-Session correspondence are source mechanisms, not authority. New keyed checks
+remain on the same provider beside its private EarlyKeySlot; the neutral unkeyed capability
+has no Platform-to-Profile reference. Known SQL E remains sticky; a fresh thrown E, G,
+unknown native/resource state, failed marker promotion or unreturned accounting prevents
+cleanup credit. All existing package/license attribution above is preserved. At standalone authoring this proposal
+was uncompiled/unrun. Its later bounded managed/compile status is recorded below;
+no native, SQL, recovery or readiness result follows.
+
+
+## Coherent native supplier source composition (C1390/C1391)
+
+This 419-file source cut retains the complete prior public 409-file source and its
+separate observed-HTTP source/result, and adds the selected existing-only pre-Open
+SQL checker and owned verified-new-profile source. The 403-file control is dated
+native-branch ancestry, not this source inventory. All native production bodies and
+fixture inputs remain literal to the separately selected private 413-file branch.
+On 18 October 2026, its 21 bounded generic managed cases passed against that
+413-file/117-C# cut: seven memory-only namespace cases, four default-interface
+compatibility cases and ten selector/Core cases. Its real seven-project graph
+received strict Release builds with zero compiler warnings or errors; these are
+managed results, not native or SQL integration results.
+
+The additional HTTP Core source enlarges this combined default-Compile graph to
+118 checked-in C# inputs. A separate compile-only operation on SDK 10.0.401 built
+all three five-project closures, covering the seven unique real projects, with zero
+warnings or errors. Its six restore/build groups and twelve full raw streams
+(8,171 bytes) returned; it executed no fixture and did not replay the 21 cases.
+Retained restore workload-verification/CSSM diagnostics do not qualify workloads
+or native use. The 17 observed-HTTP cases retain their separate public409 result;
+they were not replayed by the combined compile. The private typed coalescer and
+its separate four-duty managed result are not included in this 419-file cut.
+The existing SQL checker remains explicit mode 1 or 2 with a selected existing
+CurrentData member and a positive finite N; old entries and verified-new mode 3
+retain N = 0. The owned path retains raw phase-6 native-owner reception before
+fallible graph work, its actual key and retired-child correspondence, and the
+exact five expected-absence retirement families. Neither path grants original
+SQL, native, provider, key, permission, writer-topology or physical-return authority.
+
+The inherited migration body differs only by the two explicit SQL transition
+guards at the entry to CompleteOriginalMigrationReturnOnce and
+CompleteOriginalMigrationBootstrapOnce, before either once or phase claim.
+The complete new block is 24,804 bytes with SHA-256
+32f1f3797f6a92ec4088637f51655703869d167dd3f1db5e6d008d7caf563802.
+Removing exactly those two added lines restores the entire 24,664-byte
+8078621d82bb99a7d24c95a719efcf7bdce267bca0c357c3261f2ed0ca962c1d
+block; the 1,957-byte verified-new borrow block remains literal exactly once.
+The earlier independent candidates remain unchanged historical source cuts.
+
+All 33 existing-only integration directions, 42 positive-owned directions and the
+retained old 35 plus N36 definitions remain UNRUN. The four partial BCL compatibility
+passes above do not execute those directions. The published serialized-publication
+managed result remains evidence for its separate unchanged component. None of these
+managed results qualifies native/SQL/provider/key operations, Session readiness,
+physical return, App or mobile runtime, workloads or original product adoption.
+The historical failed attempts and source-authoring UNRUN captions remain historical;
+this bounded status does not rewrite their outcomes. Canonical publication and
+original product adoption remain separate work.
+
+
+## Published source: named optional Provider read and declared Domain tail (C1452; 18 October 2026)
+
+The independently authored Innvt MIT Darwin continuing contracts and provider
+source have a public opt-in `CreateOptionalProviderReadThenDomainDecode`
+declaration. It fixes one Provider read, one original dependent Domain decoder,
+one target and the existing one-epoch/one-consumer/one-reader/no-HTTP-work shape.
+The existing intent constructor, required `ReadExisting` interpretation and
+native C ABI retain their behavior; a cast to the additive optional interface
+cannot select this policy. No application decoder or provider implementation is
+copied into Framework.
+
+Only an actual acquired-gate, returned/validated matching record with status
+-25300 and reference zero, agreeing with the source-owned expected absence,
+can publish an observed-absent current revision. All CF/gate/source return and
+original recovery checks remain required. Its explicit no-data payload keeps
+`ReadbackReceived`, secret-copy and attribute-copy facts false. The source seals
+only the declared Domain tail as not entered: it supplies no Domain receipt,
+Task, call/body or cleanup return. The sealed per-epoch branch receipt is retained
+by the source, and current child/target/revision membership is required for
+operative use. A present value, including zero bytes, retains the original real
+Domain participant, same-epoch consumer/read copy, full Tasks, actual cleanup
+and independent End path. Decode failure is never an absent result.
+
+The original resource/Task/recovery joins, epoch-cell retirement, old-payload
+custody and final namespace census remain mandatory. Observed read absence has
+its own current-payload validity and target-retirement disposition; it is not a
+Delete operation. Expected-present external disappearance remains refusal/held.
+Source publication does not qualify native/SQL/provider/key operations,
+physical return, App adoption or the retained native33/42 integration directions.
+All eight optional-read qualifications remain UNRUN and the changed source is
+UNCOMPILED. No previous managed result is transferred to this changed source.
+The original MIT notices and mixed Desktop MPL-2.0 AND Apache-2.0 AND MIT grant,
+all other source-family notices and the native ABI payload remain unchanged.
+
+
+## Wave 12E Positive Existing-Only Diagnostic Root Supplier (`C1005-S04..S08`)
+
+`Storage/ExistingOnlyPrivateDiagnosticRootFactory.cs` is independently authored original Innvt
+MIT source, Copyright (c) 2026 Innvt contributors, leaving `UnavailableExistingPrivateDiagnosticReadSupplier`
+and existing Darwin native headers/sources untouched. It preallocates two distinct diagnostic read
+attempts without pre-entry I/O, invokes the host `IOriginalDiagnosticReadOperation` synchronously,
+refuses symlink/reparse points and oversized payloads, reads strictly existing files read-only,
+and zeroes retained buffers in `ReturnOnceAsync`.
+
+## Wave 31 — Shared OS Master-KEK Providers & Preference Refresh Dedupe
+
+- `Security/DarwinCoreFoundationInterop.cs`, `Security/MacCodeSignInspector.cs`,
+  `Security/MacDataProtectionKeychainMasterKeyProvider.cs`, `Security/WindowsDpapiMasterKeyProvider.cs`,
+  `Security/LinuxSecretServiceMasterKeyProvider.cs`, and `Security/DesktopMasterKeyProviderSelection.cs`:
+  independently authored Innvt MIT source, Copyright (c) 2026 Innvt contributors, detecting macOS
+  `kSecCodeSignatureAdhoc`, Apple Team-ID signing (`SecCodeCopySelf`), and
+  `kSecCodeInfoEntitlementsDict["keychain-access-groups"]` (`TeamIdSignedUnentitled` vs `TeamIdSigned`),
+  routing entitled builds to `kSecUseDataProtectionKeychain = kCFBooleanTrue` (with
+  `kSecUseAuthenticationUIFail`), mapping `errSecMissingEntitlement (-34018)` to
+  `MasterKeyCustodyStatus.Unavailable`, and supporting Windows DPAPI and Linux FreeDesktop Secret Service
+  without altering `Storage/Darwin/Native/profile_protected_provider.c`.
+- `Presentation/DesktopSystemPresentationPreferencesSource.cs` (MPL-2.0): adds `TryRefresh()` returning
+  `bool` and a test-injectable observer overload while preserving steady-state snapshot deduplication.

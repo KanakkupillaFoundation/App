@@ -1,0 +1,81 @@
+SPDX-License-Identifier: Apache-2.0 AND MPL-2.0
+Innvt public corresponding-source delivery
+
+The native no-replace, exclusive complete reservation, held-parent/name-edge,
+file/hash/barrier, protocol1 parser and read-only inspection source is adapted
+from Tapal contributors, Copyright 2026 Tapal Foundation contributors:
+Tapal/Repositories/App/scripts/export_public_tree.py
+SHA256 ee077bfefaa68d9e50c163eaa5d73877d67149cd7446c1530f0fe7c311de3bc7
+Tapal/Repositories/App/scripts/inspect_public_export.py
+SHA256 f29d4b302d073dcfb009b052352b02657bb08671a8cf14d54418d07192e155c3
+Preserve LICENSES/Apache-2.0.txt and NOTICES/Tapal.txt.
+
+Approved-source metadata-first inventory, finite body/path/alias controls and
+consumer/data layout conventions adapt the Aquavelle covered export source:
+Aquavelle/Repositories/Shared/scripts/export-public-source.py
+SHA256 966be0495164aa8373306b0a204b0479d154810b0207b3a4d8dc3fb56e1f5689
+Copyright 2026 Aquavelle contributors. Preserve LICENSES/MPL-2.0.txt.
+
+Innvt contributors maintain the mixed-origin protocol2 adaptation: a committed
+App source component and separately approved non-Git Framework component,
+explicit controls, one shared source owner, bounded source/model/output credit,
+retained descriptors, shared process/Unknown cleanup, and thin consumer callers.
+These adaptations do not relicense any original covered file or license grant.
+The MIT shared owned_process source retains LICENSES/SqlCipher-Producer-MIT.txt
+and its original notices. The MPL root selector retains
+NOTICES/FrameworkRootSelector.txt and its full grant. Framework sources remain
+under their original mixed per-file terms and complete corresponding source.
+
+Original protocol1 observations keep their original domains. Protocol2 source
+and manifest publication are distinct no-replace effects. Receipt syntax or
+coherent bytes are not publication history, execution permission or release
+approval. No public Framework repository, commit, package or archive is claimed.
+The included SQLitePCLRaw public-sign key is the original public key described
+by its provenance; no private signing authority is supplied. Native dependency
+source recipes, covered artwork, licenses and modification provenance remain
+included source declarations, not produced packages or native binaries.
+
+Innvt contributors add the distinct Framework-only approved-files component
+projection in the same covered framework_root.py/public_source.py owners. It
+reuses their retained source capture, canonical captured-helper provenance,
+MaterialTree, no-replace native operation and original cleanup/FIRST finalizer;
+protocol1/2/3 retain their original domains. Preserve all original Apache-2.0,
+MPL-2.0, Tapal and Aquavelle notices and corresponding source. New real-filesystem
+fixture definitions remain in the existing MPL-2.0 test owner. The independently
+written thin scripts/project-framework-source.py entry is Copyright (c) 2026
+Innvt contributors under MIT; preserve the root LICENSE grant. It selects no
+App, Git, readiness, package or release authority and copies no product launcher.
+This is source-prepared implementation; the new fixture/CLI/container operation
+qualification and each original consumer's adoption remain separate.
+
+Reviewed service source composition source extension
+The new closed service profile reuses the same retained Framework source,
+materialization, publication and cleanup owners. It does not relicense selected
+product or third-party inputs. Aquavelle-authored selected service/Shared source
+retains its original MPL-2.0 grant and notices; the Framework component retains
+its actual MIT/Apache-2.0/MPL-2.0/Unicode and other per-file rights. Optional
+unselected implementation, credentials, data, models and branding are excluded
+unless separately and expressly covered by the actual source selection. Exact
+source-control hashes identify received bytes; they do not create permissions,
+execution authority, release approval or a successful qualification result.
+
+Approved-workspace editor-input legal sidecar
+The closed protocol3 file selection includes .editorconfig.license alongside
+.editorconfig so that the original editor input's corresponding legal sidecar is
+retained. Exact selection equality, duplicate refusal, source approval, bounded
+capture, publication and cleanup semantics are unchanged. This small selection
+amendment and its four new parser/selection fixture definitions are maintained by
+Innvt contributors under the existing covered source terms. Preserve the original
+Apache-2.0/MPL-2.0 grants, notices and per-file rights.
+
+Historical private source checkpoint: these four new definitions were initially
+source-prepared and UNRUN. Focused qualification recorded on 25 October 2026
+supersedes only that test status: all four ApprovedWorkspaceSelectionTests
+methods returned OK (4 tests in 0.008 seconds, original transport exit 0).
+The complete original 938-byte result is retained with SHA256
+0e4f3724b0ee8f2293e56cee5f06e7393dc438d43a158f9a25822c8622206cf8.
+The result covers exact legal-sidecar selection and meaningful refusals for
+missing, substituted, extra or duplicate files, with pruning, suffix and domain
+closure preserved. It does not establish actual consumer approval, source
+capture, export, CI, SDK, App or native qualification. Each consumer's current
+source control, source permission and adoption remain separate.

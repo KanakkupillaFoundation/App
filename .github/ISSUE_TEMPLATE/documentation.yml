@@ -1,0 +1,19 @@
+name: Documentation issue
+description: Report missing or incorrect public documentation
+title: "[Docs]: "
+labels: ["documentation"]
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: Documentation issue
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested correction

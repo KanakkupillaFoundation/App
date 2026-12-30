@@ -1,0 +1,41 @@
+name: Platform issue
+description: Report behavior that differs by platform or display size
+title: "[Platform]: "
+labels: ["platform"]
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Android
+        - iOS
+        - iPadOS
+        - Windows
+        - macOS
+    validations:
+      required: true
+  - type: input
+    id: os-version
+    attributes:
+      label: OS version
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device or screen size
+    validations:
+      required: true
+  - type: textarea
+    id: issue
+    attributes:
+      label: Issue
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected cross-platform behavior
+    validations:
+      required: true

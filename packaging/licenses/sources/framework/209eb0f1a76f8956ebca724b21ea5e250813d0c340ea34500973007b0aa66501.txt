@@ -1,0 +1,30 @@
+Tapal
+Copyright 2026 Tapal Foundation contributors
+
+This product includes software developed by Tapal contributors and is licensed
+under the Apache License, Version 2.0. The original short Tapal Soft notification
+tone is generated from source at scripts/native/generate-notification-soft-tone.py
+and is licensed under the same terms; it contains no third-party audio sample.
+
+Tapal depends on third-party open-source packages whose licenses and notices
+remain with their respective copyright holders. Distributed binaries must
+retain all notices required by those dependencies.
+
+The Android application includes SQLCipher for Android, copyright
+2008-2023 ZETETIC LLC, under the BSD 3-Clause License. See
+THIRD_PARTY_NOTICES/SQLCipher.txt.
+
+The binary notice materials also include the exact upstream license for
+BouncyCastle.Cryptography 2.6.2 in
+THIRD_PARTY_NOTICES/BouncyCastle.Cryptography-LICENSE.md, and the exact
+upstream SkiaSharp 3.119.4 license and native third-party notices in
+THIRD_PARTY_NOTICES/SkiaSharp-LICENSE.txt and
+THIRD_PARTY_NOTICES/SkiaSharp-THIRD-PARTY-NOTICES.txt. These files cover the
+named components. The Avalonia.Fonts.Inter embedded Inter typeface is licensed
+under SIL Open Font License 1.1; its copyright and full terms are at
+THIRD_PARTY_NOTICES/Inter-OFL.txt. Other dependencies and embedded resources
+require separate notice review.
+
+The Tapal name, bird mark, and other project branding are not licensed for
+independent product branding by the Apache License. The license permits the
+uses required to describe the origin of the software.

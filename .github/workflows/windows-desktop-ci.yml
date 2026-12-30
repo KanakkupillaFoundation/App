@@ -1,0 +1,76 @@
+name: Windows Desktop CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-desktop-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  native-release:
+    name: Windows ${{ matrix.runtime }} Release
+    if: github.event_name != 'pull_request' && vars.INNVT_FRAMEWORK_PACKAGE_FEED != ''
+    runs-on: windows-2025
+    timeout-minutes: 90
+
+    strategy:
+      fail-fast: false
+      matrix:
+        runtime:
+          - win-arm64
+          - win-x64
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OfficialPackage
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pinned .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Configure official Innvt Framework package feed
+        shell: pwsh
+        run: dotnet nuget add source "${{ vars.INNVT_FRAMEWORK_PACKAGE_FEED }}" --name innvt-official
+
+      - name: Build self-contained native payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dotnetExe = (Get-Command dotnet).Source
+          $pythonExe = (Get-Command python3).Source
+          ./scripts/release/desktop/build-windows-payload.ps1 `
+            -RuntimeIdentifier '${{ matrix.runtime }}' `
+            -DotnetExecutable $dotnetExe `
+            -PythonExecutable $pythonExe
+
+      - name: Build and unpack-validate MSIX
+        shell: pwsh
+        run: >
+          ./scripts/release/desktop/build-msix.ps1
+          -RuntimeIdentifier ${{ matrix.runtime }}
+
+      - name: Upload native release evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kanakkupilla-${{ matrix.runtime }}
+          path: |
+            artifacts/desktop/windows/${{ matrix.runtime }}/Kanakkupilla-${{ matrix.runtime }}.zip
+            artifacts/desktop/windows/${{ matrix.runtime }}/msix/Kanakkupilla-*.msix
+          if-no-files-found: error
+          retention-days: 14

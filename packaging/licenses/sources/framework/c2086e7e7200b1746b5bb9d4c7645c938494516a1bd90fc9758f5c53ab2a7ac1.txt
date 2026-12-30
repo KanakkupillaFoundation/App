@@ -1,0 +1,224 @@
+Innvt Framework
+
+New root build/configuration/helper files and documentation: MIT; Copyright (c) 2026 Innvt contributors.
+Independently authored transport-neutral peer history contracts and pure field-format checks: MIT; Copyright 2026 Innvt contributors. See src/Innvt.Framework.Chat.Abstractions/PROVENANCE.md. Product SQL, provider policy, authentication, crypto and presentation owners remain separate.
+Independently authored optional Matrix protocol observation adapters: MIT; Copyright 2026 Innvt contributors. See src/Innvt.Framework.Chat.Matrix/PROVENANCE.md. Official protocol metadata informed these original BCL sources; no upstream SDK implementation or crypto was copied. Genuine host session/secret/transport owners and full SDK/native/E2EE obligations remain separate.
+Independently authored optional Calendar Agenda/Month presentation source: MIT; Copyright 2026 Innvt contributors. See src/Innvt.Framework.Modules.Calendar/PROVENANCE.md. Reused public dependencies retain their respective original source and package terms.
+Independently authored Core operation-admission source: MIT; Copyright (c) 2026 Innvt contributors. See src/Innvt.Framework.Core/PROVENANCE.md. Existing covered Core sources and their mixed package terms retain their respective licenses.
+Tapal-derived Core exact-owner invocation marker: Apache-2.0; Copyright 2026 Tapal Foundation contributors. Generic name, namespace and public API are the bounded Innvt adaptations; see src/Innvt.Framework.Core/PROVENANCE.md, NOTICES/Tapal.txt and LICENSES/Apache-2.0.txt. This marker does not transfer product task, admission or shutdown policy.
+Tapal-derived controls and presentation geometry: Apache-2.0; Copyright 2026 Tapal Foundation contributors. Innvt contributors maintain the extracted presentation geometry and its documented modifications; see src/Innvt.Framework.Avalonia/PROVENANCE.md. See NOTICES/Tapal.txt and LICENSES/Apache-2.0.txt. NOTICES/Tapal.txt is verbatim original product provenance; its product-only dependency/path references do not describe the Framework dependency inventory.
+Kanakkupilla-derived contracts/core: MIT. Preserve source notices and LICENSES/Kanakkupilla-MIT.txt. Aquavelle-derived Core capability and AI model-provenance files remain MPL-2.0 alongside the MIT source; the corresponding packages declare both licenses.
+Aquavelle-derived Design source/resources/scripts retain MPL-2.0. Added 24 Tapal-derived neutral outline paths retain Apache-2.0 and Copyright 2026 Tapal Foundation contributors; preserve NOTICES/Tapal.txt and their Design extraction/modification provenance. Added Google Material Icons artwork and derived filled geometry retain Apache-2.0; the combined Design project declares MPL-2.0 AND Apache-2.0. Preserve covered-file notices, LICENSES/MPL-2.0.txt, LICENSES/Apache-2.0.txt and design/sources/material-icons source/licence/modification provenance; see src/Innvt.Framework.Design/PROVENANCE.md.
+Aquavelle-derived Avalonia presentation preferences presenter, extracted presentation cleanup collector and reusable controls: MPL-2.0 alongside Tapal-derived Apache-2.0 controls. See src/Innvt.Framework.Avalonia/PROVENANCE.md; the combined project declares Apache-2.0 AND MPL-2.0 AND MIT without relicensing either file family.
+
+Kanakkupilla-derived SQLCipher producer, extracted shared owned-process/source custody, manifest, entropy source, native-input target, Android alignment checker and associated documentation: MIT. Preserve LICENSES/SqlCipher-Producer-MIT.txt and source notices. New owned-Core feed composition retains the root Innvt MIT terms. These tooling licenses do not replace the separate SQLCipher, SQLite or LibTomCrypt notices required for produced native libraries.
+
+Aquavelle-derived shared presentation cleanup cases, headless test bootstrap and test project retain MPL-2.0. See tests/Innvt.Framework.Avalonia.Tests/PROVENANCE.md; preserve LICENSES/MPL-2.0.txt and original file notices. The non-packable test project is separate from production packages.
+
+Aquavelle-authored root selector scripts/framework_root.py, its structural tests/test_framework_root.py fixture and NOTICES/FrameworkRootSelector.txt retain MPL-2.0. See that provenance and LICENSES/MPL-2.0.txt; existing MIT helper files retain their terms.
+
+Kanakkupilla-derived LiveTextBlock control and shared live-text regression: MIT; Copyright (c) 2026 Kanakkupilla contributors. Preserve the full original grant in LICENSES/Kanakkupilla-MIT.txt. Namespace/import, shared test-host and synchronous Text-name-dispatch adaptations are maintained by Innvt contributors; see src/Innvt.Framework.Avalonia/PROVENANCE.md and tests/Innvt.Framework.Avalonia.Tests/PROVENANCE.md. Original Avalonia and existing covered-source licenses remain separate.
+
+Per-file extraction notices and project metadata retain their respective licenses; this root license does not relicense covered files. Dependency and final package provenance remain subject to the release license audit.
+
+The generic application-notice metadata in eng/ApplicationNotices.props is
+adapted from Aquavelle App/src/Aquavelle.UI/Aquavelle.UI.csproj (original
+SHA-256 45cc632d4caadf03060222c3db0532ef44699f073e95ad3ecd28359d02f09e6a),
+under Mozilla Public License 2.0. App names and distribution prefixes remain
+consumer-owned. Retain the full MPL terms and this notice with distributions.
+
+The public-source delivery owner scripts/public_source.py adapts Tapal Apache-2.0
+no-replace/inspection source and Aquavelle MPL-2.0 approved-inventory source.
+Preserve NOTICES/PublicSourceDelivery.txt and both full grants. The shared MIT
+owned_process owner and covered MPL root selector retain their original terms.
+
+Tapal-derived Desktop Windows native ABI, relative-open and retained-handle observations, plus the generic Windows retained-file staging backend: Apache-2.0; Copyright 2026 Tapal Foundation contributors; Innvt contributors maintain the documented generic adaptations. See src/Innvt.Framework.Platform.Desktop/PROVENANCE.md, NOTICES/Tapal.txt and LICENSES/Apache-2.0.txt. Existing Aquavelle-derived Desktop system-preference source remains MPL-2.0; the combined Desktop package declares MPL-2.0 AND Apache-2.0 AND MIT without relicensing any source family. Product commands, funding, recovery, ciphertext digests and typed acknowledgement authority remain consumer-owned.
+
+Independently authored native-surface lifetime contracts, optional bounded action-leaf publication contracts, the captured-original retirement composer, the macOS registration backend and partial publication implementation, and the generic Avalonia Native surface patch retain MIT; Copyright (c) 2026 Innvt contributors. The generic patch adds original registration, ABI, element and application-hook source, while Tapal retains its product tree, action and managed-lifetime policies. See src/Innvt.Framework.Abstractions/PROVENANCE.md, src/Innvt.Framework.Avalonia/PROVENANCE.md, src/Innvt.Framework.Platform.Desktop/PROVENANCE.md and patches/avalonia-native/macos-native-leaf-publication.PROVENANCE.md. The mixed Desktop package includes MPL-2.0, Apache-2.0 and MIT source families without relicensing any family. Source admission does not certify native builds, loaded ABI, callback return, physical retirement or successful product integration.
+
+Ava-derived frozen EVA0.2 pure metadata reader, closed schema/rules, typed values/projections, neutral frozen fixtures and derived contract/provenance documentation retain Apache-2.0; Copyright 2026 Innvt Foundation and Ava contributors. Innvt modifications implement the documented managed typed-context/domain/refusal and immutable-value boundary. Preserve exact NOTICES/Ava.txt, LICENSES/Apache-2.0.txt and src/Innvt.Framework.AI.Abstractions/PROVENANCE.md. The original notice's unrelated MCP/GIF/upstream paths describe extraction history, not additional Framework dependencies. Existing MIT ports and MPL-2.0 model provenance retain their terms; the combined AI project declares MIT AND MPL-2.0 AND Apache-2.0. Source correspondence is not provider, product, native or distribution qualification.
+
+Independently authored presentation command cohort admission source
+Presentation/PresentationCommandScope.cs and Presentation/PresentationCommandSlot.cs
+retains Apache-2.0; Copyright 2026 Innvt contributors. The same Avalonia
+assembly retains its Apache-2.0, MPL-2.0 and MIT source families without
+relicensing any covered file. Preserve LICENSES/Apache-2.0.txt and
+src/Innvt.Framework.Avalonia/PROVENANCE.md. Source admission does not establish
+compiler, product integration, command Task/domain permission, native callback
+return or physical cleanup qualification.
+
+
+Independently authored fixed-capacity byte contracts and managed byte owner,
+neutral existing-private diagnostic-read declarations and the deliberately
+all-platform Unsupported supplier retain MIT; Copyright (c) 2026 Innvt
+contributors. Preserve their file headers, root LICENSE and the Abstractions,
+Core and Desktop PROVENANCE.md files. No product/native reader or positive
+access/exclusion/cleanup supplier is copied or granted. Existing mixed file
+families and package license expressions remain unchanged. Source acceptance
+is separate from pending compiler/tests, positive platform input qualification,
+original product integration and actual physical retirement.
+
+Original boolean presentation entry: the additive PresentationCommandScope
+TryInvokeBoolean and shared private factors are Innvt-authored Apache-2.0
+source. They preserve the original synchronous boolean handler/outcome and
+reuse current presentation admission; no product/Toolkit/binding engine,
+Task/provider/native implementation or new license term is supplied.
+
+
+Original stock-Button presentation query and exact-cohort fixed availability
+source, with its focused attached-Button regression fixture, retain Apache-2.0;
+Copyright 2026 Innvt contributors. Preserve existing Avalonia assembly provenance
+and LICENSES/Apache-2.0.txt. No upstream Avalonia/MIT or product/MPL body is
+copied or relicensed; existing mixed families and package expressions remain.
+Source correction supplies no native/domain permission or executed GUI result.
+
+
+C1050 coherent existing-profile bridge, the optional continuing provider/current
+state contracts and engine, early-existing-key source, concrete Profile.Desktop
+construction/Inputs/Registry and Abstractions ReadOnlyArrayView are independently
+authored original Innvt MIT source, Copyright (c) 2026 Innvt contributors.
+Preserve per-file headers, root LICENSE and corresponding Core, Desktop and
+Profile.Desktop provenance. No product storage/controller, SQL implementation,
+Apple SDK or native permission is copied or granted. Existing source families
+and mixed package expressions retain their original grants. Source-only
+composition and source metadata corrections establish no compiler, platform,
+product integration, full caller return or physical retirement qualification.
+
+
+The guarded same-session borrow, fresh-schema observer corrections and explicit
+exact-accounts-only managed selection changes are independently authored Innvt
+MIT source. Preserve their per-file headers and the Profile.Desktop/Desktop
+provenance and root MIT grant. They introduce no copied App, Apple, SQL or native
+permission implementation. All preceding grants and mixed family terms remain.
+
+
+Tapal-derived fixed-capacity terminal byte Stream
+Core/Buffers/FixedCapacityByteStream.cs retains Apache-2.0; Copyright 2026
+Tapal Foundation contributors. Innvt contributors replace growth with one
+fixed backing array, serialize writes and add one actual original-Task borrow,
+retained FIRST and explicit full-capacity clearing. Preserve its source header,
+LICENSES/Apache-2.0.txt, NOTICES/Tapal.txt and Core provenance. This does not
+relicense the existing MIT fixed-capacity byte buffer, grant product source
+credit or certify native/GC cleanup. The separate source fixture and new usage
+documentation are original Innvt MIT work; its linked production file retains
+Apache-2.0.
+
+
+Original-before owned typed template publication: PresentationTemplateParent,
+PresentationTemplatePublication and the narrow Presenter/Slot/Scope additions
+are independently authored Innvt Apache-2.0 source; Copyright 2026 Innvt
+contributors. The focused OwnedTemplatePublicationTests source has the same
+original grant. Existing Apache-2.0, MPL-2.0 and MIT families, package license
+expressions and original product/upstream notices remain unchanged. Preserve
+LICENSES/Apache-2.0.txt and the Avalonia production/test PROVENANCE.md files.
+No opaque template, generated product binding, native lifetime owner or domain
+command body is copied or automatically qualified. Source distribution alone
+establishes no compiler, focused-test, App adoption or physical cleanup result.
+
+The minimum renderer-return, acquisition-edge and explicit independent ForHost
+corrections and their logical-tree/currentness regression definitions retain
+the same independently authored Apache-2.0 grant. Public Avalonia API use does
+not copy or relicense its implementation; all existing notices remain.
+
+Original explicit parent-owned child publication extension (2026):
+- PresentationTemplatePublication, PresentationTemplateParent, ExplicitTemplatePresenter
+  and ExplicitViewSlot extend the existing Apache-2.0 presentation mechanism with
+  before-source receiver custody, local-ready child service and reverse held cleanup.
+- Existing MPL-2.0 PresentationCleanup and independently authored Apache-2.0 PresentationSubscriptions policies are reused
+  in place. No Aquavelle product implementation or upstream Avalonia code is copied.
+
+The explicit original historical-capture/mutable-migration handoff contracts and
+same Darwin/Profile source adaptations are independently authored Innvt MIT
+source, Copyright (c) 2026 Innvt contributors. Preserve the source SPDX headers
+and root MIT grant. No Aquavelle MPL SQL source, Kanakkupilla application
+migration/backup engine, Apple implementation or SDK header is copied or
+relicensed. Existing mixed-license families retain their individual grants.
+
+Observed HTTP headers response owner and observation port
+
+src/Innvt.Framework.Core/Transport/ObservedHttpResponseAdmission.cs, including
+IObservedHttpResponseObservation, derives from Tapal Foundation's Apache-2.0
+ProviderBearerResponseAdmission and original observation duties. Copyright 2026
+Tapal Foundation contributors; modifications Copyright (c) 2026 Innvt contributors.
+Preserve the Apache-2.0 grant in LICENSES/Apache-2.0.txt and original NOTICES/Tapal.txt.
+The associated BCL fixture is independently authored MIT source. Source availability
+provides no networking, product adoption, full workflow or runtime qualification.
+
+
+The explicit verified-new-profile mode and named Options/Session/borrow source,
+original directory-preparation alias reception/phase/resource/return forwarding,
+and narrow concrete backend correspondence are independently authored original
+Innvt MIT source, Copyright (c) 2026 Innvt contributors. The nonpackable
+Profile.Desktop.NewProfile.Fixture Program/project/documentation are original
+Innvt MIT source. Preserve root LICENSE and Profile/Desktop provenance.
+No product key generator, EF/SQL/VFS initializer, Apple/native supplier or
+permission implementation is copied or supplied. All existing mixed license
+families, headers, notices and original product/upstream terms remain unchanged.
+
+
+C1358/C1359 private explicit owned positive-firstuse source
+-------------------------------------------------------
+DarwinOwnedNewProfileContracts.cs and DarwinOwnedNewProfileDatabase.cs and the
+common source integration are original Innvt Framework source under MIT.
+They reuse existing managed/native entry, descriptor, directory, protected
+provider and continuing-child implementations; no new native export or copied
+product SQL/key-generation body is supplied. Existing MIT/Apache/MPL/BSD/public
+domain notices and all earlier provenance remain intact. This source received bounded
+managed compilation in the combined 419-file/118-C# graph; the 21 generic managed
+passes belong to the separate private 413-file/117-C# cut. Neither result confers
+native/SQL/App activation or readiness.
+
+The narrow C1380 expected-absence retirement predicates and original-holder
+disposition are also original MIT managed source. They add no native export,
+SQL supplier or product implementation. The bounded managed results above supply
+no native, SQL, provider, physical-return or product qualification.
+
+
+C1348 same-construction existing readonly SQL DATA checks and compatibility fixture:
+independently authored Innvt common source under MIT. The implementation reuses the
+existing Platform native-frame/provider/entry/lifetime machinery and retains its existing
+mixed-package notices. No product SQL implementation or new native ABI is incorporated.
+
+
+Typed checkpoint preparation-refusal extension and its focused generic managed
+four-duty fixture retain Apache-2.0. Preserve Copyright 2026 Tapal contributors
+and Innvt modification notices on the adapted coalescer, the fixture's Innvt
+notices, LICENSES/Apache-2.0.txt, NOTICES/Tapal.txt and Core provenance. Historical
+legacy declared reference units remain compatible; computed fixed-holder units
+and typed layouts are documented separately. The accepted private two-source
+four-duty result does not qualify the changed public Core project graph or
+product/native/resource authority. Other per-file terms and mixed Core package
+license expression remain unchanged.
+
+
+Portable Calendar.Core civil range/browse state/typed anchored recurrence and its
+non-packable pure fixture retain MIT AND Apache-2.0; Copyright (c) 2026 Kanakkupilla
+contributors; Copyright 2026 Tapal contributors; Innvt contributors maintain the
+recorded generic adaptations. Preserve LICENSES/Kanakkupilla-MIT.txt,
+LICENSES/Apache-2.0.txt, NOTICES/Tapal.txt and both new Calendar.Core PROVENANCE.md
+records. No original source family is relicensed. Managed32 pure checks do not
+qualify actual product temporal/financial/provider/native/Task behavior.
+
+Fixed CLDR46 script-direction metadata and its generated projections retain Unicode-3.0. Original metadata copyright ©1991-2016 Unicode, Inc.; Unicode license grant copyright ©2004-2024 Unicode, Inc. Preserve LICENSES/Unicode-3.0.txt, NOTICES/Unicode-CLDR.txt and Core Localization provenance with source and packages. Existing MPL-2.0 implementations and other mixed-license families retain their original grants.
+
+Tapal-derived JSON structural counting loop
+Core/Serialization/JsonStructuralScanner.cs retains Apache-2.0; Copyright 2026 Tapal contributors. Innvt contributors add generic metrics, explicit strict depth and caller-owned refusal without transferring domain prices, credit, roots, decoded duplicate checks or operation custody. Preserve LICENSES/Apache-2.0.txt, NOTICES/Tapal.txt and Core provenance. Matrix references the common Core implementation; its adaptation and the new focused test sources retain their original MIT notices. Structural count data is not a whole-heap admission or successful provider certificate.
+
+Aquavelle-authored browser unique JSON parser scoped contribution
+web/json/unique-json.mjs retains MPL-2.0; Copyright Aquavelle contributors.
+The contribution is limited to the original Website local-json.ts parser and
+the explicitly offered raw-number/decoded-path extension; unrelated private
+Website/Server source is not included or relicensed. Innvt contributors maintain
+the paired declarations, extraction provenance and normal test source. Preserve
+LICENSES/MPL-2.0.txt and web/json/PROVENANCE.md. Its existing depth/value-call
+limits and optional synchronous validator callback are not domain numeric,
+whole-heap, IO, workflow, callback-retirement or native authority.
+
+Innvt.Framework.AI.Ava managed ABI 1 / Protocol v1 / Metadata 0.2 native
+interop, manifest verification and managed session host sources declare
+Apache-2.0 AND MIT; Copyright 2026 Innvt contributors. See
+src/Innvt.Framework.AI.Ava/PROVENANCE.md, LICENSES/Apache-2.0.txt, root
+LICENSE, verbatim NOTICES/Ava.txt and NOTICES/Ava-Native-FFI.txt (verbatim
+third-party license and attribution notices for the staged compiled Ava native
+FFI libraries, staged at runtimes/NOTICE). Source admission and unit tests do
+not substitute for target-device native qualification or per-RID release review.

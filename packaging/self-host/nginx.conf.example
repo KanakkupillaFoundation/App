@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: MIT
+# Reference Nginx TLS reverse-proxy configuration for self-hosting Kanakkupilla (`G066.01`).
+# Access logs record method, path, and status only (never query args, Bearer tokens, or bodies).
+
+limit_req_zone $binary_remote_addr zone=kanakkupilla_discovery:1m rate=30r/m;
+
+log_format kanakkupilla_redacted '$time_iso8601 "$request_method $uri" $status $body_bytes_sent';
+
+server {
+    listen 80;
+    server_name _;
+
+    access_log /dev/stdout kanakkupilla_redacted;
+
+    location / {
+        default_type application/json;
+        return 426 '{"code":"httpsRequired"}';
+    }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name _;
+
+    ssl_certificate     /etc/kanakkupilla/tls/fullchain.pem;
+    ssl_certificate_key /etc/kanakkupilla/tls/privkey.pem;
+    ssl_protocols       TLSv1.2 TLSv1.3;
+
+    access_log /dev/stdout kanakkupilla_redacted;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+    add_header Cache-Control "no-store" always;
+
+    location = /health {
+        default_type application/json;
+        return 200 '{"status":"ready"}';
+    }
+
+    location = /ready {
+        default_type application/json;
+        return 200 '{"status":"ready"}';
+    }
+
+    location = /api/v1/capabilities {
+        limit_req zone=kanakkupilla_discovery burst=8 nodelay;
+        limit_req_status 429;
+
+        if ($request_method != GET) {
+            return 405 '{"code":"invalidRequest"}';
+        }
+        if ($content_length != "") {
+            return 400 '{"code":"invalidRequest"}';
+        }
+
+        default_type application/json;
+        alias /srv/kanakkupilla/capabilities.sample.json;
+    }
+
+    location / {
+        default_type application/json;
+        return 503 '{"code":"unavailable"}';
+    }
+}

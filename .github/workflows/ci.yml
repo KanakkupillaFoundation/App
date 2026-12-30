@@ -1,0 +1,44 @@
+name: Core CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    name: Core, UI, architecture, and desktop
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OpenSource
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pinned .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Configure public Innvt NuGet source (when staged)
+        if: vars.INNVT_CONTRACTS_PACKAGE_FEED != ''
+        run: dotnet nuget add source "${{ vars.INNVT_CONTRACTS_PACKAGE_FEED }}" --name innvt-public
+
+      - name: Run core quality gate
+        run: scripts/quality/check-core.sh

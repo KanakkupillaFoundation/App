@@ -1,0 +1,605 @@
+# Source provenance
+
+The capability sources were extracted from Aquavelle without moving host navigation, UI dispatch, domain authority or transport. Namespace/class names and bounded host-localized synthetic messages are the finite adaptations. Handler messages, operation ownership, actual settlement, cancellation and revision logic are retained.
+
+Kanakkupilla supplies the secure-storage interface, presentation-visit ownership and pure layout calculations. Configurable layout defaults preserve its existing thresholds; hosts may choose their own. AI ports contain metadata only and have no inference or transport implementation.
+
+## Upstream sources
+
+Upstream locations use portable project and repository paths; hashes identify the extraction-time bodies.
+
+- `Core/Capabilities/AssistantSnapshotChangedEventArgs.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/AssistantSnapshotChangedEventArgs.cs` (MPL-2.0, SHA256 `77728a4808b07ea90b50e1ff0334cee4270d354503b976304b6144edca9111cb`).
+- `Core/Capabilities/CapabilityDescriptor.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/CapabilityDescriptor.cs` (MPL-2.0, SHA256 `8d8a3b585a1806164167967a540990ceaee845117b837077b0454f8da974b408`).
+- `Core/Capabilities/CapabilityResult.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/CapabilityResult.cs` (MPL-2.0, SHA256 `c32c730c43688d9a3495af356d0c76934f98bce4fe144fb884b238b48bf9cb7b`).
+- `Core/Capabilities/ICapabilityHandler.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/ICapabilityHandler.cs` (MPL-2.0, SHA256 `08da42f78e711e064a1e8b4f993ad8b807e23edcad5bac25321dab41c0998703`).
+- `Core/Capabilities/DelegateCapabilityHandler.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/DelegateCapabilityHandler.cs` (MPL-2.0, SHA256 `5c9655e302290f4f4739638aa3e623faf3ba9319a8e40f879f6745519a733374`).
+- `Core/Capabilities/AssistantSnapshot.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/AssistantSnapshot.cs` (MPL-2.0, SHA256 `e1e04aee50d7d3a1722b81470d2d866ce414beea8edff2f3fde1a079d75875ca`).
+- `Core/Capabilities/CapabilityAvailability.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/CapabilityAvailability.cs` (MPL-2.0, SHA256 `bc83a2906b23c66450639d95d6282447fe7c4fdcc1955773541c89f2e4eac910`).
+- `Core/Capabilities/CapabilityRegistry.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/CapabilityRegistry.cs` (MPL-2.0, SHA256 `9a4d861921868fb77c48d3a6100e9c99b456dd8cc672fa981fdc27c63dfa72d1`).
+- `Core/Capabilities/CapabilitySession.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/AquavelleAssistant.cs` (MPL-2.0, SHA256 `d40c4ce6d189928d59df4af15cc15131945bda279fd0be124b8f8ffb736d88cb`).
+- `Core/Capabilities/AssistantResult.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/AssistantResult.cs` (MPL-2.0, SHA256 `4a9058868e7c091d72c350792a0536b21180ef7e3db0d4d7b56c3160b600ab23`).
+- `Core/Capabilities/AssistantResultStatus.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/AssistantResultStatus.cs` (MPL-2.0, SHA256 `9fb4b3b091530b75996b448e97d45f79cdbfb82c908d1734c8766c88af944245`).
+- `Core/Capabilities/AssistantState.cs` ← `Aquavelle/Repositories/Shared/src/Aquavelle.Assistant.Core/AssistantState.cs` (MPL-2.0, SHA256 `c4e3868b93ebca3216976326a2b05d6652ab221498833d138fd393f7422601ae`).
+- `Abstractions/Security/ISecureStorageService.cs` ← `Kanakkupilla/Repositories/App/src/Kanakkupilla.Application/Interfaces/Platform/ISecureStorageService.cs` (MIT, SHA256 `7e960f6d9758c927bd46fc8ce3342accac193fb3ef5b949e19c09a0f20054cf0`).
+- `Core/Lifetime/PresentationVisit.cs` ← `Kanakkupilla/Repositories/App/src/Kanakkupilla.UI/Services/PresentationVisit.cs` (MIT, SHA256 `4f6ed1de31c5107d38971e5eb02a596d4f9a91b5d5bb5137fa51e41dd7bee214`).
+- `Core/Layout/AdaptiveLayoutPolicy.cs` ← `Kanakkupilla/Repositories/App/src/Kanakkupilla.UI/Services/AdaptiveLayoutPolicy.cs` (MIT, SHA256 `26903129a867b2ae467fc82b6fb1111f63a1b831b5807200ead57359da473428`).
+
+AI metadata/discovery derives from `Kanakkupilla/Repositories/App/src/Kanakkupilla.Application/DTOs/GatewayCapabilityDtos.cs` and `Interfaces/IOptionalGatewayConnectionService.cs` (MIT). Optional observed model identity derives from `Aquavelle/Repositories/Shared/src/Aquavelle.Platform.Contracts/Assistant.cs` (MPL-2.0). Source SPDX notices are retained.
+
+## Kanakkupilla MIT notice
+
+```text
+MIT License
+
+Copyright (c) 2026 Kanakkupilla contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## Presentation effect policy
+
+`Core/Presentation/PresentationEffectInputs.cs`, `PresentationEffectState.cs` and `PresentationEffectPolicy.cs` extract the two pure effective-effect formulas from `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Preferences/AppearanceViewModel.cs` (MPL-2.0, extraction-time SHA256 `003cab9e9df012a3e18946b2753964748de4dfcaf855424d3a85d46fa2676659`). The host-owned user/system/activity values become explicit immutable inputs. Native preference observation, storage, palette, descriptions, companions and host authority remain outside Core. The loading, high-contrast and inactive-motion rules, and requested/system/high-contrast solid-surface rules are preserved.
+
+## Resource text formatting
+
+`Core/Localization/SafeTextFormatter.cs` extracts `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Localization/SafeTextFormatter.cs` (MPL-2.0, extraction-time SHA256 `d11321c9460c95860b14142dc28d87e6a9f6bf8d2e71f44451314f2ef9b6a1a5`) with only its namespace changed. Literal indexed substitution, both size bounds, original-template fallback, and culture-aware value conversion remain unchanged. Hosts continue to own localization resources, privacy masking and the values they admit for presentation.
+
+## Font-aware layout overloads
+
+`Core/Layout/AdaptiveLayoutPolicy.cs` retains every existing signature, configurable threshold and width-only behavior. Independently authored MIT overloads extend the existing font-aware multi-column normalization to navigation, content and master-detail layout. One private helper divides width by a finite positive applied font scale; invalid scales and nonfinite divided widths use the existing conservative bottom-bar, compact and single-pane results. No native font query, Design dependency or host layout choice is added to Core.
+
+## Operation admission and actual task custody
+
+`Core/Lifetime/OperationAdmission.cs` (SHA-256 `5fcb5c488fb4bfe393bef6f82e2c30e8b42adb51d9f3618aac16e7564bc8bdeb`) is independently authored under MIT, Copyright (c) 2026 Innvt contributors; no product shutdown implementation is extracted or relicensed. One finite-capacity owner reserves before producer invocation and retains each exact returned Task until a real terminal observation. Its permanent close returns one stable settlement Task. The private observer uses explicit default scheduling outside the accounting gate and retains accounting state without capturing host execution context; retirement releases owner, task, observer and active-link custody. A failed observer registration retains the original bound task for an explicit same-task retry. Unbound or unobserved reservations can honestly hold closure indefinitely.
+
+Settlement includes successful, faulted and canceled Tasks and does not imply operation success or native retirement. Hosts retain finite-capacity/refusal policy, complete async envelopes and child ownership, original errors, cancellation, dispatch, actor/domain authority, provider disposal and shutdown order; the close flight stays outside the roster it drains. Existing PresentationVisit and CapabilitySession APIs and covered source notices remain unchanged. Consumer adoption, compilation, execution and physical cleanup verification remain separately required.
+
+## Exact-owner invocation markers
+
+`Core/Lifetime/InvocationMarker.cs` directly extracts the generic `ShutdownInvocation<TOwner>` declaration from `Tapal/Repositories/App/src/Tapal.UI/Services/BackgroundSyncRuntime.ProfileCapture.cs` under Apache-2.0, Copyright 2026 Tapal Foundation contributors. The original eight-line declaration is SHA-256 `57ad89e22ee38dd2bf720a60ff5dcd2e5bb864c0a7a578c25c72f44461ab8b4f`; its whole actual Tapal source at extraction is SHA-256 `64757cbef5f9241d1cdd0f3da0d23ecead5d29e408e22306cb92369aa4e7413f`. Namespace, generic type name and member accessibility adapt to the public Innvt Core API; the exact-owner reference predicate and volatile one-way active state are preserved. The original Tapal declaration and comment retire after its five actual caller files bind this one shared source.
+
+The caller supplies a non-null reference owner, creates one marker per invocation, carries its reference in any caller-owned ambient scope and calls `End` in its original finally. Copied execution contexts share that object; reads after `End` no longer claim the completed lexical invocation. This marker owns no Task, admission, queue, callback, cancellation, disposal, retry or reopening. Existing OperationAdmission remains the sole owner of real reservation/task settlement and unknown accounting debt; lexical completion never proves physical cleanup or operation success.
+
+The extracted source retains Apache-2.0 and its original Tapal attribution; existing MIT and MPL-2.0 files retain their respective terms. Core declares `MIT AND MPL-2.0 AND Apache-2.0` for its actual mixed source families. Preserve the unchanged `LICENSES/Apache-2.0.txt`, `NOTICES/Tapal.txt` and root NOTICE in distributions; the captured Tapal notice describes its original product dependencies rather than the Framework inventory. Source/license metadata does not prove a package has been produced or released.
+
+## Original-owner profile lifetime source
+
+`Core/Lifetime/ProcessProfileLeaseProvider.cs` (SHA-256 `59d39c35f0c246e0d22e355a5c3006712b8e5f698563d7984dd60bfaed56b9b5`) and `Abstractions/Lifecycle/IProcessProfileLease.cs` (SHA-256 `16ef93298d484f3c2b9f18c3b18ea26ff26bdb39fe311583110fcce36de592b6`) retain the original Innvt MIT per-file notices from the shared lease candidate supplied by Kanakkupilla and its reviewed managed-release successor. The initial generic candidate source identities were respectively `cb12865579382bc9f8e7ae781cb6877ce653866ea68ac8c7e75cd330b500f0a9` and `4062defd204ddcd02a25014e11cbafa82177adaca33b889b63ee773415115163`. Subsequent source corrections retain one release producer, exact original error/receiver custody and joined concurrent return. The current implementation removes the initial portable FileStream admission and dispatches only through an injected original binding; its default and null routes refuse before dispatch or leaf effects. These donor identities record lineage, not an adopted native protocol or qualified host. The current same-frame successor reserves acquisition/error carriers before binding entry and records the exact returned owner before later checks. Raw close FIRST precedes optional EDI capture; later capture/completion errors stay separately readable. Required notification precedes plain terminal credit; failed accounting remains held, including possibly pending already-sleeping waiters. Construction order supplies no complete funding or critical/whole-caller proof.
+
+`Abstractions/Lifecycle/IProfileLeaseAdmissionBinding.cs` (SHA-256 `1d75bf948338e3b3c0a51f68c39d76efa4cf367a6cb1f3ed0205aeeb9034f28e`), `LocalInstanceRole.cs` (SHA-256 `5317fe2a941d278b81777db5dd778c6bc61b82850beb4ee4c8c96e2e7d2b1738`), `IOriginalColdStartupCapture.cs` (SHA-256 `d228d151bafeeb371b964a22c2165449c681d5d2b77685e468c7103ff786fbdc`) and `IOriginalRequestCapture.cs` (SHA-256 `a7a2bd89459cd2cd353e6d4cbb4d1f7997ca236457fb0971a755c7814b1be319`) are independently authored Innvt MIT declarations. No product native, key, backup, connection or migration implementation is extracted or relicensed. Their original suppliers retain all actual authority, tasks, FIRST/partial outcomes, borrows and required frames. Required outer-frame retirement follows original dependent settlement and lease release while that frame remains usable.
+
+`Core/Lifetime/ProfileLeaseFailureEvidence.cs` (SHA-256 `b257dce73a905aa7643eda1037f3e43d93837c973a72c84a8d3b75de72a4b56a`) and the additive `IProfileLeaseFailureEvidence` view are independently authored first-party Innvt MIT source. The concrete error node retains the same lease/frame, original binding and historical received owner. Expected acquisition refusal nests that single readable node beneath its reserved aggregate; unexpected acquisition uses the aggregate directly. Exact original FIRST/close/projection/completion references replace the former aggregate-position traversal. No native donor implementation is copied or relicensed.
+
+The [profile documentation](../../docs/profile-lifetime.md) and [source fixture provenance](../../tests/contract/Innvt.Framework.Core.ProfileLease.Fixture/PROVENANCE.md) describe actual source limits. The adapted original fourteen-case fixture and separate unchanged ten-case failure Program are UNRUN and NOT_COMPILED. Required actual suppliers, frame/caller/result-reader custody, notification/critical tails, stack fallback, complete funding and coherent API/consumer/control adaptation remain separate. Managed release accounting or interface return supplies no physical close, continued exclusion, complete baseline, connection authority, consumer adoption or runtime acceptance. New source/docs/fixtures retain MIT; existing MPL-2.0 and Apache-2.0 families, Core's mixed package expression and original licenses/notices remain unchanged.
+
+## Original-owner conditional-document source
+
+`Core/Persistence/OwnedConditionalDocumentStore.cs` (SHA-256 `a65efe6777b75eb45dfcbdbe52d33927ccd763a4cb41fd96ec661e63b56fa2d6`), `ConditionalDocumentTransitions.cs` (`9b402f79f135e70b932001ee6ed6bc676e5f4aff428165cf94c05f5dcdea482f`), `Abstractions/Persistence/IConditionalDocumentStore.cs` (`91f56230cd3923937bee14a4b05977f06d0258aa6c3461277aef6ab1d4224386`) and `DocumentOperationEvidence.cs` (`e0f47fe79f2cea9487f6107e4d7c8c07041fb229b67ba75776cd7a447a7fab9b`) are independently authored MIT source, Copyright (c) 2026 Innvt contributors. Neutral rules are conceptually informed by the original Mail conditional-checkpoint/custody assessment; no product encrypted writer, Mail engine, draft/domain model, crypto or storage implementation is copied or relicensed. The accepted corrected source retains immutable original execution ancestry across store/result types, one dispatcher/full Task/original CloseOnce, known results and exact FIRST/ordered error custody. Historical failed predecessor source and its review are preserved separately, without rewriting them as accepted or executed.
+
+The [conditional-document documentation](../../docs/owned-write.md) and [fixture provenance](../../tests/contract/Innvt.Framework.Core.OwnedWrite.Fixture/PROVENANCE.md) bind the actual source boundary. Default missing binding has no protected-producer fallback. Constructors, references, phase/outcome values and managed task settlement do not authenticate storage, all-writer exclusion, physical retirement or domain checkpoint ACK. Actual original suppliers, complete baseline/key/roster/recovery, required native frames/borrows, funding and current product controls/adapters remain separately required. Fourteen meaningful managed source cases remain NOT_COMPILED and UNRUN; no full twenty-eight physical/runtime coverage or native implementation is supplied. Existing Core MIT/MPL-2.0/Apache-2.0 file families, its mixed package expression, sole Abstractions dependency, original legal bodies and version remain unchanged.
+
+## Inert editor and form recovery source
+
+`Abstractions/Recovery/FormRecoveryState.cs` (SHA-256 `96c1d477bc1f71a0839ffa823e46b61148d1bc33c808bf6c5f21c33eae9646a2`) and `Core/Recovery/FormRecoverySession.cs` (`8b6ed6a037e92621e0f68fbd532246b81f69925b7863308781fa938329382d13`) are independently authored MIT source, Copyright (c) 2026 Innvt contributors. They preserve complete immutable product-supplied raw input and historical submission descriptions, retain all original action captures separately from live newer edits and parsed original work, and reserve only the existing original conditional-document operations. No product controller, encrypted writer, Mail/domain model, key engine or Rust/daemon implementation is copied or relicensed.
+
+The [form recovery guide](../../docs/form-recovery.md) describes inert Resume, explicit Keep/Discard, original-session currentness and direct received FIRST/Task/result retention before fallible supplemental bookkeeping. Known results remain separate from held failures; a memory checkpoint grants no editor/context, native/profile/lease/frame retirement or external-action replay. Twenty-nine finite source definitions remain NOT_COMPILED and UNRUN, with no executable fixture added. Genuine product fields/IDs/schema/encryption/credential/roster and parsed work/lifecycle adapters, native/all-writer suppliers, funding, coherent consumer/control adoption and runtime qualification remain separately owned. Existing file notices, project identities, Core MIT/MPL-2.0/Apache-2.0 terms, sole Abstractions dependency, legal bodies and version remain unchanged.
+
+## Admitted HTTP and protected-provider source
+
+`Core/Transport/AdmittedHttpSession.cs`, `AdmittedHttpOperation.cs` and `HttpWorkEvidence.cs`, together with `Abstractions/Transport/AdmittedHttpContracts.cs` and `Abstractions/Security/IOriginalProtectedProviderWork.cs`, are independently authored first-party Innvt MIT source, Copyright (c) 2026 Innvt contributors. No product provider, credential engine, Matrix implementation, runtime/BCL or native source is copied or relicensed. The five notices and root MIT grant remain intact; these related Abstractions declarations remain MIT and do not change Core's mixed assembly terms.
+
+The [admitted HTTP guide](../../docs/admitted-http-provider-work.md) describes the private direct-only exact HTTP/1.1 GET/POST route, existing-provider observation, complete original operation and permanent intake close, invocation-local FIRST association and held cleanup/reader outcomes. One managed send is no physical wire-once guarantee. Fifty-nine conditional source definitions remain UNRUN and NOT_COMPILED, with no executable fixture added. Genuine native/provider/admission/baseline/credential, full-caller/reader/frame, critical/funding, product adapter/control/legal adoption, package and runtime qualification remain separately required. Existing project identities, Core `MIT AND MPL-2.0 AND Apache-2.0` file families, sole Abstractions reference, original legal bodies and version are unchanged. The source supplies no default approving binding, key creation, implicit provider fallback or native retirement authority.
+
+## Original UI and domain work evidence
+
+`Core/Recovery/FormRecoverySession.cs` and `OriginalActionWorkEvidence.cs` extend the preceding independently authored Innvt MIT memory source, Copyright (c) 2026 Innvt contributors. The earlier recorded session identity describes source lineage. The current session retains one original action gate, the existing conditional-document reservations and the same parent failure pipeline. A binding prepared before original work entry holds separate UI/domain body and cleanup receivers, exact Tasks, nullable values, phase FIRST and unarchived errors alongside the original encompassing work. No product controller, domain model, encrypted writer, native supplier or Rust engine is copied or relicensed.
+
+The [form guide](../../docs/form-recovery.md) preserves complete raw versus parsed original work, every admitted overlapping action and newer live edits. Memory conflicts remain parent bookkeeping; only explicit actual Body/Cleanup error reports populate the part failure fields. Live receivers, Tasks, values and raw errors are sensitive local facts, never portable history, relationship authentication, admission or physical-retirement evidence. The extension starts, binds, awaits, cancels and closes no work. Actual complete original producers, queued children, readers, once-close outcomes and required frames remain independently retained by their genuine owners.
+
+Twenty-nine preceding and eighteen additional conditional source definitions remain NOT_COMPILED and UNRUN, with nine retained original-work requirements and no executable fixture. Source ordering and bounded fields certify no critical funding, arbitrary later failure capacity, native/key/cold/all-writer/whole-baseline qualification, product codec/privacy/field/lifecycle adapters, consumer/control/legal adoption or runtime readiness. This managed extension changes no Rust/FFI semantics. Its new source and this provenance addition retain MIT; existing Core MIT/MPL-2.0/Apache-2.0 families, project identities, sole Abstractions dependency, original grants/notices and version remain unchanged.
+
+## Original Task observation source
+
+`Core/Lifetime/OriginalTaskAwait.cs` (SHA-256 `751c8e6f1b4b7f46e4de65b58610618d8e9a9eaf178492e02aa99b6468056d1f`) is independently authored Innvt MIT source, Copyright (c) 2026 Innvt contributors. It provides one fixed original-caller-held receipt and one serialized observation: attempt the actual retention delegate, then await the same already-created Task even after a received retention error. No product body, task graph, process engine, native producer, admission owner or cleanup controller is copied or relicensed.
+
+The [original-task guide](../../docs/original-task-await.md) separates direct received FIRST, await outcome, typed original result, bounded reporting prefix and overflow debt, and unreceived constructor/helper/caller frames. The returned observer is never the actual producer or its encompassing admission task. Refusal field initialization and fixed array allocation supply no critical or whole funding guarantee; live owner/Task/delegate/error graphs remain sensitive local references. Actual original caller serialization, cycle exclusion, complete queued children/readers, result/error policy and resource lifetime remain genuine original obligations.
+
+Twenty meaningful source conditions remain UNRUN and NOT_COMPILED, with no executable harness. Corresponding source, compiler/runtime qualification, native/full-caller retirement, funding, product adapters, current consumer/control/legal adoption and readiness remain separate. New source and this section retain MIT; existing Core MIT/MPL-2.0/Apache-2.0 families, sole Abstractions dependency, original project identities, grants/notices, helper bodies and source version are unchanged.
+
+## Original checkpoint coalescer source
+
+`Core/Recovery/OriginalCheckpointCoalescer.cs` retains Apache-2.0, Copyright 2026 Tapal contributors, with modifications Copyright (c) 2026 Innvt contributors. The newest-pending algorithm originates in Tapal.UI Journal workspace source. Innvt adaptations retain original immutable capture/issued-state/currentness callbacks, received Task/result/FIRST and ambient-context custody, and extend the same source with explicit fixed immutable cohorts, guarded counted uses, exact pending-memory resolution, genuine typed full-parent outcomes, an explicitly selected allocated-attempt budget for normal body yield, and explicit typed preparation refusal with exact independent logical resolution. The legacy finite constructor and original ancestry family remain preserved. This source is not relicensed MIT; preserve its header, the unchanged [Apache-2.0 grant](../../LICENSES/Apache-2.0.txt) and [Tapal notice](../../NOTICES/Tapal.txt) alongside Core's existing mixed terms.
+
+The [form recovery guide](../../docs/form-recovery.md#original-checkpoint-coalescing) distinguishes finite legacy behavior from opted-in clean local retirement, actual same-task observation and separate fresh-cohort preparation. Dedicated no-Run/held memory resolution clears only an exact pending capture/known ordinal, preserving actual producer/reader/result/error/resource debt. A genuine normal typed pre-body refusal retains the exact original full parent/outcome and actually joins the same used no-product body; no unused-slot disarm or automatic retry is inferred, and ordinary deliberate explicit Start remains guarded. Counted Reader/parent/actor/cleanup/continuing-frame facts and source-return signals are not native or whole-caller authority. Actual received parent E precedes binding G, and raw bounded source error history remains sensitive local memory. The optional eighth plan argument selects a positive budget; the budget remains disabled on the original seven-argument/default and legacy routes. Stale allocated attempts count; at the reached clean boundary, the same gate cuts future cohort reservations before final notification, preserving pending/global ordinal and every actual task/result/error. Guarded same-gate scalar views do not issue or return a reader. Normal dependent enrollment closes, while the existing dedicated PendingResolution path retains its original pre-retirement guards and drain debt. Independent real full-task/use retirement and separate fresh preparation remain mandatory; no no-body refusal, source disarm, automatic retry or elapsed-time/native guarantee is inferred.
+
+The 151 overlapping conditional source definitions retain their historical UNRUN and NOT_COMPILED status, preserving the prior 104, including the original 23 and preceding 59-object lineage, plus 44 budget schedules and three constructor/held-flow qualifications without relabelling it as cumulative executed coverage. The earlier body-budget addition kept its source equations, with one plan int and one Run int adding only the stated primitive payload representation; this is no CLR layout or critical funding proof. Invalid explicit budgets add one fallible pure-plan argument-exception construction site, not a persistent exception holder or valid-body allocation. That earlier source cut added no executable harness. The later explicit typed-layout source preserves historical legacy declared 48R units while exposing actual 49R fixed-holder units, requires typed 51R and 20U plus one original callback reference, and retains the same source object equation. Its exact private two-source fixture passed four generic managed duties with strict zero warnings/errors. The public fixture now references the real Core assembly and requires its own strict graph and affected-check qualification; no private result is transferred. Source object/reference arithmetic provides no CLR/BCL/callee/constructor/critical or physical funding guarantee; genuine original encompassing work and queued children, currentness, escaped readers, privacy, baseline/key/roster/all-writer/native admission, adapters and runtime/consumer qualification remain separately required. No product storage/domain engine, default factory, timer, dispatcher, cancellation or cleanup owner is copied or supplied. Existing Core `MIT AND MPL-2.0 AND Apache-2.0` terms, sole Abstractions dependency, project/assembly identities, legal bodies, helpers and global Framework version remain unchanged.
+
+## Original cold-baseline and retained lease-use source
+
+`Core/Recovery/OriginalColdProfileBaseline.cs` (SHA-256 `fc612fa649e7d406b074a525f71c36185918123827b3a8f6270bc872bdc625a1`), `Abstractions/Lifecycle/IOriginalProfileBaselineInputs.cs` (`5ffcce435706010a8ef261f3bc7bdcc2fa4e7c307e69b708296876545ce48a2a`) and `IProfileLeaseFrameUseBinding.cs` are independently authored Innvt MIT source, Copyright (c) 2026 Innvt contributors. The neutral declarations expose actual original inputs, contributions, continuing consistency, task/failure receivers and one optional original lender use. Core composes the same Desktop-created baseline source through Abstractions, caches one complete original Task and retains received FIRST/results/partial errors before later projection. The optional lender couples the same original frame to the existing Core release arbiter; it creates no second release owner. No product backup, credential provider, key engine, SQLite implementation or domain controller is copied or relicensed.
+
+The [profile lifetime guide](../../docs/profile-lifetime.md) and [Darwin composition guide](../../docs/darwin-profile-composition.md) describe the original complete inventory, distinct credentials, consistency/provider/resource loans, explicit confidential output, currentness and held unknown/cleanup outcomes. Fifty-three baseline definitions and the separate backend/lease/recipe cohorts remain UNRUN and NOT_COMPILED. Source constructors, callback returns, EOF, saved files and Task completion grant no full funding, native authority, first-key admission, physical recoverability, caller retirement or consumer readiness. The root MIT grant and notices remain with these first-party bodies; Core's existing MIT/MPL-2.0/Apache-2.0 families, coalescer attribution, sole Abstractions dependency, project identities, legal bodies, helpers and global version are unchanged.
+
+## Joint bounded baseline discovery and original provider work
+
+The same independently authored Innvt MIT `OriginalColdProfileBaseline.cs` now consumes optional neutral `IOriginalProfileBaselineDiscoveryInputs`/direct final-plan contracts. It retains the original cached full Task, started-prefix error/receiver/context graph and actual synchronous discovery/capture invocations. Capacity preparation is separate from actual joint file/provider count binding; every genuinely received contribution Task is joined before capture. A borrowed connection/transaction never crosses an await, and a reference to an owned continuing resource does not authenticate that ownership. The existing-only route remains separate from the selected bounded grammar. The discovery contract and producer retain their MIT notices; no App database, provider, Apple implementation or native engine is copied.
+
+`AdmittedHttpOperation.cs` and `HttpWorkEvidence.cs` add only the optional original enclosing-provider association before work entry and one appended managed phase, preserving prior enum ordinals and the same FIRST/error pipeline. Both original provider verification points remain. The operation's same full Task remains independently retained by the aggregate; per-work close never waits on its encompassing HTTP parent. Provider implementation remains Desktop through Abstractions, with no Core-to-Desktop dependency. Source definitions are UNRUN and NOT_COMPILED; actual provider/native/credential/currentness/privacy/recovery/caller/critical funding and product adoption remain separate. Existing Core MIT/MPL-2.0/Apache-2.0 families, projects, helper/Rust/form/coalescer legal bodies and global version are unchanged.
+
+## Synchronous observable backing publication
+
+`Core/Lifetime/ObservablePublication.cs` is independently authored first-party Innvt MIT source, Copyright (c) 2026 Innvt contributors. It defines one source-owner-bound actual reference backing cell, a result enum and private same-cell/cohort stamps. Original product callback/reentrancy findings informed the requirements; no product VM, collection engine, Toolkit implementation, original MPL App body, Task controller or native source is copied or relicensed.
+
+The cell owns six references and one managed-thread identity scalar; private stamps retain two readonly references. It copies the finite notification names, brackets synchronous preparation from the fresh actual root and original currentness/comparison/notifier callbacks, and commits only through direct backing/marker writes. Raw received failures close the logical cohort and retain earliest FIRST without rollback. Safe retirement installs a caller-prepared or preconstructed fallback root before marker allocation and before the original owner's borrowed cancellation/cleanup. Constructor/argument/list/root/delegate/notifier/callee allocations and partial failures remain real costs, not a constant-time, critical-funding or physical resource guarantee.
+
+The [observable publication section](../../README.md#synchronous-observable-publication) distinguishes logical backing handover from actual consumer rebinding, already-captured old listeners/arguments, retired mutable aliases and physical/native cleanup. Concrete Kanakkupilla typed visit/detail full-Task owners and Aquavelle early reset/complete row/consumer integration remain original work. Fifteen selected meaningful definitions remain UNRUN and NOT_COMPILED; this source does not supply an approving policy, Task, admission, cancellation, observer, dispatcher or provider. Existing Core MIT/MPL-2.0/Apache-2.0 families, sole Abstractions dependency, original grants/notices, source helpers, project identities and global version remain unchanged.
+
+
+## Fixed-capacity managed byte owner
+
+[Buffers/FixedCapacityByteBuffer.cs](Buffers/FixedCapacityByteBuffer.cs) is
+independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve its SPDX header and [root MIT grant](../../LICENSE).
+It implements the neutral fixed byte ports through the existing Abstractions
+reference; no App serializer, native reader, framework Task engine or upstream
+buffer implementation is copied. Existing Core MIT/MPL-2.0/Apache-2.0 families
+and their complete grants/notices remain unchanged.
+
+The owner retains one array reference, one earliest clear-failure reference,
+managed thread identity, written count and source state. Its sole array is
+allocated after the capacity argument is validated; real owner/array/runtime
+constructor partials and callback/copy/exception/GC costs remain actual. Appends
+refuse overflow before copying; synchronous borrowed spans return logically in
+finally even after a borrower throws. Clearing targets full owned capacity and
+publishes Cleared only after normal ZeroMemory return. The explicit receipt is
+not copy revocation, GC reclamation, native retirement or whole-secret erasure.
+No reset/pool/IBufferWriter/growth/Task/lock/native operation is added. Source
+qualification is separate from pending focused compilation/behavior and actual
+consumer adoption; the 31 selected definitions remain UNRUN in this source cut.
+
+
+## C1050 coherent existing-profile bridge
+
+The existing original-MIT `Recovery/OriginalColdProfileBaseline.cs` now composes
+the accepted same-source early-key and returned/unused capture-body settlement
+additions with the same engine used by explicit common maintenance/continuing
+construction. Its actual Core full Task is attached before metadata/native entry;
+failed/unused settlement selects only a genuinely unentered same body or joins
+its actual existing claim. Core remains the sole captured lease/sentinel release
+arbiter. No Core-to-Desktop dependency or second release owner is introduced.
+
+A source-only metadata correction removes the private unread `_bodyRestoreEntered`
+boolean and its sole ordinary store; actual context restoration, returned marks,
+FIRST and held logic are unchanged. Earlier hashes/count captions record their
+original source cuts; the current corresponding-source selector binds actual
+bytes. Root MIT terms and all existing MIT/MPL-2.0/Apache-2.0 grants/notices remain.
+The separate original-MIT ReadOnlyArrayView keeps supplied private clone aliases,
+not deep copies or authority. Real constructor/async/Task/EC/BCL/callee/native/SQL
+and physical costs are distinct from declared source counts. Separate historical
+and36bridge conditions remain UNRUN; common assembly source composition grants
+no first-use key/native, SQL, all-writer, recovery, App or runtime qualification.
+
+
+## Fixed-capacity terminal asynchronous byte Stream
+
+`Buffers/FixedCapacityByteStream.cs` derives the bounded write-only Stream and
+zeroing lineage from Tapal's private `ZeroingBoundedRawMimeStream` in
+`Tapal/Repositories/App/src/Tapal.UI/Services/SelectedMessageMimeSecurityReader.cs`,
+actual full-file SHA-256 `a30736879274eccf019a50480744f25540be679ff8c46ada34a6408ce26e8165`.
+The source retains Apache-2.0 and Copyright 2026 Tapal Foundation contributors;
+Innvt contributors maintain the documented fixed-capacity, serialized-write,
+terminal original-Task borrow and explicit full-clear adaptations. Preserve
+`LICENSES/Apache-2.0.txt`, `NOTICES/Tapal.txt` and root NOTICE. The latter product
+notice's unrelated dependency/path inventory remains original product history.
+The current Core mixed license expression already includes Apache-2.0 and is
+unchanged. No source is relabeled MIT; the separate fixture is original MIT.
+
+The owner declares five references and two scalar cells, plus actual Stream
+base/runtime headers, private gate/syncblock, array header and compiler/BCL
+state costs. It allocates one exact 1..64 MiB array, rather than overlapping
+growing buffers, and keeps it reachable after clear or held failure. Its nine
+states permit appends only while Writable and a single terminal consumer. The
+raw returned original Task is retained before validation; a same-object base
+Task SuppressThrowing await separates registration-prefix failures from actual
+join return before typed result dispatch. One ordinary wrapper, potentially
+hoisted locals, ExecutionContext capture/box/continuation and original consumer
+Task costs remain. No cancellation race, reset/refcount or new Task engine is
+introduced. MemoryManager Span projection is a callback outside the gate;
+state/current count/cancel/bounds are checked again in the real copy.
+
+Explicit clear publishes Cleared only after the complete owned array has been
+zeroed; it preserves raw FIRST, a distinct clear failure and active/unknown
+consumer debt. Logical managed return is not a native/source/GC certificate.
+Original archive output credit must precede factory entry. Active security/reply
+factory credit, parser copies, actual source/atomic-writer ownership and product
+currentness remain original obligations. Existing MIT 16 MiB byte-buffer code,
+Abstractions dependency, Core identity and mixed license families are unchanged.
+The non-packable fixture links this actual file. On 19 October 2026 its nine
+reference methods compiled and passed within the corrected 14-method run,
+including the five comparison methods described below. The fourteen mapped
+product conditions and this assembled source directory remain separately
+unqualified; these reference results grant no Product/native lifetime or funding
+credit.
+
+## Original synchronous-loop producer
+
+`Core/Lifetime/OriginalSynchronousLoopProducer.cs` declares the original Innvt MIT
+`IOriginalSynchronousLoopBody` and one direct original-thread producer. This is
+new source; no Aquavelle/Kanakkupilla/Tapal, Avalonia or .NET execution engine is
+copied or relicensed. Public .NET 10.0.12 Task/TCS and Avalonia 12.1.4 lifetime
+sources informed the documented ordering, not imported implementation. The
+private promise belongs to the actual loop and its genuinely returned children;
+no Task runner, context replay, external completion setter, native authority,
+profile/key/SQL policy or App lifecycle implementation is supplied.
+
+The [lifetime contract](../../docs/original-synchronous-loop-lifetime.md) preserves
+actual direct Run return plus sameTask observation, live UI-child drain before
+loop exit, independent common final and outer DI/provider ordering, raw FIRST
+and bounded nullable later receivers. Twenty source conditions remain UNRUN.
+The exact OriginalSynchronousLoopProducer.cs body compiled in the reference Core
+dependency build on 19 October 2026. This is source-body compilation only: the
+assembled directory, original Run/full-child return and native retirement remain
+unqualified. Constructor/continuation/error/native funding and actual
+product suppliers remain separate. Existing Core mixed package license
+expression, licenses/notices and other source families are unchanged.
+
+## Source-serialized immutable presentation publication
+
+`Core/Lifetime/SourceSerializedObservablePublication.cs` is independently authored first-party Innvt MIT source, Copyright (c) 2026 Innvt contributors. The distinct policy uses an atomic immutable value/identity holder and synchronous original-source writer-entry bookkeeping, reusing only the unchanged `ObservablePublicationResult` vocabulary and established callback/cohort protocol. No App VM/Toolkit publisher, old 303-line implementation, dispatcher or Task/native engine is copied or relicensed; `ObservablePublication.cs` remains byte-exact. The cell declares seven references/four ints, Snapshot one T reference and private stamps two references, plus real runtime/monitor/JIT/local/exception costs. One name-reference array is bounded by explicit P; caller T graphs, actual nesting D, callbacks and source lifetime are not universally funded. Raw current-method primary and retained global FIRST, exact epoch/expected-holder failure ownership, permanent unknown-bookkeeping hold and close-before-safe-Snapshot retirement retain truthful partials, without rollback/reset/physical cleanup credit. The new MIT non-packable focused fixture references actual Core and common build controls; its ten SIP and three OWN generic cases returned under a strict three-project Release build/run on SDK 10.0.401/runtime 10.0.12 on 18 October 2026, with zero compiler warnings/errors. Restore exited zero with a retained workload-verification/CSSM_ModuleLoad diagnostic; this does not qualify workloads or native use. SIP11 remains separate original consumer source adoption and NOT_RUN. Three reflection arrangements are fixture-only, not production hooks or arbitrary CLR fault proof. Existing strict source, package identity/dependencies, mixed MIT/MPL-2.0/Apache-2.0 families, grants/notices and global versions are unchanged. Coherent publication, actual independent review and consumer integration remain Framework/product responsibilities.
+
+## Observable HTTP headers response observation
+
+`Transport/ObservedHttpResponseAdmission.cs` and its public neutral `IObservedHttpResponseObservation` retain Apache-2.0 Tapal Foundation lineage from the original ProviderBearerResponseAdmission/observation mechanism, with Innvt modifications. The existing three-argument callable forwards without an additional async proxy to one four-argument headers send path. Six direct observation calls preserve the original same-task, raw/admitted response and body/cleanup/first-observation error order. No product host/token/body/ACK or full-workflow policy is extracted. On 18 October 2026, all 17 bounded generic BCL definitions returned under a strict three-project Release build/run on SDK 10.0.401/runtime 10.0.12, with zero compiler warnings or errors. The one original five-child operation and all ten raw streams returned. Restore exited zero with a retained workload-verification/CSSM diagnostic; workloads, native use, actual networking and App adoption are not qualified. Seven original consumer END directions remain UNRUN. The fixture is independently authored MIT; Core's existing mixed-license package expression is unchanged.
+
+
+The explicit script-direction extension retains existing MPL-2.0 `LanguageTags`/localization policy/runtime terms and adds derived fixed CLDR46 metadata under Unicode-3.0. The current Core package expression is `MIT AND MPL-2.0 AND Apache-2.0 AND Unicode-3.0`; preceding family descriptions preserve their original grants. Keep `Localization/PROVENANCE.md`, original CLDR snapshot/sidecar, `LICENSES/Unicode-3.0.txt` and `NOTICES/Unicode-CLDR.txt` with corresponding source and generated counterparts. This source selection supplies no provider, font, translation or native validation.
+
+
+## Synchronous same-array comparison source
+
+`Buffers/BorrowedArrayComparison.cs` is independently authored Innvt Apache-2.0
+source, Copyright (c) 2026 Innvt contributors. It compares a genuine caller-owned
+array borrow against the complete output and length of one synchronous original
+writer using the existing BCL Stream surface. It copies no formatter/serializer
+or product implementation, allocates no canonical output array and clears no
+caller bytes. Actual source/Task/lifetime and clear owners remain external; a
+ReadOnlyMemory value is not ownership. MemoryManager-backed inputs are explicitly
+refused before virtual projection. The exact helper body was compiled in the
+19 October 2026 reference Core and fixture builds with zero compiler warnings or
+errors; the corrected fixture passed its 14 ordered methods in one subsequent
+produced-DLL run. These finite source/synthetic-case results do not qualify every
+assembled source path, product, native supplier or maximum-input resource budget.
+The two tiny synthetic unknown-held owners have no invented return or clear.
+Synchronous serializer whole-value and pooled large-property storage, original
+RunAsync-return and product lifetime obligations remain external. Existing source
+file grants, Tapal-derived FixedCapacityByteStream and mixed Core package terms
+retain their original identity; no existing cap or admission is changed.
+
+
+### C100-F01 bounded original FormRecovery custody source
+
+The seven-leaf bounded-custody extension uses the existing independently authored Innvt MIT `Recovery/FormRecoverySession.cs`, `OriginalActionWorkEvidence.cs` and Abstractions `Recovery/FormRecoveryState.cs`, retaining their notices and Copyright (c) 2026 Innvt contributors. It adds explicit Product-selected inert admission, declared original-return correspondence, resolved-only memory retirement/terminal cells, reference-idempotent inspection and source-linked executable definitions in the existing OwnedWrite fixture. No Product controller, MPL/Apache Product code, encrypted schema, domain financial engine, protected/native supplier, foreign runtime or accepting transfer factory is copied or relicensed. Core's mixed dependency/license terms and project identity are unchanged. On 23 October 2026, one strict Release build of the existing linked OwnedWrite fixture on SDK 10.0.401/runtime 10.0.12 compiled eight checked C# sources and three generated sources with zero compiler warnings and errors. The inherited default NoWarn codes 1701/1702/8002 remained in the actual compiler arguments; no additional warning suppression is claimed. The actual 177-byte build stderr retained the workload-verification and CSSM_ModuleLoad diagnostics. The produced DLL then ran directly through the original whole Main chain of fourteen existing plus twenty new managed-double cases and returned zero with empty stdout/stderr. There is no per-case PASS trace, timing or TRX. The independent twenty-judgment actual review and Root acceptance qualify only that exact linked fixture/source binding and whole-Main assertion chain. This finite result establishes no whole-Core/App/native/key/provider qualification, heap/physical-funding guarantee, accepting transfer, UI/AA or Product adoption readiness. AQ's nominated H1/C16 is an explicit future Product operand, not a shared default; unknown/error/dependency graphs remain owned until genuine original resolution. Transfer and undeclared/unreceived native/synchronous whole-return authority remain refused.
+
+
+### C100-F01 V3 exact fault graphs and resolved no-return source correction
+
+The same independently authored MIT memory owner now requires acknowledged original receiver/error coverage of every actual full/required Task fault graph; arbitrary wrappers do not stand in for independent faults. Its explicit original KnownFailure preparation can retain the resolved no-body-return distinction without fabricating an observed-null return. Actual owner effect/ACK/borrow/whole-return and funding duties remain external; transfer still refuses. The existing exact-error managed fixture is strengthened with real aggregate A+B and a genuinely faulted body/returned cleanup; old fourteen definitions and twenty case names remain literal. These exact changed bodies were part of the same finite 23 October linked build and whole-Main zero-return result above; whole-Core, Product/native, physical retirement and adoption remain unqualified. V2 negative and original grants remain preserved.
+
+
+### Shared retained-form custody capacity
+
+FormRecoveryRetentionScope and its opt-in coupling in FormRecoverySession are
+original Innvt MIT source. No Aquavelle MPL implementation, Product DTO/controller,
+Rust engine, task engine, native provider or credential source is copied. The
+original five-parameter constructor, unenrolled behavior and handled-failure
+full-success semantics remain. The scope contains only a counter and opaque
+private charge state; per-session history, physical retirement and closed-current
+draft privacy remain separate original-owner duties. Source counts do not fund
+allocator/critical-stack/native/FD resources.
+
+The exact nine checked and three generated linked C# sources passed one strict
+isolated SDK 10.0.402 Release compile with zero compiler warnings/errors on
+24 October 2026 (UTC). One original produced-DLL silent async Main then returned
+normally with zero on Core 10.0.13/RollForward Disable, through the existing
+14+20+12 managed-double chain with empty logs. No per-case PASS/TRX/timing or
+stress evidence is emitted. These finite observations preserve the original
+34 oracle prefix and do not establish whole-Core/App/native/Product adoption,
+family H1, D01 privacy, physical funding or a package release.
+
+### Explicit closed editable-root relinquishment
+
+The additive `FormRecoverySession<TInput>.TryGetCurrent` and
+`TryRelinquishClosedSnapshot` operations, and the inert
+`FormRecoveryClosedSnapshotReceipt`, are independently authored Innvt MIT
+source, Copyright (c) 2026 Innvt contributors. The current session source is
+90,641 bytes, SHA-256
+`b5b082934e9485a55c88db2ed1c19cb3eb09ff74ddebf4b58e4ef075bba2de0e`.
+No Product controller, raw DTO, lifecycle engine, key/provider, Rust or native
+implementation is copied or relicensed. Original constructor and CloseInput/
+final-Keep behavior remain; the new explicit closed-root cut drops only its
+redundant editable/checkpoint/local-history roots. Submitted captures, original
+Tasks/results/FIRST, borrows, ACK/retirement gates and shared charges retain
+their original owners. The receipt contains only a separate inert identity and
+two counters. It is not physical erasure, native return or family H1 policy.
+
+On 25 October 2026 (UTC), these exact linked source bodies passed one strict
+Release compilation on isolated SDK 10.0.402 with zero compiler warnings/errors.
+The same produced DLL then returned zero with empty logs from the silent
+14+20+12+16 managed-double Main on Core 10.0.13/RollForward Disable. Its DLL
+SHA-256 is `761e00e63316145c3615cb73dd1cfc18f04b81cb78b4cd5feaf096e300a49e71`.
+No individual PASS/TRX/timing, stress or every-branch trace is emitted. Earlier
+source-only and 34/46-case observations above remain dated lineage. The new
+result qualifies only the exact linked managed callchain; whole Core/App,
+Product pruning/adoption, aggregate H1, SQL/provider/native/physical retirement,
+erasure, funding, default SDK activation and NuGet release remain separate.
+Current mixed Core license terms, Abstractions dependency, other source families,
+original grants/notices and version remain unchanged.
+
+
+### Optional original-call non-entry correspondence and 74-definition observation
+
+The additive optional-return admission closure in `Recovery/FormRecoverySession.cs`
+is independently authored Innvt MIT source, Copyright (c) 2026 Innvt contributors.
+The selected session body is 99,541 bytes, SHA-256
+`4954074da3361f48b78f75cbba8618d6f238df0a1a2b34f630a10909d93a639a`.
+No Product controller, DTO, domain lifecycle, task engine, native/key/provider
+implementation or foreign source is copied or relicensed. Existing source
+families, package identity, dependencies and mixed license terms remain.
+
+`RegisterOptionalReturn` allocates the exact slot correspondence before producer
+entry. `TrySealOptionalAdmissionAfterFullReturn` and
+`TryGetProvedOptionalNonEntry` require the selected original host, full return
+and fixed registered roster; a never-entered witness does not stand in for an
+omitted callback/cleanup path, a domain result, ACK, borrow release or physical
+retirement. Actual host enrollment and required-return custody remain external.
+
+On 27 October 2026 (UTC), eleven maintained and three generated linked C#
+documents were associated with one strict normal SDK 10.0.401 Release build,
+with zero compiler/MSBuild warnings and errors. The same produced DLL then
+returned normally with zero and empty stdout/stderr on Core 10.0.12/RollForward
+Disable through the silent 14+20+12+16+12 Main chain. This is aggregate evidence
+for 74 definitions, without individual PASS events/TRX/timings or universal
+failure coverage. Earlier 34/46/62 observations above remain dated lineage.
+
+No whole-Core/App/Product adoption, family H1, physical allocation/erasure,
+native/SQL/key/provider/VFS/profile-parent/all-writer return, default toolchain
+activation or NuGet release is established. Existing Avalonia and native binary
+ownership obligations are unaffected; original source grants/notices remain.
+
+## Common-owned invocation and mechanical no-entry source successor
+
+The reserve-only `OperationAdmission.TryReserveInvocation`, nested `InvocationReservation` and opaque `NoEntryProof` are independently authored MIT, Copyright (c) 2026 Innvt contributors. No Kanakkupilla AppWork implementation is copied or relicensed. The existing admission gate/count/list/drain and legacy Reserve/Bind/Abandon/Close meanings remain the single accounting owner. Common-owned entry is claimed before the original synchronous producer; its exact generic Task is received before binding and remains distinct from raw setup failures. Only an atomic never-entered abort at this same receiver issues the prefunded proof. Genuine synchronous throws/null returns are entered unresolved custody, not no-entry. The proof conveys no prepared-frame/raw-borrow/business/native/outer-return release.
+
+`docs/operation-admission-invocation.md` and the package-free source-focused `tests/contract/Innvt.Framework.Core.InvocationAdmission.Fixture` carry the exact API/order/race/error/partial/cost limits. Their 23 public scenarios and separate registration/allocation source discriminants are uncompiled/unrun at authorship. This source-only addition grants no consumer migration, native admission, operational readiness, binary/publication claim or global shutdown policy. Existing product cancellation and full envelope ownership remain original duties.
+
+### Finite invocation-admission managed qualification — 27 October 2026 (UTC)
+
+After the uncompiled source authorship above, the exact OperationAdmission and
+package-free InvocationAdmission fixture bodies passed one strict normal SDK
+10.0.401 MSBuild Restore/Build/Run with zero compiler warnings/errors. Standard
+Run named the same fresh produced bin DLL on Core 10.0.12 with roll-forward
+Disable. The serial Main23 aggregate returned zero and an independent six-part
+actual review accepted that finite extent. Csc named two checked plus three
+generated sources; obj/bin DLL and PDB bodies matched. Named current389 does
+not establish exhaustive analyzer/configuration or loader provenance; MVID/PDB
+document checksums were not received. Raw CSSM stderr remains preserved. Four
+fault discriminants stay source-only/unrun; three deliberately held managed
+roots survived to process exit. Initial source-only history is retained. No
+NuGet publication, Product/native/physical, Form/C0/raw-borrow/no-main-task,
+exterior-return/ACK/H1 or critical funding qualification is granted.
+
+Owned-family-history source: existing FormRecoverySession/RetentionScope gains opt-in typed latest-H and explicit snapshot-borrow cells in FormRecoveryOwnedHistory.cs. Framework-authored MIT; no Product implementation copied. Actual family/use/source enrollment and Product final-use adapters remain required. Changed source/new12 are UNCOMPILED_UNRUN; no retrospective alias/native/physical/security/funding qualification.
+
+
+### Finite owned-family-history managed qualification — 27 October 2026 (UTC)
+
+The preceding H01 uncompiled/unrun sentence is retained as source-authorship
+history. Those exact H01 production/fixture bodies subsequently passed one strict
+normal SDK 10.0.401 Release MSBuild Restore/Build/Run with zero warnings/errors.
+Csc received thirteen checked plus three generated documents, 167 references,
+eight analyzers and two configurations. Obj/bin DLL 314,880 bytes has SHA-256
+`ed1fcd8234e621a4fdd7d3b0c42a831ff84c349062bc156d9805040b359a223c`;
+obj/bin portable PDB 77,408 bytes has SHA-256
+`8c1ebfe8789f961721b56351e54cbf708c870e43185b6357f2c73e5343ea8074`.
+Normal SDK Run named that same fresh bin DLL on Core 10.0.12/RollForward Disable
+and returned zero. Main19 entries expand to legacy74+new12 = 86 definitions;
+there are no86 individually emitted PASS results or exhaustive concurrency claims.
+
+Finite current398 software+14domain points matched their before bodies. Actual
+analyzer8/configuration2 bodies were recorded afterward outside the before
+software set. Trusted compiler/copy/Run and DLL/PDB equality do not prove exhaustive
+loader/import/analyzer provenance, PE MVID or PDB document checksums. Raw CSSM
+stderr was preserved. The nonexecutor integrity reviewer authored the target
+source/cases and supplies no new independent source or behavior merit; different
+source review and separate result assessment were retained.
+
+This coherent documentation/source merge preserves current N02 source, fixture
+and provenance, all dated 62/74 history and exact tested H01 code/project bytes.
+It changes no defaults, package policy, rights or physical authority. The
+conditional admitted-ledger bound is not all-alias/graph/bytes/RSS/GC/funding proof.
+Actual Product final-use adapters/enrollment, N03 Form-no-main, native/SQL/key/VFS/
+all-writer/physical return, App adoption and NuGet release remain unqualified.
+
+## Borrowed JSON structural counts
+
+`Serialization/JsonStructuralScanner.cs` factors the single no-model `Utf8JsonReader` loop from `Tapal/Repositories/App/src/Tapal.Domain/Contracts/OriginalCleaningBatchJson.cs` (Apache-2.0, Copyright 2026 Tapal contributors, extraction-time SHA-256 `676065ffcebff444b3cb2872b18065f48a7d3816d678d4a34632fc3351670a7a`). The original notice remains. Framework adds explicit strict depth, first-token metrics, value-count correspondence and a false/default result instead of a domain exception. Original caller limits, checked prices, root policy, decoded duplicate checks, cancellation, memory and whole-task ownership are not extracted. This is structural count DATA, not a model or whole-heap admission certificate.
+
+## Private source successor, 30 October 2026
+
+Existing FormRecoverySession.Resume gains an owned raw-only restoration path under all existing currentness/action/H gates. Full original observed history stays on its charged read; no imported ACK/Latest/policy or new API is added.
+
+Private 30 October successor also omits the unused Expected operand for fresh Read reservations in both existing source paths; mutation operands and original reader/retirement gates remain unchanged. No public API or producer is added.
+
+Private R5 caller-fit correction separates imported observed descriptions from acknowledged family H: only legacy copied projection keeps its H refusal, owned raw-only imports zero ledger rows. Revised source cases preserve full H1/N2 and N128 observations plus legacy refusal; all remain UNCOMPILED_UNRUN. No codec/funding/native or later-Keep history policy is implied.
+
+30 October 2026 private R6: correct only the managed rolling-case factory-timing oracle. Preserve exact Expected identity assertion after the original Start/Close/Inspect return and add an inactive-reservation guard. Production R5 is literal; seventeen other case bodies remain literal. R5 strict builds passed and its Main failed this pre-Start assertion. The new R6 fixture remains UNCOMPILED_UNRUN; no passed whole chain, public adoption or physical authority is claimed. Original MIT rights and full inverses remain.
+
+
+## Finite raw-only owned Resume managed qualification — 30 October 2026
+
+The preceding private/uncompiled/unrun successor captions record source-authoring
+history. The selected R6 fixture subsequently completed a fresh package-free
+linked-fixture restore, strict Release build and original whole Main using the
+selected SDK 10.0.401 and installed Core 10.0.12 software. The produced runtime
+configuration requests Microsoft.NETCore.App 10.0.0 with no rollForward property;
+the actual Main entry is dotnet exec without a --roll-forward Disable option.
+This records normal default patch resolution against that selected SDK root,
+not an explicit Disable pin or independent loaded-runtime-module audit. All three original process groups settled with
+exit zero; the build reported zero warnings and errors. Main returned zero with
+empty stdout and stderr. Its source-defined OwnedHistory group includes eighteen
+methods, including the five-cycle C3/H1 rolling regression. This is aggregate
+whole-Main success, not eighteen individually emitted PASS events, branch
+coverage, stress evidence or a native-storage result.
+
+The fresh compiler received thirteen checked C# bodies plus three generated
+documents. The recovery production body is SHA-256
+`7a26dae53e514ffb211137044c458450bd52637a7fe211c63a22da115d4b01c1`;
+Program.OwnedHistory.cs is
+`5d0ffc7771b2f4214aab432d6feb9335d4a963195a675746140f1cceaed49637`.
+The production body is literal to the earlier successful normal Core and
+Abstractions strict compilation: two Csc calls, seventy-nine checked plus six
+generated sources, zero warnings/errors. That finite compilation credit was
+rebound to the selected current source/software/configuration; the unchanged
+full Core projects were not rebuilt by this fresh fixture-only operation.
+
+The earlier R5 whole Main failed its rolling-case assertion before the original
+StartAsync factory had run. That failed run remains a failure. R6 preserves the
+exact original Expected identity assertion after actual Start/Close/Inspect,
+adds the inactive-reservation guard and leaves the production body and seventeen
+other OwnedHistory methods literal. No observed production Expected mismatch
+was established by the earlier timing error.
+
+Owned raw-only Resume imports zero descriptive ledger rows while retaining the
+complete already received N_i graph under its original charged read/borrow.
+Legacy copied-history projection retains its existing H cap. A new Read omits
+an unused conditional predecessor; mutation Expected/currentness/ACK/borrow and
+retirement gates remain. No public API, codec limit, family capacity, native
+issuer or funding exemption is added. In particular, later Keep does not
+automatically merge the imported outer history: Tapal's complete-history
+carry/archive/refusal and read/Keep lifetime policy remains separately required.
+Actual Product enrollment, original reader/full-return/census ownership, native
+SQL/key/VFS/all-writer behavior, physical reclamation and allocator funding are
+not qualified by this managed result. Existing per-file rights are unchanged.
+
+
+## Wave 12B Additive Release-Attempt Mechanic (`C1479`)
+
+`Lifetime/OriginalReleaseAttempt.cs` is independently authored original Innvt MIT
+source, Copyright (c) 2026 Innvt contributors. Preserve its SPDX header and root
+MIT grant. It supplies `ReleaseAttemptDisposition`, `OriginalReleaseOutcome<TOwner>`,
+`OriginalReleaseAttemptSlot<TOwner>`, and `OriginalReleaseAttempt` to atomically
+clear an original owner reference before invoking fallible cleanup while preserving
+pre-clear owner identity, raw first failure, and explicit distinction between
+confirmed return, already-cleared no-op, and unconfirmed native failure.
+
+
+## Wave 12D Release Evaluator, Uninstall Planner, Staged Custody & File Handoff
+
+`Lifecycle/AppUpdateManifestEvaluator.cs`, `Lifecycle/AppUninstallPlanner.cs`,
+`Lifecycle/StagedCellCustody.cs`, and `Storage/RetainedFileHandoffCoordinator.cs` are
+independently authored original Innvt MIT source, Copyright (c) 2026 Innvt contributors.
+Preserve their SPDX headers and [root MIT grant](../../LICENSE). They implement AOT/trim-safe
+`JsonDocument`/`Utf8JsonReader` update-feed validation, fail-closed clean-uninstall path and
+backup ordering, LIFO external-loan / persistent held-continuation cell retirement
+(`C1444-S02`), and bounded (`1..32`) retained-file lease coordination with raw failure
+preservation and zero network or filesystem deletion side effects.
+
+
+## Wave 12E `C1480` Multi-Device Implementations & `C1435` Script Helper
+
+`Layout/AdaptivePostureNavigationPlanner.cs`, `Lifecycle/CrossDeviceContinuityHandoffCoordinator.cs`,
+`Presentation/GlanceProjectionEvaluator.cs`, `Presentation/MultimodalInputMaterialResolver.cs`,
+and `Localization/ScriptDirectionHelper.cs` are independently authored original Innvt MIT source,
+Copyright (c) 2026 Innvt contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE).
+They implement posture-preserving list-detail planning, bounded replay-nonce continuity coordination,
+privacy-masked glanceable projection, visionOS/reduced-transparency material resolution, and
+non-throwing CLDR46 BCP 47 script direction resolution with zero new dependencies.
+
+## Wave 12F Reconciliation, Prelude Custody & Sync Conflict Extensions
+
+`Buffers/FixedCapacityByteStream.cs` adds strictly additive `ReconcileOriginalConsumerAsync`,
+`ByteStreamReconciliationStatus`, and `ByteStreamReconciliationReceipt` (`C1337`–`C1341`,
+Apache-2.0 retaining Tapal origin notice).
+`Lifetime/EncompassingPreludeOperation.cs` (`C1034`–`C1036`) and
+`Services/SyncCursorConflictCoordinator.cs` (`C1472-S05`) are independently authored original
+Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve their SPDX headers and
+[root MIT grant](../../LICENSE). They preserve all existing `OperationAdmission`, byte-stream,
+and sovereign-foundation contracts without breaking changes or live IO/network side effects.
+
+
+## Wave 12G Sovereign Evaluators, HighContrast, Bounded Raster & No-Main Custody
+
+`Services/SovereignFoundationEvaluators.cs` (`C1472-S01/S02/S04/S06/S07/S08/S09`),
+`Presentation/HighContrastPolicyEvaluator.cs` (`C1480-P01-HC01`),
+`Media/SupportedRasterHeaderAdmission.cs` (`C1151-R885-S01`),
+`Storage/RetainedFilePlatformAdapterPolicy.cs` (`C1436-TAPAL-CP018-FILE-HANDOFF-R01`), and
+`Recovery/FormRecoveryNoMainDisposition.cs` (`C100-R1060-N03-S01`) are independently authored
+original Innvt MIT source, Copyright (c) 2026 Innvt contributors. Preserve their SPDX headers and
+[root MIT grant](../../LICENSE). They add fail-closed pure evaluators, header-only raster dimension
+admission with 2-slot codec custody, platform file-handoff policy checks, and additive no-main
+form-recovery disposition tracking without breaking existing consumer APIs or performing ambient I/O.
+
+
+## Wave 12H Continuity Routing, Query Paging, Wrist, Modal, Principal & Source Archive Validators
+
+- `Lifecycle/ContinuityTransportRoutingCoordinator.cs` (`C1480-G01-TRANSPORT-ROUTING01`)
+- `Lifecycle/WorkspacePrincipalLinearizationCoordinator.cs` (`C1357`)
+- `Presentation/QueryPagingDraftCoordinator.cs` (`C821-QUERY-PAGING-DRAFT-REUSE01`)
+- `Presentation/WristControlLayoutPolicyEvaluator.cs` (`C1480-T03-D01-WRISTCONTROL01`)
+- `Presentation/ModalOverlayInputPolicyEvaluator.cs` (`C1365`)
+- `Services/CorrespondingSourceArchivePolicy.cs` (`C1087-H02`)
+
+These files are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE). They enforce
+fail-closed transport routing vs acceptance, atomic commit-vs-revocation linearization, query cursor
+invalidation with preserved user drafts, wrist layout and modal input guards, and corresponding-source
+archive identity verification without external I/O or breaking consumer changes.
+
+
+## Wave 12I Phase 9 Lifecycle, Design Overlay Bridge & Productivity Coordinators
+
+- `Lifecycle/AppLifecycleTransitionCoordinator.cs` (`C07` / `C16` / Phase 9)
+- `Presentation/DesignTokenBrandOverlayEvaluator.cs` (`C1160` / `C1174`)
+- `Productivity/ProductivityWorkflowCoordinator.cs` (`C1171`)
+
+These files are independently authored original Innvt MIT source, Copyright (c) 2026 Innvt
+contributors. Preserve their SPDX headers and [root MIT grant](../../LICENSE). They enforce
+fail-closed work drains, encrypted safety-backup verification, constant-time rollback digest checks,
+AOT-safe WCAG 4.5 `brand-overlay-v1` & Figma variable validation, and epoch/revision-safe
+productivity mutation reconciliation without external I/O or breaking consumer changes.
+
+## Wave 22 Android Notification Cold-Admission Supplier & Saved-History Resume Helper
+
+- `Lifetime/AndroidNotificationColdAdmissionSupplier.cs` (`G064.02.08.02`, MIT)
+- `Recovery/FormRecoverySavedHistoryResumeHelper.cs` (`L3933`, MIT)
+
+## Phase 20 — Registered Brand Audit & Lossless Figma Complete-Result Receiver (`L0776`)
+
+- `Presentation/DesignTokenBrandOverlayEvaluator.cs`: adds `ValidateRegisteredBrandsJson` (`MIT`)
+  for ecosystem accent uniqueness and WCAG compliance checks.
+- `Presentation/FigmaCompleteResultReceiver.cs` (`// SPDX-License-Identifier: MIT`): AOT-safe
+  `Utf8JsonReader` lossless receiver rejecting duplicate JSON keys and out-of-bound payloads
+  without silent truncation (`L0776`).
+
+## Wave 28 — Extended Brand Role Audit (`Secondary` / `Reticle` WCAG Canvas Guards)
+
+- `Presentation/DesignTokenBrandOverlayEvaluator.cs`: updates `ValidateRegisteredBrandsJson` (`MIT`,
+  Copyright (c) 2026 Innvt contributors) with `IsKnownBrandRole` allowlisting and `>= 4.5` Canvas
+  contrast enforcement for `Secondary` and `Reticle` alongside `AccentHover`, `Institutional`, and
+  `Verified`.

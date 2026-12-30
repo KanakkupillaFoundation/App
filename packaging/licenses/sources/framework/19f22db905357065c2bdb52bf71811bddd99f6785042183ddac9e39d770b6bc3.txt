@@ -1,0 +1,101 @@
+# Design source provenance
+
+The generic design inputs, generated adapters, base styles and design engine are maintained in Innvt Framework. Aquavelle contributors supplied the original MPL 2.0 sources; extraction does not relicense them. Original tokens, styles, engine and outline geometry remain MPL 2.0 under this package's `LICENSE` and the Framework's `LICENSES/MPL-2.0.txt`. Added Material Icons geometry retains Apache 2.0. The combined package declares `MPL-2.0 AND Apache-2.0`; that expression does not change either source family's licence. JSON source identification uses adjacent `.license` sidecars and generated C# carries the corresponding covered-source header.
+
+## Extraction inputs
+
+Source locations are portable organization-relative paths. The hashes identify the preserved input bodies, not current host wrappers or later generated outputs.
+
+- `design/tokens.json` derives from `Aquavelle/Repositories/Shared/design/tokens.json` (MPL-2.0; extraction-time SHA256 `12802ab00f704fe4d991d33701795565d5026180fc6d36535efd50ded50524df`).
+- `design/icons.json` derives from `Aquavelle/Repositories/Shared/design/icons.json` (MPL-2.0; extraction-time SHA256 `739b482c6c1f33dc9187ef21897531a755d74214b9eeea20534203e13372e048`).
+- `src/Innvt.Framework.Design/Themes/InnvtTheme.axaml` derives from `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Themes/AquavelleTheme.axaml` (MPL-2.0; extraction-time SHA256 `e939665c93fdbd5428a4e16d2d86d153f113c35070bc4f89e62324b936a39129`).
+- `scripts/design/design_engine.py` derives from `Aquavelle/Repositories/Shared/scripts/generate-design.py` (MPL-2.0; extraction-time SHA256 `eb77deafa0c36d6491588e0314947ed322c35d058c92b0980ed957cfa578ad49`).
+
+- The 24 added neutral outline paths derive from `Tapal/Repositories/App/src/Tapal.UI/Views/MainWindow.axaml` (Apache-2.0; extraction-time SHA256 `a1e2c7cdb60d7f72e972a1f89898324c59987458cf45b21269da16a82859a556`, original resource definitions at lines 19–60). The source attribution is Copyright 2026 Tapal Foundation contributors; retain `NOTICES/Tapal.txt` and `LICENSES/Apache-2.0.txt`. This extraction copies only exact path strings into neutral IDs; product resource keys, commands, status meanings, palettes, labels and the bird/brand marks are not transferred. The canonical catalog is now the maintained preferred source for these paths.
+
+## Finite adaptations and ownership
+
+- Generic typography, spacing, corners, touch targets, width limits and finite motion values retain the Aquavelle extraction-time numbers. Neutral fallback colours replace the Aquavelle palette only in Framework defaults. Each product supplies all exact semantic palette roles; base styles consume `Innvt` resource keys.
+- The canonical icon catalog retains the original 42 outline symbols and 14 generic aliases exactly. It adds 24 Apache-2.0 Tapal-derived neutral outlines, preserving every extracted path string, for 66 outlines and 112 symbols overall. It also retains 46 distinct filled symbols derived from the pinned Material Icons sources, with 66 independent paint paths. `IconGeometry.Definitions` is the immutable geometry authority; legacy joined strings derive from it. The renderer draws each filled path separately with its explicit fill rule. Product feature vocabulary stays in host alias overlays; original product marks, gradients, launch icons, localizations and illustrated scenes remain outside this catalog.
+- Base selectors retain the extraction-time focus, selected, invalid, disabled and high-contrast behavior. Resource names change from `Aqua` to `Innvt`; product text resources and product palette dictionaries stay in the host. Consumers merge canonical defaults first, complete product palette overrides second, and then the shared styles. The shared Styles scope does not merge its own palette again because that would shadow the host.
+- `design_engine.py` owns the pure validation, merge and native/browser rendering algorithms. The Framework CLI writes only the eleven declared canonical token, icon, localization-policy and common-original outputs, including the additional metrics-only XAML projection. Product wrappers retain logo, locale, launch, welcome, release and private-mirror responsibilities and delegate generic generation to that engine.
+- Generated adapters are disclosed source snapshots carrying input provenance. They are generated from the canonical inputs and engine, never independently maintained design decisions. Product compatibility APIs forward metrics and icon geometry to Framework.
+- Palette selection, preference persistence, operating-system accessibility discovery, safe-area/IME handling, product navigation, native media and assistant authorization stay in host adapters. No artwork mutation, credential access, network operation, model execution or route registration occurs during generic rendering.
+
+The opt-in `ProgressBar.innvt-loading-progress` and `TextBlock.innvt-loading-static` roles derive from Kanakkupilla contributors' newly authored generic loading-style proposal and retain this theme's MPL 2.0 terms. Defaults are static: the progress bar is hidden/determinate and the host status text is visible. Only a current initialized, active host `PresentationEffectPolicy` publication may grant `innvt-motion-enabled` on its `TopLevel`; unknown, uninitialized, inactive, reduced-motion, failed or released scopes withhold/remove that positive class, and `.reduce-motion` prevents the motion selector from matching. Hosts own the outer loading-container visibility, translated/nonempty accessible status and effect-class publication/restoration lifetime; paired child controls must not set competing local `IsVisible`/`IsIndeterminate` values. Only the marked bar's `DeterminateRoot`/`IndeterminateRoot` transitions are cleared. The supplied proposal associates those template parts with FluentAvalonia 3.1 commit `215ee048`; the canonical source review also references [Avalonia Fluent 12.1.3 ProgressBar.xaml](https://raw.githubusercontent.com/AvaloniaUI/Avalonia/12.1.3/src/Avalonia.Themes.Fluent/Controls/ProgressBar.xaml). No upstream template or animation implementation is copied, no alternate policy/observer is introduced, and no restored-package, native or runtime compatibility is claimed. Product loading state, wording, markup and fixtures remain host-owned.
+
+## Material Icons source and modifications
+
+The 46 unchanged classic filled SVG sources come from Google Material Design Icons commit `737e3324305806514d7909874fa1818ae1808232`. Their Apache licence, source identities, exact derivations and modification notice are retained in `design/sources/material-icons/{LICENSE.txt,PROVENANCE.json,NOTICE.md}`. This directory is included in the Design package under `provenance/material-icons/`; the normal project provenance is included under `provenance/`. Root package metadata also includes the applicable licence texts. Source generation uses the canonical catalog and engine; generated geometry is not independently authored. The mixed catalog, generated C# and adjacent browser JSON licence sidecar identify both covered families. Package contents and corresponding-source distribution still require the final release audit.
+
+This pinned classic family stopped receiving new icons in 2022. Its adoption is not a claim to use the newest Material Symbols collection or a claim about earlier consumer artwork authorship. Raw SVGs are preserved; derived absolute geometry and omitted transparent backgrounds are recorded per element. Host category resource names and saved data stay with the host.
+
+## Verification boundary
+
+`Themes/CanonicalMetrics.axaml` is a generated MPL 2.0 projection of the same canonical token source and the same validated `render_tokens` noncolour lines used by `DesignTokens.axaml`. It retains the source SHA and covered-source notices; it adds no independently maintained metric decisions, colours or theme provider. `Themes/CanonicalControls.axaml` is an Innvt-maintained MPL 2.0 adaptation of the existing covered Button defaults: it adds a conditional local opt-in base before including the unchanged shared `InnvtTheme.axaml`. It copies no product style engine, palette, event handler or native implementation. Resource/style adoption is explicit and local, with the limitations documented in the root README. Existing artwork, package expression, dependency licences and original extraction notices remain applicable.
+
+Extraction and source generation are source authoring. They do not establish an Avalonia 12 template, accessibility, performance, native platform or build pass. Consumers retain an open coding gate until current source peers and the expanded integration are accepted; runtime and build checks follow that gate. Historical extraction-time Avalonia selectors require review against the current common Avalonia baseline before release.
+
+## Explicit versioned brand overlay adaptation
+
+The maintained MPL-2.0 `merge_tokens` engine now has one explicit `schemaVersion: 1`, `paletteMode: "brand-overlay-v1"` branch for opaque six-digit Accent/OnAccent pairs in both light and dark, with an unrounded local pair ratio of at least 4.5. The original missing-mode full-palette/RGBA behavior remains intact. This same engine validates the complete canonical source first, preserves its colour order and all neutral/metric/motion roles, then uses the existing renderer. It copies no product theme/optical/GPUI engine and does not claim complete view contrast or host adoption.
+
+The new MPL-2.0 unittest source embeds the finite full palette from `Aquavelle/Repositories/Shared/design/tokens.json` (raw SHA-256 `5845b8e4e7866b7fe461273c502b36bbfbdd1039455af7f95b47c151576aae33`) as input data only. Its original Aquavelle contributor attribution is retained; the fixture does not import a product tree. Existing licence texts, NOTICE, artwork and package expression remain unchanged. The original caller's combined raw canonical/product/engine source identity must include the actual updated engine hash; no stale generated engine header is preserved as current output evidence. Existing extraction-time hashes above remain historical input provenance. Fourteen prepared cases and deterministic generation are not execution or release acceptance.
+
+## Opt-in solid/static Web source adaptation
+
+The maintained MPL-2.0 `render_tokens` CSS projection now appends opt-in semantic HTML surface/material/content and control/field rules. The original token declaration block, full-palette/RGBA and brand-profile admission, Python signatures and all non-CSS projections remain intact. The existing generator keeps its eleven paths; only the CSS output changes. Opaque SolidGlass/Surface source roles feed private fallback variables; missing/translucent values use paired UA Canvas/CanvasText without changing legacy palette values. Explicit scoped markup supplies a noninteractive aria-hidden decorative layer and separate group-opaque semantic content. Original product HTML/labels/layout/fonts/palettes and input rights remain product-owned.
+
+This independently authored Innvt adaptation and the generic MPL-2.0 HTML fixture preserve the existing Aquavelle/Innvt source headers and extraction provenance. No upstream or product component/template, C# presentation policy, optical effect implementation, theme engine, JavaScript observer, copied artwork/font, native/provider requirement or second App backdrop manager is introduced. Direct system-colour high-contrast/forced-colour overrides and unconditional static/solid scope do not qualify actual browser behavior or accessibility. The Surface1/node.38/oneeffect optical recipe remains unsupported. Existing notices, package expressions and other ten generated outputs remain unchanged.
+
+## Shared browser functional-navigation source
+
+The additive solid `.innvt-navigation` renderer section and maintained `web/navigation/navigation-disclosure.mjs` / `.d.mts` are generic Innvt-maintained MPL-2.0 source. They retain the original Aquavelle/Innvt engine and generated CSS attribution and existing Design licence/source family. The native projections, token schema, original palette values and icon Apache-2.0 artwork are unchanged. The new generic HTML fixture is independently authored Innvt MPL-2.0 source. No WAI APG code, Product controller/brand/artwork, native material or third-party widget implementation is copied. Public standards informed the native button/nav semantics; original product labels, actual routes, fonts and input rights remain host-owned.
+
+The actual existing Design renderer emits source-admitted opaque SolidGlass/ink and qualified focus fallbacks, with no positive optical branch. The browser helper owns only one captured native disclosure's weak part identities, five listeners, responsive state and once-only release. It does not register routes, read preferences/storage/network or discover Product components. Source generation/import and publication remain separate. Static source is not native/Figma optical equivalence or accessibility acceptance; a later optical policy and matching Product palette admission require explicit shared source work, not independent private CSS overrides.
+
+Navigation source checks the native link-roster length before making its JavaScript copy; native DOM query/NodeList work is outside that retained roster bound. Its palette projection keeps branded navigation paint/ink only when both source SolidGlass and Text are present and opaque, otherwise emitting paired Canvas/CanvasText. Legacy palette admission and the old CSS token prefix/native projection forms remain intact; complete CSS deliberately adds the opt-in solid/static Web and functional-navigation suffixes.
+
+## Wave 15 / Wave 16 Liquid Glass Constitution v2 Tokens & Luxury Control Kit
+
+- `design/tokens.json` (`MPL-2.0`) and its 11 generated outputs (`sourceSha256`
+  `601fea97eb840dba65f77153d63d5afda767cf6a048c052f267688890568a4d4`) preserve `schemaVersion: 1`
+  and all 21 canonical colour role keys while upgrading studio surfaces to Airy Light
+  (`#f5f6fa`/`#ffffff`/`#fafbfd`), Dark Obsidian (`#09090b`/`#121216`/`#1a1a21`), true
+  translucent `Glass` (`#ffffffad`/`#111217b5`), opaque `SolidGlass` (`#ffffff`/`#121216`),
+  whisper hairlines (`#00000014`/`#ffffff17`), field borders (`#00000024`/`#ffffff26`), and
+  refined typography tokens (`FontMicro: 11`, `FontCaption: 12`, `FontBodyDesktop: 14`,
+  `FontBody: 15`, `FontSection: 18`, `FontHeading: 26`, `FontDisplay: 38`).
+- `Themes/InnvtTheme.axaml` (retains Aquavelle/Innvt `MPL-2.0`) upgrades default Light/Dark
+  optical chrome brushes (`InnvtGlassElevatedBrush`, `InnvtGlassSpecularRimBrush`,
+  subtle fill/hover/pressed pills, `InnvtCardShadow`, `InnvtDestructiveBrush`) and control
+  selectors (`Button.primary`/`glass`/`subtle`/`icon-only`/`destructive`/`pill`/`compact`/`segment`,
+  `TextBox.search-pill`, frosted `ComboBox` popup & pills, `ToggleSwitch`, borderless
+  `ListBoxItem` pills, `.card`, `.welcome-hero-card`, `.glass-sidebar`, `.glass-toolbar`,
+  `.glass-bottom-bar`, `.segmented-group`, and slim `ScrollBar`) while preserving
+  `.high-contrast`, `.reduce-motion`, focus rings, and `TextBox.innvt-multiline` inheritance.
+
+## Wave 17 Spatial Glassmorphism Constitution v3 Kit & Icon Catalog (`1fcc0337`)
+
+- `design/tokens.json` (`MPL-2.0`) and its 11 generated outputs (`sourceSha256`
+  `1fcc033790be31179ce4980531c670a8123f44b1bcc57fde1532af954789aef0`) preserve `schemaVersion: 1`,
+  all 21 canonical colour role keys, and existing locked metric keys while upgrading default
+  `Glass` to 64% translucency (`#ffffffa3`/`#0f1117a3`), `Text` Light to `#14161c`, hairlines
+  (`#0f172a14`/`#ffffff17`), field borders (`#0f172a1c`/`#ffffff24`), `Success`
+  (`#047857`/`#34d399`), `Warning` (`#b45309`/`#fbbf24`), and `Error` (`#be123c`/`#fb7185`).
+- `design/icons.json` (`Apache-2.0`) sets canonical `strokeWidth` to `1.6` (`IconGeometry.StrokeWidth`)
+  and adds independently authored 24x24 outline icons (`wallet`, `chart`, `target`, `send`,
+  `leaf`, `compass`, `code`, `terminal`, `plus`, `eye`) for the unified spatial shell.
+- `Themes/InnvtTheme.axaml` (retains Aquavelle/Innvt `MPL-2.0`) adds v3 optical shell, sidebar,
+  card, command-bar, spatial ornament, hairline, and soft brand brushes/shadows (`InnvtShellGlassBrush`,
+  `InnvtSidebarGlassBrush`, `InnvtCardGlassBrush`, `InnvtCmdBarFillBrush`, `InnvtSpatialOrnamentBrush`,
+  `InnvtAccentSoftBrush`, `InnvtAccentBorderBrush`), 6-step optical typography scale,
+  architectural `32px / 8px` squircle desktop buttons (`Button`, `.primary`, `.subtle`, `.glass`,
+  `.destructive`, `.icon-only`), `.touch-target` (`44px / 10px`), `8px / 6px` segmented controls,
+  and `.spatial-window` / `.glass-sidebar` / `.spatial-ornament` surfaces while preserving
+  all `.high-contrast`, `.reduce-motion`, and accessibility touch-target rules.
+
+## Brahmand 6th Brand Registration (Wave 21 — Option B Luminous Sage / Botanical Grove)
+
+- `design/tokens.json` (`SHA-256: f6b6556514fd06a7ee33914caadef024fd022eed50fcebfad20bd38e8a0c1c97`) registers optional additive `"brands.brahmand"` metadata (Light `Accent` `#2E6F2B` / `OnAccent` `#FFFFFF` / `Soft` `#2E6F2B1A` / `Border` `#2E6F2B47`, Dark `Accent` `#7FD96B` / `OnAccent` `#0D2009` / `Soft` `#7FD96B24` / `Border` `#7FD96B57`) validated by `scripts/design/design_engine.py` (`>= 4.5` WCAG pair contrast in both modes) without altering the 42 neutral XAML brushes or default neutral CSS palette.
+- `Themes/InnvtTheme.axaml` additionally exposes `TextBlock.code` (`C972` `13px / 32px` monospace wrap) and frosted `ContextMenu` / `MenuFlyoutPresenter` / `MenuItem` (`C821`, including `.destructive`, `:disabled`, and `.high-contrast`) selectors.

@@ -1,0 +1,24 @@
+# Default ownership (`@jirankurian` only — never external or corporate handles).
+* @jirankurian
+
+# Security, licensing, CI/CD, and release supply-chain paths require explicit owner review.
+/.github/ @jirankurian
+/SECURITY.md @jirankurian
+/LICENSE @jirankurian
+/PRIVACY.md @jirankurian
+/GOVERNANCE.md @jirankurian
+/MAINTAINERS.md @jirankurian
+/Directory.Build.props @jirankurian
+/Directory.Packages.props @jirankurian
+/docs/security/ @jirankurian
+/docs/releases/ @jirankurian
+/docs/content/ @jirankurian
+/docs/architecture/decisions/ @jirankurian
+/scripts/release/ @jirankurian
+/scripts/quality/validate-literacy-content.py @jirankurian
+/src/Kanakkupilla.UI/Assets/Data/ @jirankurian
+/src/Kanakkupilla.UI/Localization/ @jirankurian
+/src/Kanakkupilla.Infrastructure/Data/Migrations/ @jirankurian
+/src/Kanakkupilla.Platform.Android/ @jirankurian
+/src/Kanakkupilla.Platform.iOS/ @jirankurian
+/src/Kanakkupilla.Platform.Desktop/ @jirankurian

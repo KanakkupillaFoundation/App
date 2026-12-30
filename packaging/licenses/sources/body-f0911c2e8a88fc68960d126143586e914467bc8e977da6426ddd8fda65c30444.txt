@@ -1,0 +1,107 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Innvt.Framework.AI.Ava provenance
+
+`Innvt.Framework.AI.Ava` provides the managed C# ABI 1 native loader, handoff manifest reader/verifier, Protocol v1 JSON command/envelope codec, bounded smoke harness, and managed session host (`AvaManagedSessionHost`) for Ava's standalone compiled Rust FFI library (`ava_mobile_ffi`).
+
+All C# sources in `src/Innvt.Framework.AI.Ava/` are independently authored Innvt Framework sources under `Apache-2.0` (`// SPDX-License-Identifier: Apache-2.0`; Copyright 2026 Innvt contributors). No Ava Rust crate implementation or upstream C/C++/Rust dependency source is copied into `src/Innvt.Framework.AI.Ava/`. The package declares `Apache-2.0 AND MIT` (`Innvt.Framework.AI.Ava.csproj`) to preserve the Framework root MIT packaging/helper metadata and bundled component terms alongside the Apache-2.0 managed sources and staged native library notices without relicensing any upstream or Rust artifact.
+
+## Pinned interface and metadata versions
+
+- **C ABI version**: `1` (`AvaAbiConstants.ExpectedAbiVersion`, matching `crates/ava-mobile-ffi/include/ava.h`: `ava_abi_version`, `ava_runtime_open`, `ava_submit`, `ava_next_event`, `ava_cancel`, `ava_buffer_release`, `ava_runtime_shutdown`, `ava_runtime_close`, `MaxFrameBytes = 8_388_608`, `MaxPollTimeoutMs = 1000`).
+- **Protocol version**: `1` (`AvaAbiConstants.ExpectedProtocolVersion`, matching `crates/ava-protocol` Protocol v1 commands and FFI envelopes `response`, `event`, `stream_error`, `operation_finished`).
+- **Metadata version**: `"0.2"` (`AvaAbiConstants.MetadataVersion`, aligning with `Innvt.Framework.AI.Abstractions`).
+
+## Notice preservation and runtime staging
+
+Distributions using `Innvt.Framework.AI.Ava` must preserve:
+
+- `LICENSES/Apache-2.0.txt`, root `LICENSE`, and root `NOTICE`.
+- `NOTICES/Ava.txt` (updated `Ava` attribution and Apache-2.0 terms retaining upstream MCP/GIF history).
+- `NOTICES/Ava-Native-FFI.txt` (`16,553` bytes, SHA-256 `ecc18ea3b4b51610b1a9c102bbffcb92c22f32b3a2688b291ee9063a3861141a`), an exact byte-for-byte copy of `artifacts/native/ava/NOTICE` preserving the third-party notices for the compiled native FFI binary (including Lucide ISC, Feather MIT, Tokio 1.53.2 MIT, JetBrains Mono Regular 2.304 SIL OFL 1.1, toml-rs adaptation MIT, libsqlite3-sys MIT / SQLCipher BSD-3-Clause / SQLite public domain, ryu-js 1.0.3 Apache-2.0, and block 0.1.6 MIT).
+
+`eng/ApplicationNotices.props` automatically discovers `NOTICES/Ava-Native-FFI.txt`, `NOTICES/Ava.txt`, and this `PROVENANCE.md` for application notice packaging and embedded resources without referencing `artifacts/native/ava/NOTICE` directly.
+
+`eng/Ava.Native.targets` stages the promoted compiled native artifacts (`artifacts/native/ava/<rid>/`), handoff manifests (`ava-native-handoff-manifest*.json`), and runtime `NOTICE` (`runtimes/NOTICE` and optional per-RID `runtimes/<rid>/NOTICE`) with `CopyToOutputDirectory="PreserveNewest"`, `CopyToPublishDirectory="PreserveNewest"`, and NuGet `Pack="true"` under `runtimes/`. `AvaNativeLibraryApi.TryResolveStagedNoticePath` resolves `runtimes/<rid>/NOTICE` (for normalized traversal-free RIDs) before falling back to `runtimes/NOTICE`.
+
+## Managed runtime boundary
+
+- **Fail-closed staged open**: `AvaManagedSessionOptions.AllowRuntimeOpen` defaults to `false`. `AvaManagedSessionHost.TryOpenQualifiedStagedAsync` refuses to open unless `AllowRuntimeOpen == true`, the staged manifest verifies `RuntimeOpenQualified && BoundedEngineLifetimeQualified`, the staged binary passes exact byte-size and SHA-256 verification, and `AbiVersion() == 1`. Any failure prior to `AvaRuntimeClient.Open` invokes `AvaNativeLibraryApi.TryReleaseUnenteredLibrary()`.
+- **Process-lifetime pinning**: Once `RuntimeOpen` is entered on a loaded ABI 1 image, `AvaNativeLibraryApi` permanently marks the image pinned for process lifetime because ABI 1 owns a process-wide Tokio runtime without a module drain export.
+- **Single-pump routing and honest debt reporting**: `AvaManagedSessionHost` uses pure BCL primitives and AOT/trim-safe `System.Text.Json` (`Utf8JsonWriter` / `JsonDocument`, zero reflection) with a single dedicated event pump, guarded submit vs early-envelope buffering, bounded per-operation `Channel` buffering, monotonic sequence checks, pre-submit/in-flight cancellation forwarding, and honest `IsOwnershipUnresolved` / `UnresolvedBufferIds` retention on `BufferRelease`, `RuntimeShutdown`, or `RuntimeClose` failures.
+- **Qualification scope**: Managed unit tests and `osx-arm64` smoke/host tests do not by themselves certify unexercised target RIDs (`linux-arm64`, `android-*`, `ios-*`, `win-*`), external LLM providers, or product release sign-off.
+
+## ABI 1 thin module frame and preparation slice
+
+The ABI 1 thin loader/ABI frame slice adds `AvaAbi1ImageSelection.cs`, `AvaAbi1Observations.cs`, `AvaAbi1ModuleFrame.cs`, `AvaAbi1NativeSignatures.cs`, `Native/LICENSE`, and `Native/ava.h` (see also [docs/ava-compiled-library-boundary.md](../../docs/ava-compiled-library-boundary.md) and `tests/contract/Innvt.Framework.AI.Frozen02.Fixture/AvaAbi1PreparationCases.cs`):
+
+- **Per-file licensing and upstream header/grant preservation**: `AvaAbi1ImageSelection.cs`, `AvaAbi1Observations.cs`, `AvaAbi1ModuleFrame.cs`, and `AvaAbi1PreparationCases.cs` carry `// SPDX-License-Identifier: MIT` (`Copyright (c) 2026 Innvt contributors`). `AvaAbi1NativeSignatures.cs` carries `// SPDX-License-Identifier: Apache-2.0` (`Copyright 2026 Innvt Foundation and Ava contributors`) as an explicit C# declaration adaptation of Ava's public `crates/ava-mobile-ffi/include/ava.h` (`875` bytes, SHA-256 `372c14fa01f507192d19899d949134efc0980afdf54cdc28f6b821933f306aac`), retained verbatim at `Native/ava.h`. Ava's exact original Apache-2.0 text is retained verbatim at `Native/LICENSE` (`10,926` bytes, SHA-256 `d17f227e4df5da1600391338865ce0f3055211760a36688f816941d58232d8dc`) alongside `NOTICES/Ava.txt` and `NOTICES/Ava-Native-FFI.txt`; root `LICENSES/Apache-2.0.txt` is neither replaced nor substituted for `Native/LICENSE`. The package expression remains `Apache-2.0 AND MIT` in `Innvt.Framework.AI.Ava.csproj`.
+- **Thin dependency boundary (`Action<Exception> retainFirstFailure`)**: `AvaAbi1ModuleFrame` preserves `Innvt.Framework.AI.Ava.csproj`'s thin dependency on `Innvt.Framework.AI.Abstractions` alone (no `Innvt.Framework.Core` project reference) by accepting `Action<Exception> retainFirstFailure` in its constructor instead of coupling directly to `OperationLocalExceptionKeeper`. Callers such as `AvaAbi1PreparationCases` and `AvaAbi1ModuleFrameTests` pass `ex => keeper.RetainFirst(ex)` against a real `Innvt.Framework.Core.Lifetime.OperationLocalExceptionKeeper`, while `AvaAbi1ModuleFrame.Retain` records the raw failure cell before invoking `_retainFirstFailure(actualError)` and capturing any delegate exception into `HasKeeperFailure`.
+- **Pre-entry and observation-only surface**: `AvaAbi1ModuleFrame` exposes pure managed preparation, memory-only `Snapshot` reads, single-claim `LoadOnce` (`aarch64-apple-darwin` / `arm64` nomination with exact absolute path, eight exact `ava.h` symbol lookups, and permanent non-disposed host module handle), and single-claim post-binding `ObserveAbiOnce` (invoking only `ava_abi_version`). The remaining seven ABI 1 delegates remain private in `AvaAbi1ModuleFrame`, distinct from the full lifecycle/runtime surface (`AvaNativeLibraryApi`, `AvaRuntimeClient`, `AvaManagedSessionHost`).
+
+## Unified AI Adapter Facade (Team 1 Wave 1 / Wave 10)
+
+`AvaSystem1BaselineSafetyGuard.cs` and `AvaUnifiedAiClient.cs` (`// SPDX-License-Identifier: Apache-2.0`; Copyright 2026 Innvt contributors) provide a non-breaking `IUnifiedAiClient` facade over `AvaManagedSessionHost` and `AvaCapabilitiesProtocolParser`.
+
+## Ava Wave 12 Native Drop Ingestion & Shared Governance (Team 1 Wave 5 / Wave 11)
+
+- Staged historical Ava Wave 12 multi-platform compiled `Ava Core`-backed `ava_mobile_ffi` drop (`50/50` superseded below), with conditional `Metal` + `-lobjc` linking on `ios-arm64` in `eng/Ava.Native.Mobile.targets`.
+- `AvaProtocolV1.cs`, `AvaManagedSessionHost.cs`, and `AvaUnifiedAiClient.cs` wire additive Protocol v1 commands (`local_brain_status`, `local_brain_unload`, `embed_batch`, `system_one_evaluate`, `hybrid_route_configure`, `specialist_dispatch`, `composite_dispatch`) and parse nested `provider.event` (`data.event.*`) alongside flat events.
+- `AvaLocalModelCachePathResolver.cs` and `UnifiedAiHostFactory.cs` (`// SPDX-License-Identifier: Apache-2.0`; Copyright 2026 Innvt contributors) implement `T1-FW-06` shared profile-anchored AI cache resolution and fail-closed cloud credential gating across consumer applications.
+
+## Stateless Text Transform Facade (`C807` / Wave 12C)
+
+- `AvaStatelessTextTransformClient.cs` (`// SPDX-License-Identifier: Apache-2.0`; Copyright 2026 Innvt contributors) implements `IUnifiedAiTextTransformClient` over `IUnifiedAiClient` with single-shot prompt dispatch, System-1 safety evaluation/redaction/local-routing enforcement, cooperative cancellation reporting, and zero persistent chat session state.
+
+## Ava Wave 24 Zero-Residual Rename & `5/5` Pure-Rust Native Drop Ingestion (Framework Wave 18)
+
+- Ingested Ava Wave 24 renamed `libava_mobile_ffi` drop (`5/5` qualified RIDs + `AvaMobileFfi.xcframework` + `ava.h` `875` B `372c14fa...` + `8/8` `ava_*` C-ABI symbols) in `artifacts/native/ava/`: root `v2` manifest `ava-native-handoff-manifest.json` (`8,678` B, SHA-256 `829eea3210343bf32c2fc7faf3ba4e171ba67ffdb28bfc20d4dc37f579e31636`), `osx-arm64` (`21,329,600` B, `1bc533e572c03147e621a1e2f0e2568d5d4170aad8f100d3ab69794f5eedfbb4`), `ios-arm64` (`25,347,616` B, `6777e71ffdca3065439da96706739b59f3887123c4153cb17d93b7574f92c866`), `iossimulator-arm64` (`24,656,584` B, `b5b9ecff2118518b89e16af68c82aa206c86453fa886f30793054193200b1d1e`), `AvaMobileFfi.xcframework/Info.plist` (`1,249` B, `501fd11c7f2a63b53c944e054b09e89e18fe130ca5f9b6961ed6c533b3b10a46`), `android-arm64` (`15,794,144` B, `1d39b23766037c1755be0fe6c1be7df4b6a3c24f1583d964c0828e1ddb27c0f5`, `3/3` `LOAD 0x4000` 16 KB aligned), `android-x64` (`17,764,792` B, `66d42214996c1e2ccc65762498f9675b41d62aa4559307819d10a3c2895d01cd`, `3/3` `LOAD 0x4000` 16 KB aligned), alongside updated `NOTICE` (`16,553` B, `ecc18ea3b4b51610b1a9c102bbffcb92c22f32b3a2688b291ee9063a3861141a`) and `linux-arm64` pending Docker rebuild metadata (`library_bytes: null`, zero stale `.so`).
+
+## Ava Wave 28 Native Drop Ingestion & ADR-001 Multimodal Media Runtime (Framework Wave 21)
+
+- Ingested Ava Wave 28 `libava_mobile_ffi` drop (`5/5` qualified RIDs with `"media_artifacts_v1": true` and `media_artifact_limits` + `AvaMobileFfi.xcframework` + `ava.h` `875` B `372c14fa...`) in `artifacts/native/ava/`: root `v2` manifest `ava-native-handoff-manifest.json` (`9,211` B, SHA-256 `77dfed438187054bdde76402f8168d0b0432de998d705aeb0c937c5653070be9`), `osx-arm64` (`21,460,240` B, `781d80f2f276124c3f9e95a1bd8454a3c02ac008b70a42f854c35caa08a18980`, `LC_UUID` `BC0B5EC6-6A8D-3050-8058-8CB3371BDD1C`), `ios-arm64` (`25,524,328` B, `6937d29e6ad039a5c74bfd820adb0e6a2f8cdbc96c7340d61baf5acc75f129d0`), `iossimulator-arm64` (`24,833,272` B, `3b2f226b972430ad5ec18fa64b2b2f45f3b9f460d46b08e74d06f81a633bd9a0`), `AvaMobileFfi.xcframework/Info.plist` (`1,249` B, `a162041cfda5855f7cd14d1174b9383ee6b1c1d5d8d614fcf7448027f2a8d85c`), `android-arm64` (`15,906,440` B, `dec4bf619a7830b6f5058646fef0fb3e493975a44cec02cbcd5f1e9f58a6b93e`, `3/3` `LOAD 0x4000` 16 KB aligned), `android-x64` (`17,902,952` B, `16d81c91c12e643ad757f1160f2f3992144a5d1cc14dc7cf4ec6a48c959f4cdf`, `3/3` `LOAD 0x4000` 16 KB aligned), preserving `linux-arm64` pending rebuild metadata (`library_bytes: null`, zero stale `.so`).
+- `AvaLocalModelCachePathResolver.cs`, `AvaCapabilitiesProtocol.cs`, `AvaNativeManifest.cs`, `AvaProtocolV1.cs`, `AvaManagedSessionHost.cs`, `AvaUnifiedAiClient.cs`, and `UnifiedAiHostFactory.cs` implement additive `IAiMediaArtifactScratchStore`, `IUnifiedAiMultimodalClient`, `"media_artifacts_v1"` capability negotiation, `LocalAvaCore`-only egress enforcement, startup orphan sweep, and `output_artifacts` verification.
+
+## Wave 24 Workspace-Owner Consent Gate & `Frozen02ValidationContext` Propagation (`R917 / C1422`)
+
+- `UnifiedAiHostFactory.cs` & `AvaUnifiedAiClient.cs`: accept optional `IAiWorkspaceOwnerConsentGate? consentGate = null`, enforce fail-closed authorization before `runtime_open`, chat, embeddings, hybrid route configuration, specialist/composite dispatches, and cloud egress, and propagate `ConsentGeneration` via `CreateConsentBoundValidationContext(...)`.
+
+## Wave 26 / Ava Wave 39 Stage 2 Indic + 55-Model Drop & Language-Track Wiring
+
+- Ingested Ava Wave 39 `libava_mobile_ffi` drop (`5/5` qualified RIDs with `stage2_integrated: true`, `language_tracks: ["global", "indic"]`, `stage2_models_count: 5`, `total_catalog_models: 55` + `AvaMobileFfi.xcframework` + `ava.h` `875` B `372c14fa...` + `NOTICE` `16,553` B `ecc18ea3...`) in `artifacts/native/ava/`: root `v2` manifest `ava-native-handoff-manifest.json` (`10,198` B, SHA-256 `640d2ef7ff076f01fcc522381d9f27882e284b0005d3b28736e45d07e69690ca`), `osx-arm64` (`22,182,368` B, `867981280d846b64c2ec4b87ae0cc247dfbc8e171edba0c8703bd5d94adcf930`, `LC_UUID` `F11A5C3C-4BB4-35CA-A4DC-6BE3DC8CA252`), `ios-arm64` (`26,166,144` B, `73d5425187bf1e8c80d77baa02e6599245b19cab4246a5ba63c97624e2fc26d1`), `iossimulator-arm64` (`25,235,040` B, `13f573f92b89d034d396324487b13cfe332ba667cc2576579e40cc7e1945ccc0`), `AvaMobileFfi.xcframework/Info.plist` (`1,249` B, `501fd11c7f2a63b53c944e054b09e89e18fe130ca5f9b6961ed6c533b3b10a46`), `android-arm64` (`16,173,128` B, `45feeab2ad4b6579d2417acbcea3afcdb07003b2a72c2dd184cd5b23d8488b77`), `android-x64` (`18,221,608` B, `86b15bf35e72b96b186931c728e456f26f0fce98927a794eca3b83f6f46c3064`), preserving `linux-arm64` pending rebuild metadata.
+- `AvaNativeManifest.cs`, `AvaProtocolV1.cs`, `AvaManagedSessionHost.cs`, and `AvaUnifiedAiClient.cs`: parse optional Stage 2 manifest metadata and `local_brain_status` telemetry (including `CatalogSource`, `Stage2ModelsCount`, `GlobalModelsCount`, `IndicModelsCount`, `TotalCatalogModels`, `IndicChampions`, and `tier0cpu`/`tier1edge4gb`/`tier2standard8gb`/`tier3workstation32gb` tier parsing) in AOT-safe `JsonDocument`, and add backwards-compatible `AvaHybridRouteConfigureRequest` / `AvaSpecialistDispatchRequest` / `AvaCompositeDispatchRequest` with optional `language_track` wire forwarding across all three commands plus Wave 39 `hardware_tier` (`cpu_only` / `edge_4gb` / `standard_8gb` / `mac_32gb`) forwarding on `specialist_dispatch`.
+
+## Phase 20 — `IMemKernelStore` Bridge (`ava_memkernel_*` C-ABI) & Ava `B5` Helpers
+
+- `IAvaMemKernelNativeApi.cs`, `AvaNativeLibraryApi.cs`, `AvaNativeManifest.cs`, and
+  `AvaMemKernelStore.cs` (`// SPDX-License-Identifier: Apache-2.0`; Copyright 2026 Innvt
+  contributors): bind optionally via `NativeLibrary.TryGetExport` to Ava's 7 additive C-ABI exports
+  (`ava_memkernel_open`, `ava_memkernel_upsert`, `ava_memkernel_query`, `ava_memkernel_build_brief`,
+  `ava_memkernel_ingest_report`, `ava_memkernel_snapshot`, `ava_memkernel_close`, releasing every
+  `AvaNativeBuffer` via `ava_buffer_release`) and supply a deterministic thread-safe 5-zone
+  `U > T > A` fixed-byte fallback store with optional atomic snapshot persistence, wired cleanly
+  through optional `memKernelStore` parameters on `UnifiedAiHostFactory`.
+- `AvaOwnerPublicationBridge.cs` (`// SPDX-License-Identifier: Apache-2.0`): adds
+  `AvaOwnedResponseReply` (`P07-028`) and `AvaCapabilitiesProtocolNegotiator` (`0.3`/`0.2`
+  negotiation preserving `SelectedNativeRuntime` unknown `model_id` for `EVA-048` / Tapal).
+
+## Wave 27 / Ava Wave 4C `15/15` C-ABI (`BAECFE8C...`) & `56`-Model Native Drop Ingestion
+
+- Ingested Ava Wave 4C `libava_mobile_ffi` drop (`5/5` qualified RIDs exposing exact `15/15` exports: `8` ABI-1 + `7` `ava_memkernel_*` C-ABI symbols, `memkernel_abi_exported: true`, `stage2_integrated: true`, `language_tracks: ["global", "indic"]`, `stage2_models_count: 6`, `total_catalog_models: 56`, + updated `Native/ava.h` `1,538` B SHA-256 `c457e17a46bfccec33b0f12f2f4755306e5acd15a3f00f04080fbd9f6dff6a2a`, + `AvaMobileFfi.xcframework` + preserved `NOTICE` `16,553` B `ecc18ea3...`):
+  - Root `v2` manifest `artifacts/native/ava/ava-native-handoff-manifest.json` (`10,439` B, SHA-256 `8cdfbf94117fafc8ddfd2772a806a1ace58fe0b1ccde92616f65d39aa2eb0f96`)
+  - `osx-arm64`: `23,427,616` B, `e6ac40135264e2964eb56a661b8fbaa507fc5004cb524525352234ffd5dfb58a`, `LC_UUID` `BAECFE8C-5241-3539-987F-295FEEE39A7D`
+  - `ios-arm64`: `27,635,080` B, `eba9f95f5c1ed97f977544776f923f7231c283f1070c03f8af941b750d654972`
+  - `iossimulator-arm64`: `26,641,984` B, `d26a92320a7702dde124a006c0a25681cf121dd294ca7576bcca9b4d53a0a63a`
+  - `android-arm64`: `17,161,656` B, `a7bc6f835c06ca4c8f4605c67d523ce145987c6a82022892e150a8a93f3389d1` (`3/3` `LOAD 0x4000`)
+  - `android-x64`: `19,480,216` B, `3d2838282a4fb8e1deff59ca68d91d046a85dcaf18876717f824c9a4f6f52ff7` (`3/3` `LOAD 0x4000`)
+- Updated `IAvaMemKernelNativeApi.cs`, `AvaNativeManifest.cs` (`memkernel_abi_exported` / `ava_memkernel_*` detection), `AvaAbi1ImageSelection.cs`, and `AvaAbi1NativeSignatures.cs` while preserving `linux-arm64` pending Docker rebuild metadata.
+
+## Wave 30 — Ava `19/19` C-ABI Firecrawl Tier-B Drop & Live `AvaFirecrawlEngine`
+
+- Ingested Ava Wave 30 `libava_mobile_ffi` drop (`5/5` qualified RIDs exposing exact `19/19` exports: `8` ABI-1 + `7` `ava_memkernel_*` + `4` `ava_firecrawl_*` C-ABI symbols, `memkernel_abi_exported: true`, `firecrawl_abi_exported: true`, `stage2_models_count: 6`, `total_catalog_models: 56`, + updated `Native/ava.h` `1,950` B SHA-256 `eab2e0c1f55cb7604f5fc9e2c111393945280e3aa92cf1af28d072caac27fd98`, + `AvaMobileFfi.xcframework` + preserved `NOTICE` `16,553` B `ecc18ea3...`):
+  - Root `v2` manifest `artifacts/native/ava/ava-native-handoff-manifest.json` (`10,595` B, SHA-256 `934584bf05097d29a50d9871a3724ba3eb816e1c91941936d00bab36b0fd95bc`)
+  - `osx-arm64`: `24,029,104` B, `007891771774a8afee3128181b3e44d0f31ad2960939b5541913065b6bc1f6ac`, `LC_UUID` `A7E17894-3253-318C-8105-111B907C3EA3`
+  - `ios-arm64`: `28,383,200` B, `ba2843fc0d902e9c8b630d03d885a65aa5b2cfc171a3e136a45f37876a152179`
+  - `iossimulator-arm64`: `27,389,704` B, `0d5e618af4bac7bf1249da55ecbeb9ce57b258aac5ee062763b67f6fd7f8e3bd`
+  - `android-arm64`: `17,668,128` B, `0cd4947f71e807ea9983947e5115f0095cc9b0cce675eac738da393e2839a565` (`3/3` `LOAD 0x4000`)
+  - `android-x64`: `20,108,056` B, `bdaa410034b686b78e683294d54d7562ffc276e856a8d56e63ebb41b609d5c55` (`3/3` `LOAD 0x4000`)
+- Added `IAvaFirecrawlNativeApi.cs` and `AvaFirecrawlEngine.cs` (`// SPDX-License-Identifier: Apache-2.0`), updated `AvaNativeLibraryApi.cs` (`HasFirecrawlExports` / `TryCreateFirecrawlNativeApi` / shared `ReadAndReleaseBuffer`), `AvaMemKernelStore.cs` (`TryGetNativeHandle`), `AvaNativeManifest.cs` (`FirecrawlV1`), `AvaAbi1ImageSelection.cs`, `AvaAbi1NativeSignatures.cs`, and `UnifiedAiHostFactory.cs`.

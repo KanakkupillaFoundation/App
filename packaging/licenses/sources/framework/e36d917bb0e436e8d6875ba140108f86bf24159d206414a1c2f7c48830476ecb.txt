@@ -1,0 +1,20 @@
+Ava — Sovereign Local-First Intelligence Runtime
+Copyright 2026 Innvt Foundation and Ava contributors
+
+Original Ava code is licensed under Apache License 2.0.
+Upstream code and dependencies retain their original licenses and notices.
+See docs/upstream-provenance.json and dependency license evidence.
+
+Reference checkouts are local study material and are not distributed with Ava.
+
+The MCP 2026-07-28 schema in crates/ava-extensions/schema is from the
+Model Context Protocol project, commit 271ecc9accafdd9b83a3c869fa67c22953b2af80,
+under its upstream licensing transition: new specification contributions use
+Apache-2.0; prior contributions without relicensing consent retain MIT. The
+complete original notice and license texts are preserved in UPSTREAM-LICENSE;
+schema/pin.json records the immutable source and checksum.
+
+The isolated GIF research source snapshot retains its original MIT license at
+research/gif-r0/archive/LICENSE. Derived public text copies record their original
+and modified byte hashes separately. Raw datasets/checkpoints and local study
+checkouts are not distributed with the product.

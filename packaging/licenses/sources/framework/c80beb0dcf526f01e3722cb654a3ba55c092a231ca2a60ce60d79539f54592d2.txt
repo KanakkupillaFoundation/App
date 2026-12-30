@@ -1,0 +1,260 @@
+# Avalonia source provenance
+
+Tapal-derived controls and the extracted presentation geometry helper retain their Apache-2.0 notices and attribution. The shared presentation preferences presenter is a covered MPL-2.0 derivative of Aquavelle's `SystemVisualEnvironment` implementation; its original covered identity and per-file SPDX notice are retained. The shared ResourceTextBlock, ActionLabel, SelectionComboBox and GlassSurface controls also retain their original Aquavelle MPL-2.0 source identity and per-file notices. The combined project declares `Apache-2.0 AND MPL-2.0 AND MIT`. This expression describes included files and does not relicense any source family. The Kanakkupilla-derived LiveTextBlock guard retains its original MIT grant and contributor copyright; it does not relicense the Apache-2.0 or MPL-2.0 files.
+
+The admitted presenter source is `Presentation/SystemPresentationPreferencesPresenter.cs` (SHA-256 `eb9fd4b425bae49a6658fbdeee50f06b983ee149c1a429410fe42dc79e77f8f1`). It adds a generic immutable host payload and observation/activity cache, deferred post-construction subscription, lifetime/publication admission and once-only cleanup ownership. It retains the original and immediately observed cleanup failures. It supplies no product theme, localization, native window, action permission or AI authority.
+
+`Presentation/PresentationCleanup.cs` (SHA-256 `2fba7cccaa0632c83c5ae4d0773242abfb4ac1d5825bcfc1438dcaad5d98cbe3`) extracts the covered presenter failure policy and retains MPL-2.0. The presenter removes its repeated collector methods and delegates to this one implementation. The Apache explicit-slot/public-wrapper, navigation, shell and Chat source also consume that collector. It attempts caller-supplied finite cleanup and preserves observed failures; it does not dispose automatically, dispatch, grant admission or prove native retirement. The independently authored `Presentation/PresentationSubscriptions.cs` retains Apache-2.0 and supplies event-accessor custody shared by navigation and Chat. These reusable owners are distinct from host subscription rosters, consent, native cleanup and domain authority.
+
+`Presentation/PresentationGeometry.cs` (SHA-256 `1c7bbfd951429a04bdd13d616aa1573fc8244c3a9e70b0cc40d8f308ad81b38d`) extracts the existing Tapal language-choice client-bounds algorithm from `Tapal.UI/Views/MainWindow.axaml.cs` under Apache-2.0, retaining Copyright 2026 Tapal Foundation contributors. Innvt contributors maintain the extracted source. The prominent file notice identifies the modifications: public attachment checks, Try-style wrong-thread/null/unknown refusal, finite sizes and viewport edges, all four finite translated corners and finite positive client-contained output. This pure UI-thread helper creates no owner or subscription and supplies no native handle, scaling, OS query, command permission or snapshot/physical reachability proof. Apps retain actual control/viewport freshness, visibility, commands and lifetime ownership; companion migration and final compiler/runtime geometry proof remain pending.
+
+The four covered controls are canonical implementations under `Controls/`. ResourceTextBlock delegates to the Core formatter with host-supplied text and culture. ActionLabel delegates to the sole IconView and accepts a host alias map. SelectionComboBox decorates the stock Avalonia value provider without replacing selection or expansion. GlassSurface uses canonical semantic resources and metrics; the host supplies its solid-material decision. These controls contain no product catalog, palette, native preference query or action permission.
+
+| Covered source | Original organization-relative source | Original SHA-256 | Admitted derivative SHA-256 |
+| --- | --- | --- | --- |
+| `Controls/ResourceTextBlock.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/ResourceTextBlock.cs` | `f58f8f2851651b2ac91c672aac30335062d956b761f48a0259f9cc1e43239603` | `eed6ec015d72b41f25cc4cd0c40c2689a98fa19ef192c948dfe70020ead97ccf` |
+| `Controls/ActionLabel.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/ActionLabel.cs` | `e2f14325efc40b721836a49628062fedead9f06a74943db24c870482bbf29af1` | `78f845eba2c1fba8a9c5bb69a77f1a2bb1af3051fda1ad02447bf47358ea6925` |
+| `Controls/SelectionComboBox.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/SelectionComboBox.cs` | `ff1df60cad0966558e6aa353b6e8b76c89cbb372762f743e4c0ed1f985b04f77` | `c6bea04005d4946fdb22772e9c3ee092ec3489f4a7ae071e75866f0e1502122c` |
+| `Controls/GlassSurface.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/GlassSurface.cs` | `9f2741e693bebcffd927baec9bbd6353d1a950b7cf7f1261794b9db15ecc53f2` | `d22c57f3dbe625d679421aa99f76ec6a73500a74904bfecf954d24d1e7ff5c5c` |
+
+Native observation belongs to the optional Platform projects under their own covered-source provenance. Each app owns projection, source ownership, native activity subscriptions, UI-thread dispatch obligations and subscriber lifetime checks. Consumer migration and final compiler, XAML, native and runtime validation remain pending; source admission does not establish their completion.
+
+Retain the root `NOTICE`, `NOTICES/Tapal.txt`, `LICENSES/Apache-2.0.txt`, `LICENSES/MPL-2.0.txt`, `LICENSES/Kanakkupilla-MIT.txt` and all applicable original file notices when distributing the corresponding source or packages. The root build metadata packs these notices and license texts. Dependency and final package-license inventories still require the release audit.
+
+`Controls/LiveTextBlock.cs` is the MIT adaptation of `Kanakkupilla/Repositories/App/src/Kanakkupilla.UI/Controls/LiveTextBlock.cs` (original SHA-256 `c3c055a64d1299c8e373fd545e3e577b54f9f913af8a56566a2dd0a1ab3867ef`, initial shared SHA-256 `04c0be036795d9669b7c0d4390ecf33ce643ce87cfd6242db9f0ac2634433ab9`). The current shared SHA-256 is `cca51f9e9e76e6f4e0171b90e3110602223749ad5dce4f525a5d6f54f5440f72`. Innvt's corrective adaptation uses ControlAutomationPeer to own the original TextProperty-to-Name notification and scopes the actual name, root and effective setting through synchronous dispatch, restoring the preceding scope in finally after nested callbacks or exceptions. It preserves the sealed TextBlock, stock style key, Text role, Inlines/Text name precedence, public null-to-empty normalization and control-template element policy. Ordinary empty-name title notifications remain available with effective Off; nested visible nonblank content retains its configured setting. Departure, visibility loss, name retirement or configured-setting changes refuse the affected announcement. Queries with no owned Text dispatch scope retain the original attached TopLevel / effective visibility / nonblank guard. Externally raised Name events during an active owned Text dispatch reuse its captured scope until finally restores the preceding scope; the peer does not distinguish their producer. No native patch, placeholder name, exception swallowing or product text/policy is introduced. Retain the full original MIT copyright/permission/disclaimer in `LICENSES/Kanakkupilla-MIT.txt` (SHA-256 `b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246`), already selected by root package metadata and corresponding-source legal inputs. Pinned Avalonia 12.1.3 / commit `8eeda4f6f546165b3f72e63c9f42247abb306905` captures an IAvnString name before requerying live setting and does not guard a nil NSString conversion at announcement dictionary construction. This scoped producer correction is a hypothesis requiring compiler, regression and native validation; it does not establish the exact crashing control, every conversion cause, universal native safety or runtime crash resolution. Apps retain their actual caller and native lifetime ownership.
+
+`Presentation/NativeSurfaceRetirement.cs` is independently authored MIT source, Copyright (c) 2026 Innvt contributors. It composes the caller-supplied captured original registration, existing backend and exact retirement receipt into one subordinate retained task; it adds no registry, application shutdown owner or permission policy. Its contract is `Innvt.Framework.Abstractions/Presentation/INativeSurfaceRegistrationBackend.cs`, also independently authored MIT source under the root grant. The host supplies the original independent-caller and managed-cleanup checks, original UI-tree task and synchronous callback scope. The existing package expression already includes MIT alongside Apache-2.0 and MPL-2.0; these expressions do not relicense the covered source families. Source review does not establish compilation, native return or successful physical cleanup.
+
+## Original presentation command admission source
+
+`Presentation/PresentationCommandScope.cs` and
+`Presentation/PresentationCommandSlot.cs` are independently authored Apache-2.0
+source; Copyright 2026 Innvt contributors. Exact selected source SHA-256 values
+are `fb9f45b0890038ed9c455d24425db8d960dddf8787590e0cdf122a5ad8825b37`
+and `9684f7bf1334f820a10d3fab4544bb657d688a5846972527af31996b8e66ffa4`.
+They add one source-cohort UI admission owner and BCL ICommand slot, reuse the
+existing presentation subscription/cleanup owners, and preserve the original
+command, parameter and asynchronous operation owner. AdaptiveShell exposes only
+its current layout-generation observation; NavigationBar retains its actual
+entry/revision/Id membership and original navigation parameters. These bounded
+changes retain the controls' existing Apache-2.0 source terms.
+
+The caller closes before every admitted source, parameter, item, parent, modal
+or attachment publication. Unknown inherited/template/domain publishers and
+product bool-Back routes remain original integration work. Current Id reference
+membership is not caller provenance. A later original command callback may
+change domain eligibility without changing structural generations; the original
+effect owner retains final domain-policy/effect order. Logical cleanup and
+source review do not prove native unsubscribe/physical return, compiler,
+keyboard/accessibility/renderer behavior or successful App integration.
+
+The existing assembly expression `Apache-2.0 AND MPL-2.0 AND MIT` and all original
+covered notices remain unchanged. Preserve the full Apache grant and existing
+root NOTICE, module provenance and other applicable original terms.
+
+## Original synchronous boolean presentation entry
+
+The additive `PresentationCommandScope.TryInvokeBoolean` and its six private
+factors are original Innvt source under the Scope file's Apache-2.0 grant.
+They reuse the actual closed cohort, ancestor/currentness, geometry, role and
+preflight release paths. There is no copied App, Toolkit or Avalonia binding
+engine, new field/type, command facsimile, Task producer, dependency or native
+provider. Existing command/navigation/overlay semantics and original error,
+subscription removal and domain lifetime owners remain. A genuine cached
+original `Func<bool>` and optional real query are caller operands; no permission
+or handled result is inferred from a void command. Owner-before publication
+and original security/effect/fallback ordering remain actual product work.
+The 34 source conditions retain their individual validation boundaries; existing
+mixed covered grants, package license expression and unrelated provenance remain unchanged.
+
+
+## Stock Button query and fixed availability source
+
+The exact-stock-Button query correction and cohort-bound fixed-target notifier
+in PresentationCommandScope are independently authored Innvt Apache-2.0 source,
+Copyright 2026 Innvt contributors, as is the focused new Button availability
+fixture. The pinned Avalonia12.1.4 public source explains its command cache and
+effective enablement; no Avalonia implementation, property cache or product
+adapter is copied. Actual explicit/ancestor/custom enablement and original
+command/eligibility/source/currentness remain their genuine owners' policies.
+The existing boolean/slot engine, fields, Tasks and subscriptions are retained;
+one query helper, one narrow method and one internal notification-filter operand
+add real call/type/visual-parent/snapshot/handler costs, not physical funding.
+Apache-2.0/MIT/MPL-2.0 families keep their original grants. Focused fixture results
+and source publication retain separate input/output evidence; source provenance
+alone establishes no compiler, GUI/native or App acceptance.
+
+
+## Original-before owned typed template source
+
+`Presentation/PresentationTemplateParent.cs` and
+`Presentation/PresentationTemplatePublication.cs`, plus the narrow additions to
+`Controls/ExplicitTemplatePresenter.cs`, `Controls/Internal/ExplicitViewSlot.cs`
+and `Presentation/PresentationCommandScope.cs`, are independently authored
+Apache-2.0 source, Copyright 2026 Innvt contributors. They reuse the existing
+Scope/Slot admission, original renderer, subscriptions and covered cleanup
+collector; no App source, opaque IDataTemplate body, binding engine, native
+provider or product command implementation is copied. The new six-field parent
+value retains exact original operands and an internal nested receiver, never a
+latest-cohort getter or approving callback. The receiver supplies original-before
+closure, one factory/source attempt, pending typed Button wrappers and explicit
+retired-debt recovery. An attached root-local nonce records typed freshness
+without retaining a source or owner, and is not an authority registry.
+
+Existing mixed license families and package expressions remain unchanged.
+Retain per-file headers, root NOTICE, the Apache grant and all applicable
+original covered notices. Product original-context mapping, source-closed
+construction, settled completion and domain/Task ownership remain actual
+consumer work. Arbitrary StyledProperty/binding/IDataTemplate publication is
+not intercepted; source qualification and any executed managed/native/App
+validation retain separate evidence.
+
+The minimum corrective source retains the exact root/stamp through the whole
+entered factory/renderer and performs destructive old cleanup only after its
+actual return. It reuses Scope admission/subscriptions and the existing renderer
+collections/public logical-parent API, with zero new Scope fields or worker.
+Acquisition checks use the actual sealed internal receiver at each borrowed
+edge; no public approving callback is added. Explicit ForHost parent capture
+keeps six cells and Primary-only policy; original genuine independence remains
+the caller's duty, not a newly inferred ancestor rule. Partial topology/API or
+callback failures stay held; compile/API/runtime qualification is separate.
+
+## Explicit parent-owned child custody extension
+
+Original Innvt source extends the four existing Apache-2.0 publication/parent/
+presenter/slot units. The public addition is `BeginChild<TChild>(placeholder, role)`;
+existing sealed-only ports retain the same newly constructed child before original
+source access. Current Scope/command/cleanup/subscription and legacy rendering
+algorithms are reused without a second engine or product routing implementation.
+Two publication fields are added; inherited root claim metadata remains unchanged.
+
+Acquisition uses the public `ILogical.LogicalParent` declaration in Avalonia12.1.4
+(`src/Avalonia.Base/LogicalTree/ILogical.cs`, exact tag) and the already-used visual
+parent API. Only declarations/behavior were inspected; no upstream implementation
+was copied. Logical containment supplies explicit custody, not visual command
+admission or proof of original source closure. No SDK/runtime/native or App
+integration is established by this source-only distribution. All fifteen
+nested-custody conditions and all thirty test Fact definitions remain
+UNCOMPILED_UNRUN; readiness remains FALSE. Allocator/retention fault subclauses have
+no invented test hook, reflection or forced-OOM seam. Total protocol cost is not
+proved linear; callbacks, stack and repeated ancestor/descendant checks are real.
+
+
+## Cached activity and current observation source successor
+
+The currentness successor of `Presentation/SystemPresentationPreferencesPresenter.cs`
+retains its Aquavelle-derived MPL-2.0 identity and all covered notices. The selected
+producer Source postimage is 18,511 bytes, SHA-256
+`fd8f64cb0653de08152b3fc219b6156b8b9870ae2821f8356795251892a70c7c`.
+Earlier entries in this document retain their dated admission history.
+
+The existing immutable three-operand state adds a non-positional init-only
+`IsObservationCurrent` property, default false. Cached preferences/payload remain
+truthful historical data. Activity and explicit refresh invalidate before their
+cache-only notification and original synchronous native attempt. Current request,
+entered observation scopes and source-event revision fence obsolete, overlapping
+or reentrant queries/getters/projections. Posting/notification failure closes that
+request's currentness without silently skipping its otherwise current native
+attempt. A successful unchanged explicit observation can qualify; a late
+unattributed source event cannot repair false. Off-UI fallback remains false until
+a still-current actual UI projection. Dispose selects a prebuilt conservative
+cache and retains original subscription/cleanup/error ownership.
+
+This is one shared producer, without a copied Product refresh engine, new native
+adapter, event, dependency or effect authority. The field does not establish every
+nullable setting's availability, whole multicast/native callback return, physical
+cleanup or retroactively erase an admitted observer effect. Host thread/resource
+policy, source ownership, UI service and subscriber lifetime/error admission remain
+external. Consumers must explicitly use currentness in their existing motion and
+transient surface policy; an older consumer ignoring the field is not repaired by
+source publication. Mandatory readability fallback remains within Light/Dark;
+raw user Material/Appearance/HighContrast and manual fallback ownership are not
+rewritten by this source.
+
+The focused activity case source and `docs/presentation-activity-order.md` retain
+MPL-2.0 notices. The documentation records the exact source operands and the
+30 October 2026 normal seven-project strict build and twenty-nine passed managed
+tests. That finite qualification does not establish OS/watch/physical behavior,
+Product adoption or release readiness; earlier failed and unrun source records
+remain dated. Retain the existing mixed module rights, root notices and covered
+grants. No rights or native authority are created by a test result.
+
+
+## Wave 12B Opt-In Presentation Controls & Helpers (`C1161`, `C1419-G01`, `C1480-QUERY-STATE-D01`)
+
+- `Controls/GlassSurface.cs` (retains Aquavelle/Innvt `MPL-2.0`) adds opt-in
+  `IsBackdropSupported` (default `true`) and `IsOpaqueFallback` (`GlassMaterialMode.OpaqueFallback = 3`)
+  so hosts without compositor backdrop support degrade cleanly to opaque chrome
+  without altering any existing caller defaults.
+- `Presentation/NativeSurfaceGeometry.cs` (`// SPDX-License-Identifier: MIT`;
+  Copyright 2026 Innvt contributors) adds pure bounded DIP-to-native pixel
+  conversion (`NativeSurfacePixelRect`, `TryConvertDipToNativeBackingRect`) with
+  finite bounds/host containment and AppKit vertical-origin inversion.
+- `Controls/QueryReadFeedbackBanner.cs` & `Themes/QueryReadFeedbackBanner.axaml`
+  (`// SPDX-License-Identifier: MIT`; Copyright 2026 Innvt contributors) add an
+  opt-in read-feedback banner projecting `QueryReadFeedbackState` while keeping
+  unrelated mutation status separate from read retries.
+
+
+## Wave 12D Bounded Child Receipt Budget & Atomic Pair Acquisition (`C1436-S03-R02-F01` / `C1436-S03-V01`)
+
+- `Presentation/PresentationTemplatePublication.cs` and `Controls/ExplicitTemplatePresenter.cs`
+  (retain Apache-2.0) add an explicit finite `maxOwnedChildren` receipt limit
+  (`DefaultMaxOwnedChildren = 64`, validated `1..256` on the additive `BeginOwnedTemplate`
+  overload) that refuses excess child acquisition before reading new child sources, plus
+  additive `TryBeginOwnedChildPair<TFirst, TSecond>` validating both distinct placeholders
+  before acquiring either slot so a refused second slot never leaks a partial child claim.
+
+
+## Wave 12H Native Surface Geometry Offset, AppKit Flip & Epoch Fence (`C1419-G01`)
+
+- `Presentation/NativeSurfaceGeometry.cs` (strictly additive `MIT` extension preserving
+  `TryConvertDipToNativeBackingRect` verbatim): adds `TryConvertDipToFlippedNativeBackingRect`
+  supporting non-zero ancestor DIP origins and AppKit Y-flip validation, plus
+  `NativeSurfaceGeometryEpochGuard` to reject stale asynchronous layout calculations across resize
+  or `contentView` replacement epochs.
+
+
+## Wave 15 / Wave 16 Liquid Glass v2 Skia Backdrop & Unified Window Chrome
+
+- `Controls/GlassSurface.cs` (retains Aquavelle/Innvt `MPL-2.0`, adding optional
+  `Avalonia.Skia` `12.1.4` & `SkiaSharp` `4.153.1` package linkage in
+  `Innvt.Framework.Avalonia.csproj`): adds an internal non-interactive
+  `OpticalGlassBackdropVisual` (`ICustomDrawOperation` querying
+  `ISkiaSharpApiLeaseFeature` -> `SKCanvas.SaveLayer` with `SKImageFilter.CreateBlur`
+  + saturation matrix clipped to exact `CornerRadius`), `1px` top-down luminous
+  specular inner rim, layered soft ambient/contact shadow, and deterministic
+  fallback under `IsSolid`, `!IsBackdropSupported`, `.high-contrast`, or missing
+  Skia lease without ever blurring child controls or breaking resource contracts.
+- `Presentation/InnvtWindowChrome.cs` (independently authored `MPL-2.0` source,
+  Copyright 2026 Innvt contributors): provides `Apply(...)`, `GetTrafficLightSafePadding(...)`,
+  `ApplyTrafficLightPadding(...)`, and declarative attached properties (`EnableUnifiedChrome`,
+  `AllowTransparency`) configuring Avalonia 12 `WindowDecorations.Full`,
+  `ExtendClientAreaToDecorationsHint`, `ExtendClientAreaTitleBarHeightHint = 40`, and
+  `TransparencyLevelHint` without product-specific branding.
+
+## Wave 17 Unified Spatial Shell & 52px Window Chrome (`INNVT-DESIGN-CONSTITUTION-V3`)
+
+- `Presentation/InnvtWindowChrome.cs` (`MPL-2.0`, Copyright 2026 Innvt contributors): updates
+  `DefaultTitleBarHeight` to `52d`, prefers `InnvtSolidGlassBrush` (with `InnvtBackgroundBrush`
+  fallback) when `allowTransparency == false`, keeps `Window.Background = Brushes.Transparent`
+  for live translucency, and adds `ApplyForMaterial(Window, bool isSolid, double titleBarHeight)`.
+- `Controls/SpatialNavItem.cs`, `Controls/InnvtSpatialShell.cs`, and `Themes/InnvtSpatialShell.axaml`
+  (independently authored `MPL-2.0` source, Copyright 2026 Innvt contributors): implement the
+  Constitution v3 Unified Spatial Glassmorphism shell shared across Innvt apps (`52px` unified
+  top bar with `⌘K` command bar, `228px` detached floating 3-zone spatial glass sidebar with
+  jewelry-grade brand tinting + `2.5px` active edge pill and pinned `Ask Ava` / `Settings` /
+  `Workspace` Zone 3 footer, `220ms` reduced-motion-safe main stage, and `< 680px` compact
+  responsive `50px / 25px` VisionOS spatial bottom ornament dock).
+
+## Figma Parity Kit Closure (C821 Dialog, MenuContent, Responsive Table & COPY01)
+
+- `Controls/DialogSurface.cs`, `Themes/DialogSurface.axaml`, `Controls/MenuContentSurface.cs`,
+  `Themes/MenuContentSurface.axaml`, `Controls/ResponsiveTable.cs`, `Themes/ResponsiveTable.axaml`,
+  `Controls/CopyActionButton.cs`, and `Themes/CopyActionButton.axaml` (independently authored
+  `Apache-2.0` source, Copyright 2026 Innvt contributors): provide responsive `C821` Frosted Glass
+  modal dialog containers (`328px` compact stacked vs `640px` wide horizontal, busy/error banners,
+  `ModalOverlayInputPolicyEvaluator` integration), `C821` menu-content state surfaces
+  (`Ready`/`Empty`/`Loading`/`Error`), `C821` responsive tables (multi-column desktop vs `< 600px`
+  stacked cards), and `COPY01` host-delegated copy feedback controls without internal timers,
+  clipboard access, or focus theft.

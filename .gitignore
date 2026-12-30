@@ -9,6 +9,7 @@
 *.user
 *.userosscache
 *.sln.docstates
+.dotnet/
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
@@ -23,6 +24,10 @@ mono_crash.*
 [Rr]eleases/
 x64/
 x86/
+
+# Keep the authored SQLCipher x86 asset available to clean checkouts.
+!/src/Kanakkupilla.Platform.Android/Native/SQLCipher/x86/
+!/src/Kanakkupilla.Platform.Android/Native/SQLCipher/x86/libe_sqlcipher.so
 [Ww][Ii][Nn]32/
 [Aa][Rr][Mm]/
 [Aa][Rr][Mm]64/
@@ -31,6 +36,14 @@ bld/
 [Oo]bj/
 [Ll]og/
 [Ll]ogs/
+!scripts/release/
+!scripts/release/android/
+!scripts/release/android/**
+
+# Keep authored release guides visible while release outputs remain ignored.
+!/docs/releases/
+/docs/releases/*
+!/docs/releases/*.md
 
 # Visual Studio 2015/2017 cache/options directory
 .vs/
@@ -239,6 +252,12 @@ ClientBin/
 *.dbproj.schemaview
 *.jfm
 *.pfx
+*.p12
+*.jks
+*.keystore
+*.mobileprovision
+*.cer
+*.key
 *.publishsettings
 orleans.codegen.cs
 
@@ -452,6 +471,7 @@ $RECYCLE.BIN/
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
+!.vscode/run-all.sh
 
 
 ##
@@ -462,6 +482,19 @@ $RECYCLE.BIN/
 *.dex
 *.class
 local.properties
+*.keystore
+*.jks
+*.p12
+*.p8
+*.cer
+*.mobileprovision
+*.provisionprofile
+keystore.properties
+signing.properties
+secrets.json
+.env
+.env.*
+!.env.example
 
 ##
 ## iOS
@@ -469,3 +502,21 @@ local.properties
 *.ipa
 *.dSYM.zip
 *.dSYM
+
+##
+## Zero-Leak Ecosystem & Private Boundary Exclusions
+##
+.claude/
+.codex/
+.agents/
+.mcp.json
+Dependencies/InnvtFramework/
+**/Innvt.Framework.*/
+packaging/licenses/corresponding-source/
+libava_mobile_ffi.*
+AvaMobileFfi.xcframework/
+Handover/
+Handovers/
+_private/
+*.keystore
+*.jks

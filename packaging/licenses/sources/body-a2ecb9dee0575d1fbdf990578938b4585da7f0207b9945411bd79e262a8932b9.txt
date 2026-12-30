@@ -1,0 +1,90 @@
+# Portable Calendar.Core source
+
+SPDX-License-Identifier: MIT AND Apache-2.0
+
+Copyright (c) 2026 Kanakkupilla contributors. Copyright 2026 Tapal contributors;
+Innvt contributors. Modified 2026-10-18: one configurable BCL-only civil planner,
+serialized callback-free browse state and typed anchored civil calculations.
+Preserve the complete original grants in LICENSES/Kanakkupilla-MIT.txt and
+LICENSES/Apache-2.0.txt, NOTICES/Tapal.txt and this source/modification record.
+Neither original is relicensed by the root MIT grant or this project expression.
+
+The existing CalendarCivilRange.cs and CalendarBrowseState.cs bodies remain
+literal to e7b787743db2ffe4c2bba9d812c8ffeeb49149840ec3ffdf1b803385b7b417db
+and ef4ae4c98787fceb91a0e8bc2f187b078c8026a4b0f09f595771e9f3224bdda9.
+Their original sources are:
+
+- Kanakkupilla App repository-relative: src/Kanakkupilla.Application/Features/Agenda/AgendaDateRangeCalculator.cs — SHA-256 12cf3b3f42d34db1ec8a4b1c736faa6f85eaa44d337d63ce6350c2f850900e98.
+- Tapal App repository-relative: src/Tapal.UI/Features/Calendar/MainWindowViewModel.CalendarWorkspace.cs — SHA-256 c6d88c212f405a826b4837e1db821989bc36177fde4633ef06e497d7d3e7a198.
+- Tapal App repository-relative: src/Tapal.UI/ViewModels/MainWindowViewModel.TemporalCalendar.cs — SHA-256 5934ccb12555c02d8c50a0b16ebf62ecb9b50a0ce00f37fabf751e633408a9eb.
+
+New CalendarCivilRecurrence.cs adapts only the selected civil arithmetic,
+one-date predicates and eligible-count position-index edge from these origins:
+
+- Kanakkupilla App repository-relative: src/Kanakkupilla.Domain/Services/RecurrenceCalculator.cs — SHA-256 2676856a599d612f35c6f7ced84ab9e32445d14674daf222c6951cc0a3701085; whole228LF.
+- Kanakkupilla App repository-relative: src/Kanakkupilla.Domain/Services/RecurringContributionScheduleCalculator.cs — SHA-256 217cb1878621f12a5c677bfd8e033b014132455d591150cf30a42321c784010d; whole39LF context, no set/12000 loop copied.
+- Tapal App repository-relative: src/Tapal.Domain/Calendar/CalendarOccurrenceRule.cs — SHA-256 d3942a03753551c93ee48d5b44bccf2684ec0c1f8d47a72aa9b455b6a139bd26; whole163LF.
+- Tapal App repository-relative: src/Tapal.Domain/Calendar/CalendarOccurrenceEngine.Expansion.cs — SHA-256 76463897f7ea693467c1c07c644634f10f9916fc2808ffd4b771779a561724f5; whole186LF context, no iterator/temporal/COUNT/family engine copied.
+- Tapal App repository-relative: src/Tapal.Domain/Calendar/CalendarOccurrenceEngine.cs — SHA-256 1d456cc0c5fa871fbb29a66441dd89c9cd9566d0c6c7ae67c940f07cf722ae68; reached32–103,193–221, not a whole engine audit.
+
+Tapal source paths contain Tapal.Domain; their actual namespace is
+Tapal.Core.Calendar. Innvt modifications supply the typed cadence/default
+validation, bounded synchronous copies, direct original-anchor/index/domain
+preflight, explicit Clamp/Skip, allocation-free matching over private copies,
+and stateless scalar index calculation selected by C1334/C1335. No product
+Domain assembly, parser, temporal resolver, recurrence iterator, query, provider,
+Task, financial operation or native owner is copied or supplied.
+
+CalendarRecurrenceCadence is two readonly scalar cells; its default is invalid.
+CalendarCivilSelectors retains four private arrays, two cadence scalars, captured
+week start and explicit invalid-day policy. A stable synchronous original input
+scope is required during capture. The maximumSelectorsPerArray bound1..512 is a constructor limit, not a
+new global RRULE grammar. Nonempty arrays copy once; copied values/relations are
+validated before successful return. No writable array/span escapes. Empty filters
+are absent filters. Ordinals are annual only for Year with no month filter.
+Positive month-days can Clamp; negative out-of-month days remain absent. Positions
+never prefilter Matches and must use actual post-temporal-eligibility count.
+
+CalendarCivilRecurrence has no retained fields, callback or output collection.
+FirstPeriod/PeriodAt/EstimatePeriodIndex/PeriodLength/AnchorCandidate and
+TryGetPositionIndex are pure civil operations. Required domain failures remain
+ArgumentOutOfRangeException, with available-period division before multiplication.
+PeriodAt always uses the supplied original origin; Clamp can restore a later
+31st or leap anniversary. Skip null means absent desired day in that one valid
+period, not global exhaustion. K OneTime, month-only interval validation,
+current-stepped pending helpers, inclusive end, recorded/skipped sets and12000
+limit remain original. No financial action follows from a date or shared token.
+
+Future original Tapal adoption must preserve Kind/time-of-day, its parser and
+error order, actual gap resolution before positions, original DTSTART/UNTIL/
+COUNT/exclusions/Slots and exact per-step debit positions. Root selected one
+additional pre-capture nominal charge9+2M+2MD+4W+2P after successful original
+parse/requiredFirstPeriod/initialUNTIL check and before new selector arrays.
+That disclosed successor may refuse formerly near-budget successful work. It is
+NOT implemented by calling this callback-free API and is NOT a physical memory
+reservation. Actual original adapter/near-budget checks remain pending.
+
+Plan optional cursors remain nonthrowing; required query arithmetic propagates.
+Boundary policy controls only explicit Move. CaptureDisplayDays can precede
+original query/exclusive-next-day/zone errors and retains inert null padding.
+ReadResult copies row references, not mutable domain objects or return authority.
+BrowseState is one serialized original owner's logical identity, never a full
+Task, cancellation, source/account, callback, command or physical-return receipt.
+
+On 18 October 2026 this exact managed implementation received genuinely different
+whole source/API review, a strict two-project Release build with zero compiler
+warnings/errors, and one actual same-assembly run of all32 pure definitions:
+20 civil/state definitions and12 recurrence definitions. These are supplier-only
+managed results. They do not establish original Gap/DST/Kind/COUNT/UNTIL/family/
+financial/provider/native/fullTask or physical memory-pressure behavior. Original
+K/T thin caller adoption and its real policies/qualification remain pending. The
+independent MIT CalendarView renderer is unchanged and has no dependency on this
+project. Opt-in Month presence remains a separate private source successor.
+
+
+## Wave 12E Portable Calendar Browse Projection Bridge (`C1169`)
+
+`CalendarBrowseProjectionHelper.cs` is independently authored original Innvt MIT source,
+Copyright (c) 2026 Innvt contributors, composing the existing `CalendarBrowseState<TCapture, TRow>`
+and `CalendarCivilPlanner` contracts additively to group returned row references into bounded
+civil-day buckets without cloning domain rows or altering existing Calendar behavior.

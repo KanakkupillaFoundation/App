@@ -1,0 +1,7 @@
+# Material Icons source and modifications
+
+The 46 SVG files in this directory are unchanged copies of Google Material Design Icons, classic regular filled style, at commit `737e3324305806514d7909874fa1818ae1808232`. Each exact upstream path, pinned URL, Git blob identity and SHA-256 is recorded in [PROVENANCE.json](PROVENANCE.json). They retain the supplied [Apache License 2.0](LICENSE.txt). The pinned [Google licence statement](https://github.com/google/material-design-icons/blob/737e3324305806514d7909874fa1818ae1808232/README.md#license) covers the icons. This source family stopped receiving new icons in 2022; it is not described as the newest Material Symbols family.
+
+Innvt contributors modified the representation in the separate catalog: SVG commands use exact decimal absolute expansion, reflected control points are explicit, rectangles and polygons use exact corners, the supplied decimal affine matrix is preserved, and the circle uses exact circular arcs. These derived strings retain the SVG's independent paint elements and fill rules. Transparent backgrounds with no stroke are omitted. The raw SVG files have not been modified. The catalog's original 42 outline symbols and 14 generic aliases retain their original path data and targets.
+
+This record documents the adopted pinned sources. It does not establish historical authorship of earlier consumer artwork, pixel equivalence, or runtime rendering verification. Consumer category wording and saved keys remain consumer-owned.

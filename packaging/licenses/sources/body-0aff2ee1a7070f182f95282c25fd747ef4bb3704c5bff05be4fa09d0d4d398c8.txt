@@ -1,0 +1,46 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+# Android platform source provenance
+
+## Native preference source
+
+[Presentation/AndroidSystemPresentationPreferencesSource.cs](Presentation/AndroidSystemPresentationPreferencesSource.cs) derives from Aquavelle-authored public client source. The original source location is `App/src/Aquavelle.Platform.Android/Services/AndroidVisualEnvironment.cs`, relative to the Aquavelle Repositories checkout. Its pre-extraction SHA-256 is `8833f7b06d08dfcbf045716f1bf4729e7405171ba21eefe815e8bb1dc93e1aec`.
+
+The original covered source identifies MPL-2.0. The extracted file retains that identifier and its Aquavelle derivation notice; extraction does not relicense it. See the standard [Mozilla Public License 2.0](../../LICENSES/MPL-2.0.txt). Product branding remains outside this generic implementation.
+
+The extraction keeps supported native system-preference observation and subscription cleanup. Three nullable cached values represent reduced motion, reduced transparency and high contrast where available. Product wording, activity, user choices, storage, private authority and UI effect admission remain host-owned. No system-preference query occurs merely by reading Snapshot. Explicit refresh and native callbacks follow the implementation’s thread and disposal contracts.
+
+No public VCS release URL has been recorded for the original source; this provenance names the actual source path and bytes rather than inventing one. Consumer distributions must provide version-matched corresponding covered source and retain applicable notices. Source extraction and project declarations do not establish native runtime validation or successful physical unsubscribe.
+
+## Android native profile call source
+
+`Storage/AndroidNativeProfileCallFrame.cs` and
+`Storage/Native/android_profile_io.h` / `android_profile_io.c` are independently
+authored common Framework source, Copyright (c) 2026 Innvt contributors, under
+MPL-2.0. They are not an extraction of a Product controller, query or backend.
+Retain their per-file notices, the full MPL-2.0 grant and the existing Aquavelle
+preference-source attribution above; no prior covered source is relicensed.
+
+The exact reviewed source inputs are:
+
+- C2 header: `6c10bcfffb5845f43a3ac5214eacd7ac5eadf48496da0b8ed27eac3c6f4fb1e5`.
+- C2 C: `717a9381fe5480394b4f98ad75607aa9919808ee7f698c786c120665b1904bcf`.
+- Corrected C3 D06 managed frame: `0991427abc6dbd05169e38584790f11a808cb5b66f5e94c5a62bb7507ca06fd2`.
+
+The single proposed Android-to-Core project edge reuses the actual existing
+`Core/Lifetime/OperationLocalExceptionKeeper.cs` implementation under its original
+MIT grant. Core's own mixed package/source rights remain separate; this edge does
+not relicense Core, copy a keeper, activate a provider or prove an evaluated build.
+
+The C2 ABI1/512-byte little-endian wire and the complete corrected C3 image,
+original-parent/call/descriptor/return ownership source have received finite source
+review. All sixteen C2 native cases and eleven C3 cases remain prospective,
+**UNAUTHORED_UNCOMPILED_UNRUN**. No executable case body, native image, NDK build
+recipe, loader result, actual host return, backend/provider/key admission or
+physical funding proof is included. Unknown/partial preparation and busy-close
+refusal retain original debt; normal managed/native call observations cannot
+stand in for full original host, borrower or image retirement.
+
+See [the source contract](../../docs/android-native-profile-call-source.md) for
+input, lifetime, rights and remaining qualification boundaries. Source integration
+or distribution is not App/profile readiness, native/package qualification or a
+permission to enter a real host operation.

@@ -1,0 +1,163 @@
+name: Security and Supply Chain
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secret-scan:
+    name: Full-history secret scan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout complete history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Scan verified and unverified secret patterns without remote verification
+        uses: trufflesecurity/trufflehog@27b0417c16317ca9a472a9a8092acce143b49c55 # v3.95.9
+        with:
+          version: 3.95.9
+          extra_args: --no-verification --results=unknown
+
+  dependency-review:
+    name: Dependency vulnerability and license review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        with:
+          config-file: ./.github/dependency-review-config.yml
+
+  core-dependency-audit:
+    name: Restored core and desktop NuGet audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OpenSource
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pinned .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore audited project graphs
+        run: |
+          dotnet restore tests/integration/Kanakkupilla.Infrastructure.Tests/Kanakkupilla.Infrastructure.Tests.csproj
+          dotnet restore tests/ui/Kanakkupilla.UI.Tests/Kanakkupilla.UI.Tests.csproj
+          dotnet restore src/Kanakkupilla.Platform.Desktop/Kanakkupilla.Platform.Desktop.csproj
+
+      - name: Fail on known NuGet vulnerabilities
+        run: >
+          python3 scripts/quality/audit-nuget.py
+          tests/integration/Kanakkupilla.Infrastructure.Tests/Kanakkupilla.Infrastructure.Tests.csproj
+          tests/ui/Kanakkupilla.UI.Tests/Kanakkupilla.UI.Tests.csproj
+          src/Kanakkupilla.Platform.Desktop/Kanakkupilla.Platform.Desktop.csproj
+
+  source-metadata:
+    name: Source archive, SPDX SBOM, checksums, and attestations
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+      InnvtFrameworkMode: OpenSource
+      SYFT_CHECK_FOR_APP_UPDATE: "false"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup pinned .NET SDK
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          global-json-file: global.json
+
+      - name: Restore source dependency metadata
+        run: |
+          dotnet restore tests/integration/Kanakkupilla.Infrastructure.Tests/Kanakkupilla.Infrastructure.Tests.csproj
+          dotnet restore tests/ui/Kanakkupilla.UI.Tests/Kanakkupilla.UI.Tests.csproj
+
+      - name: Create clean commit archive
+        run: |
+          mkdir -p release-metadata
+          git archive \
+            --format=tar.gz \
+            --prefix="Kanakkupilla-App-${GITHUB_SHA}/" \
+            --output="release-metadata/Kanakkupilla-App-${GITHUB_SHA}.tar.gz" \
+            HEAD
+
+      - name: Generate SPDX 2.3 source SBOM
+        uses: anchore/sbom-action@e22c389904149dbc22b58101806040fa8d37a610 # v0.24.0
+        with:
+          path: .
+          format: spdx-json
+          output-file: release-metadata/Kanakkupilla-App.spdx.json
+          artifact-name: Kanakkupilla-App-source-sbom.spdx.json
+          upload-artifact: false
+          upload-release-assets: false
+          dependency-snapshot: false
+          config: ./.syft.yaml
+
+      - name: Validate SBOM and write checksums
+        run: |
+          python3 scripts/release/validate-spdx.py release-metadata/Kanakkupilla-App.spdx.json
+          python3 scripts/release/generate-checksums.py \
+            --output release-metadata/SHA256SUMS \
+            "release-metadata/Kanakkupilla-App-${GITHUB_SHA}.tar.gz" \
+            release-metadata/Kanakkupilla-App.spdx.json
+
+      - name: Upload source release metadata
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Kanakkupilla-App-source-${{ github.sha }}
+          path: release-metadata/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attest source archive provenance
+        if: github.event.repository.visibility == 'public'
+        uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v4.2.0
+        with:
+          subject-path: release-metadata/Kanakkupilla-App-${{ github.sha }}.tar.gz
+
+      - name: Attest source archive SBOM
+        if: github.event.repository.visibility == 'public'
+        uses: actions/attest@f7c74d28b9d84cb8768d0b8ca14a4bac6ef463e6 # v4.2.0
+        with:
+          subject-path: release-metadata/Kanakkupilla-App-${{ github.sha }}.tar.gz
+          sbom-path: release-metadata/Kanakkupilla-App.spdx.json

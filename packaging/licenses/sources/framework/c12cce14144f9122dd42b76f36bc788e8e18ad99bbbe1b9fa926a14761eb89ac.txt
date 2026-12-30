@@ -1,0 +1,11 @@
+Unicode CLDR script-direction data
+
+The fixed script-direction profile derives only column6 (RTL) of CLDR46 common/properties/scriptMetadata.txt at commit e1d37acce5dae468c414172be53b666d58d45be8.
+Original metadata: Copyright © 1991-2016 Unicode, Inc.
+Unicode license grant: Copyright © 2004-2024 Unicode, Inc.
+SPDX-License-Identifier: Unicode-3.0
+Preserve the full copyright/permission/disclaimer in LICENSES/Unicode-3.0.txt.
+
+Source: https://raw.githubusercontent.com/unicode-org/cldr/e1d37acce5dae468c414172be53b666d58d45be8/common/properties/scriptMetadata.txt
+Source SHA-256: 695d98d0b4195499e9136b9446f485d1d62584a0f8a5c186abfd30b419d1cb4b
+The Gara row retains the upstream provisional comment. Unicode16.0.0 section19.11.1 independently specifies horizontal right-to-left Garay text. The profile is fixed metadata, not latest-version, language-registry, bidi-algorithm, glyph, shaping, provider or translation coverage. Unknown and absent entries stay Unspecified. Existing MPL-2.0 implementation source retains its own terms.
