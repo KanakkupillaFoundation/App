@@ -264,6 +264,72 @@ public sealed class Wave34CalmStartupRecoveryTests
         }, CancellationToken.None);
     }
 
+    [Theory]
+    [InlineData(LocalStartupRefusalReason.DatabaseKeyUnavailable)]
+    [InlineData(LocalStartupRefusalReason.DowngradeRequired)]
+    public async Task Wave37_startup_recovery_escapes_outer_scrollviewer_has_drag_strip_and_suppresses_fluent_blue(
+        LocalStartupRefusalReason reason)
+    {
+        await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave34CalmStartupRecoveryTests));
+        await session.Dispatch(() =>
+        {
+            var handlers = new StartupDatabaseRecoveryHandlers(
+                CanMigrateLegacyKeychain: false,
+                MigrateLegacyKeychainAsync: () => Task.FromResult(new StartupRecoveryOutcome(false, "Unused")),
+                RelaunchApplication: () => { },
+                QuitApplication: () => { },
+                CanRestoreFromBackup: false,
+                BackupSummaryPreview: null,
+                RestoreFromBackupAsync: null,
+                RetryAsync: reason == LocalStartupRefusalReason.DowngradeRequired
+                    ? null
+                    : () => Task.FromResult(new StartupRecoveryOutcome(true, "Retried")));
+
+            var view = new LocalStartupRefusalView(
+                expectedRefusal: true,
+                reason: reason,
+                recoveryHandlers: handlers);
+
+            var window = new Window { Width = 960, Height = 760, Content = view };
+            window.Show();
+            try
+            {
+                Settle(window);
+
+                var outerScroller = view.FindControl<ScrollViewer>("StartupRecoveryScrollViewer");
+                Assert.NotNull(outerScroller);
+                Assert.False(outerScroller.IsVisible);
+
+                var recoveryHost = view.GetVisualDescendants().OfType<InnvtStartupRecoveryHost>().Single();
+                Assert.DoesNotContain(
+                    recoveryHost.GetVisualAncestors(),
+                    ancestor => ancestor is ScrollViewer);
+
+                var dragStrip = FindByName<Border>(recoveryHost, "PART_WindowDragStrip");
+                Assert.True(dragStrip.IsVisible);
+                Assert.True(dragStrip.IsHitTestVisible);
+                Assert.True(dragStrip.Height >= 44d);
+                if (OperatingSystem.IsMacOS())
+                    Assert.True(dragStrip.Margin.Left >= 78d);
+
+                var techToggle = FindByName<ToggleButton>(recoveryHost, "PART_TechnicalDetailsToggle");
+                techToggle.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Settle(window);
+
+                var toggleBorder = FindByName<Border>(recoveryHost, "PART_DisclosureToggleBorder");
+                if (toggleBorder.Background is Avalonia.Media.ISolidColorBrush solid)
+                {
+                    var c = solid.Color;
+                    Assert.False(c.A > 180 && c.R < 50 && c.B > 170);
+                }
+            }
+            finally
+            {
+                window.Close();
+            }
+        }, CancellationToken.None);
+    }
+
     private static T FindByName<T>(Control root, string name) where T : Control
     {
         foreach (var descendant in root.GetVisualDescendants())

@@ -11,7 +11,8 @@
              Background="Transparent">
 
     <shared:GlassSurface Classes="spatial-window" BorderThickness="1" CornerRadius="20">
-    <Panel Background="Transparent"
+    <Panel x:Name="OnboardingRootPanel"
+           Background="Transparent"
            TextElement.FontFamily="{StaticResource Type.Family.Regular}">
 
         <!-- Ambient Gold-in-Black atmospheric aura -->
@@ -41,7 +42,9 @@
             </Viewbox>
         </Border>
 
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+        <ScrollViewer x:Name="LoadingShellScroller"
+                      IsVisible="{Binding !IsFirstRunOnboardingActive, FallbackValue=True}"
+                      HorizontalScrollBarVisibility="Disabled"
                       VerticalScrollBarVisibility="Auto">
             <Grid x:Name="OnboardingOuterGrid" MinHeight="640" Margin="24,44,24,32">
 
@@ -136,17 +139,16 @@
                                    TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
-
-                <!-- Persistent Wave 33 First-Run Visual Onboarding & WhatsApp-Style Backup Host -->
-                <Border x:Name="Wave33HostContainer"
-                        MaxWidth="720"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        IsVisible="{Binding IsFirstRunOnboardingActive, FallbackValue=False}">
-                    <ContentControl x:Name="Wave33OnboardingHost" />
-                </Border>
             </Grid>
         </ScrollViewer>
+
+        <!-- Persistent Wave 33/37 Full-Bleed Visual Onboarding & WhatsApp-Style Backup Host -->
+        <Border x:Name="Wave33HostContainer"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                IsVisible="{Binding IsFirstRunOnboardingActive, FallbackValue=False}">
+            <ContentControl x:Name="Wave33OnboardingHost" />
+        </Border>
     </Panel>
     </shared:GlassSurface>
 </UserControl>

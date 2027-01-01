@@ -39,6 +39,8 @@ public partial class OnboardingView : UserControl
     public OnboardingView()
     {
         InitializeComponent();
+        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(OnboardingRootPanel);
+        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(LoadingShellScroller);
         DataContextChanged += OnDataContextChanged;
         SizeChanged += OnSizeChanged;
     }
@@ -152,6 +154,9 @@ public partial class OnboardingView : UserControl
             StoryItems = KanakkupillaOnboardingContent.ToFrameworkStoryItems(),
             TermsSummary = KanakkupillaOnboardingContent.TermsSummary,
             FullAgreementText = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+            FullTermsBody = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+            FullTermsUrl = KanakkupillaOnboardingContent.LegalTermsUrl,
+            TermsHighlights = KanakkupillaOnboardingContent.ToFrameworkTermsHighlights(),
             ProductQuickStartContent = null,
         };
         host.BrowseFolderRequested += OnBrowseFolderRequested;

@@ -61,7 +61,7 @@
         <Border x:Name="TermsModalBackdrop"
                 IsVisible="{Binding IsTermsModalVisible}"
                 Background="#99000000"
-                Padding="20"
+                Padding="24,48,24,24"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch">
             <shared:GlassSurface CornerRadius="{DynamicResource InnvtCornerMedium}"
@@ -72,7 +72,11 @@
                                  VerticalAlignment="Center">
                 <StackPanel Spacing="{StaticResource Space.SmMd}">
                     <TextBlock Text="Terms &amp; Privacy Agreement" Classes="SubHeader WrapText" />
-                    <ContentControl x:Name="TermsModalHost" />
+                    <ScrollViewer MaxHeight="480"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  VerticalScrollBarVisibility="Auto">
+                        <ContentControl x:Name="TermsModalHost" />
+                    </ScrollViewer>
                     <Button x:Name="DismissTermsModalButton"
                             Classes="PrimaryButton"
                             Content="Close"
@@ -84,9 +88,10 @@
             </shared:GlassSurface>
         </Border>
 
-        <Border IsVisible="{Binding NativeAccessRationale.IsVisible}"
+        <Border x:Name="NativeAccessRationaleBackdrop"
+                IsVisible="{Binding NativeAccessRationale.IsVisible}"
                 Background="#99000000"
-                Padding="24"
+                Padding="24,48,24,24"
                 HorizontalAlignment="Stretch"
                 VerticalAlignment="Stretch"
                 AutomationProperties.Name="{Binding NativeAccessRationale.Title}">

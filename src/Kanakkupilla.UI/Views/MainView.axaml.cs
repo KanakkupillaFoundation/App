@@ -170,6 +170,9 @@ public partial class MainView : UserControl, IOwnedNavigationView
     {
         _services = services;
         InitializeComponent();
+        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(WhatsNewOverlayBackdrop);
+        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(TermsModalBackdrop);
+        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(NativeAccessRationaleBackdrop);
         DataContextChanged += (_, _) =>
         {
             if (DataContext is MainViewModel bound)
@@ -487,7 +490,11 @@ public partial class MainView : UserControl, IOwnedNavigationView
             _whatsNewDialog = null;
         }
 
-        _termsAgreementCard = null;
+        if (_termsAgreementCard is not null)
+        {
+            _termsAgreementCard.ReadFullTermsRequested -= OnTermsOpenPrivacyUrlRequested;
+            _termsAgreementCard = null;
+        }
 #endif
         WhatsNewModalHost.Content = null;
         TermsModalHost.Content = null;
@@ -525,6 +532,11 @@ public partial class MainView : UserControl, IOwnedNavigationView
             };
             dialog.ContinueRequested += OnWhatsNewContinueRequested;
             _whatsNewDialog = dialog;
+            WhatsNewOverlayBackdrop.Background = global::Avalonia.Media.Brushes.Transparent;
+            WhatsNewOverlayBackdrop.Padding = default;
+            WhatsNewModalHost.MaxWidth = double.PositiveInfinity;
+            WhatsNewModalHost.HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Stretch;
+            WhatsNewModalHost.VerticalAlignment = global::Avalonia.Layout.VerticalAlignment.Stretch;
             WhatsNewModalHost.Content = dialog;
         }
 
@@ -534,8 +546,13 @@ public partial class MainView : UserControl, IOwnedNavigationView
             {
                 SummaryText = KanakkupillaOnboardingContent.TermsSummary,
                 FullAgreementText = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+                FullTermsBody = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+                FullTermsUrl = KanakkupillaOnboardingContent.LegalTermsUrl,
+                TermsHighlights = KanakkupillaOnboardingContent.ToFrameworkTermsHighlights(),
+                ReadFullTermsButtonText = "Open Privacy Policy Online",
                 IsExpanded = true,
             };
+            card.ReadFullTermsRequested += OnTermsOpenPrivacyUrlRequested;
             _termsAgreementCard = card;
             TermsModalHost.Content = card;
         }
@@ -607,19 +624,61 @@ public partial class MainView : UserControl, IOwnedNavigationView
         };
     }
 
-    private static Control BuildOssTermsContent()
+    private Control BuildOssTermsContent()
     {
+        var stack = new StackPanel { Spacing = 10 };
+        stack.Children.Add(new TextBlock
+        {
+            Text = KanakkupillaOnboardingContent.TermsSummary,
+            FontWeight = global::Avalonia.Media.FontWeight.SemiBold,
+            TextWrapping = TextWrapping.Wrap,
+        });
+
+        foreach (var highlight in KanakkupillaOnboardingContent.TermsHighlightItems)
+        {
+            stack.Children.Add(new TextBlock
+            {
+                Text = $"• {highlight.Title}: {highlight.Summary}",
+                TextWrapping = TextWrapping.Wrap,
+            });
+        }
+
+        stack.Children.Add(new TextBlock
+        {
+            Text = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 4, 0, 0),
+        });
+
+        var openOnlineButton = new Button
+        {
+            Content = "Open Privacy Policy Online",
+            HorizontalAlignment = global::Avalonia.Layout.HorizontalAlignment.Left,
+        };
+        openOnlineButton.Click += OnTermsOpenPrivacyUrlRequested;
+        stack.Children.Add(openOnlineButton);
+
         return new ScrollViewer
         {
             MaxHeight = 420,
-            Content = new TextBlock
-            {
-                Text = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
-                TextWrapping = TextWrapping.Wrap,
-            },
+            Content = stack,
         };
     }
 #endif
+
+    private async void OnTermsOpenPrivacyUrlRequested(object? sender, EventArgs e)
+    {
+        try
+        {
+            var topLevel = TopLevel.GetTopLevel(this);
+            if (topLevel is not null && Uri.TryCreate(KanakkupillaOnboardingContent.LegalTermsUrl, UriKind.Absolute, out var uri))
+                await topLevel.Launcher.LaunchUriAsync(uri);
+        }
+        catch (Exception)
+        {
+            // Keep modal calm if host OS has no default browser handler in sandboxed/headless runs.
+        }
+    }
 
     private void OnWhatsNewContinueRequested(object? sender, EventArgs e)
         => _ownedModel?.DismissWhatsNewCommand.Execute(null);

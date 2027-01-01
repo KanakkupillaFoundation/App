@@ -197,7 +197,8 @@ Independently authored MIT contracts, Copyright (c) 2026 Innvt contributors.
 ## Wave 34 — Fresh-Start Onboarding Reset & Legacy Terms Routing Contracts
 
 - `Onboarding/InnvtOnboardingContracts.cs`: adds `InnvtOnboardingState.RequiresInitialTermsAcceptance`
-  (flagging missing or `legacy-*` accepted-terms markers) and `IInnvtOnboardingGate.ResetForFreshStart()`.
+  (flagging missing or `legacy-*` accepted-terms markers), `IInnvtOnboardingGate.ResetForFreshStart()`,
+  and Wave 37 structured `InnvtTermsHighlight` bullets for Google-style onboarding Terms disclosures.
 
 ## Wave 35 — Zero-Loss Database Migration, Rekey & Key Custody Transfer Contracts
 

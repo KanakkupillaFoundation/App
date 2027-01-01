@@ -320,3 +320,10 @@ grants. No rights or native authority are created by a test result.
 - `Controls/Onboarding/InnvtStartupGateOverlayHost.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026
   Innvt contributors): single full-viewport stage host (`StartupRecovery -> FirstTimeOnboarding -> WhatsNew -> Workspace`)
   preventing recovery/onboarding surfaces from duplicating across split master/detail panes.
+- **Wave 37 Draggable Overlay Chrome &amp; Google-Style Terms UX (`SPDX-License-Identifier: MIT`):**
+  Adds `Presentation/InnvtOverlayDragHelper.cs` (`PART_WindowDragStrip` clearing macOS `78px` traffic lights +
+  empty-backdrop `BeginMoveDrag`), shared Fluent-free `InnvtCalmDisclosureToggleTheme` (eliminating
+  `#0078D4` checked blue across `InnvtExpandableAgreementCard`/`InnvtTermsSummaryAccordion`,
+  `InnvtStartupRecoveryHost`, and `InnvtWhatsNewView`), smooth `220ms` reveal + 180° chevron rotation,
+  structured `InnvtTermsHighlight` bullets, frosted welcome/backup icon medallions, non-contradictory
+  local-first + optional Innvt One copy, and dedicated scrollable `PART_FullTermsSheet` document modal.

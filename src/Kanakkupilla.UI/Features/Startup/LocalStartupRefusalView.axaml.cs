@@ -35,6 +35,7 @@ public partial class LocalStartupRefusalView : UserControl
         StartupDatabaseRecoveryHandlers? recoveryHandlers = null)
     {
         InitializeComponent();
+        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(StartupRecoveryScrollViewer);
         SetExpectedRefusal(expectedRefusal, reason, recoveryHandlers);
     }
 
@@ -134,11 +135,13 @@ public partial class LocalStartupRefusalView : UserControl
         {
             StartupRefusalHeroCard.IsVisible = false;
             BuildDatabaseKeyRecoveryControls(reason, recoveryHandlers!);
+            StartupRecoveryScrollViewer.IsVisible = false;
             DatabaseKeyRecoveryActionsPanel.IsVisible = true;
         }
         else
         {
             ClearDatabaseKeyRecoveryControls();
+            StartupRecoveryScrollViewer.IsVisible = true;
             DatabaseKeyRecoveryActionsPanel.IsVisible = false;
             StartupRefusalHeroCard.IsVisible = true;
         }

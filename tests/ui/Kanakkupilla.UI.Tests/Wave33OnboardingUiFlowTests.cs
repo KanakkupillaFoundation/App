@@ -210,6 +210,193 @@ public sealed class Wave33OnboardingUiFlowTests
     }
 
     [Fact]
+    public async Task Wave37_OnboardingOverlayChrome_And_GoogleStyleTermsSheet_WorkAcrossLightAndDarkWithoutFluentBlue()
+    {
+        await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave33OnboardingUiFlowTests));
+        await session.Dispatch(async () =>
+        {
+            foreach (var theme in new[]
+            {
+                global::Avalonia.Styling.ThemeVariant.Light,
+                global::Avalonia.Styling.ThemeVariant.Dark,
+            })
+            {
+                var fakeService = new FakeOnboardingExperienceService(AppStartupRoute.FirstTimeOnboarding);
+                var overlay = new AppOverlayCoordinator(fakeService);
+                var nav = new TestNavigationService();
+                var startup = new StubStartupCoordinator(new AppStartupResult(
+                    ThemePreference.Light,
+                    "en",
+                    1.0,
+                    new SecuritySettingsDto(false, false, false),
+                    NeedsSetup: true));
+
+                var vm = CreateOnboardingViewModel(startup, nav, fakeService, overlay);
+                var view = new OnboardingView { DataContext = vm };
+                var window = new Window
+                {
+                    Width = 1280,
+                    Height = 800,
+                    RequestedThemeVariant = theme,
+                    Content = view,
+                };
+                try
+                {
+                    await vm.OnNavigatedToAsync();
+                    window.Show();
+                    Settle(window);
+
+                    Assert.True(vm.IsFirstRunOnboardingActive);
+                    var container = Assert.IsType<Border>(view.FindControl<Border>("Wave33HostContainer"));
+                    Assert.True(double.IsPositiveInfinity(container.MaxWidth));
+                    Assert.Equal(global::Avalonia.Layout.HorizontalAlignment.Stretch, container.HorizontalAlignment);
+
+                    var scroller = Assert.IsType<ScrollViewer>(view.FindControl<ScrollViewer>("LoadingShellScroller"));
+                    Assert.False(scroller.IsVisible);
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+                    var flowHost = Assert.Single(view.GetVisualDescendants().OfType<Innvt.Framework.Avalonia.Controls.InnvtOnboardingFlowHost>());
+                    Assert.DoesNotContain(
+                        flowHost.GetVisualAncestors(),
+                        ancestor => ancestor is ScrollViewer);
+
+                    var dragStrip = FindVisualByName<Border>(flowHost, "PART_WindowDragStrip");
+                    Assert.True(dragStrip.IsHitTestVisible);
+                    Assert.True(dragStrip.Height >= 44d);
+                    Assert.Equal(global::Avalonia.Media.Brushes.Transparent, dragStrip.Background);
+                    if (OperatingSystem.IsMacOS())
+                        Assert.True(dragStrip.Margin.Left >= 78d);
+
+                    var toggle = FindVisualByName<global::Avalonia.Controls.Primitives.ToggleButton>(flowHost, "PART_AgreementToggle");
+                    var body = FindVisualByName<Border>(flowHost, "PART_AgreementBody");
+                    var fullOverlay = FindVisualByName<Grid>(flowHost, "PART_FullTermsOverlay");
+                    Assert.False(body.IsVisible);
+                    Assert.False(fullOverlay.IsVisible);
+
+                    toggle.RaiseEvent(new global::Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                    Settle(window);
+                    Assert.True(body.IsVisible);
+
+                    var toggleBorder = FindVisualByName<Border>(toggle, "PART_DisclosureToggleBorder");
+                    if (toggleBorder.Background is global::Avalonia.Media.ISolidColorBrush solid)
+                    {
+                        var c = solid.Color;
+                        Assert.False(c.A > 180 && c.R < 50 && c.B > 170);
+                    }
+
+                    Assert.NotNull(FindVisualByName<Grid>(flowHost, "PART_TermsHighlight_0"));
+                    Assert.NotNull(FindVisualByName<Grid>(flowHost, "PART_TermsHighlight_3"));
+
+                    var readMoreButton = FindVisualByName<Button>(flowHost, "PART_ReadFullTermsButton");
+                    readMoreButton.RaiseEvent(new global::Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                    Settle(window);
+
+                    Assert.True(flowHost.IsFullTermsOpen);
+                    Assert.True(fullOverlay.IsVisible);
+                    Assert.True(FindVisualByName<Button>(flowHost, "PART_OpenFullTermsUrlButton").IsVisible);
+                    var docText = FindVisualByName<TextBlock>(flowHost, "PART_FullTermsDocumentText").Text ?? string.Empty;
+                    Assert.Contains("Optional Innvt One", docText, StringComparison.Ordinal);
+                    Assert.Contains(Kanakkupilla.UI.Features.Onboarding.KanakkupillaOnboardingContent.LegalTermsUrl, docText, StringComparison.Ordinal);
+                    Assert.DoesNotContain("Pre-Release Template", docText, StringComparison.OrdinalIgnoreCase);
+
+                    FindVisualByName<Button>(flowHost, "PART_CloseFullTermsButton")
+                        .RaiseEvent(new global::Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                    Settle(window);
+                    Assert.False(flowHost.IsFullTermsOpen);
+                    Assert.False(fullOverlay.IsVisible);
+#endif
+                }
+                finally
+                {
+                    window.Close();
+                }
+            }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
+    public async Task Wave37_MainViewWhatsNew_And_SettingsTerms_ExposeDraggableChromeAndGoogleStyleTerms()
+    {
+        await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave33OnboardingUiFlowTests));
+        await session.Dispatch(() =>
+        {
+            var fakeService = new FakeOnboardingExperienceService(AppStartupRoute.WorkspaceReady);
+            var overlay = new AppOverlayCoordinator(fakeService);
+            var nav = new TestNavigationService();
+            var (provider, _) = CreateMinimalDashboard(nav);
+            using var _ = provider;
+            var mainVm = new MainViewModel(nav, overlayCoordinator: overlay);
+            var settingsVm = CreateMinimalSettingsViewModel(nav, fakeService, overlay);
+            var settingsView = new SettingsView { DataContext = settingsVm };
+            var mainView = new MainView(provider);
+            mainView.SetOwnedDataContext(mainVm);
+
+            var window = new Window { Width = 1200, Height = 780, Content = mainView };
+            try
+            {
+                window.Show();
+                Settle(window);
+
+                overlay.ShowWhatsNew();
+                Settle(window);
+
+                var wnBackdrop = Assert.IsType<Border>(mainView.FindControl<Border>("WhatsNewOverlayBackdrop"));
+                var wnHost = Assert.IsType<ContentControl>(mainView.FindControl<ContentControl>("WhatsNewModalHost"));
+                Assert.True(wnBackdrop.IsVisible);
+#if !INNVT_FRAMEWORK_OPENSOURCE
+                Assert.True(double.IsPositiveInfinity(wnHost.MaxWidth));
+                var dialog = Assert.IsType<Innvt.Framework.Avalonia.Controls.InnvtWhatsNewDialog>(wnHost.Content);
+                Assert.DoesNotContain(dialog.GetVisualAncestors(), ancestor => ancestor is ScrollViewer);
+                var wnStrip = FindVisualByName<Border>(dialog, "PART_WindowDragStrip");
+                Assert.True(wnStrip.IsHitTestVisible);
+                Assert.True(wnStrip.Height >= 44d);
+#endif
+                mainVm.DismissWhatsNewCommand.Execute(null);
+                Settle(window);
+
+                var settingsWin = new Window { Width = 1100, Height = 760, Content = settingsView };
+                try
+                {
+                    settingsWin.Show();
+                    Settle(settingsWin);
+#if !INNVT_FRAMEWORK_OPENSOURCE
+                    var settingsTerms = Assert.IsType<Innvt.Framework.Avalonia.Controls.InnvtExpandableAgreementCard>(
+                        settingsView.FindControl<ContentControl>("SettingsTermsHost")!.Content);
+                    Assert.Equal(Kanakkupilla.UI.Features.Onboarding.KanakkupillaOnboardingContent.LegalTermsUrl, settingsTerms.FullTermsUrl);
+                    Assert.Equal(4, settingsTerms.TermsHighlights!.Count);
+
+                    settingsTerms.IsExpanded = true;
+                    Settle(settingsWin);
+                    var readFullBtn = FindVisualByName<Button>(settingsTerms, "PART_ReadFullTermsButton");
+                    readFullBtn.RaiseEvent(new global::Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                    Settle(settingsWin);
+                    Assert.True(overlay.IsTermsVisible);
+#endif
+                }
+                finally
+                {
+                    settingsWin.Close();
+                }
+
+                Settle(window);
+                Assert.True(mainVm.IsTermsModalVisible);
+#if !INNVT_FRAMEWORK_OPENSOURCE
+                var modalTerms = Assert.IsType<Innvt.Framework.Avalonia.Controls.InnvtExpandableAgreementCard>(
+                    mainView.FindControl<ContentControl>("TermsModalHost")!.Content);
+                Assert.Equal(Kanakkupilla.UI.Features.Onboarding.KanakkupillaOnboardingContent.LegalTermsUrl, modalTerms.FullTermsUrl);
+                Assert.Equal(4, modalTerms.TermsHighlights!.Count);
+                Assert.NotNull(FindVisualByName<Grid>(modalTerms, "PART_TermsHighlight_0"));
+                Assert.NotNull(FindVisualByName<Grid>(modalTerms, "PART_TermsHighlight_3"));
+#endif
+            }
+            finally
+            {
+                window.Close();
+            }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task Settings_Reentry_MountsBackupChoiceAndTerms_AndOpensWhatsNewAndTermsModals()
     {
         await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave33OnboardingUiFlowTests));
@@ -310,7 +497,8 @@ public sealed class Wave33OnboardingUiFlowTests
         services.AddSingleton<IAppLifecycleCoordinator>(RecordingServiceProxy.Create<IAppLifecycleCoordinator>((m, _) =>
             m.Name == "get_IsForeground" ? true : null));
         services.AddSingleton<IGatewayConnectionLifetime>(RecordingServiceProxy.Create<IGatewayConnectionLifetime>((_, _) => null));
-        services.AddSingleton<IThemeService>(RecordingServiceProxy.Create<IThemeService>((_, _) => null));
+        services.AddSingleton<IThemeService>(RecordingServiceProxy.Create<IThemeService>((m, _) =>
+            m.Name == "get_CurrentTheme" ? AppTheme.Light : null));
         services.AddSingleton<ILocalizationService>(new StubLocalizationService());
         services.AddSingleton<IFontScaleService>(RecordingServiceProxy.Create<IFontScaleService>((m, _) => 1.0));
         services.AddSingleton(navigation);
@@ -349,7 +537,8 @@ public sealed class Wave33OnboardingUiFlowTests
         IAppOverlayCoordinator overlayCoordinator)
     {
         return new SettingsViewModel(
-            RecordingServiceProxy.Create<IThemeService>((_, _) => null),
+            RecordingServiceProxy.Create<IThemeService>((m, _) =>
+                m.Name == "get_CurrentTheme" ? AppTheme.Light : null),
             RecordingServiceProxy.Create<IPhaseOneSetupService>((_, _) => null),
             RecordingServiceProxy.Create<IBackupService>((_, _) => null),
             RecordingServiceProxy.Create<IPersonalDataExportService>((_, _) => null),

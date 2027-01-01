@@ -105,17 +105,30 @@ public partial class SettingsView : UserControl
             {
                 SummaryText = KanakkupillaOnboardingContent.TermsSummary,
                 FullAgreementText = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+                FullTermsBody = KanakkupillaOnboardingContent.FullTermsAndPrivacyText,
+                FullTermsUrl = KanakkupillaOnboardingContent.LegalTermsUrl,
+                TermsHighlights = KanakkupillaOnboardingContent.ToFrameworkTermsHighlights(),
                 IsExpanded = false,
             };
+            card.ReadFullTermsRequested += OnReadFullTermsRequested;
             _termsCard = card;
             SettingsTermsHost.Content = card;
         }
 #endif
     }
 
+    private void OnReadFullTermsRequested(object? sender, EventArgs e)
+        => _currentVm?.OpenTermsAgreementCommand.Execute(null);
+
     private void DetachHosts()
     {
 #if !INNVT_FRAMEWORK_OPENSOURCE
+        if (_termsCard is not null)
+        {
+            _termsCard.ReadFullTermsRequested -= OnReadFullTermsRequested;
+            _termsCard = null;
+        }
+
         if (_backupPreferenceStep is not null)
         {
             _backupPreferenceStep.BrowseFolderRequested -= OnBrowseFolderRequested;

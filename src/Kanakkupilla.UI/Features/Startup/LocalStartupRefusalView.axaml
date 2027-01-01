@@ -73,14 +73,13 @@
                     </StackPanel>
                 </Border>
 
-                <StackPanel x:Name="DatabaseKeyRecoveryActionsPanel"
-                            IsVisible="False"
-                            MaxWidth="620"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Spacing="10" />
             </Grid>
         </ScrollViewer>
+
+        <Grid x:Name="DatabaseKeyRecoveryActionsPanel"
+              IsVisible="False"
+              HorizontalAlignment="Stretch"
+              VerticalAlignment="Stretch" />
     </Panel>
     </shared:GlassSurface>
 </UserControl>
