@@ -1,4 +1,6 @@
+#if INNVT_FRAMEWORK_LOCALSOURCE
 using Innvt.Framework.Calendar.Core;
+#endif
 using Kanakkupilla.Domain.Entities;
 using Kanakkupilla.Domain.Enums;
 using Kanakkupilla.Domain.Services;
@@ -349,6 +351,7 @@ public class RecurrenceCalculatorTests
         Assert.Equal(new[] { new DateOnly(2025, 1, 31), new DateOnly(2025, 2, 28), new DateOnly(2025, 3, 28) }, result);
     }
 
+#if INNVT_FRAMEWORK_LOCALSOURCE
     [Fact]
     public void FinancialClampIsExplicitlyDifferentFromCalendarSkip()
     {
@@ -360,6 +363,25 @@ public class RecurrenceCalculatorTests
         Assert.Null(skipped);
         Assert.Equal(new DateOnly(2025, 2, 28),
             RecurrenceCalculator.GetNextOccurrence(anchor, new DateOnly(2025, 2, 1), Frequency.Monthly));
+    }
+#endif
+
+    [Fact]
+    public void FinancialClampPreservesOriginalEndOfMonthAnchorAcrossShortAndLeapMonths()
+    {
+        var nonLeapAnchor = new DateOnly(2025, 1, 31);
+        Assert.Equal(new DateOnly(2025, 2, 28),
+            RecurrenceCalculator.GetNextOccurrence(nonLeapAnchor, new DateOnly(2025, 2, 1), Frequency.Monthly));
+        Assert.Equal(new DateOnly(2025, 3, 31),
+            RecurrenceCalculator.GetNextOccurrence(nonLeapAnchor, new DateOnly(2025, 3, 1), Frequency.Monthly));
+        Assert.Equal(new DateOnly(2025, 4, 30),
+            RecurrenceCalculator.GetNextOccurrence(nonLeapAnchor, new DateOnly(2025, 4, 1), Frequency.Monthly));
+
+        var leapAnchor = new DateOnly(2024, 1, 31);
+        Assert.Equal(new DateOnly(2024, 2, 29),
+            RecurrenceCalculator.GetNextOccurrence(leapAnchor, new DateOnly(2024, 2, 1), Frequency.Monthly));
+        Assert.Equal(new DateOnly(2024, 3, 31),
+            RecurrenceCalculator.GetNextOccurrence(leapAnchor, new DateOnly(2024, 3, 1), Frequency.Monthly));
     }
 
     [Theory]

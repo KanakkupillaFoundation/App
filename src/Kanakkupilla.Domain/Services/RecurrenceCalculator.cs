@@ -1,4 +1,6 @@
+#if INNVT_FRAMEWORK_LOCALSOURCE
 using Innvt.Framework.Calendar.Core;
+#endif
 using Kanakkupilla.Domain.Entities;
 using Kanakkupilla.Domain.Enums;
 
@@ -35,7 +37,7 @@ public static class RecurrenceCalculator
         else
         {
             var cadence = CreateCadence(frequency, everyNMonths);
-            var intervals = CalendarCivilRecurrence.EstimatePeriodIndex(anchor, onOrAfter, cadence);
+            var intervals = EstimatePeriodIndex(anchor, onOrAfter, cadence);
             var occurrenceDay = dayOfMonth ?? anchor.Day;
             if (TryFinancialCandidate(anchor, cadence, intervals, occurrenceDay) is not { } first)
                 return null;
@@ -187,6 +189,7 @@ public static class RecurrenceCalculator
         return FinancialCandidate(current, cadence, 1, occurrenceDay);
     }
 
+#if INNVT_FRAMEWORK_LOCALSOURCE
     private static CalendarRecurrenceCadence CreateCadence(Frequency frequency, int? everyNMonths)
         => frequency switch
         {
@@ -197,6 +200,9 @@ public static class RecurrenceCalculator
                 => new(CalendarRecurrenceFrequency.Month, ResolveMonthInterval(frequency, everyNMonths)),
             _ => throw new ArgumentOutOfRangeException(nameof(frequency), frequency, "Unknown frequency"),
         };
+
+    private static int EstimatePeriodIndex(DateOnly anchor, DateOnly onOrAfter, CalendarRecurrenceCadence cadence)
+        => CalendarCivilRecurrence.EstimatePeriodIndex(anchor, onOrAfter, cadence);
 
     private static DateOnly FinancialCandidate(DateOnly anchor, CalendarRecurrenceCadence cadence,
         int periodIndex, int occurrenceDay)
@@ -218,6 +224,85 @@ public static class RecurrenceCalculator
             return null;
         }
     }
+#else
+    private enum PortableRecurrenceUnit
+    {
+        Day = 1,
+        Week = 2,
+        Month = 3,
+    }
+
+    private readonly record struct PortableRecurrenceCadence(PortableRecurrenceUnit Unit, int Interval);
+
+    private static PortableRecurrenceCadence CreateCadence(Frequency frequency, int? everyNMonths)
+        => frequency switch
+        {
+            Frequency.Daily => new(PortableRecurrenceUnit.Day, 1),
+            Frequency.Weekly => new(PortableRecurrenceUnit.Week, 1),
+            Frequency.Biweekly => new(PortableRecurrenceUnit.Week, 2),
+            Frequency.Monthly or Frequency.Quarterly or Frequency.HalfYearly or Frequency.Yearly
+                => new(PortableRecurrenceUnit.Month, ResolveMonthInterval(frequency, everyNMonths)),
+            _ => throw new ArgumentOutOfRangeException(nameof(frequency), frequency, "Unknown frequency"),
+        };
+
+    private static int EstimatePeriodIndex(DateOnly anchor, DateOnly onOrAfter, PortableRecurrenceCadence cadence)
+    {
+        var difference = cadence.Unit switch
+        {
+            PortableRecurrenceUnit.Day => onOrAfter.DayNumber - anchor.DayNumber,
+            PortableRecurrenceUnit.Week => (onOrAfter.DayNumber - anchor.DayNumber) / 7,
+            PortableRecurrenceUnit.Month => (onOrAfter.Year - anchor.Year) * 12 + onOrAfter.Month - anchor.Month,
+            _ => throw new ArgumentOutOfRangeException(nameof(cadence), "Unknown recurrence unit."),
+        };
+        return Math.Max(0, difference) / cadence.Interval;
+    }
+
+    private static DateOnly FinancialCandidate(DateOnly anchor, PortableRecurrenceCadence cadence,
+        int periodIndex, int occurrenceDay)
+    {
+        if (periodIndex < 0)
+            throw new ArgumentOutOfRangeException(nameof(periodIndex));
+        if (occurrenceDay is < 1 or > 31)
+            throw new ArgumentOutOfRangeException(nameof(occurrenceDay));
+
+        var available = cadence.Unit switch
+        {
+            PortableRecurrenceUnit.Day => DateOnly.MaxValue.DayNumber - anchor.DayNumber,
+            PortableRecurrenceUnit.Week => (DateOnly.MaxValue.DayNumber - anchor.DayNumber) / 7,
+            PortableRecurrenceUnit.Month => (9999 - anchor.Year) * 12 + 12 - anchor.Month,
+            _ => throw new ArgumentOutOfRangeException(nameof(cadence), "Unknown recurrence unit."),
+        };
+        if (periodIndex > available / cadence.Interval)
+            throw new ArgumentOutOfRangeException(nameof(periodIndex), "The period is outside the civil date domain.");
+
+        var amount = periodIndex * cadence.Interval;
+        return cadence.Unit switch
+        {
+            PortableRecurrenceUnit.Day => anchor.AddDays(amount),
+            PortableRecurrenceUnit.Week => anchor.AddDays(amount * 7),
+            PortableRecurrenceUnit.Month => ClampToMonthDay(anchor.AddMonths(amount), occurrenceDay),
+            _ => throw new ArgumentOutOfRangeException(nameof(cadence), "Unknown recurrence unit."),
+        };
+    }
+
+    private static DateOnly ClampToMonthDay(DateOnly period, int occurrenceDay)
+        => new(period.Year, period.Month, Math.Min(occurrenceDay, DateTime.DaysInMonth(period.Year, period.Month)));
+
+    private static DateOnly? TryFinancialCandidate(DateOnly anchor, PortableRecurrenceCadence cadence,
+        int periodIndex, int occurrenceDay)
+    {
+        // Callers have validated cadence/day/index. Only the shared period-domain
+        // bound is optional exhaustion; all other invalid arguments still escape.
+        try
+        {
+            return FinancialCandidate(anchor, cadence, periodIndex, occurrenceDay);
+        }
+        catch (ArgumentOutOfRangeException exception) when (exception.ParamName == nameof(periodIndex))
+        {
+            return null;
+        }
+    }
+#endif
 
     private static int ResolveMonthInterval(Frequency frequency, int? everyNMonths)
     {
