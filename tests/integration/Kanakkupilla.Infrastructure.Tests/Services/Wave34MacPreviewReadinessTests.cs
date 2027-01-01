@@ -213,7 +213,7 @@ public sealed class Wave34MacPreviewReadinessTests : IDisposable
 
             SqliteConnection.ClearAllPools();
 
-            var incompatible = await Assert.ThrowsAsync<InvalidOperationException>(
+            var incompatible = await Assert.ThrowsAnyAsync<InvalidOperationException>(
                 () => restarted.GetRequiredKeyedService<IDatabaseInitializationService>(LocalDataServiceKeys.Ui)
                     .InitializeSchemaAsync());
             Assert.Contains("newer or incompatible app version", incompatible.Message, StringComparison.Ordinal);

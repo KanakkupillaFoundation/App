@@ -623,6 +623,7 @@ public partial class App : Avalonia.Application
 
     private bool IsExpectedStartupRefusal()
         => _startupFailure is DatabaseKeyRecoveryRequiredException
+            or DatabaseMigrationRecoveryRequiredException
             or ProcessProfileLeaseUnavailableException
             or ProtectedStorageUnavailableException
             or DesktopProfileConfigurationException
@@ -632,6 +633,10 @@ public partial class App : Avalonia.Application
         => _startupFailure switch
         {
             DatabaseKeyRecoveryRequiredException => LocalStartupRefusalReason.DatabaseKeyUnavailable,
+            DatabaseMigrationRecoveryRequiredException { Kind: DatabaseMigrationRecoveryKind.DowngradeRequired }
+                => LocalStartupRefusalReason.DowngradeRequired,
+            DatabaseMigrationRecoveryRequiredException { Kind: DatabaseMigrationRecoveryKind.MigrationFailedRestored }
+                => LocalStartupRefusalReason.MigrationFailedRestored,
             DesktopProfileConfigurationException => LocalStartupRefusalReason.DesktopConfiguration,
             MobileProfileConfigurationException => LocalStartupRefusalReason.MobileIdentity,
             ProcessProfileLeaseUnavailableException { Reason: ProcessProfileLeaseUnavailableReason.AlreadyOwned }
@@ -680,6 +685,7 @@ public partial class App : Avalonia.Application
 
         return handlers with
         {
+            DiagnosticSummary = handlers.DiagnosticSummary ?? FormatStartupDiagnosticSummary(_startupFailure),
             RelaunchApplication = () =>
             {
                 try { handlers.RelaunchApplication?.Invoke(); }
@@ -703,6 +709,21 @@ public partial class App : Avalonia.Application
                 }
             },
         };
+    }
+
+    private static string? FormatStartupDiagnosticSummary(Exception? failure)
+    {
+        if (failure is DatabaseMigrationRecoveryRequiredException migration)
+        {
+            var parts = new List<string> { $"Details: {migration.Message}" };
+            if (!string.IsNullOrWhiteSpace(migration.PreMigrationSnapshotPath))
+                parts.Add($"Snapshot: {Path.GetFileName(migration.PreMigrationSnapshotPath)}");
+            if (!string.IsNullOrWhiteSpace(migration.PreMigrationSnapshotSha384))
+                parts.Add($"SHA-384: {migration.PreMigrationSnapshotSha384[..Math.Min(16, migration.PreMigrationSnapshotSha384.Length)]}...");
+            return string.Join("\n", parts);
+        }
+
+        return failure is null ? null : $"Failure type: {failure.GetType().Name} — {failure.Message}";
     }
 
     public void ClearBorrowedProfileLeaseAfterHostRelease()

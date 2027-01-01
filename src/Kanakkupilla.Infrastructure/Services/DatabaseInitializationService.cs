@@ -1,4 +1,5 @@
 using System.Data;
+using System.Reflection;
 using Kanakkupilla.Application.Interfaces;
 using Kanakkupilla.Application.Services;
 using Kanakkupilla.Infrastructure.Data;
@@ -7,6 +8,12 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+#if INNVT_FRAMEWORK_OPENSOURCE
+using Innvt.Framework.Contracts.Storage;
+#else
+using Innvt.Framework.Abstractions.Lifecycle;
+using Innvt.Framework.Core.Recovery;
+#endif
 
 namespace Kanakkupilla.Infrastructure.Services;
 
@@ -23,6 +30,7 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
     private readonly Func<string, string, DatabaseFileRecovery> _beginRecovery;
     private readonly DatabaseReplacementGeneration? _replacements;
     private readonly DatabaseRequestConnection? _request;
+    private readonly bool _hasCustomRecoveryFactory;
 
     public DatabaseInitializationService(
         KanakkupillaDbContext db,
@@ -30,7 +38,7 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
         TimeProvider timeProvider,
         DatabaseReplacementGeneration? replacements = null,
         DatabaseRequestConnection? request = null)
-        : this(db, tipService, timeProvider, DatabaseFileRecovery.Begin, replacements, request)
+        : this(db, tipService, timeProvider, DatabaseFileRecovery.Begin, replacements, request, hasCustomRecoveryFactory: false)
     {
     }
 
@@ -41,6 +49,18 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
         Func<string, string, DatabaseFileRecovery> beginRecovery,
         DatabaseReplacementGeneration? replacements = null,
         DatabaseRequestConnection? request = null)
+        : this(db, tipService, timeProvider, beginRecovery, replacements, request, hasCustomRecoveryFactory: true)
+    {
+    }
+
+    private DatabaseInitializationService(
+        KanakkupillaDbContext db,
+        IDailyTipService tipService,
+        TimeProvider timeProvider,
+        Func<string, string, DatabaseFileRecovery> beginRecovery,
+        DatabaseReplacementGeneration? replacements,
+        DatabaseRequestConnection? request,
+        bool hasCustomRecoveryFactory)
     {
         _db = db;
         _tipService = tipService;
@@ -48,6 +68,7 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
         _beginRecovery = beginRecovery;
         _replacements = replacements;
         _request = request;
+        _hasCustomRecoveryFactory = hasCustomRecoveryFactory;
     }
 
     public async Task InitializeSchemaAsync(CancellationToken ct = default)
@@ -140,6 +161,180 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
         var dbPath = GetDatabasePath();
         _request?.VerifyOriginalStartupMutation();
         _replacements?.InvalidateBeforeReplacement();
+
+        if (_hasCustomRecoveryFactory)
+        {
+            await MigrateWithCustomRecoveryFactoryAsync(dbPath, appliedMigrations, ct);
+            return;
+        }
+
+        var targetSchemaVersion = Math.Max(
+            appliedMigrations.Count + 1,
+            _db.GetService<IMigrationsAssembly>().Migrations.Count);
+        var currentAppVersion = ResolveCurrentAppVersion();
+        var connection = _db.Database.GetDbConnection();
+
+        await CheckpointAndCloseAsync(ct);
+
+#if INNVT_FRAMEWORK_OPENSOURCE
+        var options = new InnvtContractDatabaseMigrationOptions
+        {
+            ApplicationId = "kanakkupilla",
+            CurrentAppVersion = currentAppVersion,
+            DatabaseFilePath = dbPath,
+            MaxRetainedSnapshots = RetainedMigrationBackupCount,
+            RequireIntegrityCheckBeforeAndAfter = true,
+            LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(appliedMigrations.Count),
+            PrepareDatabaseFileReplacementAsync = async _ =>
+            {
+                await _db.Database.CloseConnectionAsync().ConfigureAwait(false);
+                SqliteConnection.ClearAllPools();
+                _request?.VerifyOriginalStartupMutation();
+                _replacements?.InvalidateBeforeReplacement();
+            },
+        };
+
+        var report = await InnvtContractDatabaseMigrationSnapshotGuard.ExecuteProtectedUpgradeAsync(
+            connection,
+            options,
+            targetSchemaVersion,
+            async (_, token) =>
+            {
+                _request?.VerifyOriginalStartupMutation();
+                _replacements?.InvalidateBeforeReplacement();
+                await _db.Database.MigrateAsync(token).ConfigureAwait(false);
+                await ValidateMigratedDatabaseAsync(token).ConfigureAwait(false);
+                await CheckpointAndCloseAsync(CancellationToken.None).ConfigureAwait(false);
+                return targetSchemaVersion;
+            },
+            ct).ConfigureAwait(false);
+
+        await HandleSnapshotGuardOutcomeAsync(
+            dbPath,
+            appliedMigrations,
+            report.Outcome == InnvtContractMigrationOutcome.Migrated,
+            report.Outcome == InnvtContractMigrationOutcome.RestoredPreMigrationSnapshotAfterFailure,
+            report.Outcome == InnvtContractMigrationOutcome.DowngradeDetected,
+            report.PreMigrationSnapshotPath,
+            report.PreMigrationSnapshotSha384,
+            report.DiagnosticMessage,
+            ct);
+#else
+        var options = new InnvtDatabaseMigrationOptions
+        {
+            ApplicationId = "kanakkupilla",
+            CurrentAppVersion = currentAppVersion,
+            DatabaseFilePath = dbPath,
+            MaxRetainedSnapshots = RetainedMigrationBackupCount,
+            RequireIntegrityCheckBeforeAndAfter = true,
+            LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(appliedMigrations.Count),
+            PrepareDatabaseFileReplacementAsync = async _ =>
+            {
+                await _db.Database.CloseConnectionAsync().ConfigureAwait(false);
+                SqliteConnection.ClearAllPools();
+                _request?.VerifyOriginalStartupMutation();
+                _replacements?.InvalidateBeforeReplacement();
+            },
+        };
+
+        var report = await InnvtDatabaseMigrationSnapshotGuard.ExecuteProtectedUpgradeAsync(
+            connection,
+            options,
+            targetSchemaVersion,
+            async (_, token) =>
+            {
+                _request?.VerifyOriginalStartupMutation();
+                _replacements?.InvalidateBeforeReplacement();
+                await _db.Database.MigrateAsync(token).ConfigureAwait(false);
+                await ValidateMigratedDatabaseAsync(token).ConfigureAwait(false);
+                await CheckpointAndCloseAsync(CancellationToken.None).ConfigureAwait(false);
+                return targetSchemaVersion;
+            },
+            ct).ConfigureAwait(false);
+
+        await HandleSnapshotGuardOutcomeAsync(
+            dbPath,
+            appliedMigrations,
+            report.Outcome == InnvtMigrationOutcome.Migrated,
+            report.Outcome == InnvtMigrationOutcome.RestoredPreMigrationSnapshotAfterFailure,
+            report.Outcome == InnvtMigrationOutcome.DowngradeDetected,
+            report.PreMigrationSnapshotPath,
+            report.PreMigrationSnapshotSha384,
+            report.DiagnosticMessage,
+            ct);
+#endif
+    }
+
+    private async Task HandleSnapshotGuardOutcomeAsync(
+        string dbPath,
+        IReadOnlySet<string> appliedMigrations,
+        bool migrated,
+        bool restoredAfterFailure,
+        bool downgradeDetected,
+        string? snapshotPath,
+        string? snapshotSha384,
+        string? diagnosticMessage,
+        CancellationToken ct)
+    {
+        if (downgradeDetected)
+        {
+            throw new DatabaseMigrationRecoveryRequiredException(
+                DatabaseMigrationRecoveryKind.DowngradeRequired,
+                diagnosticMessage ?? "The local database was created by a newer or incompatible app version. Update the app before opening this data.",
+                snapshotPath,
+                snapshotSha384);
+        }
+
+        if (restoredAfterFailure)
+        {
+            _db.ChangeTracker.Clear();
+            await _db.Database.CloseConnectionAsync().ConfigureAwait(false);
+            SqliteConnection.ClearAllPools();
+            throw new DatabaseMigrationRecoveryRequiredException(
+                DatabaseMigrationRecoveryKind.MigrationFailedRestored,
+                "Database migration failed; the original encrypted database was restored.",
+                snapshotPath,
+                snapshotSha384);
+        }
+
+        if (!migrated)
+        {
+            throw new InvalidOperationException(
+                diagnosticMessage ?? "Database migration could not complete safely.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(snapshotPath) && File.Exists(snapshotPath))
+        {
+            var safetyPath = CreateMigrationSafetyPath(dbPath, appliedMigrations);
+            var safetyDir = Path.GetDirectoryName(safetyPath)!;
+            Directory.CreateDirectory(safetyDir);
+            var tempSafetyPath = safetyPath + ".tmp";
+            var bytes = await File.ReadAllBytesAsync(snapshotPath, ct).ConfigureAwait(false);
+            await File.WriteAllBytesAsync(tempSafetyPath, bytes, ct).ConfigureAwait(false);
+            if (!OperatingSystem.IsWindows())
+                File.SetUnixFileMode(tempSafetyPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+            File.Move(tempSafetyPath, safetyPath, overwrite: true);
+
+            foreach (var stale in Directory.EnumerateFiles(
+                         safetyDir,
+                         $"{RecoveryStorageNames.PreMigrationFilePrefix}*.db",
+                         SearchOption.TopDirectoryOnly)
+                     .Select(path => new FileInfo(path))
+                     .OrderByDescending(info => info.CreationTimeUtc)
+                     .ThenByDescending(info => info.Name, StringComparer.Ordinal)
+                     .Skip(RetainedMigrationBackupCount))
+            {
+                if (File.Exists(stale.FullName))
+                    stale.Delete();
+            }
+        }
+    }
+
+    private async Task MigrateWithCustomRecoveryFactoryAsync(
+        string dbPath,
+        IReadOnlySet<string> appliedMigrations,
+        CancellationToken ct)
+    {
         await CheckpointAndCloseAsync(ct);
 
         var safetyPath = CreateMigrationSafetyPath(dbPath, appliedMigrations);
@@ -171,10 +366,31 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
             }
             if (migrationException is OperationCanceledException)
                 System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(migrationException).Throw();
-            throw new InvalidOperationException(
+            throw new DatabaseMigrationRecoveryRequiredException(
+                DatabaseMigrationRecoveryKind.MigrationFailedRestored,
                 "Database migration failed; the original encrypted database was restored.",
-                migrationException);
+                preMigrationSnapshotPath: safetyPath,
+                innerException: migrationException);
         }
+    }
+
+    private static string ResolveCurrentAppVersion()
+    {
+        var entry = Assembly.GetEntryAssembly();
+        if (entry is not null && entry.GetName().Name?.StartsWith("Kanakkupilla", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            var entryVersion = AppVersionReader.Get();
+            if (!string.IsNullOrWhiteSpace(entryVersion) && !string.Equals(entryVersion, "unknown", StringComparison.Ordinal))
+                return entryVersion;
+        }
+
+        var infraInfo = typeof(DatabaseInitializationService).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?
+            .InformationalVersion;
+        if (!string.IsNullOrWhiteSpace(infraInfo))
+            return infraInfo.Split('+', 2)[0];
+
+        return "0.2.2";
     }
 
     private async Task ValidateMigratedDatabaseAsync(CancellationToken ct)

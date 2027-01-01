@@ -621,3 +621,21 @@ productivity mutation reconciliation without external I/O or breaking consumer c
   3-state routing (`FirstTimeOnboarding`, `WhatsNewUpdate`, `WorkspaceReady`), atomic <c>0600</c> or
   `Local0600AesGcmVault`-backed state persistence, and safe cross-platform backup path resolution across
   `LocalOnly`, `AppleICloudDrive`, `GoogleDrive`, `OneDrive`, `CustomFolder`, and `InnvtOneFuture`.
+
+## Wave 34 — Fresh-Start Onboarding Gate Reset & Legacy Terms Routing
+
+- `Onboarding/InnvtOnboardingStateStore.cs`: implements `InnvtOnboardingGate.ResetForFreshStart()`
+  (clearing persisted file/vault state and resetting in-memory `_currentState`) and routes profiles with
+  missing or `legacy-*` `TermsAcceptedVersion` directly to `InnvtStartupRouteDecision.FirstTimeOnboarding`.
+
+## Wave 35 — Zero-Loss Automatic Migrations, Snapshot Restore, Custody Upgrade & Re-Keying
+
+- `Recovery/InnvtDatabaseMigrationRunner.cs` &amp; `Recovery/InnvtDatabaseRekeyCoordinator.cs`
+  (`SPDX-License-Identifier: MIT`): provide ordered transactional migrations in `_innvt_schema_migrations`,
+  downgrade-first protection, SHA-384 checksums, pre/post `PRAGMA integrity_check(1)`, WAL `TRUNCATE`
+  checkpoints, atomic `.pre-v*.bak` + `.sha384.json` snapshots (pruned to 3, optional CNSA 2.0 hook),
+  automatic snapshot restoration on failure, reusable `InnvtDatabaseMigrationSnapshotGuard`, and SQLCipher
+  re-key protection.
+- `Protection/CustodyUpgradeMasterKeyProvider.cs` &amp; `Local0600AesGcmVault.cs` (`Local0600MasterKeyProvider`):
+  promote ad-hoc <c>0600</c> local Master KEKs seamlessly into OS key custody with verified round-trip
+  readback before cleaning up legacy local KEK files.

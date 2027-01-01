@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/global.json",
   "sdk": {
-    "version": "10.0.401",
+    "version": "10.0.405",
     "rollForward": "disable",
     "allowPrerelease": false,
-    "workloadVersion": "10.0.405.1",
+    "workloadVersion": "10.0.405.2",
     "paths": [
       "$host$"
     ],
-    "errorMessage": "Kanakkupilla requires .NET SDK 10.0.401. Select an admitted SDK host or explicitly provision one with scripts/dev/bootstrap-dotnet.sh --install-dir /absolute/selected/dotnet."
+    "errorMessage": "Kanakkupilla requires .NET SDK 10.0.405. Select an admitted SDK host or explicitly provision one with scripts/dev/bootstrap-dotnet.sh --install-dir /absolute/selected/dotnet."
   }
 }

@@ -361,3 +361,9 @@ and zeroes retained buffers in `ReturnOnceAsync`.
   without altering `Storage/Darwin/Native/profile_protected_provider.c`.
 - `Presentation/DesktopSystemPresentationPreferencesSource.cs` (MPL-2.0): adds `TryRefresh()` returning
   `bool` and a test-injectable observer overload while preserving steady-state snapshot deduplication.
+
+## Wave 35 — `ICustodyTransferMasterKeyProvider` Support
+
+- `Security/MacDataProtectionKeychainMasterKeyProvider.cs`, `Security/WindowsDpapiMasterKeyProvider.cs`,
+  and `Security/LinuxSecretServiceMasterKeyProvider.cs`: implement `ICustodyTransferMasterKeyProvider.TryStoreExistingMasterKey`
+  for seamless <c>0600 -> OS Custody</c> promotion across signed app updates.

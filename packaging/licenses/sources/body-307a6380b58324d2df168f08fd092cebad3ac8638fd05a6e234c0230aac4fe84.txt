@@ -193,3 +193,17 @@ Independently authored MIT contracts, Copyright (c) 2026 Innvt contributors.
   `InnvtOnboardingState`, `InnvtOnboardingGateContext`, `InnvtOnboardingStoryItem`,
   `InnvtWhatsNewHighlight`, `InnvtWhatsNewRelease`, `InnvtDetectedBackupLocation`,
   `InnvtBackupManifestMetadata`, `IInnvtOnboardingStateStore`, and `IInnvtOnboardingGate`.
+
+## Wave 34 — Fresh-Start Onboarding Reset & Legacy Terms Routing Contracts
+
+- `Onboarding/InnvtOnboardingContracts.cs`: adds `InnvtOnboardingState.RequiresInitialTermsAcceptance`
+  (flagging missing or `legacy-*` accepted-terms markers) and `IInnvtOnboardingGate.ResetForFreshStart()`.
+
+## Wave 35 — Zero-Loss Database Migration, Rekey & Key Custody Transfer Contracts
+
+- `Lifecycle/InnvtDatabaseMigrationContracts.cs` (`SPDX-License-Identifier: MIT`): defines
+  `IInnvtDatabaseMigration`, `InnvtSqlMigration`, `InnvtMigrationOutcome`, `IInnvtBackupEncryptionHook`,
+  `InnvtDatabaseMigrationOptions` (incl. `LegacyBaselineVersionProbeAsync`), and `InnvtDatabaseMigrationReport`.
+- `Lifecycle/InnvtDesktopLifecycleContracts.cs`: adds `DowngradeRequired`, `MigrationFailedRestored`,
+  `BackupAvailable`, and `InnvtStartupRecoveryAction.RestoreFromBackup`.
+- `Security/InnvtSecureStorageContracts.cs`: adds `ICustodyTransferMasterKeyProvider`.

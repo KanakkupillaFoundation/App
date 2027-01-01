@@ -1,3 +1,5 @@
+using Kanakkupilla.Application.Services;
+
 namespace Kanakkupilla.Infrastructure.Data;
 
 /// <summary>Migration identity is independent of application and backup-format versions.</summary>
@@ -19,7 +21,8 @@ internal static class DatabaseMigrationHistory
         var unknown = appliedMigrations.Except(known, StringComparer.Ordinal)
             .Order(StringComparer.Ordinal).ToArray();
         if (unknown.Length != 0)
-            throw new InvalidOperationException(
+            throw new DatabaseMigrationRecoveryRequiredException(
+                DatabaseMigrationRecoveryKind.DowngradeRequired,
                 "The local database was created by a newer or incompatible app version. "
                 + "Update the app before opening this data. Unknown migrations: "
                 + string.Join(", ", unknown));

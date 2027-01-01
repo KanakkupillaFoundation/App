@@ -240,3 +240,6 @@ original product adoption remain separate work.
   `Local0600MasterKeyProvider` ad-hoc/POSIX fallback (`DesktopUnavailableFallbackMasterKeyProvider` /
   `WrapUnavailableFallback` when `MacOsDataProtectionKeychain` `-34018` or `LinuxSecretService` returns
   `MasterKeyCustodyStatus.Unavailable`) into `InnvtMasterKeyVaultSecureStorage`.
+- Wave 35 (`Security/InnvtSecureStorage.cs`): wraps OS Master-KEK providers with
+  `CustodyUpgradeMasterKeyProvider` so ad-hoc <c>0600</c> local KEKs promote silently into signed OS
+  Keychain custody on update without losing encrypted vaults.

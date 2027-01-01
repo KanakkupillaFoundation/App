@@ -70,7 +70,7 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
             "INSERT INTO __EFMigrationsHistory (MigrationId, ProductVersion) "
             + "VALUES ('99999999999999_FutureSchema', '99.0.0');");
 
-        var exception = await Assert.ThrowsAsync<InvalidOperationException>(
+        var exception = await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.InitializeSchemaAsync());
 
         Assert.Contains("newer or incompatible app version", exception.Message);
@@ -102,7 +102,7 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
         await _context.Database.ExecuteSqlRawAsync(
             "CREATE TABLE ExchangeRates (Id TEXT PRIMARY KEY NOT NULL);");
 
-        var exception = await Assert.ThrowsAsync<InvalidOperationException>(
+        var exception = await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => _service.InitializeSchemaAsync());
 
         Assert.Contains("original encrypted database was restored", exception.Message);
@@ -340,7 +340,7 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
             var writesBefore = storage.Writes;
             var removalsBefore = storage.Removals;
 
-            var failure = await Assert.ThrowsAsync<InvalidOperationException>(() => init.InitializeSchemaAsync());
+            var failure = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => init.InitializeSchemaAsync());
 
             Assert.Contains("original encrypted database was restored", failure.Message);
             Assert.Equal([firstMigration], (await db.Database.GetAppliedMigrationsAsync()).ToArray());
@@ -409,7 +409,7 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
             var writesBefore = storage.Writes;
             var removalsBefore = storage.Removals;
 
-            var failure = await Assert.ThrowsAsync<InvalidOperationException>(() => init.InitializeSchemaAsync());
+            var failure = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => init.InitializeSchemaAsync());
 
             Assert.Contains("newer or incompatible app version", failure.Message);
             Assert.Contains("99999999999999_FutureSchema", failure.Message);
@@ -540,6 +540,132 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
             Assert.Equal("Backup protected profile", restoredUser.DisplayName);
             Assert.Equal(backupPinHash, restoredUser.PinHash);
             Assert.Empty(await verifyDb.Database.GetPendingMigrationsAsync());
+        }
+
+        SqliteConnection.ClearAllPools();
+    }
+
+    [Fact]
+    public async Task InitializeSchemaAsync_CapturesVerifiedPreMigrationSnapshotAndEnforcesRollingRetention()
+    {
+        const string initialMigration = "20260521143648_InitialPhaseOneLocalCore";
+        var dbPath = Path.Combine(_directory, "wave35-snapshot-retention.db");
+        var snapshotDir = Path.Combine(_directory, "migration-snapshots");
+
+        for (var iteration = 0; iteration < 4; iteration++)
+        {
+            var services = new ServiceCollection();
+            services.AddInfrastructure(dbPath, "wave35-snapshot-key");
+
+            await using var provider = services.BuildServiceProvider();
+            await using var scope = provider.CreateAsyncScope();
+            var db = scope.ServiceProvider.GetRequiredService<KanakkupillaDbContext>();
+            var init = scope.ServiceProvider.GetRequiredService<IDatabaseInitializationService>();
+
+            if (iteration == 0)
+                await db.Database.MigrateAsync(initialMigration);
+
+            await init.InitializeSchemaAsync();
+        }
+
+        SqliteConnection.ClearAllPools();
+
+        Assert.True(Directory.Exists(snapshotDir));
+        var manifests = Directory.GetFiles(snapshotDir, "*.sha384.json", SearchOption.TopDirectoryOnly);
+        var backups = Directory.GetFiles(snapshotDir, "*.bak", SearchOption.TopDirectoryOnly);
+        Assert.NotEmpty(manifests);
+        Assert.InRange(manifests.Length, 1, 3);
+        Assert.Equal(manifests.Length, backups.Length);
+
+        foreach (var manifestPath in manifests)
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(await File.ReadAllBytesAsync(manifestPath));
+            var root = doc.RootElement;
+            var snapName = root.GetProperty("snapshotFileName").GetString();
+            var expectedSha = root.GetProperty("plaintextSha384").GetString();
+            Assert.False(string.IsNullOrWhiteSpace(snapName));
+            Assert.False(string.IsNullOrWhiteSpace(expectedSha));
+
+            var snapPath = Path.Combine(snapshotDir, snapName!);
+            Assert.True(File.Exists(snapPath));
+            var actualSha = Convert.ToHexStringLower(System.Security.Cryptography.SHA384.HashData(await File.ReadAllBytesAsync(snapPath)));
+            Assert.Equal(expectedSha, actualSha, StringComparer.OrdinalIgnoreCase);
+        }
+    }
+
+    [Fact]
+    public async Task InitializeSchemaAsync_RefusedNewerSchemaVersion_ThrowsDowngradeRequiredRecoveryException()
+    {
+        var dbPath = Path.Combine(_directory, "wave35-downgrade.db");
+        var services = new ServiceCollection();
+        services.AddInfrastructure(dbPath, "wave35-downgrade-key");
+
+        await using (var provider = services.BuildServiceProvider())
+        {
+            await using var scope = provider.CreateAsyncScope();
+            var db = scope.ServiceProvider.GetRequiredService<KanakkupillaDbContext>();
+            var init = scope.ServiceProvider.GetRequiredService<IDatabaseInitializationService>();
+
+            await init.InitializeSchemaAsync();
+            await db.Database.ExecuteSqlRawAsync(
+                "INSERT INTO \"__EFMigrationsHistory\" (\"MigrationId\", \"ProductVersion\") VALUES ('20991231235959_FutureSchema', '10.0.99');");
+
+            var ex = await Assert.ThrowsAsync<Kanakkupilla.Application.Services.DatabaseMigrationRecoveryRequiredException>(
+                () => init.InitializeSchemaAsync());
+            Assert.Equal(Kanakkupilla.Application.Services.DatabaseMigrationRecoveryKind.DowngradeRequired, ex.Kind);
+            Assert.Contains("newer or incompatible app version", ex.Message, StringComparison.Ordinal);
+        }
+
+        SqliteConnection.ClearAllPools();
+    }
+
+    [Fact]
+    public async Task InitializeSchemaAsync_MigrationFailureAfterSnapshot_RestoresSnapshotAndThrowsMigrationFailedRestored()
+    {
+        const string initialMigration = "20260521143648_InitialPhaseOneLocalCore";
+        const string dbKey = "wave35-rollback-snapshot-key";
+        var dbPath = Path.Combine(_directory, "wave35-failure-restore.db");
+        var snapshotDir = Path.Combine(_directory, "migration-snapshots");
+
+        var services = new ServiceCollection();
+        services.AddInfrastructure(dbPath, dbKey);
+
+        await using (var provider = services.BuildServiceProvider())
+        {
+            await using var scope = provider.CreateAsyncScope();
+            var db = scope.ServiceProvider.GetRequiredService<KanakkupillaDbContext>();
+            var init = scope.ServiceProvider.GetRequiredService<IDatabaseInitializationService>();
+
+            await db.Database.MigrateAsync(initialMigration);
+            await db.Database.ExecuteSqlInterpolatedAsync($"""
+                INSERT INTO Users(Id,DisplayName,PreferredCurrency,PreferredLanguage,ThemePreference,HasCompletedSetup,IsPinEnabled,IsBiometricEnabled,FontScale,CreatedAtUtc)
+                VALUES({Guid.NewGuid().ToString("D").ToUpperInvariant()},'Pre-migration snapshot intact','INR','en','System',1,0,0,1,'2026-05-21 00:00:00');
+                """);
+            await db.Database.ExecuteSqlRawAsync("CREATE TABLE ExchangeRates (Id TEXT PRIMARY KEY NOT NULL);");
+
+            var ex = await Assert.ThrowsAsync<Kanakkupilla.Application.Services.DatabaseMigrationRecoveryRequiredException>(
+                () => init.InitializeSchemaAsync());
+            Assert.Equal(Kanakkupilla.Application.Services.DatabaseMigrationRecoveryKind.MigrationFailedRestored, ex.Kind);
+            Assert.Contains("original encrypted database was restored", ex.Message, StringComparison.Ordinal);
+            Assert.Equal([initialMigration], (await db.Database.GetAppliedMigrationsAsync()).ToArray());
+        }
+
+        Assert.NotEmpty(Directory.GetFiles(snapshotDir, "*.sha384.json", SearchOption.TopDirectoryOnly));
+        Assert.NotEmpty(Directory.GetFiles(snapshotDir, "*.bak", SearchOption.TopDirectoryOnly));
+
+        SqliteConnection.ClearAllPools();
+
+        var verifyOptions = new DbContextOptionsBuilder<KanakkupillaDbContext>()
+            .UseSqlite($"Data Source={dbPath};Password={dbKey}")
+            .Options;
+        await using (var verifyDb = new KanakkupillaDbContext(verifyOptions))
+        {
+            var connection = verifyDb.Database.GetDbConnection();
+            await connection.OpenAsync();
+            await using var cmd = connection.CreateCommand();
+            cmd.CommandText = "SELECT DisplayName FROM Users;";
+            var displayName = Convert.ToString(await cmd.ExecuteScalarAsync(), System.Globalization.CultureInfo.InvariantCulture);
+            Assert.Equal("Pre-migration snapshot intact", displayName);
         }
 
         SqliteConnection.ClearAllPools();

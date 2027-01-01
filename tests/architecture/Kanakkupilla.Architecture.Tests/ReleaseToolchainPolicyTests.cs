@@ -12,8 +12,8 @@ public sealed class ReleaseToolchainPolicyTests
         using var global = ReadJson("global.json");
         var sdk = global.RootElement.GetProperty("sdk");
 
-        var expectedSdkVersion = TryFrameworkVersion("InnvtDotNetSdkVersion") ?? "10.0.401";
-        var expectedWorkloadVersion = TryFrameworkVersion("InnvtWorkloadSetVersion") ?? "10.0.405.1";
+        var expectedSdkVersion = TryFrameworkVersion("InnvtDotNetSdkVersion") ?? "10.0.405";
+        var expectedWorkloadVersion = TryFrameworkVersion("InnvtWorkloadSetVersion") ?? "10.0.405.2";
         Assert.Equal(expectedSdkVersion, sdk.GetProperty("version").GetString());
         Assert.Equal("disable", sdk.GetProperty("rollForward").GetString());
         Assert.False(sdk.GetProperty("allowPrerelease").GetBoolean());

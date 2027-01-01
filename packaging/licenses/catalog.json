@@ -3068,6 +3068,18 @@
             "type": "git",
             "url": "https://github.com/dotnet/dotnet"
           }
+        },
+        {
+          "identity": "Microsoft.NET.ILLink.Tasks/10.0.16",
+          "kind": "nuget_package",
+          "member": "THIRD-PARTY-NOTICES.TXT",
+          "nuspec_sha256": "175277cd2c501087c89eca370bdf12747e3854dbcd0901dc49a0cbce5646bddd",
+          "package_url": "https://api.nuget.org/v3-flatcontainer/microsoft.net.illink.tasks/10.0.16/microsoft.net.illink.tasks.10.0.16.nupkg",
+          "repository": {
+            "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+            "type": "git",
+            "url": "https://github.com/dotnet/dotnet"
+          }
         }
       ],
       "path": "sources/body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20.txt",
@@ -4482,8 +4494,7 @@
       "nuspec_sha256": "bf5762457b552fed442157eb53c6c6693ded498ecfd5581a77cbdb3898bda628",
       "profiles": [
         "android",
-        "ios",
-        "macos"
+        "ios"
       ],
       "repository": {
         "commit": "95017c711e6afc1085133d440e42b4bd78155701",
@@ -4491,6 +4502,33 @@
         "url": "https://github.com/dotnet/dotnet"
       },
       "restore_content_sha512": "xi+BDjFpW+Sb+MHFHaH6Y/gV9I8BluFwRXc1QyCdoZbIK26eNiBeFuMTe/FMwc33G1wdHCyDg7CVTmb8OdQrMQ=="
+    },
+    {
+      "body_ids": [
+        "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
+        "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+      ],
+      "copyright_metadata": "© Microsoft Corporation. All rights reserved.",
+      "id": "Microsoft.NET.ILLink.Tasks/10.0.16",
+      "license": {
+        "type": "expression",
+        "value": "MIT"
+      },
+      "license_body_map": {
+        "MIT": [
+          "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b"
+        ]
+      },
+      "nuspec_sha256": "175277cd2c501087c89eca370bdf12747e3854dbcd0901dc49a0cbce5646bddd",
+      "profiles": [
+        "macos"
+      ],
+      "repository": {
+        "commit": "70751fcf866e05a69b085a8d9e233b5da81aef80",
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet"
+      },
+      "restore_content_sha512": "Q9Ipt6b/cL2Kf6bxu432xjUUccvzBcsUq/4Ki8a+ZcDvs2Vz4U4jmVzt/iOKfFooEXmiLS4NQPgp/GmOny8y/Q=="
     },
     {
       "body_ids": [
@@ -4516,7 +4554,7 @@
         "macos"
       ],
       "repository": null,
-      "restore_content_sha512": "kt6zPBJkfN1XXVQx18ZAyVMcoLxqqo4oWNNp58RwE5cFTV7LAtp2CDd9ZmvvsBKfbc+bs2q8VjgaDnXDxL9pew=="
+      "restore_content_sha512": "2obBsQ3H44JnMvmR3QXffplICdHlb8I3yVtpSqm8tZiBWv5WewIssrZOqRJskgq3lMMb0kFDAM6qt+JDpm10dg=="
     },
     {
       "body_ids": [
@@ -7277,7 +7315,7 @@
         "Microsoft.Extensions.Logging/10.0.16",
         "Microsoft.Extensions.Options/10.0.16",
         "Microsoft.Extensions.Primitives/10.0.16",
-        "Microsoft.NET.ILLink.Tasks/10.0.12",
+        "Microsoft.NET.ILLink.Tasks/10.0.16",
         "SQLitePCLRaw.core/3.0.6-innvt.owned2",
         "SQLitePCLRaw.provider.dynamic_cdecl/3.0.5",
         "SQLitePCLRaw.provider.internal/3.0.5",

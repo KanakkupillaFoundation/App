@@ -308,3 +308,15 @@ grants. No rights or native authority are created by a test result.
   WhatsApp-style 5-provider backup choice + `Daily`/`Weekly`/`Manual` cadence + `Innvt One Cloud Sync ·
   Coming Soon` pill, thin product Quick Start slot, and version-gated What's New dialog across Desktop
   and compact Phone layouts.
+
+## Wave 34 — Calm Single-Surface Startup Recovery & Viewport Gate Overlay
+
+- `Controls/InnvtStartupRecoveryHost.cs` (`MIT`, Copyright (c) 2026 Innvt contributors): upgrades recovery
+  presentation to a centered responsive scroll card (`MaxWidth = 580`, optional `LogoContent` via
+  `PART_RecoveryLogoHost`), collapsed-by-default `"Technical details"` disclosure (`IsTechnicalDetailsExpanded`),
+  warm plain-English copy/labels without low-level key/cipher jargon while keeping `Quit` non-blocking,
+  plus Wave 35 `PART_RestoreBackupButton`, `PART_BackupSummaryBanner`, `DowngradeRequired`/`MigrationFailedRestored`
+  copy, and calm `.secondary` resting hierarchy on `PART_ArchiveButton`.
+- `Controls/Onboarding/InnvtStartupGateOverlayHost.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026
+  Innvt contributors): single full-viewport stage host (`StartupRecovery -> FirstTimeOnboarding -> WhatsNew -> Workspace`)
+  preventing recovery/onboarding surfaces from duplicating across split master/detail panes.
