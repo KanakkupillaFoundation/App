@@ -7,7 +7,9 @@ using Kanakkupilla.Application.DTOs;
 using Kanakkupilla.Application.Interfaces;
 using Kanakkupilla.Application.Services;
 using Kanakkupilla.UI.Services;
+#if INNVT_FRAMEWORK_LOCALSOURCE
 using Innvt.Framework.Calendar.Core;
+#endif
 using Innvt.Framework.Avalonia.Presentation;
 
 namespace Kanakkupilla.UI.ViewModels;
@@ -176,8 +178,13 @@ public sealed partial class UnifiedAgendaViewModel : ObservableObject
             {
                 try
                 {
+#if INNVT_FRAMEWORK_LOCALSOURCE
                     attempt = state.Begin(new OriginalAgendaQueryCapture(originalAnchor, originalPeriod, version),
                         AgendaDateRangeCalculator.CreateRequest(originalAnchor, originalPeriod));
+#else
+                    attempt = state.Begin(new OriginalAgendaQueryCapture(originalAnchor, originalPeriod, version),
+                        PortableAgendaRequest.Create(originalPeriod));
+#endif
                 }
                 catch (Exception failure) { setupFailure = failure; }
                 // Retire actual bound cues before the original query, including refused setup.
@@ -687,3 +694,154 @@ public sealed partial class UnifiedAgendaItemViewModel : ObservableObject
         _ => string.Empty,
     };
 }
+
+#if !INNVT_FRAMEWORK_LOCALSOURCE
+internal enum CalendarReadCoverage { Complete, Truncated }
+
+internal enum CalendarBrowsePhase { Unavailable, Loading, Ready, Partial, Error, Cancelled, Closed }
+
+internal sealed class PortableAgendaConfiguration
+{
+    public int MaximumRows => 512;
+}
+
+internal sealed class PortableAgendaRequest
+{
+    public PortableAgendaConfiguration Configuration { get; } = new();
+
+    public static PortableAgendaRequest Create(AgendaPeriod period)
+    {
+        if (period is not (AgendaPeriod.Day or AgendaPeriod.Week or AgendaPeriod.Month))
+            throw new ArgumentOutOfRangeException(nameof(period), period, "Unknown agenda period.");
+        return new PortableAgendaRequest();
+    }
+}
+
+internal sealed class CalendarReadResult<TRow> where TRow : class
+{
+    private readonly TRow[] _rows;
+
+    public CalendarReadResult(TRow[] source, CalendarReadCoverage coverage, int maximumRows)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        if (coverage is not (CalendarReadCoverage.Complete or CalendarReadCoverage.Truncated))
+            throw new ArgumentOutOfRangeException(nameof(coverage));
+        if (maximumRows is < 1 or > 10000)
+            throw new ArgumentOutOfRangeException(nameof(maximumRows));
+        if (source.Length > maximumRows)
+            throw new ArgumentException("The original result exceeds the captured row limit.", nameof(source));
+        _rows = new TRow[source.Length];
+        Array.Copy(source, _rows, source.Length);
+        for (var index = 0; index < _rows.Length; index++)
+            if (_rows[index] is null)
+                throw new ArgumentException("An original result row is null.", nameof(source));
+        Rows = Array.AsReadOnly(_rows);
+        Coverage = coverage;
+    }
+
+    public ReadOnlyCollection<TRow> Rows { get; }
+    public int Count => _rows.Length;
+    public CalendarReadCoverage Coverage { get; }
+}
+
+internal sealed class CalendarBrowseAttempt<TCapture> where TCapture : class
+{
+    internal CalendarBrowseAttempt(object owner, TCapture capture, PortableAgendaRequest request)
+    {
+        Owner = owner;
+        Capture = capture;
+        Request = request;
+    }
+
+    internal object Owner { get; }
+    public TCapture Capture { get; }
+    public PortableAgendaRequest Request { get; }
+}
+
+internal sealed class CalendarBrowseSnapshot<TCapture, TRow>
+    where TCapture : class where TRow : class
+{
+    internal CalendarBrowseSnapshot(
+        CalendarBrowseAttempt<TCapture> attempt,
+        CalendarBrowsePhase phase,
+        CalendarReadResult<TRow>? result,
+        object? originalFailure)
+    {
+        Attempt = attempt;
+        Phase = phase;
+        Result = result;
+        OriginalFailure = originalFailure;
+    }
+
+    public CalendarBrowseAttempt<TCapture> Attempt { get; }
+    public CalendarBrowsePhase Phase { get; }
+    public CalendarReadResult<TRow>? Result { get; }
+    public object? OriginalFailure { get; }
+}
+
+internal sealed class CalendarBrowseState<TCapture, TRow>
+    where TCapture : class where TRow : class
+{
+    private CalendarBrowseAttempt<TCapture>? _currentAttempt;
+    private CalendarBrowseSnapshot<TCapture, TRow>? _snapshot;
+    private bool _closed;
+
+    public CalendarBrowseSnapshot<TCapture, TRow>? Snapshot => _snapshot;
+    public CalendarBrowsePhase Phase => _closed ? CalendarBrowsePhase.Closed
+        : _snapshot?.Phase ?? CalendarBrowsePhase.Unavailable;
+
+    public CalendarBrowseAttempt<TCapture> Begin(TCapture capturedOriginal, PortableAgendaRequest request)
+    {
+        ObjectDisposedException.ThrowIf(_closed, this);
+        _currentAttempt = null;
+        _snapshot = null;
+        ArgumentNullException.ThrowIfNull(capturedOriginal);
+        ArgumentNullException.ThrowIfNull(request);
+        var attempt = new CalendarBrowseAttempt<TCapture>(this, capturedOriginal, request);
+        _snapshot = new CalendarBrowseSnapshot<TCapture, TRow>(attempt, CalendarBrowsePhase.Loading, null, null);
+        _currentAttempt = attempt;
+        return attempt;
+    }
+
+    public bool IsCurrent(CalendarBrowseAttempt<TCapture>? attempt) => !_closed && attempt is not null
+        && ReferenceEquals(attempt.Owner, this) && ReferenceEquals(_currentAttempt, attempt);
+
+    public bool TryApply(CalendarBrowseAttempt<TCapture>? attempt, CalendarReadResult<TRow> result)
+    {
+        if (attempt is null || !IsLoading(attempt))
+            return false;
+        ArgumentNullException.ThrowIfNull(result);
+        if (result.Count > attempt.Request.Configuration.MaximumRows)
+            throw new ArgumentException("The result exceeds this original request limit.", nameof(result));
+        var phase = result.Coverage == CalendarReadCoverage.Complete
+            ? CalendarBrowsePhase.Ready : CalendarBrowsePhase.Partial;
+        _snapshot = new CalendarBrowseSnapshot<TCapture, TRow>(attempt, phase, result, null);
+        return true;
+    }
+
+    public bool TryFail(
+        CalendarBrowseAttempt<TCapture>? attempt,
+        object? originalFailure,
+        CalendarBrowsePhase phase = CalendarBrowsePhase.Error)
+    {
+        if (attempt is null || !IsLoading(attempt))
+            return false;
+        if (phase is not (CalendarBrowsePhase.Error or CalendarBrowsePhase.Cancelled or CalendarBrowsePhase.Unavailable))
+            throw new ArgumentOutOfRangeException(nameof(phase));
+        if (phase != CalendarBrowsePhase.Unavailable)
+            ArgumentNullException.ThrowIfNull(originalFailure);
+        _snapshot = new CalendarBrowseSnapshot<TCapture, TRow>(attempt, phase, null, originalFailure);
+        return true;
+    }
+
+    public void Close()
+    {
+        _currentAttempt = null;
+        _snapshot = null;
+        _closed = true;
+    }
+
+    private bool IsLoading(CalendarBrowseAttempt<TCapture>? attempt)
+        => IsCurrent(attempt) && _snapshot?.Phase == CalendarBrowsePhase.Loading;
+}
+#endif

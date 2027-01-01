@@ -12,7 +12,9 @@ using TabItem = Avalonia.Controls.TabItem;
 using Avalonia.Headless;
 using Avalonia.VisualTree;
 using Innvt.Framework.Modules.Calendar;
+#if INNVT_FRAMEWORK_LOCALSOURCE
 using Innvt.Framework.Calendar.Core;
+#endif
 using Kanakkupilla.UI.Controls;
 using Kanakkupilla.UI.Views;
 using Avalonia.Controls.Templates;
