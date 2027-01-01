@@ -171,8 +171,7 @@ even if an older Development package exists. Android's `android-development` pro
 the Debug APK and preserves the SDK's existing arm64/x64 default set; it does not select CI's AAB
 output or override either runtime property. iOS keeps `iossimulator-arm64`. Receipt consistency
 does not attest immutable package bytes or grant SDK/device custody. SDK resolution runs from the
-App repository so its `global.json` applies. Legacy `.vscode/run-all.sh` remains only as an ignored compatibility entry point; prefer Antigravity IDE or `python3 scripts/dev/run-selected.py`.
-these same explicit arguments.
+App repository so its `global.json` applies. Legacy `.vscode/run-all.sh` remains only as an ignored compatibility entry point; prefer Antigravity IDE or `python3 scripts/dev/run-selected.py` with these same explicit arguments.
 
 ## Desktop
 

@@ -6,7 +6,7 @@ Kanakkupilla helps you track expenses, manage budgets, plan savings, and stay on
 
 ## Status
 
-Kanakkupilla App is an open-source, local-first Avalonia application. The Server and Website repositories are private and are not required to build or contribute to the App.
+Kanakkupilla App is an open-source (`MIT`), local-first Avalonia application. Kanakkupilla Website (`KanakkupillaFoundation/Website`, `Apache-2.0` Next.js `16.5.3` showcase) is also open-source, while Kanakkupilla Server and Tools (`KanakkupillaFoundation/{Server,Tools}`) remain strictly private; none of those companion repositories are required to build, test, or use the offline App.
 
 Official platform support starts at:
 
@@ -167,10 +167,11 @@ theme and financial token dictionaries select accessible brushes for each surfac
 
 ## Related Repositories
 
-| Repository | Description |
-|------------|-------------|
-| Server | Private .NET API gateway; optional capability/status foundation, with independent verification and release ownership |
-| Website | Private Next.js website skeleton |
+| Repository | Visibility | Description |
+|------------|------------|-------------|
+| [Website](https://github.com/KanakkupillaFoundation/Website) | Public (`Apache-2.0`) | Next.js `16.5.3` standalone showcase & privacy surface (`dev.kanakkupilla.in`) |
+| `KanakkupillaFoundation/Server` | Strictly Private | Optional `.NET 10.0.16` API gateway foundation with independent verification and release ownership |
+| `KanakkupillaFoundation/Tools` | Strictly Private | Private internal developer & operations utilities |
 
 ## Contributing
 
