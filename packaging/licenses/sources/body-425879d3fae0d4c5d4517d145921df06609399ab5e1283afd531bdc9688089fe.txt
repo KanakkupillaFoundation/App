@@ -203,7 +203,9 @@ Independently authored MIT contracts, Copyright (c) 2026 Innvt contributors.
 
 - `Lifecycle/InnvtDatabaseMigrationContracts.cs` (`SPDX-License-Identifier: MIT`): defines
   `IInnvtDatabaseMigration`, `InnvtSqlMigration`, `InnvtMigrationOutcome`, `IInnvtBackupEncryptionHook`,
-  `InnvtDatabaseMigrationOptions` (incl. `LegacyBaselineVersionProbeAsync`), and `InnvtDatabaseMigrationReport`.
+  `InnvtDatabaseMigrationOptions` (incl. `LegacyBaselineVersionProbeAsync` and Wave 36 zero-garbage
+  `DeleteTemporarySnapshotAfterVerifiedSuccess`), and `InnvtDatabaseMigrationReport`.
 - `Lifecycle/InnvtDesktopLifecycleContracts.cs`: adds `DowngradeRequired`, `MigrationFailedRestored`,
-  `BackupAvailable`, and `InnvtStartupRecoveryAction.RestoreFromBackup`.
+  `BackupAvailable`, and `InnvtStartupRecoveryAction.RestoreFromBackup` (with Wave 36 permanent removal
+  of `ArchiveAndStartFresh`).
 - `Security/InnvtSecureStorageContracts.cs`: adds `ICustodyTransferMasterKeyProvider`.

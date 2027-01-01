@@ -26,7 +26,6 @@ public sealed class Wave34CalmStartupRecoveryTests
             var handlers = new StartupDatabaseRecoveryHandlers(
                 CanMigrateLegacyKeychain: canMigrateLegacyKeychain,
                 MigrateLegacyKeychainAsync: () => Task.FromResult(new StartupRecoveryOutcome(true, "Moved")),
-                ArchiveAndResetAsync: () => Task.FromResult(new StartupRecoveryOutcome(true, "Archived")),
                 RelaunchApplication: () => { },
                 QuitApplication: () => { });
 
@@ -94,24 +93,27 @@ public sealed class Wave34CalmStartupRecoveryTests
     }
 
     [Fact]
-    public async Task DatabaseKeyUnavailable_archive_confirmation_invokes_reset_callback_and_shows_outcome()
+    public async Task DatabaseKeyUnavailable_omits_archive_controls_and_wires_restore_and_quit_cleanly()
     {
         await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave34CalmStartupRecoveryTests));
         await session.Dispatch(() =>
         {
-            var archiveCalls = 0;
+            var restoreCalls = 0;
+            var quitCalls = 0;
             var handlers = new StartupDatabaseRecoveryHandlers(
                 CanMigrateLegacyKeychain: false,
                 MigrateLegacyKeychainAsync: () => Task.FromResult(new StartupRecoveryOutcome(false, "Unused")),
-                ArchiveAndResetAsync: () =>
+                RelaunchApplication: () => { },
+                QuitApplication: () => quitCalls++,
+                CanRestoreFromBackup: true,
+                BackupSummaryPreview: "Encrypted backup from Jan 1, 2027.",
+                RestoreFromBackupAsync: () =>
                 {
-                    archiveCalls++;
+                    restoreCalls++;
                     return Task.FromResult(new StartupRecoveryOutcome(
                         true,
-                        "Archived existing files safely. Onboarding state was reset so you can start fresh."));
-                },
-                RelaunchApplication: () => { },
-                QuitApplication: () => { });
+                        "Encrypted backup ready to import cleanly."));
+                });
 
             var view = new LocalStartupRefusalView(
                 expectedRefusal: true,
@@ -130,17 +132,23 @@ public sealed class Wave34CalmStartupRecoveryTests
                 Settle(window);
 
                 var recoveryHost = view.GetVisualDescendants().OfType<InnvtStartupRecoveryHost>().Single();
-                var archiveButton = FindByName<Button>(recoveryHost, "PART_ArchiveButton");
-                archiveButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Assert.DoesNotContain(
+                    recoveryHost.GetVisualDescendants().OfType<Control>(),
+                    c => c.Name is "PART_ArchiveButton" or "PART_ArchiveConfirmBanner" or "PART_ConfirmArchiveButton" or "PART_CancelArchiveButton");
+                Assert.DoesNotContain(
+                    recoveryHost.GetVisualDescendants().OfType<Button>(),
+                    b => string.Equals(b.Content?.ToString(), "Archive & Start Fresh", StringComparison.Ordinal));
+
+                var restoreButton = FindByName<Button>(recoveryHost, "PART_RestoreBackupButton");
+                var quitButton = FindByName<Button>(recoveryHost, "PART_QuitButton");
+                restoreButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
                 Settle(window);
 
-                Assert.True(recoveryHost.IsArchiveConfirmationOpen);
-                var confirmButton = FindByName<Button>(recoveryHost, "PART_ConfirmArchiveButton");
-                confirmButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
-                Settle(window);
+                Assert.Equal(1, restoreCalls);
+                Assert.Contains("ready to import cleanly", recoveryHost.StatusMessage ?? string.Empty, StringComparison.Ordinal);
 
-                Assert.Equal(1, archiveCalls);
-                Assert.Contains("Onboarding state was reset", recoveryHost.StatusMessage ?? string.Empty, StringComparison.Ordinal);
+                quitButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                Assert.Equal(1, quitCalls);
             }
             finally
             {
@@ -152,7 +160,7 @@ public sealed class Wave34CalmStartupRecoveryTests
     [Theory]
     [InlineData(LocalStartupRefusalReason.DowngradeRequired)]
     [InlineData(LocalStartupRefusalReason.MigrationFailedRestored)]
-    public async Task Wave35_migration_recovery_reasons_wire_backup_restore_retry_and_calm_archive_hierarchy(
+    public async Task Wave36_migration_recovery_reasons_wire_backup_restore_and_retry_without_archive_controls(
         LocalStartupRefusalReason reason)
     {
         await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave34CalmStartupRecoveryTests));
@@ -167,7 +175,6 @@ public sealed class Wave34CalmStartupRecoveryTests
             var handlers = new StartupDatabaseRecoveryHandlers(
                 CanMigrateLegacyKeychain: false,
                 MigrateLegacyKeychainAsync: () => Task.FromResult(new StartupRecoveryOutcome(true, "Moved")),
-                ArchiveAndResetAsync: () => Task.FromResult(new StartupRecoveryOutcome(true, "Archived")),
                 RelaunchApplication: () => { },
                 QuitApplication: () => { },
                 CanRestoreFromBackup: true,
@@ -204,6 +211,9 @@ public sealed class Wave34CalmStartupRecoveryTests
                 recoveryHost.RetryRequested += (_, _) => retryEventCount++;
                 Assert.True(recoveryHost.CanRestoreFromBackup);
                 Assert.Equal(backupPreview, recoveryHost.BackupSummaryPreview);
+                Assert.DoesNotContain(
+                    recoveryHost.GetVisualDescendants().OfType<Control>(),
+                    c => c.Name is "PART_ArchiveButton" or "PART_ArchiveConfirmBanner" or "PART_ConfirmArchiveButton" or "PART_CancelArchiveButton");
 
                 var visibleTitle = FindByName<TextBlock>(recoveryHost, "PART_ErrorTitle");
                 var visibleSummary = FindByName<TextBlock>(recoveryHost, "PART_ErrorSummary");
@@ -218,11 +228,12 @@ public sealed class Wave34CalmStartupRecoveryTests
                 Assert.True(banner.IsVisible);
                 Assert.Contains(backupPreview, bannerText.Text ?? string.Empty, StringComparison.Ordinal);
 
-                var archiveButton = FindByName<Button>(recoveryHost, "PART_ArchiveButton");
                 var restoreButton = FindByName<Button>(recoveryHost, "PART_RestoreBackupButton");
                 var retryButton = FindByName<Button>(recoveryHost, "PART_RetryButton");
+                var quitButton = FindByName<Button>(recoveryHost, "PART_QuitButton");
 
                 Assert.True(restoreButton.IsVisible);
+                Assert.True(quitButton.IsVisible);
                 restoreButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
                 Settle(window);
                 Assert.Equal(1, restoreCalls);
@@ -231,16 +242,14 @@ public sealed class Wave34CalmStartupRecoveryTests
                 if (reason == LocalStartupRefusalReason.DowngradeRequired)
                 {
                     Assert.False(retryButton.IsVisible);
-                    Assert.False(archiveButton.IsVisible);
                     Assert.Contains("primary", restoreButton.Classes);
                 }
                 else
                 {
-                    Assert.True(archiveButton.IsVisible);
-                    Assert.Contains("secondary", archiveButton.Classes);
-                    Assert.DoesNotContain("primary", archiveButton.Classes);
                     Assert.True(retryButton.IsVisible);
                     Assert.Contains("primary", retryButton.Classes);
+                    Assert.Contains("secondary", restoreButton.Classes);
+                    Assert.Contains("secondary", quitButton.Classes);
 
                     retryButton.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
                     Settle(window);

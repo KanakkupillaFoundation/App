@@ -1,11 +1,8 @@
 using System.Text;
-using System.Text.Json;
-using Innvt.Framework.Core.Recovery;
 using Kanakkupilla.Application.Interfaces.Platform;
 using Kanakkupilla.Application.Services;
 using Kanakkupilla.Platform.Desktop.Services;
 using Kanakkupilla.Platform.Desktop.Services.MacOS;
-using Kanakkupilla.Platform.Desktop.Services.Startup;
 
 namespace Kanakkupilla.Application.Tests.Services;
 
@@ -128,88 +125,6 @@ public sealed class MacOsLegacyMigrationAndArchiveTests : IDisposable
             "{\"endpoint\":\"http://localhost:8080\"}",
             await freshVault.GetAsync(MacOsLegacyLoginKeychainMigrator.OptionalGatewayKeyName));
         Assert.Equal(0, appleKeychain.TotalCalls);
-    }
-
-    [Fact]
-    public void Archive_helper_moves_db_wal_shm_non_destructively_and_preserves_safety_backups()
-    {
-        var names = CreateTestNames();
-        Directory.CreateDirectory(names.DataDirectory);
-
-        var dbBytes = "encrypted-db-payload"u8.ToArray();
-        var walBytes = "wal-tail-payload"u8.ToArray();
-        var shmBytes = "shm-index-payload"u8.ToArray();
-        File.WriteAllBytes(names.DatabasePath, dbBytes);
-        File.WriteAllBytes(names.DatabasePath + "-wal", walBytes);
-        File.WriteAllBytes(names.DatabasePath + "-shm", shmBytes);
-
-        var safetyDir = Path.Combine(names.DataDirectory, "MigrationSafetyBackups");
-        Directory.CreateDirectory(safetyDir);
-        var safetyFile = Path.Combine(safetyDir, "Kanakkupilla-pre-migration.db");
-        var safetyBytes = "must-stay-untouched"u8.ToArray();
-        File.WriteAllBytes(safetyFile, safetyBytes);
-
-        var utcNow = new DateTimeOffset(2026, 12, 29, 7, 30, 0, TimeSpan.Zero);
-        var outcome = DesktopDatabaseArchiveHelper.ArchiveExistingDatabaseFiles(
-            names.DatabasePath,
-            utcNow,
-            out var archiveFolder);
-
-        Assert.True(outcome.Succeeded);
-        Assert.NotNull(archiveFolder);
-        Assert.True(Directory.Exists(archiveFolder));
-
-        Assert.False(File.Exists(names.DatabasePath));
-        Assert.False(File.Exists(names.DatabasePath + "-wal"));
-        Assert.False(File.Exists(names.DatabasePath + "-shm"));
-
-        Assert.Equal(dbBytes, File.ReadAllBytes(Path.Combine(archiveFolder!, "kanakkupilla.db")));
-        Assert.Equal(walBytes, File.ReadAllBytes(Path.Combine(archiveFolder!, "kanakkupilla.db-wal")));
-        Assert.Equal(shmBytes, File.ReadAllBytes(Path.Combine(archiveFolder!, "kanakkupilla.db-shm")));
-
-        var receiptPath = Path.Combine(archiveFolder!, ProfileArchiveCoordinator.ArchiveReceiptFileName);
-        Assert.True(File.Exists(receiptPath));
-        var receiptJsonText = File.ReadAllText(receiptPath);
-        Assert.Contains("kanakkupilla.db", receiptJsonText, StringComparison.Ordinal);
-        Assert.Contains("kanakkupilla.db-wal", receiptJsonText, StringComparison.Ordinal);
-        Assert.Contains("kanakkupilla.db-shm", receiptJsonText, StringComparison.Ordinal);
-        Assert.Contains("sha256", receiptJsonText, StringComparison.Ordinal);
-        using var receiptDoc = JsonDocument.Parse(receiptJsonText);
-        Assert.Equal(1, receiptDoc.RootElement.GetProperty("schemaVersion").GetInt32());
-        Assert.Equal(3, receiptDoc.RootElement.GetProperty("fileCount").GetInt32());
-
-        Assert.True(File.Exists(safetyFile));
-        Assert.Equal(safetyBytes, File.ReadAllBytes(safetyFile));
-
-        if (!OperatingSystem.IsWindows())
-        {
-            const UnixFileMode expected0600 = UnixFileMode.UserRead | UnixFileMode.UserWrite;
-            Assert.Equal(expected0600, File.GetUnixFileMode(receiptPath));
-        }
-    }
-
-    [Fact]
-    public void Archive_helper_rejects_symlink_database_without_mutating_target()
-    {
-        if (OperatingSystem.IsWindows())
-            return;
-
-        var names = CreateTestNames();
-        Directory.CreateDirectory(names.DataDirectory);
-
-        var target = Path.Combine(_root, "external-target.db");
-        var original = "sensitive-external-db"u8.ToArray();
-        File.WriteAllBytes(target, original);
-        File.CreateSymbolicLink(names.DatabasePath, target);
-
-        Assert.Throws<IOException>(() => DesktopDatabaseArchiveHelper.ArchiveExistingDatabaseFiles(
-            names.DatabasePath,
-            DateTimeOffset.UtcNow,
-            out _));
-
-        Assert.True(File.Exists(target));
-        Assert.Equal(original, File.ReadAllBytes(target));
-        Assert.False(Directory.Exists(Path.Combine(names.DataDirectory, DesktopDatabaseArchiveHelper.ArchiveDirectoryName)));
     }
 
     [Fact]

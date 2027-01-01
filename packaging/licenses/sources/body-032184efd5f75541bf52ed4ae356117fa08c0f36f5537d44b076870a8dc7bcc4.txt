@@ -607,12 +607,13 @@ productivity mutation reconciliation without external I/O or breaking consumer c
 ## Wave 31 — Shared Master-KEK AES-GCM Vault, Drain Coordinator & Recovery Engines
 
 - `Protection/Local0600AesGcmVault.cs`, `Protection/InnvtMasterKeyVaultSecureStorage.cs`,
-  `Lifecycle/DesktopShutdownDrainCoordinator.cs`, `Recovery/ProfileArchiveCoordinator.cs`, and
-  `Recovery/LegacyKeychainMigrationCoordinator.cs` (plus shared internal `VerifyDirectoryChainNoSymlinks`
+  `Lifecycle/DesktopShutdownDrainCoordinator.cs`, and `Recovery/LegacyKeychainMigrationCoordinator.cs`
+  (plus shared internal `VerifyDirectoryChainNoSymlinks`
   in `Lifetime/CanonicalLocalInstanceRoleSupplier.cs`): independently authored Innvt MIT source,
   Copyright (c) 2026 Innvt contributors, providing cross-platform <c>0600</c> AEAD secret storage with
   single-Master-KEK caching, sticky user-denial latching, zero shutdown reads, bounded &lt; 200 ms async
-  shutdown drains, reversible archive receipts, and one-shot legacy Keychain migration.
+  shutdown drains, and one-shot legacy Keychain migration (`ProfileArchiveCoordinator.cs` permanently removed
+  in Wave 36 zero-garbage recovery cleanup).
 
 ## Wave 33 — Deterministic Onboarding Lifecycle Gate & Cross-Platform Backup Resolver
 
@@ -633,7 +634,8 @@ productivity mutation reconciliation without external I/O or breaking consumer c
 - `Recovery/InnvtDatabaseMigrationRunner.cs` &amp; `Recovery/InnvtDatabaseRekeyCoordinator.cs`
   (`SPDX-License-Identifier: MIT`): provide ordered transactional migrations in `_innvt_schema_migrations`,
   downgrade-first protection, SHA-384 checksums, pre/post `PRAGMA integrity_check(1)`, WAL `TRUNCATE`
-  checkpoints, atomic `.pre-v*.bak` + `.sha384.json` snapshots (pruned to 3, optional CNSA 2.0 hook),
+  checkpoints, atomic `.pre-v*.bak` + `.sha384.json` snapshots (with Wave 36 default zero-garbage temporary
+  snapshot and empty-directory cleanup after verified success, optional CNSA 2.0 hook),
   automatic snapshot restoration on failure, reusable `InnvtDatabaseMigrationSnapshotGuard`, and SQLCipher
   re-key protection.
 - `Protection/CustodyUpgradeMasterKeyProvider.cs` &amp; `Local0600AesGcmVault.cs` (`Local0600MasterKeyProvider`):

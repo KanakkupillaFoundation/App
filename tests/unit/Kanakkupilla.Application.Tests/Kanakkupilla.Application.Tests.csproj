@@ -33,8 +33,6 @@
              Link="PlatformSources/DesktopJsonContext.cs" />
     <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/MacOS/MacOsLegacyLoginKeychainMigrator.cs"
              Link="PlatformSources/MacOsLegacyLoginKeychainMigrator.cs" />
-    <Compile Include="../../../src/Kanakkupilla.Platform.Desktop/Services/Startup/DesktopDatabaseArchiveHelper.cs"
-             Link="PlatformSources/DesktopDatabaseArchiveHelper.cs" />
     <Compile Include="../../../src/Kanakkupilla.Platform.Android/Services/AndroidProtectedEntryFormat.cs"
              Link="PlatformSources/AndroidProtectedEntryFormat.cs" />
     <Compile Include="../../../src/Kanakkupilla.Platform.Android/Services/AndroidReadOnlyPreferenceSnapshot.cs"

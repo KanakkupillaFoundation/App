@@ -10,7 +10,6 @@ public sealed record StartupRecoveryOutcome(bool Succeeded, string Message);
 public sealed record StartupDatabaseRecoveryHandlers(
     bool CanMigrateLegacyKeychain,
     Func<Task<StartupRecoveryOutcome>> MigrateLegacyKeychainAsync,
-    Func<Task<StartupRecoveryOutcome>> ArchiveAndResetAsync,
     Action? RelaunchApplication = null,
     Action? QuitApplication = null,
     bool CanRestoreFromBackup = false,

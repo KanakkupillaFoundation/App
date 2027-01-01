@@ -183,6 +183,7 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
             CurrentAppVersion = currentAppVersion,
             DatabaseFilePath = dbPath,
             MaxRetainedSnapshots = RetainedMigrationBackupCount,
+            DeleteTemporarySnapshotAfterVerifiedSuccess = true,
             RequireIntegrityCheckBeforeAndAfter = true,
             LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(appliedMigrations.Count),
             PrepareDatabaseFileReplacementAsync = async _ =>
@@ -226,6 +227,7 @@ public sealed class DatabaseInitializationService : IDatabaseInitializationServi
             CurrentAppVersion = currentAppVersion,
             DatabaseFilePath = dbPath,
             MaxRetainedSnapshots = RetainedMigrationBackupCount,
+            DeleteTemporarySnapshotAfterVerifiedSuccess = true,
             RequireIntegrityCheckBeforeAndAfter = true,
             LegacyBaselineVersionProbeAsync = (_, _) => ValueTask.FromResult(appliedMigrations.Count),
             PrepareDatabaseFileReplacementAsync = async _ =>

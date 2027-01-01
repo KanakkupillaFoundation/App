@@ -26,7 +26,6 @@ internal static class DesktopDatabaseRecoveryCoordinator
         return new StartupDatabaseRecoveryHandlers(
             CanMigrateLegacyKeychain: OperatingSystem.IsMacOS(),
             MigrateLegacyKeychainAsync: () => Task.Run(() => MigrateOnceCoreAsync(storageNames)),
-            ArchiveAndResetAsync: () => Task.Run(() => ArchiveCore(storageNames)),
             RelaunchApplication: releaseLocksAndRelaunch,
             CanRestoreFromBackup: restoreSource is not null,
             BackupSummaryPreview: restoreSource?.SummaryPreview,
@@ -60,24 +59,6 @@ internal static class DesktopDatabaseRecoveryCoordinator
             .ConfigureAwait(false);
         return new StartupRecoveryOutcome(result.Succeeded, result.Message);
 #endif
-    }
-
-    private static StartupRecoveryOutcome ArchiveCore(DesktopStorageNames storageNames)
-    {
-        var result = DesktopDatabaseArchiveHelper.ArchiveExistingDatabaseFiles(
-            storageNames.DatabasePath,
-            TimeProvider.System.GetUtcNow(),
-            out _);
-        if (result.Succeeded)
-        {
-            new Kanakkupilla.Infrastructure.Services.OnboardingExperienceService(storageNames.DataDirectory)
-                .ResetForFreshStart();
-            return new StartupRecoveryOutcome(
-                true,
-                $"{result.Message} Onboarding state was reset so you can start fresh when you reopen Kanakkupilla.");
-        }
-
-        return new StartupRecoveryOutcome(result.Succeeded, result.Message);
     }
 
     private sealed record DiscoveredRestoreSource(
@@ -131,7 +112,7 @@ internal static class DesktopDatabaseRecoveryCoordinator
 
                     var info = new FileInfo(file);
                     var modifiedUtc = new DateTimeOffset(info.LastWriteTimeUtc, TimeSpan.Zero);
-                    var summary = $"Encrypted backup '{info.Name}' ({modifiedUtc.ToLocalTime():MMM d, yyyy h:mm tt}). Restoring archives the blocked database and opens encrypted import.";
+                    var summary = $"Encrypted backup '{info.Name}' ({modifiedUtc.ToLocalTime():MMM d, yyyy h:mm tt}). Restoring prepares encrypted import on next launch.";
                     backupCandidates.Add(new DiscoveredRestoreSource(
                         IsVerifiedSnapshot: false,
                         SourcePath: file,
@@ -195,7 +176,7 @@ internal static class DesktopDatabaseRecoveryCoordinator
                 : new DateTimeOffset(File.GetLastWriteTimeUtc(snapshotPath), TimeSpan.Zero);
 
             var versionSuffix = string.IsNullOrWhiteSpace(appVersion) ? string.Empty : $" (app v{appVersion})";
-            var summary = $"Verified pre-update database snapshot from {timestamp.ToLocalTime():MMM d, yyyy h:mm tt}{versionSuffix}. Restoring archives the blocked file and reopens cleanly.";
+            var summary = $"Verified pre-update database snapshot from {timestamp.ToLocalTime():MMM d, yyyy h:mm tt}{versionSuffix}. Restoring atomically replaces the blocked file and reopens cleanly.";
             source = new DiscoveredRestoreSource(
                 IsVerifiedSnapshot: true,
                 SourcePath: snapshotPath,
@@ -255,6 +236,14 @@ internal static class DesktopDatabaseRecoveryCoordinator
     {
         try
         {
+            var dbPath = Path.GetFullPath(storageNames.DatabasePath);
+            var dbDir = Path.GetDirectoryName(dbPath)
+                ?? throw new InvalidOperationException("Database directory path unavailable.");
+            var walPath = dbPath + "-wal";
+            var shmPath = dbPath + "-shm";
+            if (IsSymlink(dbDir) || IsSymlink(dbPath) || IsSymlink(walPath) || IsSymlink(shmPath))
+                return new StartupRecoveryOutcome(false, "Refusing symbolic link at database destination.");
+
             if (source.IsVerifiedSnapshot)
             {
                 if (!File.Exists(source.SourcePath) || IsSymlink(source.SourcePath) || string.IsNullOrWhiteSpace(source.ExpectedSha384))
@@ -273,29 +262,18 @@ internal static class DesktopDatabaseRecoveryCoordinator
                         "The pre-update snapshot failed SHA-384 integrity verification; no database files were altered.");
                 }
 
-                var archiveResult = DesktopDatabaseArchiveHelper.ArchiveExistingDatabaseFiles(
-                    storageNames.DatabasePath,
-                    TimeProvider.System.GetUtcNow(),
-                    out _);
-                if (!archiveResult.Succeeded)
-                    return new StartupRecoveryOutcome(false, archiveResult.Message);
-
-                var dbPath = Path.GetFullPath(storageNames.DatabasePath);
-                var dbDir = Path.GetDirectoryName(dbPath)
-                    ?? throw new InvalidOperationException("Database directory path unavailable.");
-                if (IsSymlink(dbDir) || IsSymlink(dbPath))
-                    return new StartupRecoveryOutcome(false, "Refusing symbolic link at database destination.");
-
                 Directory.CreateDirectory(dbDir);
                 var tmpPath = Path.Combine(dbDir, $".{Path.GetFileName(dbPath)}.restore.{Guid.NewGuid():N}.tmp");
                 await File.WriteAllBytesAsync(tmpPath, snapshotBytes).ConfigureAwait(false);
                 if (!OperatingSystem.IsWindows())
                     File.SetUnixFileMode(tmpPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
 
+                DeleteSidecarIfExists(walPath);
+                DeleteSidecarIfExists(shmPath);
                 File.Move(tmpPath, dbPath, overwrite: true);
                 return new StartupRecoveryOutcome(
                     true,
-                    $"Restored verified pre-update snapshot ({source.TimestampUtc.ToLocalTime():MMM d, yyyy h:mm tt}) and archived prior database files to {DesktopDatabaseArchiveHelper.ArchiveDirectoryName}. Reopening cleanly...");
+                    $"Restored verified pre-update snapshot ({source.TimestampUtc.ToLocalTime():MMM d, yyyy h:mm tt}) cleanly. Reopening...");
             }
 
             if (!File.Exists(source.SourcePath) || IsSymlink(source.SourcePath))
@@ -305,26 +283,31 @@ internal static class DesktopDatabaseRecoveryCoordinator
                     "The selected encrypted backup file is no longer available on disk.");
             }
 
-            var backupArchive = DesktopDatabaseArchiveHelper.ArchiveExistingDatabaseFiles(
-                storageNames.DatabasePath,
-                TimeProvider.System.GetUtcNow(),
-                out _);
-            if (!backupArchive.Succeeded)
-                return new StartupRecoveryOutcome(false, backupArchive.Message);
+            DeleteSidecarIfExists(walPath);
+            DeleteSidecarIfExists(shmPath);
+            DeleteSidecarIfExists(dbPath);
 
             new Kanakkupilla.Infrastructure.Services.OnboardingExperienceService(storageNames.DataDirectory)
                 .ResetForFreshStart();
 
             return new StartupRecoveryOutcome(
                 true,
-                $"{backupArchive.Message} Encrypted backup '{Path.GetFileName(source.SourcePath)}' is ready to import when Kanakkupilla reopens.");
+                $"Encrypted backup '{Path.GetFileName(source.SourcePath)}' is ready to import when Kanakkupilla reopens.");
         }
         catch (Exception ex)
         {
             return new StartupRecoveryOutcome(
                 false,
-                $"Restore could not complete safely ({ex.GetType().Name}). Your archived data remains untouched.");
+                $"Restore could not complete safely ({ex.GetType().Name}). Your existing files remain untouched.");
         }
+    }
+
+    private static void DeleteSidecarIfExists(string path)
+    {
+        if (IsSymlink(path))
+            throw new IOException($"Refusing symbolic link at '{path}'.");
+        if (File.Exists(path))
+            File.Delete(path);
     }
 
     private static bool IsSymlink(string path)

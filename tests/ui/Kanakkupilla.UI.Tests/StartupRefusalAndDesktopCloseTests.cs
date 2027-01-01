@@ -23,13 +23,12 @@ public sealed class StartupRefusalAndDesktopCloseTests
     public static AppBuilder BuildAvaloniaApp() => DatePickerAccessibilityTests.BuildAvaloniaApp();
 
     [Fact]
-    public async Task DatabaseKeyUnavailable_view_supports_explicit_migration_and_two_step_archive_confirmation()
+    public async Task DatabaseKeyUnavailable_view_supports_explicit_migration_without_archive_controls()
     {
         await using var session = HeadlessUnitTestSession.StartNew(typeof(StartupRefusalAndDesktopCloseTests));
         await session.Dispatch(async () =>
         {
             var migrateCalls = 0;
-            var archiveCalls = 0;
             var relaunchCalls = 0;
             var quitCalls = 0;
             var migrateShouldSucceed = false;
@@ -42,11 +41,6 @@ public sealed class StartupRefusalAndDesktopCloseTests
                     return Task.FromResult(migrateShouldSucceed
                         ? new StartupRecoveryOutcome(true, "Migrated successfully.")
                         : new StartupRecoveryOutcome(false, "User declined legacy Keychain."));
-                },
-                ArchiveAndResetAsync: () =>
-                {
-                    archiveCalls++;
-                    return Task.FromResult(new StartupRecoveryOutcome(true, "Archived safely."));
                 },
                 RelaunchApplication: () => relaunchCalls++,
                 QuitApplication: () => quitCalls++);
@@ -68,24 +62,17 @@ public sealed class StartupRefusalAndDesktopCloseTests
                     host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_RetryButton"));
                 var migrateButton = Assert.IsType<Button>(
                     host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_MigrateLegacyButton"));
-                var archiveButton = Assert.IsType<Button>(
-                    host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_ArchiveButton"));
-                var confirmBanner = Assert.IsType<Border>(
-                    host.GetLogicalDescendants().OfType<Border>().Single(b => b.Name == "PART_ArchiveConfirmBanner"));
-                var confirmButton = Assert.IsType<Button>(
-                    host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_ConfirmArchiveButton"));
-                var cancelButton = Assert.IsType<Button>(
-                    host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_CancelArchiveButton"));
                 var quitButton = Assert.IsType<Button>(
                     host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_QuitButton"));
                 var statusToast = Assert.IsType<AlertToast>(
                     host.GetLogicalDescendants().OfType<AlertToast>().Single(c => c.Name == "PART_StatusToast"));
 
+                Assert.DoesNotContain(
+                    host.GetLogicalDescendants().OfType<Control>(),
+                    c => c.Name is "PART_ArchiveButton" or "PART_ArchiveConfirmBanner" or "PART_ConfirmArchiveButton" or "PART_CancelArchiveButton");
                 Assert.False(retryButton.IsVisible);
                 Assert.True(migrateButton.IsVisible);
-                Assert.True(archiveButton.IsVisible);
                 Assert.True(quitButton.IsVisible);
-                Assert.False(confirmBanner.IsVisible);
 
                 // SolidSurfaceAdaptation drives InnvtStartupRecoveryHost.IsSolid cleanly.
                 SolidSurfaceAdaptation.SetIsSolidEffective(host, true);
@@ -109,24 +96,6 @@ public sealed class StartupRefusalAndDesktopCloseTests
                 Dispatcher.UIThread.RunJobs();
                 Assert.Equal(2, migrateCalls);
                 Assert.Equal(1, relaunchCalls);
-
-                // Two-step confirmation prevents accidental archival before explicit confirmation.
-                archiveButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Assert.True(confirmBanner.IsVisible);
-                Assert.Equal(0, archiveCalls);
-
-                cancelButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Assert.False(confirmBanner.IsVisible);
-                Assert.Equal(0, archiveCalls);
-
-                archiveButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                Assert.True(confirmBanner.IsVisible);
-                confirmButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await view.ActiveRecoveryTask!;
-                Dispatcher.UIThread.RunJobs();
-                Assert.False(confirmBanner.IsVisible);
-                Assert.Equal(1, archiveCalls);
-                Assert.Equal(2, relaunchCalls);
 
                 // Quit request invokes desktop quit callback cleanly.
                 quitButton.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -153,8 +122,7 @@ public sealed class StartupRefusalAndDesktopCloseTests
         {
             var handlers = new StartupDatabaseRecoveryHandlers(
                 CanMigrateLegacyKeychain: false,
-                MigrateLegacyKeychainAsync: () => Task.FromResult(new StartupRecoveryOutcome(false, "Unsupported")),
-                ArchiveAndResetAsync: () => Task.FromResult(new StartupRecoveryOutcome(true, "Archived")));
+                MigrateLegacyKeychainAsync: () => Task.FromResult(new StartupRecoveryOutcome(false, "Unsupported")));
 
             var view = new LocalStartupRefusalView(
                 expectedRefusal: true,
@@ -165,11 +133,14 @@ public sealed class StartupRefusalAndDesktopCloseTests
                 view.GetLogicalDescendants().OfType<InnvtStartupRecoveryHost>().Single());
             var migrateButton = Assert.IsType<Button>(
                 host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_MigrateLegacyButton"));
-            var archiveButton = Assert.IsType<Button>(
-                host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_ArchiveButton"));
+            var quitButton = Assert.IsType<Button>(
+                host.GetLogicalDescendants().OfType<Button>().Single(b => b.Name == "PART_QuitButton"));
             Assert.False(host.CanMigrateLegacyKey);
             Assert.False(migrateButton.IsVisible);
-            Assert.True(archiveButton.IsVisible);
+            Assert.True(quitButton.IsVisible);
+            Assert.DoesNotContain(
+                host.GetLogicalDescendants().OfType<Control>(),
+                c => c.Name is "PART_ArchiveButton" or "PART_ArchiveConfirmBanner" or "PART_ConfirmArchiveButton" or "PART_CancelArchiveButton");
         }, CancellationToken.None);
     }
 

@@ -160,14 +160,18 @@ public sealed class NativeSecureStoragePolicyTests
     {
         var migrator = Read(
             "src/Kanakkupilla.Platform.Desktop/Services/MacOS/MacOsLegacyLoginKeychainMigrator.cs");
-        var archive = Read(
-            "src/Kanakkupilla.Platform.Desktop/Services/Startup/DesktopDatabaseArchiveHelper.cs");
         var factory = Read(
             "src/Kanakkupilla.Platform.Desktop/Services/DesktopSecureStorageFactory.cs");
         var registration = Read(
             "src/Kanakkupilla.Infrastructure/Services/ProtectedLocalDatabaseRegistration.cs");
         var macOsStorage = Read(
             "src/Kanakkupilla.Platform.Desktop/Services/MacOS/MacOsKeychainSecureStorageService.cs");
+        var recoveryCoordinator = Read(
+            "src/Kanakkupilla.Platform.Desktop/Services/Startup/DesktopDatabaseRecoveryCoordinator.cs");
+        var refusalView = Read(
+            "src/Kanakkupilla.UI/Features/Startup/LocalStartupRefusalView.axaml.cs");
+        var recoveryHandlers = Read(
+            "src/Kanakkupilla.UI/Features/Startup/StartupDatabaseRecoveryHandlers.cs");
 
         Assert.Contains("SecKeychainFindGenericPassword", migrator, StringComparison.Ordinal);
         Assert.DoesNotContain("SecKeychainAddGenericPassword", migrator, StringComparison.Ordinal);
@@ -187,10 +191,15 @@ public sealed class NativeSecureStoragePolicyTests
             macOsStorage,
             StringComparison.Ordinal);
 
-        Assert.Contains("ArchivedProfiles", archive, StringComparison.Ordinal);
-        Assert.Contains("ProfileArchiveCoordinator.ArchiveProfile", archive, StringComparison.Ordinal);
-        Assert.DoesNotContain("File.Delete", archive, StringComparison.Ordinal);
-        Assert.DoesNotContain("Directory.Delete", archive, StringComparison.Ordinal);
+        Assert.False(File.Exists(FullPath(
+            "src/Kanakkupilla.Platform.Desktop/Services/Startup/DesktopDatabaseArchiveHelper.cs")));
+        foreach (var source in new[] { recoveryCoordinator, refusalView, recoveryHandlers })
+        {
+            Assert.DoesNotContain("ArchivedProfiles", source, StringComparison.Ordinal);
+            Assert.DoesNotContain("ArchiveAndStartFresh", source, StringComparison.Ordinal);
+            Assert.DoesNotContain("ArchiveAndResetAsync", source, StringComparison.Ordinal);
+            Assert.DoesNotContain("ProfileArchiveCoordinator", source, StringComparison.Ordinal);
+        }
     }
 
     [Fact]

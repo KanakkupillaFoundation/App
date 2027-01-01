@@ -78,7 +78,7 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task InitializeSchemaAsync_ExistingSchemaCreatesEncryptedSafetyBackup()
+    public async Task InitializeSchemaAsync_ExistingSchemaCleansTemporarySnapshotAfterVerifiedUpgrade()
     {
         const string firstMigration = "20260521143648_InitialPhaseOneLocalCore";
         await _context.Database.MigrateAsync(firstMigration);
@@ -86,12 +86,8 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
         await _service.InitializeSchemaAsync();
 
         Assert.Empty(await _context.Database.GetPendingMigrationsAsync());
-        var safetyDirectory = Path.Combine(_directory, "MigrationSafetyBackups");
-        var safetyPath = Assert.Single(Directory.EnumerateFiles(safetyDirectory, "*.db"));
-        var header = new byte[16];
-        await using var stream = File.OpenRead(safetyPath);
-        await stream.ReadExactlyAsync(header);
-        Assert.NotEqual("SQLite format 3\0", Encoding.ASCII.GetString(header));
+        Assert.False(Directory.Exists(Path.Combine(_directory, "MigrationSafetyBackups")));
+        Assert.False(Directory.Exists(Path.Combine(_directory, "migration-snapshots")));
     }
 
     [Fact]
@@ -546,16 +542,17 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task InitializeSchemaAsync_CapturesVerifiedPreMigrationSnapshotAndEnforcesRollingRetention()
+    public async Task InitializeSchemaAsync_VerifiedUpgradeCleansTemporarySnapshotsWithZeroGarbage()
     {
         const string initialMigration = "20260521143648_InitialPhaseOneLocalCore";
-        var dbPath = Path.Combine(_directory, "wave35-snapshot-retention.db");
+        var dbPath = Path.Combine(_directory, "wave36-zero-garbage-snapshot.db");
         var snapshotDir = Path.Combine(_directory, "migration-snapshots");
+        var safetyDir = Path.Combine(_directory, "MigrationSafetyBackups");
 
         for (var iteration = 0; iteration < 4; iteration++)
         {
             var services = new ServiceCollection();
-            services.AddInfrastructure(dbPath, "wave35-snapshot-key");
+            services.AddInfrastructure(dbPath, "wave36-snapshot-key");
 
             await using var provider = services.BuildServiceProvider();
             await using var scope = provider.CreateAsyncScope();
@@ -563,34 +560,32 @@ public sealed class DatabaseInitializationServiceTests : IAsyncLifetime
             var init = scope.ServiceProvider.GetRequiredService<IDatabaseInitializationService>();
 
             if (iteration == 0)
+            {
                 await db.Database.MigrateAsync(initialMigration);
+                await db.Database.ExecuteSqlInterpolatedAsync($"""
+                    INSERT INTO Users(Id,DisplayName,PreferredCurrency,PreferredLanguage,ThemePreference,HasCompletedSetup,IsPinEnabled,IsBiometricEnabled,FontScale,CreatedAtUtc)
+                    VALUES({Guid.NewGuid().ToString("D").ToUpperInvariant()},'Verified zero garbage','INR','en','System',1,0,0,1,'2026-05-21 00:00:00');
+                    """);
+            }
 
             await init.InitializeSchemaAsync();
+            Assert.Empty(await db.Database.GetPendingMigrationsAsync());
         }
 
         SqliteConnection.ClearAllPools();
 
-        Assert.True(Directory.Exists(snapshotDir));
-        var manifests = Directory.GetFiles(snapshotDir, "*.sha384.json", SearchOption.TopDirectoryOnly);
-        var backups = Directory.GetFiles(snapshotDir, "*.bak", SearchOption.TopDirectoryOnly);
-        Assert.NotEmpty(manifests);
-        Assert.InRange(manifests.Length, 1, 3);
-        Assert.Equal(manifests.Length, backups.Length);
+        Assert.False(Directory.Exists(snapshotDir));
+        Assert.False(Directory.Exists(safetyDir));
 
-        foreach (var manifestPath in manifests)
+        var verifyOptions = new DbContextOptionsBuilder<KanakkupillaDbContext>()
+            .UseSqlite($"Data Source={dbPath};Password=wave36-snapshot-key")
+            .Options;
+        await using (var verifyDb = new KanakkupillaDbContext(verifyOptions))
         {
-            using var doc = System.Text.Json.JsonDocument.Parse(await File.ReadAllBytesAsync(manifestPath));
-            var root = doc.RootElement;
-            var snapName = root.GetProperty("snapshotFileName").GetString();
-            var expectedSha = root.GetProperty("plaintextSha384").GetString();
-            Assert.False(string.IsNullOrWhiteSpace(snapName));
-            Assert.False(string.IsNullOrWhiteSpace(expectedSha));
-
-            var snapPath = Path.Combine(snapshotDir, snapName!);
-            Assert.True(File.Exists(snapPath));
-            var actualSha = Convert.ToHexStringLower(System.Security.Cryptography.SHA384.HashData(await File.ReadAllBytesAsync(snapPath)));
-            Assert.Equal(expectedSha, actualSha, StringComparer.OrdinalIgnoreCase);
+            Assert.Equal("Verified zero garbage", (await verifyDb.Users.SingleAsync()).DisplayName);
         }
+
+        SqliteConnection.ClearAllPools();
     }
 
     [Fact]

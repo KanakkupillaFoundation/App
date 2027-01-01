@@ -4,9 +4,10 @@ using Innvt.Framework.Abstractions.Security;
 using Innvt.Framework.Core.Recovery;
 using Kanakkupilla.Application.Interfaces.Platform;
 using Kanakkupilla.Application.Services;
-using Kanakkupilla.Platform.Desktop.Services.Startup;
 
 namespace Kanakkupilla.Platform.Desktop.Services.MacOS;
+
+internal sealed record DesktopRecoveryResult(bool Succeeded, string Message);
 
 /// <summary>Read-only abstraction for one-time user-initiated legacy macOS login Keychain recovery.</summary>
 internal interface ILegacyMacKeychainReader

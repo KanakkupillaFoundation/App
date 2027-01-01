@@ -316,7 +316,7 @@ grants. No rights or native authority are created by a test result.
   `PART_RecoveryLogoHost`), collapsed-by-default `"Technical details"` disclosure (`IsTechnicalDetailsExpanded`),
   warm plain-English copy/labels without low-level key/cipher jargon while keeping `Quit` non-blocking,
   plus Wave 35 `PART_RestoreBackupButton`, `PART_BackupSummaryBanner`, `DowngradeRequired`/`MigrationFailedRestored`
-  copy, and calm `.secondary` resting hierarchy on `PART_ArchiveButton`.
+  copy, and Wave 36 permanent removal of `"Archive & Start Fresh"` (`PART_ArchiveButton` / confirmation banner).
 - `Controls/Onboarding/InnvtStartupGateOverlayHost.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026
   Innvt contributors): single full-viewport stage host (`StartupRecovery -> FirstTimeOnboarding -> WhatsNew -> Workspace`)
   preventing recovery/onboarding surfaces from duplicating across split master/detail panes.

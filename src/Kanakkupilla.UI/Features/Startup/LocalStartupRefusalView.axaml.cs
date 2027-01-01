@@ -50,9 +50,9 @@ public partial class LocalStartupRefusalView : UserControl
                 (true, LocalStartupRefusalReason.DatabaseKeyUnavailable) => (
                     "Kanakkupilla startup recovery",
                     "Your local data couldn't be opened",
-                    "Local data recovery or archive",
+                    "Local data recovery",
                     "Kanakkupilla found your saved local financial data on this device, but couldn't open it automatically.",
-                    "Move your existing access once to keep everything you saved, or safely archive it to start fresh.",
+                    "Move your existing access once to keep everything you saved, restore from a backup, or quit safely.",
                     false),
                 (true, LocalStartupRefusalReason.DowngradeRequired) => (
                     "Kanakkupilla update required",
@@ -151,7 +151,7 @@ public partial class LocalStartupRefusalView : UserControl
     {
         ClearDatabaseKeyRecoveryControls();
 
-        var (hostReason, errorTitle, summary, baseDiagnostics, canRetry, canMigrateLegacy, canArchive) = reason switch
+        var (hostReason, errorTitle, summary, baseDiagnostics, canRetry, canMigrateLegacy) = reason switch
         {
             LocalStartupRefusalReason.DowngradeRequired => (
                 InnvtStartupRecoveryReason.DowngradeRequired,
@@ -159,7 +159,6 @@ public partial class LocalStartupRefusalView : UserControl
                 "This saved financial workspace was created by a newer version of Kanakkupilla. Your data is safe and untouched — install the latest version to continue without losing anything.",
                 "Reason: DowngradeRequired (schema version on disk is newer than this app build)\n" +
                 "Protection: Refused opening or migrating downward to preserve every ledger record.",
-                false,
                 false,
                 false),
             LocalStartupRefusalReason.MigrationFailedRestored => (
@@ -169,26 +168,24 @@ public partial class LocalStartupRefusalView : UserControl
                 "Reason: MigrationFailedRestored (automatic rollback to verified pre-migration SHA-384 snapshot)\n" +
                 "Protection: Pre-update WAL checkpoint, integrity check, and atomic snapshot restore completed cleanly.",
                 handlers.RetryAsync is not null,
-                false,
-                true),
+                false),
             _ => (
                 handlers.CanMigrateLegacyKeychain
                     ? InnvtStartupRecoveryReason.LegacyMigrationAvailable
                     : InnvtStartupRecoveryReason.KeychainUnavailable,
                 "Your local data couldn't be opened",
                 handlers.CanMigrateLegacyKeychain
-                    ? "Kanakkupilla found your saved financial data from an earlier installation on this device. Move your existing access once to keep everything you saved, or safely archive it to start fresh — nothing is deleted."
-                    : "Kanakkupilla found your saved financial data on this device, but couldn't unlock it automatically. You can restore an encrypted backup or archive the previous files safely to start fresh — nothing is deleted.",
+                    ? "Kanakkupilla found your saved financial data from an earlier installation on this device. Move your existing access once to keep everything you saved, restore from a backup, or quit safely."
+                    : "Kanakkupilla found your saved financial data on this device, but couldn't unlock it automatically. Your files remain untouched — try again, restore an encrypted backup, or quit safely.",
                 handlers.CanMigrateLegacyKeychain
                     ? "Reason: DatabaseKeyUnavailable (LegacyMigrationAvailable)\n" +
                       "Storage engine: Encrypted SQLCipher local database protected by an earlier macOS Keychain master key.\n" +
-                      "Recovery path: Migrate the legacy Keychain key once into local vault custody, restore an encrypted backup, or archive existing files with a SHA-256 manifest to ArchivedProfiles and reset onboarding state."
+                      "Recovery path: Migrate the legacy Keychain key once into local vault custody, try again, or restore from a verified snapshot or encrypted backup."
                     : "Reason: DatabaseKeyUnavailable (KeychainUnavailable)\n" +
                       "Storage engine: Encrypted SQLCipher local database protected by local vault key custody.\n" +
-                      "Recovery path: Unlock or restore host key custody, restore an encrypted backup, or archive existing files with a SHA-256 manifest to ArchivedProfiles and reset onboarding state.",
+                      "Recovery path: Unlock or restore host key custody, try again, or restore from a verified snapshot or encrypted backup.",
                 handlers.RetryAsync is not null,
-                handlers.CanMigrateLegacyKeychain,
-                true),
+                handlers.CanMigrateLegacyKeychain),
         };
 
         var detailDiagnostics = string.IsNullOrWhiteSpace(handlers.DiagnosticSummary)
@@ -204,18 +201,14 @@ public partial class LocalStartupRefusalView : UserControl
             ErrorTitle = errorTitle,
             ErrorSummary = summary,
             DetailDiagnostics = detailDiagnostics,
-            ArchiveDestinationPreview =
-                "Existing profile database files will be moved safely to ArchivedProfiles — nothing is deleted.",
             CanRetry = canRetry,
             CanMigrateLegacyKey = canMigrateLegacy,
             CanRestoreFromBackup = handlers.CanRestoreFromBackup && handlers.RestoreFromBackupAsync is not null,
             BackupSummaryPreview = handlers.BackupSummaryPreview,
-            CanArchiveAndStartFresh = canArchive,
         };
         _recoveryHost.RetryRequested += OnRetryRequested;
         _recoveryHost.RestoreFromBackupRequested += OnRestoreFromBackupRequested;
         _recoveryHost.MigrateLegacyRequested += OnMigrateVaultRequested;
-        _recoveryHost.ArchiveAndStartFreshRequested += OnArchiveRequested;
         _recoveryHost.QuitRequested += OnQuitRequested;
         DatabaseKeyRecoveryActionsPanel.Children.Add(_recoveryHost);
     }
@@ -227,7 +220,6 @@ public partial class LocalStartupRefusalView : UserControl
             _recoveryHost.RetryRequested -= OnRetryRequested;
             _recoveryHost.RestoreFromBackupRequested -= OnRestoreFromBackupRequested;
             _recoveryHost.MigrateLegacyRequested -= OnMigrateVaultRequested;
-            _recoveryHost.ArchiveAndStartFreshRequested -= OnArchiveRequested;
             _recoveryHost.QuitRequested -= OnQuitRequested;
             _recoveryHost = null;
         }
@@ -265,17 +257,6 @@ public partial class LocalStartupRefusalView : UserControl
             () => handlers.MigrateLegacyKeychainAsync(),
             handlers.RelaunchApplication,
             "Migrating existing vault key once...");
-    }
-
-    private void OnArchiveRequested(object? sender, EventArgs e)
-    {
-        if (_isActionRunning || _recoveryHandlers is not { } handlers)
-            return;
-
-        ActiveRecoveryTask = RunRecoveryActionAsync(
-            () => handlers.ArchiveAndResetAsync(),
-            handlers.RelaunchApplication,
-            "Safely archiving existing profile files...");
     }
 
     private void OnQuitRequested(object? sender, EventArgs e)
