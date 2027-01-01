@@ -259,6 +259,12 @@ public sealed class OnboardingExperienceService : IOnboardingExperienceService
         return GetSnapshot();
     }
 
+    public AppOnboardingSnapshot ResetForFreshStart()
+    {
+        _gate.ResetForFreshStart();
+        return GetSnapshot();
+    }
+
     public AppOnboardingSnapshot UpdateBackupPreference(
         AppBackupProvider provider,
         string? customFolderPath,

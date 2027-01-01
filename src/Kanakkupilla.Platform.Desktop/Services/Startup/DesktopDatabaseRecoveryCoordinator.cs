@@ -57,6 +57,15 @@ internal static class DesktopDatabaseRecoveryCoordinator
             storageNames.DatabasePath,
             TimeProvider.System.GetUtcNow(),
             out _);
+        if (result.Succeeded)
+        {
+            new Kanakkupilla.Infrastructure.Services.OnboardingExperienceService(storageNames.DataDirectory)
+                .ResetForFreshStart();
+            return new StartupRecoveryOutcome(
+                true,
+                $"{result.Message} Onboarding state was reset so you can start fresh when you reopen Kanakkupilla.");
+        }
+
         return new StartupRecoveryOutcome(result.Succeeded, result.Message);
     }
 }

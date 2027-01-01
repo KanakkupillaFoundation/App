@@ -465,6 +465,18 @@ public sealed class Wave33OnboardingUiFlowTests
             string directoryPath,
             AppBackupProvider provider,
             AppBackupCadence cadence) => null;
+
+        public AppOnboardingSnapshot ResetForFreshStart()
+        {
+            CurrentSnapshot = CurrentSnapshot with
+            {
+                HasCompletedOnboarding = false,
+                LastSeenAppVersion = null,
+                AcceptedTermsVersion = null,
+            };
+            Route = AppStartupRoute.FirstTimeOnboarding;
+            return CurrentSnapshot;
+        }
     }
 
     private sealed class StubStartupCoordinator(AppStartupResult result) : IAppStartupCoordinator

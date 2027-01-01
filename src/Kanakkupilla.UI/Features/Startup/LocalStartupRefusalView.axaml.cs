@@ -46,11 +46,11 @@ public partial class LocalStartupRefusalView : UserControl
             (expectedRefusal, reason) switch
             {
                 (true, LocalStartupRefusalReason.DatabaseKeyUnavailable) => (
-                    "Kanakkupilla local vault key migration",
+                    "Kanakkupilla startup recovery",
                     "Your local data couldn't be opened",
-                    "Local database key needs migration or archive",
-                    "Kanakkupilla found your existing local database on this device, encrypted with an earlier Keychain key.",
-                    "Migrate your existing key once into Kanakkupilla's local vault to keep all data, or safely archive it to start fresh.",
+                    "Local data recovery or archive",
+                    "Kanakkupilla found your saved local financial data on this device, but couldn't open it automatically.",
+                    "Move your existing access once to keep everything you saved, or safely archive it to start fresh.",
                     false),
                 (true, LocalStartupRefusalReason.ProtectedProfile) => (
                     "Kanakkupilla local startup recovery",
@@ -131,17 +131,29 @@ public partial class LocalStartupRefusalView : UserControl
     {
         ClearDatabaseKeyRecoveryControls();
 
+        var summary = handlers.CanMigrateLegacyKeychain
+            ? "Kanakkupilla found your saved financial data from an earlier installation on this device. Move your existing access once to keep everything you saved, or safely archive it to start fresh — nothing is deleted."
+            : "Kanakkupilla found your saved financial data on this device, but couldn't unlock it automatically. You can archive the previous files safely to start fresh — nothing is deleted.";
+
+        var detailDiagnostics = handlers.CanMigrateLegacyKeychain
+            ? "Reason: DatabaseKeyUnavailable (LegacyMigrationAvailable)\n" +
+              "Storage engine: Encrypted SQLCipher local database protected by an earlier macOS Keychain master key.\n" +
+              "Recovery path: Migrate the legacy Keychain key once into local vault custody, or archive the existing SQLCipher files with a SHA-256 manifest to ArchivedProfiles and reset onboarding state."
+            : "Reason: DatabaseKeyUnavailable (KeychainUnavailable)\n" +
+              "Storage engine: Encrypted SQLCipher local database protected by local vault key custody.\n" +
+              "Recovery path: Unlock or restore host key custody, or archive the existing SQLCipher files with a SHA-256 manifest to ArchivedProfiles and reset onboarding state.";
+
         _recoveryHost = new InnvtStartupRecoveryHost
         {
             Name = "StartupRecoveryHost",
             AppDisplayName = "Kanakkupilla",
+            LogoContent = Kanakkupilla.UI.Features.Onboarding.OnboardingLogoHelper.CreateLogoBadge(36),
             Reason = handlers.CanMigrateLegacyKeychain
                 ? InnvtStartupRecoveryReason.LegacyMigrationAvailable
                 : InnvtStartupRecoveryReason.KeychainUnavailable,
             ErrorTitle = "Your local data couldn't be opened",
-            ErrorSummary =
-                "Kanakkupilla found your existing local database on this device, encrypted with an earlier Keychain key. " +
-                "Migrate your existing key once into Kanakkupilla's local vault to keep all data, or safely archive it to start fresh.",
+            ErrorSummary = summary,
+            DetailDiagnostics = detailDiagnostics,
             ArchiveDestinationPreview =
                 "Existing profile database files will be moved safely to ArchivedProfiles — nothing is deleted.",
             CanRetry = false,

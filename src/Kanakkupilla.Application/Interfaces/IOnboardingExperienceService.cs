@@ -89,6 +89,8 @@ public interface IOnboardingExperienceService
 
     AppOnboardingSnapshot MarkWhatsNewSeen();
 
+    AppOnboardingSnapshot ResetForFreshStart();
+
     AppOnboardingSnapshot UpdateBackupPreference(
         AppBackupProvider provider,
         string? customFolderPath,

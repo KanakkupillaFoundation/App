@@ -122,4 +122,46 @@ public sealed class Wave33OnboardingExperienceServiceTests : IDisposable
         var onboarding = provider.GetRequiredService<IOnboardingExperienceService>();
         Assert.Equal(Path.GetFullPath(dbDir), onboarding.StateDirectory);
     }
+
+    [Fact]
+    public void ResetForFreshStart_clears_completed_state_and_routes_cold_restart_to_first_time_onboarding()
+    {
+        var stateDir = Path.Combine(_tempRoot, "profile-reset");
+        Directory.CreateDirectory(stateDir);
+        var service = new OnboardingExperienceService(stateDir, appVersion: "0.2.2");
+
+        var completed = service.CompleteOnboarding(new AppOnboardingCompletionRequest(
+            AppBackupProvider.LocalOnly,
+            CustomFolderPath: null,
+            AppBackupCadence.Daily));
+        Assert.True(completed.HasCompletedOnboarding);
+        Assert.Equal(AppStartupRoute.WorkspaceReady, service.EvaluateStartupRoute(hasWhatsNewContent: true));
+
+        var reset = service.ResetForFreshStart();
+        Assert.False(reset.HasCompletedOnboarding);
+        Assert.Null(reset.LastSeenAppVersion);
+        Assert.Equal(AppStartupRoute.FirstTimeOnboarding, service.EvaluateStartupRoute(hasWhatsNewContent: true));
+
+        var coldRestart = new OnboardingExperienceService(stateDir, appVersion: "0.2.2");
+        Assert.False(coldRestart.GetSnapshot().HasCompletedOnboarding);
+        Assert.Equal(AppStartupRoute.FirstTimeOnboarding, coldRestart.EvaluateStartupRoute(hasWhatsNewContent: true));
+    }
+
+    [Fact]
+    public void Legacy_terms_version_prefix_forces_first_time_onboarding_across_restarts()
+    {
+        var stateDir = Path.Combine(_tempRoot, "profile-legacy-terms");
+        Directory.CreateDirectory(stateDir);
+        var service = new OnboardingExperienceService(stateDir, appVersion: "0.2.2");
+
+        var completedWithLegacyTerms = service.CompleteOnboarding(new AppOnboardingCompletionRequest(
+            AppBackupProvider.LocalOnly,
+            CustomFolderPath: null,
+            AppBackupCadence.Weekly,
+            AcceptedTermsVersion: "legacy-0.1.0"));
+        Assert.Equal("legacy-0.1.0", completedWithLegacyTerms.AcceptedTermsVersion);
+
+        var coldRestart = new OnboardingExperienceService(stateDir, appVersion: "0.2.2");
+        Assert.Equal(AppStartupRoute.FirstTimeOnboarding, coldRestart.EvaluateStartupRoute(hasWhatsNewContent: false));
+    }
 }
