@@ -2,6 +2,7 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Innvt.Framework.Abstractions.Lifecycle;
 using Innvt.Framework.Avalonia.Controls;
+using Innvt.Framework.Avalonia.Presentation;
 
 namespace Kanakkupilla.UI.Views;
 
@@ -35,7 +36,7 @@ public partial class LocalStartupRefusalView : UserControl
         StartupDatabaseRecoveryHandlers? recoveryHandlers = null)
     {
         InitializeComponent();
-        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(StartupRecoveryScrollViewer);
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(StartupRecoveryScrollViewer);
         SetExpectedRefusal(expectedRefusal, reason, recoveryHandlers);
     }
 

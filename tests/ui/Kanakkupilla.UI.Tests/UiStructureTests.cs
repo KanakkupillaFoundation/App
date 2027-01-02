@@ -134,9 +134,12 @@ public sealed class UiStructureTests
         var appSource = File.ReadAllText(Path.Combine(root, "src", "Kanakkupilla.UI", "App.axaml.cs"));
         Assert.Contains("ISingleViewApplicationLifetime", appSource);
         Assert.Contains("IClassicDesktopStyleApplicationLifetime", appSource);
-        Assert.Contains("MinWidth = 390", appSource);
-        Assert.Contains("MinHeight = 720", appSource);
-        Assert.Contains("Width = 1200", appSource);
+        Assert.Contains("ApplyDesktopWindowDefaults", appSource);
+        Assert.Contains("minWidth: 390", appSource);
+        Assert.Contains("DefaultTilingSafeMinHeight", appSource);
+        Assert.Contains("defaultWidth: 1200", appSource);
+        Assert.Contains("defaultHeight: 820", appSource);
+        Assert.DoesNotContain("MinHeight = 720", appSource, StringComparison.Ordinal);
 
         var mainView = File.ReadAllText(Path.Combine(root, "src", "Kanakkupilla.UI", "Views", "MainView.axaml"));
         Assert.Contains("d:DesignWidth=\"375\"", mainView);

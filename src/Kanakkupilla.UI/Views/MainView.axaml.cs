@@ -170,9 +170,9 @@ public partial class MainView : UserControl, IOwnedNavigationView
     {
         _services = services;
         InitializeComponent();
-        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(WhatsNewOverlayBackdrop);
-        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(TermsModalBackdrop);
-        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(NativeAccessRationaleBackdrop);
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(WhatsNewOverlayBackdrop);
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(TermsModalBackdrop);
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(NativeAccessRationaleBackdrop);
         DataContextChanged += (_, _) =>
         {
             if (DataContext is MainViewModel bound)

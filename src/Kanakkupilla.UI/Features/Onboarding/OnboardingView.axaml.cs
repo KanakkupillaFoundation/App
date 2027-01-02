@@ -14,6 +14,7 @@ using Innvt.Framework.Contracts.Onboarding;
 #else
 using Innvt.Framework.Abstractions.Onboarding;
 using Innvt.Framework.Avalonia.Controls;
+using Innvt.Framework.Avalonia.Presentation;
 #endif
 
 namespace Kanakkupilla.UI.Views;
@@ -39,8 +40,10 @@ public partial class OnboardingView : UserControl
     public OnboardingView()
     {
         InitializeComponent();
-        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(OnboardingRootPanel);
-        Kanakkupilla.UI.Controls.OverlayWindowDragBehavior.AttachBackdropDrag(LoadingShellScroller);
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(OnboardingRootPanel);
+        InnvtOverlayDragHelper.AttachBackdropWindowDrag(LoadingShellScroller);
+#endif
         DataContextChanged += OnDataContextChanged;
         SizeChanged += OnSizeChanged;
     }

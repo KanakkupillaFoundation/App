@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
   "status": "admitted_source_snapshot",
-  "snapshot_root": "corresponding-source/snapshot-wave50-20270102",
+  "snapshot_root": "corresponding-source/snapshot-wave51-20270102",
   "source_identity": {
     "archive": {
-      "path": "corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip",
-      "bytes": 3291324,
-      "sha256": "b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5"
+      "path": "corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip",
+      "bytes": 3299624,
+      "sha256": "58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4"
     },
     "commit": null,
     "kind": "distributed_bundle",
     "repository": null,
-    "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip. Verify archive SHA-256 b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
+    "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip. Verify archive SHA-256 58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
     "source_url": null,
     "status": "admitted",
-    "version": "0.2.2+wave50.20270102.b315569a"
+    "version": "0.2.2+wave51.20270102.58346be3"
   },
   "build_inputs": [
     {
@@ -694,8 +694,8 @@
     },
     {
       "path": "Framework/tests/Innvt.Framework.Avalonia.Tests/PROVENANCE.md",
-      "bytes": 15838,
-      "sha256": "bfd2d5b5f740a4e8e04cb2f543d0a03b0d13fd0982ff35bd61f05303ee956b2f"
+      "bytes": 16396,
+      "sha256": "d399810059bf1fd0376d0326a71f6b3d70fe68e0b6aa3cde34313b1c47c660e2"
     },
     {
       "path": "Framework/tests/Innvt.Framework.Avalonia.Tests/Phase20ThemeAndLiveTextTests.cs",
@@ -836,6 +836,11 @@
       "path": "Framework/tests/Innvt.Framework.Avalonia.Tests/Wave34StartupRecoveryAndGateOverlayTests.cs",
       "bytes": 18231,
       "sha256": "0e49f8f695f648d2cb3dabd3581a395a21e58db97f0c7c4c5d367e843ae7abaa"
+    },
+    {
+      "path": "Framework/tests/Innvt.Framework.Avalonia.Tests/Wave38_1WindowTilingAndDragHelperTests.cs",
+      "bytes": 12845,
+      "sha256": "07e4e90e3fafade36c2db50ab21b3f2beffa73e000bea11e3f337bae5fe6c9ad"
     },
     {
       "path": "Framework/tests/Innvt.Framework.Contracts.Crypto.Tests/Cnsa2PqcKatAndContractTests.cs",
@@ -1958,10 +1963,10 @@
       ]
     },
     {
-      "id": "body-05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
-      "path": "sources/body-05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff.txt",
-      "bytes": 31904,
-      "sha256": "05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
+      "id": "body-81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0",
+      "path": "sources/body-81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0.txt",
+      "bytes": 32612,
+      "sha256": "81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0",
       "title": "Exact original Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md",
       "roles": [
         "source_notice"
@@ -1970,8 +1975,8 @@
         {
           "kind": "source_component",
           "path": "Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md",
-          "bytes": 31904,
-          "sha256": "05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff"
+          "bytes": 32612,
+          "sha256": "81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0"
         }
       ]
     },
@@ -2264,11 +2269,11 @@
       ]
     },
     {
-      "id": "body-0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa",
-      "path": "sources/framework/0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa.txt",
+      "id": "body-7c31f1194cfc0427640fc6b1bf9480aa1ac522f97aab6bc56ea7c724c54b5476",
+      "path": "sources/framework/7c31f1194cfc0427640fc6b1bf9480aa1ac522f97aab6bc56ea7c724c54b5476.txt",
       "title": "Exact original Framework/patches/avalonia-native/macos-native-leaf-publication.PROVENANCE.md",
-      "bytes": 1962,
-      "sha256": "0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa",
+      "bytes": 2432,
+      "sha256": "7c31f1194cfc0427640fc6b1bf9480aa1ac522f97aab6bc56ea7c724c54b5476",
       "roles": [
         "source_notice"
       ],
@@ -2276,8 +2281,8 @@
         {
           "kind": "source_component",
           "path": "Framework/patches/avalonia-native/macos-native-leaf-publication.PROVENANCE.md",
-          "bytes": 1962,
-          "sha256": "0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa"
+          "bytes": 2432,
+          "sha256": "7c31f1194cfc0427640fc6b1bf9480aa1ac522f97aab6bc56ea7c724c54b5476"
         }
       ]
     },
@@ -4052,7 +4057,7 @@
         "body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
         "body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246",
         "body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1",
-        "body-05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
+        "body-81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0",
         "body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
         "body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123"
       ],
@@ -4573,25 +4578,25 @@
         },
         {
           "path": "Framework/src/Innvt.Framework.Avalonia/Presentation/InnvtOverlayDragHelper.cs",
-          "bytes": 24861,
-          "sha256": "53a682b7e02b727c310309c18c06e98b689ca460e11e9de66f13c65df2f0a1be",
+          "bytes": 26511,
+          "sha256": "9a8b163a658afd559f975e3479536e67e94dceee2ed7d52f75a6852802205c1b",
           "license": "MIT",
           "license_evidence": {
             "path": "Framework/src/Innvt.Framework.Avalonia/Presentation/InnvtOverlayDragHelper.cs",
-            "bytes": 24861,
-            "sha256": "53a682b7e02b727c310309c18c06e98b689ca460e11e9de66f13c65df2f0a1be"
+            "bytes": 26511,
+            "sha256": "9a8b163a658afd559f975e3479536e67e94dceee2ed7d52f75a6852802205c1b"
           },
           "origin": "Canonical Innvt source retaining its original per-file contributor and derivation notices; see the accompanying project provenance and original notice bodies."
         },
         {
           "path": "Framework/src/Innvt.Framework.Avalonia/Presentation/InnvtWindowChrome.cs",
-          "bytes": 7382,
-          "sha256": "a3dca9db273f68639fdff59beb50e493ebe1701c78bffeb74546bc9551fb4346",
+          "bytes": 9748,
+          "sha256": "7df1a00f1aaaed18209fe0f890e36cfd37c6f411ea34bcd36baa2bcfeb5f73fa",
           "license": "MPL-2.0",
           "license_evidence": {
             "path": "Framework/src/Innvt.Framework.Avalonia/Presentation/InnvtWindowChrome.cs",
-            "bytes": 7382,
-            "sha256": "a3dca9db273f68639fdff59beb50e493ebe1701c78bffeb74546bc9551fb4346"
+            "bytes": 9748,
+            "sha256": "7df1a00f1aaaed18209fe0f890e36cfd37c6f411ea34bcd36baa2bcfeb5f73fa"
           },
           "origin": "Canonical Innvt source retaining its original per-file contributor and derivation notices; see the accompanying project provenance and original notice bodies."
         },
@@ -5018,8 +5023,8 @@
         },
         {
           "path": "Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md",
-          "bytes": 31904,
-          "sha256": "05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff"
+          "bytes": 32612,
+          "sha256": "81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0"
         }
       ]
     },
@@ -7809,7 +7814,7 @@
         "value": "MPL-2.0 AND Apache-2.0 AND MIT"
       },
       "body_ids": [
-        "body-0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa",
+        "body-7c31f1194cfc0427640fc6b1bf9480aa1ac522f97aab6bc56ea7c724c54b5476",
         "body-209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501",
         "body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f",
         "body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
@@ -8526,13 +8531,13 @@
         },
         {
           "path": "Framework/patches/avalonia-native/macos-native-surface-registration.patch",
-          "bytes": 89766,
-          "sha256": "d511d65368985e6f078b3be30a6f8b54909b206e16480e8c2258877c594b7133"
+          "bytes": 110683,
+          "sha256": "05bb5cdc306051d95202135d61d0da4c841b0a1d8df212f26917a0642bd8dc88"
         },
         {
           "path": "Framework/patches/avalonia-native/macos-native-leaf-publication.PROVENANCE.md",
-          "bytes": 1962,
-          "sha256": "0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa"
+          "bytes": 2432,
+          "sha256": "7c31f1194cfc0427640fc6b1bf9480aa1ac522f97aab6bc56ea7c724c54b5476"
         }
       ]
     },
@@ -8899,17 +8904,17 @@
       ],
       "source_identity": {
         "archive": {
-          "path": "corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip",
-          "bytes": 3291324,
-          "sha256": "b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5"
+          "path": "corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip",
+          "bytes": 3299624,
+          "sha256": "58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4"
         },
         "commit": null,
         "kind": "distributed_bundle",
         "repository": null,
-        "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip. Verify archive SHA-256 b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
+        "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip. Verify archive SHA-256 58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
         "source_url": null,
         "status": "admitted",
-        "version": "0.2.2+wave50.20270102.b315569a"
+        "version": "0.2.2+wave51.20270102.58346be3"
       },
       "staged_generated_candidate": {
         "state": "genuine_source_installed_in_app_and_snapshot_admitted",
@@ -9201,11 +9206,11 @@
         "status": "admitted",
         "kind": "distributed_bundle",
         "version": "3.0.6-innvt.owned2",
-        "retrieval_instruction": "The matching Innvt-owned SQLitePCLRaw.core source is supplied inside packaging/licenses/corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip at Framework/third_party/SQLitePCLRaw.Core/. Verify archive SHA-256 b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5 before extraction; preserve original Apache-2.0 licence and NOTICE.",
+        "retrieval_instruction": "The matching Innvt-owned SQLitePCLRaw.core source is supplied inside packaging/licenses/corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip at Framework/third_party/SQLitePCLRaw.Core/. Verify archive SHA-256 58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4 before extraction; preserve original Apache-2.0 licence and NOTICE.",
         "archive": {
-          "path": "corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip",
-          "bytes": 3291324,
-          "sha256": "b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5"
+          "path": "corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip",
+          "bytes": 3299624,
+          "sha256": "58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4"
         },
         "repository": null,
         "source_url": null,

@@ -456,14 +456,16 @@ public partial class App : Avalonia.Application
                 var mainWindow = new Window
                 {
                     Title = "Kanakkupilla",
-                    MinWidth = 390,
-                    MinHeight = 720,
-                    Width = 1200,
-                    Height = 820,
                     Content = _rootCompositionHost,
                 };
                 Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.SetEnableUnifiedChrome(mainWindow, true);
-                Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.ApplyForMaterial(mainWindow, isSolid: false);
+                Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.ApplyDesktopWindowDefaults(
+                    mainWindow,
+                    defaultWidth: 1200,
+                    defaultHeight: 820,
+                    minWidth: 390,
+                    minHeight: Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.DefaultTilingSafeMinHeight,
+                    allowTransparency: true);
                 desktop.MainWindow = mainWindow;
                 if (OriginalDesktopLoopOwner is { } originalOwner)
                 {
@@ -761,14 +763,16 @@ public partial class App : Avalonia.Application
                 var failureWindow = new Window
                 {
                     Title = "Kanakkupilla",
-                    MinWidth = 390,
-                    MinHeight = 480,
-                    Width = 700,
-                    Height = 540,
                     Content = _startupFailureView
                 };
                 Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.SetEnableUnifiedChrome(failureWindow, true);
-                Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.ApplyForMaterial(failureWindow, isSolid: false);
+                Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.ApplyDesktopWindowDefaults(
+                    failureWindow,
+                    defaultWidth: 700,
+                    defaultHeight: 540,
+                    minWidth: 390,
+                    minHeight: Innvt.Framework.Avalonia.Presentation.InnvtWindowChrome.DefaultTilingSafeMinHeight,
+                    allowTransparency: true);
                 desktop.MainWindow = failureWindow;
                 ConfigureDesktopShutdown(desktop);
             }

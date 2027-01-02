@@ -339,3 +339,10 @@ grants. No rights or native authority are created by a test result.
   reusable `Controls/Onboarding/InnvtBackupDestinationSettingsView.cs` (`InnvtBackupDestinationSettingsView`
   and `InnvtBackupMigrationSheet`) for Settings live switching, Move vs Keep old copy, progress, and
   3-way target backup conflict resolution.
+- **Wave 38.1 Desktop Window Tiling Defaults, OS `TitleBar` Role &amp; Drag Helper Hardening (`MPL-2.0` / `MIT`):**
+  Adds `InnvtWindowChrome.ApplyDesktopWindowDefaults` (`Presentation/InnvtWindowChrome.cs`, retaining `MPL-2.0`,
+  clamping tiling-safe minimums to `<= 560×480` with `CanResize = true` and `WindowDecorations.Full`), promotes
+  `Presentation/InnvtOverlayDragHelper.cs` (`MIT`) to `public static class InnvtOverlayDragHelper` with
+  `WindowDecorationProperties.SetElementRole(strip, WindowDecorationsElementRole.TitleBar)`, `e.Handled` guards,
+  public `AttachBackdropWindowDrag` and `IsFromInteractiveDescendant` bounded to `MaxVisualAncestorDepth = 256`
+  strictly over `GetVisualParent()`.
