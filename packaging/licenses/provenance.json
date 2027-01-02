@@ -3098,413 +3098,413 @@
       "start_byte": 91
     },
     {
-      "body_id": "body-032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4",
-      "end_byte_exclusive": 141449,
-      "sha256": "032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4",
-      "start_byte": 67735
+      "body_id": "body-05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
+      "end_byte_exclusive": 99643,
+      "sha256": "05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
+      "start_byte": 67739
     },
     {
       "body_id": "body-0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa",
-      "end_byte_exclusive": 143676,
+      "end_byte_exclusive": 101870,
       "sha256": "0a45483d8ab642cd4ce5874f10eaa6f95435bff31db0cb923f99a44cbb7af5aa",
-      "start_byte": 141714
+      "start_byte": 99908
     },
     {
       "body_id": "body-0aff2ee1a7070f182f95282c25fd747ef4bb3704c5bff05be4fa09d0d4d398c8",
-      "end_byte_exclusive": 147637,
+      "end_byte_exclusive": 105831,
       "sha256": "0aff2ee1a7070f182f95282c25fd747ef4bb3704c5bff05be4fa09d0d4d398c8",
-      "start_byte": 143924
+      "start_byte": 102118
     },
     {
       "body_id": "body-0c5b9c906c345e25c73821cf19fd7a27e389ffe150181c644a3850c1218bd017",
-      "end_byte_exclusive": 148303,
+      "end_byte_exclusive": 106497,
       "sha256": "0c5b9c906c345e25c73821cf19fd7a27e389ffe150181c644a3850c1218bd017",
-      "start_byte": 147872
+      "start_byte": 106066
     },
     {
       "body_id": "body-1a14e25264f604fca355c489c0d5877480ddb738cec665008bcf494ad1cdc787",
-      "end_byte_exclusive": 160659,
+      "end_byte_exclusive": 118853,
       "sha256": "1a14e25264f604fca355c489c0d5877480ddb738cec665008bcf494ad1cdc787",
-      "start_byte": 148536
+      "start_byte": 106730
     },
     {
       "body_id": "body-209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501",
-      "end_byte_exclusive": 162448,
+      "end_byte_exclusive": 120642,
       "sha256": "209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501",
-      "start_byte": 160874
+      "start_byte": 119068
     },
     {
       "body_id": "body-213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b",
-      "end_byte_exclusive": 163749,
+      "end_byte_exclusive": 121943,
       "sha256": "213814d306090074d234d760239ff0f67eb9b8d20eefb4d5631bb39dbe0b769b",
-      "start_byte": 162653
+      "start_byte": 120847
     },
     {
       "body_id": "body-21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
-      "end_byte_exclusive": 303763,
+      "end_byte_exclusive": 261957,
       "sha256": "21504c46c4c58aa64c1055bd2dcbc5f9a136b4b8c412ed3cc6740e22c5b127f5",
-      "start_byte": 163988
+      "start_byte": 122182
     },
     {
       "body_id": "body-27c809307811ab45d8e7bae4ac82805dc56dd589e3d624407a7cce8f5802dc6f",
-      "end_byte_exclusive": 308229,
+      "end_byte_exclusive": 266423,
       "sha256": "27c809307811ab45d8e7bae4ac82805dc56dd589e3d624407a7cce8f5802dc6f",
-      "start_byte": 304007
+      "start_byte": 262201
     },
     {
       "body_id": "body-2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
-      "end_byte_exclusive": 309902,
+      "end_byte_exclusive": 268096,
       "sha256": "2a2826f6acf46fa650730cf42cbb22a642be33a7ef119c9c4f4bf6daf3bef48e",
-      "start_byte": 308439
+      "start_byte": 266633
     },
     {
       "body_id": "body-2ad5be3c5907b028a63e6ac9983dc88349c9a7dcabc6f531389a555b5c8628e6",
-      "end_byte_exclusive": 316583,
+      "end_byte_exclusive": 274777,
       "sha256": "2ad5be3c5907b028a63e6ac9983dc88349c9a7dcabc6f531389a555b5c8628e6",
-      "start_byte": 310149
+      "start_byte": 268343
     },
     {
       "body_id": "body-2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7",
-      "end_byte_exclusive": 320140,
+      "end_byte_exclusive": 278334,
       "sha256": "2f79bf3699b0870251255b381670237f73f21a04a38c094f791eba39c5fd1df7",
-      "start_byte": 316849
+      "start_byte": 275043
     },
     {
       "body_id": "body-30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
-      "end_byte_exclusive": 403578,
+      "end_byte_exclusive": 361772,
       "sha256": "30223b42688d7bd349b4dcf0008ee14b4f2364a6a7fc504ee2e4276f873c7e20",
-      "start_byte": 320369
+      "start_byte": 278563
     },
     {
-      "body_id": "body-3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c",
-      "end_byte_exclusive": 404652,
-      "sha256": "3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c",
-      "start_byte": 403804
+      "body_id": "body-375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3",
+      "end_byte_exclusive": 375724,
+      "sha256": "375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3",
+      "start_byte": 362016
     },
     {
       "body_id": "body-42b9fc5972790e66f46d4e4f5b6408f6085e56fabdf5da6aea2073acecfcb76f",
-      "end_byte_exclusive": 438600,
+      "end_byte_exclusive": 409672,
       "sha256": "42b9fc5972790e66f46d4e4f5b6408f6085e56fabdf5da6aea2073acecfcb76f",
-      "start_byte": 404900
+      "start_byte": 375972
     },
     {
       "body_id": "body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f",
-      "end_byte_exclusive": 440964,
+      "end_byte_exclusive": 412036,
       "sha256": "4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f",
-      "start_byte": 438790
+      "start_byte": 409862
     },
     {
       "body_id": "body-4d7d9c95e7d7f2f0ebf76d5e0b344826b74e903a34028ee18ab54bb639e45906",
-      "end_byte_exclusive": 445606,
+      "end_byte_exclusive": 416678,
       "sha256": "4d7d9c95e7d7f2f0ebf76d5e0b344826b74e903a34028ee18ab54bb639e45906",
-      "start_byte": 441180
+      "start_byte": 412252
     },
     {
       "body_id": "body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
-      "end_byte_exclusive": 457128,
+      "end_byte_exclusive": 428200,
       "sha256": "53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
-      "start_byte": 445827
+      "start_byte": 416899
     },
     {
       "body_id": "body-54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63",
-      "end_byte_exclusive": 459035,
+      "end_byte_exclusive": 430107,
       "sha256": "54aff7276217df9f6b5181613999d208c9e40d2b1d51bf55217837e6871a4a63",
-      "start_byte": 457360
+      "start_byte": 428432
     },
     {
       "body_id": "body-550c765e696f8b24ca17254f722f1772365f46b142367d11db1b604645fec683",
-      "end_byte_exclusive": 471372,
+      "end_byte_exclusive": 442444,
       "sha256": "550c765e696f8b24ca17254f722f1772365f46b142367d11db1b604645fec683",
-      "start_byte": 459258
-    },
-    {
-      "body_id": "body-5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2",
-      "end_byte_exclusive": 484859,
-      "sha256": "5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2",
-      "start_byte": 471616
+      "start_byte": 430330
     },
     {
       "body_id": "body-58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
-      "end_byte_exclusive": 496455,
+      "end_byte_exclusive": 454040,
       "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
-      "start_byte": 485098
+      "start_byte": 442683
     },
     {
       "body_id": "body-595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d",
-      "end_byte_exclusive": 500453,
+      "end_byte_exclusive": 458038,
       "sha256": "595e823c2ada6c839679e693bee1f4d7f88e2d34ac99a913ae41e3d43fb10c7d",
-      "start_byte": 496693
+      "start_byte": 454278
     },
     {
       "body_id": "body-5a1ab2f670f86dd2f8d42e40a8459cc278ca6d5225a7e2a5fa3ea0184396a6d9",
-      "end_byte_exclusive": 502388,
+      "end_byte_exclusive": 459973,
       "sha256": "5a1ab2f670f86dd2f8d42e40a8459cc278ca6d5225a7e2a5fa3ea0184396a6d9",
-      "start_byte": 500691
+      "start_byte": 458276
     },
     {
       "body_id": "body-6072d76d7bcdd66960a916be49088aef17fadd155d3e0a9646be1dc598e650ee",
-      "end_byte_exclusive": 518678,
+      "end_byte_exclusive": 476263,
       "sha256": "6072d76d7bcdd66960a916be49088aef17fadd155d3e0a9646be1dc598e650ee",
-      "start_byte": 502635
+      "start_byte": 460220
     },
     {
       "body_id": "body-61f6835e66ef99b19fdaac9b8c3f627ae89c21a2aacd65d74741143495393580",
-      "end_byte_exclusive": 520418,
+      "end_byte_exclusive": 478003,
       "sha256": "61f6835e66ef99b19fdaac9b8c3f627ae89c21a2aacd65d74741143495393580",
-      "start_byte": 518915
+      "start_byte": 476500
     },
     {
       "body_id": "body-623c3340630af0d0345e15c6e9884ff1df84d69bdca807e2e4cd53b97df8a131",
-      "end_byte_exclusive": 540213,
+      "end_byte_exclusive": 497798,
       "sha256": "623c3340630af0d0345e15c6e9884ff1df84d69bdca807e2e4cd53b97df8a131",
-      "start_byte": 520656
+      "start_byte": 478241
     },
     {
       "body_id": "body-64fe7440d0e775cc3de7f3a3924ceb2f5e9e67dc8e8ab115d4d1cd3593a7a956",
-      "end_byte_exclusive": 541390,
+      "end_byte_exclusive": 498975,
       "sha256": "64fe7440d0e775cc3de7f3a3924ceb2f5e9e67dc8e8ab115d4d1cd3593a7a956",
-      "start_byte": 540436
+      "start_byte": 498021
     },
     {
       "body_id": "body-651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc",
-      "end_byte_exclusive": 542761,
+      "end_byte_exclusive": 500346,
       "sha256": "651997ef19dbb9ecb8dd660dbc86444a65af21f18cfe08daa69bf201cd5cfdfc",
-      "start_byte": 541603
+      "start_byte": 499188
     },
     {
       "body_id": "body-66f1d4e44973185519bb4aa8a9718eb22fc7af2cc532e3ae9cfc4c127ee7fc54",
-      "end_byte_exclusive": 619644,
+      "end_byte_exclusive": 577229,
       "sha256": "66f1d4e44973185519bb4aa8a9718eb22fc7af2cc532e3ae9cfc4c127ee7fc54",
-      "start_byte": 543021
+      "start_byte": 500606
     },
     {
       "body_id": "body-6ba05bda2f20a8b76ed6fa4c538759d13a3efbfa59747011356950813e6150b9",
-      "end_byte_exclusive": 620907,
+      "end_byte_exclusive": 578492,
       "sha256": "6ba05bda2f20a8b76ed6fa4c538759d13a3efbfa59747011356950813e6150b9",
-      "start_byte": 619846
+      "start_byte": 577431
     },
     {
       "body_id": "body-6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
-      "end_byte_exclusive": 699181,
+      "end_byte_exclusive": 656766,
       "sha256": "6d15e10a101c6bfff2ab4429ed061bf76c456fc4b23ad6b03e0d0f8377148a21",
-      "start_byte": 621140
+      "start_byte": 578725
     },
     {
       "body_id": "body-6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9",
-      "end_byte_exclusive": 700453,
+      "end_byte_exclusive": 658038,
       "sha256": "6ee769c9ac4dac9abb16b98b1341e9528ff9f4ab685481410d3376d14148f3a9",
-      "start_byte": 699381
-    },
-    {
-      "body_id": "body-7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d",
-      "end_byte_exclusive": 732012,
-      "sha256": "7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d",
-      "start_byte": 700693
+      "start_byte": 656966
     },
     {
       "body_id": "body-743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6",
-      "end_byte_exclusive": 734267,
+      "end_byte_exclusive": 660293,
       "sha256": "743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6",
-      "start_byte": 732234
+      "start_byte": 658260
     },
     {
       "body_id": "body-7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163",
-      "end_byte_exclusive": 743091,
+      "end_byte_exclusive": 669117,
       "sha256": "7774f8b0ab66bfb47ec154ce24a2d6d574febc44a74d940b8a037d1c56756163",
-      "start_byte": 734491
+      "start_byte": 660517
     },
     {
       "body_id": "body-7e1405f51bf00284ff8b7a63ac55a3c87b2b3c78ab13aef90d2541f247f359f3",
-      "end_byte_exclusive": 755403,
+      "end_byte_exclusive": 681429,
       "sha256": "7e1405f51bf00284ff8b7a63ac55a3c87b2b3c78ab13aef90d2541f247f359f3",
-      "start_byte": 743309
+      "start_byte": 669335
     },
     {
       "body_id": "body-7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0",
-      "end_byte_exclusive": 757218,
+      "end_byte_exclusive": 683244,
       "sha256": "7e1efc85a78732a13d7ddfc8b52912da7c8f8d3c6d334624b20e3f3a96297de0",
-      "start_byte": 755657
+      "start_byte": 681683
     },
     {
       "body_id": "body-7e9bc7a59edbc1afcd0349da523ebbf4a251d48d96d8df7e7e21c47d9ec7cdbd",
-      "end_byte_exclusive": 762951,
+      "end_byte_exclusive": 688977,
       "sha256": "7e9bc7a59edbc1afcd0349da523ebbf4a251d48d96d8df7e7e21c47d9ec7cdbd",
-      "start_byte": 757466
+      "start_byte": 683492
     },
     {
       "body_id": "body-7f1e898a923641774eb70e66a8ef5d59105c2403f603e8855b11093ea0a2183b",
-      "end_byte_exclusive": 764292,
+      "end_byte_exclusive": 690318,
       "sha256": "7f1e898a923641774eb70e66a8ef5d59105c2403f603e8855b11093ea0a2183b",
-      "start_byte": 763180
+      "start_byte": 689206
     },
     {
       "body_id": "body-7f92be6c840f2584494d4986060fe7dfe8bbf02d6ab122980fa1d43ffb2ecb0f",
-      "end_byte_exclusive": 765977,
+      "end_byte_exclusive": 692003,
       "sha256": "7f92be6c840f2584494d4986060fe7dfe8bbf02d6ab122980fa1d43ffb2ecb0f",
-      "start_byte": 764497
+      "start_byte": 690523
     },
     {
       "body_id": "body-872d4dac04f9505fd782be74a4ff099208cdbc23fba6df9c0ac73dfdfc5aa482",
-      "end_byte_exclusive": 778338,
+      "end_byte_exclusive": 704364,
       "sha256": "872d4dac04f9505fd782be74a4ff099208cdbc23fba6df9c0ac73dfdfc5aa482",
-      "start_byte": 766214
+      "start_byte": 692240
     },
     {
       "body_id": "body-89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
-      "end_byte_exclusive": 779694,
+      "end_byte_exclusive": 705720,
       "sha256": "89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938",
-      "start_byte": 778565
+      "start_byte": 704591
+    },
+    {
+      "body_id": "body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e",
+      "end_byte_exclusive": 780172,
+      "sha256": "8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e",
+      "start_byte": 705956
     },
     {
       "body_id": "body-8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
-      "end_byte_exclusive": 780672,
+      "end_byte_exclusive": 781150,
       "sha256": "8f196cb13afd271f5e267fd29543fc454596382ad580e7592709492843996ac8",
-      "start_byte": 779953
+      "start_byte": 780431
     },
     {
       "body_id": "body-9133ba7182dfd4dc7c5a3205e2ee6e979fedf299e14020834e718d6aae95a600",
-      "end_byte_exclusive": 793024,
+      "end_byte_exclusive": 793502,
       "sha256": "9133ba7182dfd4dc7c5a3205e2ee6e979fedf299e14020834e718d6aae95a600",
-      "start_byte": 780914
+      "start_byte": 781392
     },
     {
       "body_id": "body-94162c40c663bd96ec1b870e6aba6ef0a43f44c9eb500807e7965e7078f6dc47",
-      "end_byte_exclusive": 794310,
+      "end_byte_exclusive": 794788,
       "sha256": "94162c40c663bd96ec1b870e6aba6ef0a43f44c9eb500807e7965e7078f6dc47",
-      "start_byte": 793240
+      "start_byte": 793718
     },
     {
       "body_id": "body-a2ecb9dee0575d1fbdf990578938b4585da7f0207b9945411bd79e262a8932b9",
-      "end_byte_exclusive": 801353,
+      "end_byte_exclusive": 801831,
       "sha256": "a2ecb9dee0575d1fbdf990578938b4585da7f0207b9945411bd79e262a8932b9",
-      "start_byte": 794555
+      "start_byte": 795033
     },
     {
       "body_id": "body-aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c",
-      "end_byte_exclusive": 802701,
+      "end_byte_exclusive": 803179,
       "sha256": "aca3b49277abcc7886ccb2f115603a9f5b15fc3f96019a10c00f2974098b210c",
-      "start_byte": 801550
+      "start_byte": 802028
     },
     {
       "body_id": "body-adee1e29bb503aeb7bf4fe333e4e1fa1b36674066c01cf6da742248aaa86bb17",
-      "end_byte_exclusive": 803727,
+      "end_byte_exclusive": 804205,
       "sha256": "adee1e29bb503aeb7bf4fe333e4e1fa1b36674066c01cf6da742248aaa86bb17",
-      "start_byte": 802934
+      "start_byte": 803412
     },
     {
       "body_id": "body-ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
-      "end_byte_exclusive": 805042,
+      "end_byte_exclusive": 805520,
       "sha256": "ae48df11a335dc1a615f4f938b69cba73bcf4485c4f97af49b38efb0f216353b",
-      "start_byte": 803927
+      "start_byte": 804405
     },
     {
       "body_id": "body-b72d355c1091618cbb4c3e73703fad37fa5af9318839779824a5c37689033db0",
-      "end_byte_exclusive": 815669,
+      "end_byte_exclusive": 816147,
       "sha256": "b72d355c1091618cbb4c3e73703fad37fa5af9318839779824a5c37689033db0",
-      "start_byte": 805289
+      "start_byte": 805767
     },
     {
       "body_id": "body-be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311",
-      "end_byte_exclusive": 817072,
+      "end_byte_exclusive": 817550,
       "sha256": "be0592a6c76f398356fbf252a4fb43476fb3ca3c45331428c2f4f22c499e8311",
-      "start_byte": 815886
+      "start_byte": 816364
     },
     {
       "body_id": "body-c12cce14144f9122dd42b76f36bc788e8e18ad99bbbe1b9fa926a14761eb89ac",
-      "end_byte_exclusive": 818330,
+      "end_byte_exclusive": 818808,
       "sha256": "c12cce14144f9122dd42b76f36bc788e8e18ad99bbbe1b9fa926a14761eb89ac",
-      "start_byte": 817294
+      "start_byte": 817772
     },
     {
       "body_id": "body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1",
-      "end_byte_exclusive": 838985,
+      "end_byte_exclusive": 839463,
       "sha256": "c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1",
-      "start_byte": 818534
+      "start_byte": 819012
+    },
+    {
+      "body_id": "body-c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4",
+      "end_byte_exclusive": 840650,
+      "sha256": "c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4",
+      "start_byte": 839689
     },
     {
       "body_id": "body-cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
-      "end_byte_exclusive": 840349,
+      "end_byte_exclusive": 842014,
       "sha256": "cfc21f5e8bd655ae997eec916138b707b1d290b83272c02a95c9f821b8c87310",
-      "start_byte": 839233
+      "start_byte": 840898
     },
     {
       "body_id": "body-cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "end_byte_exclusive": 851916,
+      "end_byte_exclusive": 853581,
       "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
-      "start_byte": 840558
+      "start_byte": 842223
     },
     {
       "body_id": "body-dd6f80852d16320c865a2e403ffd1a8b07a0e34c5b37122c0bc2343639ff68e6",
-      "end_byte_exclusive": 869074,
+      "end_byte_exclusive": 870739,
       "sha256": "dd6f80852d16320c865a2e403ffd1a8b07a0e34c5b37122c0bc2343639ff68e6",
-      "start_byte": 852120
+      "start_byte": 853785
     },
     {
       "body_id": "body-e36d917bb0e436e8d6875ba140108f86bf24159d206414a1c2f7c48830476ecb",
-      "end_byte_exclusive": 870399,
+      "end_byte_exclusive": 872064,
       "sha256": "e36d917bb0e436e8d6875ba140108f86bf24159d206414a1c2f7c48830476ecb",
-      "start_byte": 869287
+      "start_byte": 870952
     },
     {
       "body_id": "body-ecc18ea3b4b51610b1a9c102bbffcb92c22f32b3a2688b291ee9063a3861141a",
-      "end_byte_exclusive": 887181,
+      "end_byte_exclusive": 888846,
       "sha256": "ecc18ea3b4b51610b1a9c102bbffcb92c22f32b3a2688b291ee9063a3861141a",
-      "start_byte": 870628
+      "start_byte": 872293
     },
     {
       "body_id": "body-f0911c2e8a88fc68960d126143586e914467bc8e977da6426ddd8fda65c30444",
-      "end_byte_exclusive": 906522,
+      "end_byte_exclusive": 908187,
       "sha256": "f0911c2e8a88fc68960d126143586e914467bc8e977da6426ddd8fda65c30444",
-      "start_byte": 887387
+      "start_byte": 889052
     },
     {
       "body_id": "body-f0fc5d8a9873cafa9263c93ce6dce0170e9dc8d820a3ef8c960792a2ea4db99a",
-      "end_byte_exclusive": 912217,
+      "end_byte_exclusive": 913882,
       "sha256": "f0fc5d8a9873cafa9263c93ce6dce0170e9dc8d820a3ef8c960792a2ea4db99a",
-      "start_byte": 906762
+      "start_byte": 908427
     },
     {
       "body_id": "body-f1aaf45844a32fefb9cf7eca8088bc4fe8ee3c4518ec944c89627ef4881d073b",
-      "end_byte_exclusive": 914028,
+      "end_byte_exclusive": 915693,
       "sha256": "f1aaf45844a32fefb9cf7eca8088bc4fe8ee3c4518ec944c89627ef4881d073b",
-      "start_byte": 912432
+      "start_byte": 914097
     },
     {
       "body_id": "body-f898db982a6260602fed352bb101b4c5be69dcdf8ffd21ab0d504c4e3b01c176",
-      "end_byte_exclusive": 926349,
+      "end_byte_exclusive": 928014,
       "sha256": "f898db982a6260602fed352bb101b4c5be69dcdf8ffd21ab0d504c4e3b01c176",
-      "start_byte": 914256
+      "start_byte": 915921
     },
     {
       "body_id": "body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
-      "end_byte_exclusive": 943293,
+      "end_byte_exclusive": 944958,
       "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
-      "start_byte": 926567
+      "start_byte": 928232
     },
     {
       "body_id": "body-fb96f423fd9118af34e00eea64997d13cc0cd3524a270e3ffb49a9dc2acab8b1",
-      "end_byte_exclusive": 951786,
+      "end_byte_exclusive": 953451,
       "sha256": "fb96f423fd9118af34e00eea64997d13cc0cd3524a270e3ffb49a9dc2acab8b1",
-      "start_byte": 943534
+      "start_byte": 945199
     },
     {
       "body_id": "body-fcc5a0baffb2f1b01b593349b7275518b56621a862f44cbcfbf6bd4476b23461",
-      "end_byte_exclusive": 964124,
+      "end_byte_exclusive": 965789,
       "sha256": "fcc5a0baffb2f1b01b593349b7275518b56621a862f44cbcfbf6bd4476b23461",
-      "start_byte": 952031
+      "start_byte": 953696
     },
     {
       "body_id": "body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123",
-      "end_byte_exclusive": 969737,
+      "end_byte_exclusive": 971402,
       "sha256": "fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123",
-      "start_byte": 964354
+      "start_byte": 966019
     }
   ],
   "catalog_sha256": "b3181f9c4179fed39d71be89492aca7edc94420472713b3bd1cb6d1703321a53",
   "notice": {
-    "bytes": 969754,
+    "bytes": 971419,
     "filename": "THIRD-PARTY-NOTICES.txt",
-    "sha256": "a5faaf40a03fecf5442270a08e7559d2a3c3368f757757a8bf346f4e51feda2a"
+    "sha256": "828efbcdab2a299f80679aacca7af51048d5e073f67af06413979e8c5d4fe639"
   },
   "packages": [
     {
@@ -7844,39 +7844,39 @@
         "title": "Exact original Framework/LICENSES/MPL-2.0.txt"
       },
       {
-        "bytes": 73714,
-        "id": "body-032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4",
+        "bytes": 74216,
+        "id": "body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e",
         "origins": [
           {
-            "bytes": 73714,
+            "bytes": 74216,
             "kind": "source_component",
             "path": "Framework/src/Innvt.Framework.Core/PROVENANCE.md",
-            "sha256": "032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4"
+            "sha256": "8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e"
           }
         ],
-        "path": "sources/body-032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4.txt",
+        "path": "sources/body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e.txt",
         "roles": [
           "source_notice"
         ],
-        "sha256": "032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4",
+        "sha256": "8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e",
         "title": "Exact original Framework/src/Innvt.Framework.Core/PROVENANCE.md"
       },
       {
-        "bytes": 31319,
-        "id": "body-7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d",
+        "bytes": 31904,
+        "id": "body-05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
         "origins": [
           {
-            "bytes": 31319,
+            "bytes": 31904,
             "kind": "source_component",
             "path": "Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md",
-            "sha256": "7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d"
+            "sha256": "05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff"
           }
         ],
-        "path": "sources/body-7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d.txt",
+        "path": "sources/body-05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff.txt",
         "roles": [
           "source_notice"
         ],
-        "sha256": "7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d",
+        "sha256": "05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
         "title": "Exact original Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md"
       },
       {
@@ -8096,21 +8096,21 @@
         "title": "Exact original Framework/NOTICES/Ava.txt"
       },
       {
-        "bytes": 13243,
-        "id": "body-5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2",
+        "bytes": 13708,
+        "id": "body-375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3",
         "origins": [
           {
-            "bytes": 13243,
+            "bytes": 13708,
             "kind": "source_component",
             "path": "Framework/src/Innvt.Framework.Abstractions/PROVENANCE.md",
-            "sha256": "5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2"
+            "sha256": "375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3"
           }
         ],
-        "path": "sources/body-5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2.txt",
+        "path": "sources/body-375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3.txt",
         "roles": [
           "source_notice"
         ],
-        "sha256": "5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2",
+        "sha256": "375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3",
         "title": "Exact original Framework/src/Innvt.Framework.Abstractions/PROVENANCE.md"
       },
       {
@@ -8294,21 +8294,21 @@
         "title": "Innvt Framework Avalonia Desktop provenance record"
       },
       {
-        "bytes": 848,
-        "id": "body-3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c",
+        "bytes": 961,
+        "id": "body-c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4",
         "origins": [
           {
-            "bytes": 848,
+            "bytes": 961,
             "kind": "source_component",
             "path": "Framework/src/Innvt.Framework.Contracts/PROVENANCE.md",
-            "sha256": "3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c"
+            "sha256": "c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4"
           }
         ],
-        "path": "sources/body-3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c.txt",
+        "path": "sources/body-c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4.txt",
         "roles": [
           "source_notice"
         ],
-        "sha256": "3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c",
+        "sha256": "c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4",
         "title": "Framework/src/Innvt.Framework.Contracts/PROVENANCE.md"
       },
       {
@@ -8354,7 +8354,7 @@
           "body-b72d355c1091618cbb4c3e73703fad37fa5af9318839779824a5c37689033db0",
           "body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f",
           "body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
-          "body-032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4",
+          "body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e",
           "body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246",
           "body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1",
           "body-e36d917bb0e436e8d6875ba140108f86bf24159d206414a1c2f7c48830476ecb",
@@ -8410,9 +8410,9 @@
             "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
           },
           {
-            "bytes": 73714,
+            "bytes": 74216,
             "path": "Framework/src/Innvt.Framework.Core/PROVENANCE.md",
-            "sha256": "032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4"
+            "sha256": "8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e"
           },
           {
             "bytes": 11301,
@@ -9126,9 +9126,9 @@
       },
       {
         "body_ids": [
-          "body-5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2",
+          "body-375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3",
           "body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f",
-          "body-032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4",
+          "body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e",
           "body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246",
           "body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1",
           "body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123"
@@ -9176,14 +9176,14 @@
             "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
           },
           {
-            "bytes": 73714,
+            "bytes": 74216,
             "path": "Framework/src/Innvt.Framework.Core/PROVENANCE.md",
-            "sha256": "032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4"
+            "sha256": "8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e"
           },
           {
-            "bytes": 13243,
+            "bytes": 13708,
             "path": "Framework/src/Innvt.Framework.Abstractions/PROVENANCE.md",
-            "sha256": "5531c0b8b59775be4c7fe9910a950d3eb0a70dfdb5d1b91244ecd37b46c53ce2"
+            "sha256": "375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3"
           },
           {
             "bytes": 2416,
@@ -9398,6 +9398,18 @@
             "sha256": "7c82933634c372c785408235c1b8da7adb94900e5e823f7b1592d65baba4faf8"
           },
           {
+            "bytes": 5869,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 5869,
+              "path": "Framework/src/Innvt.Framework.Abstractions/Lifecycle/InnvtDatabaseMigrationContracts.cs",
+              "sha256": "5bc26366f3eeaee136da30bcea23e31c1fa2caa83c346580954f3da442f5bb1f"
+            },
+            "origin": "Wave 37.1 Framework MIT database migration, snapshot guard, and rekey contracts.",
+            "path": "Framework/src/Innvt.Framework.Abstractions/Lifecycle/InnvtDatabaseMigrationContracts.cs",
+            "sha256": "5bc26366f3eeaee136da30bcea23e31c1fa2caa83c346580954f3da442f5bb1f"
+          },
+          {
             "bytes": 1599,
             "license": "MIT",
             "license_evidence": {
@@ -9480,6 +9492,18 @@
             "origin": "Canonical Innvt public source retaining its complete original per-file contributor and derivation notices; see the accompanying project provenance and original notice bodies.",
             "path": "Framework/src/Innvt.Framework.Abstractions/Media/BoundedRasterContracts.cs",
             "sha256": "887e4b2e13eeecef70e173acdbcd6f9f308934a2afaa5bafa97ea527881d1c7a"
+          },
+          {
+            "bytes": 9668,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 9668,
+              "path": "Framework/src/Innvt.Framework.Abstractions/Onboarding/InnvtBackupDestinationMigrationContracts.cs",
+              "sha256": "ee367f97ab69a46f2188f0b50b9d75b8729eaa3407e5f6b59adcbd4e54fad988"
+            },
+            "origin": "Wave 38 Framework MIT backup destination migration, conflict resolution, and recovery contracts.",
+            "path": "Framework/src/Innvt.Framework.Abstractions/Onboarding/InnvtBackupDestinationMigrationContracts.cs",
+            "sha256": "ee367f97ab69a46f2188f0b50b9d75b8729eaa3407e5f6b59adcbd4e54fad988"
           },
           {
             "bytes": 9988,
@@ -9912,18 +9936,6 @@
             "origin": "Canonical Innvt public source retaining its complete original per-file contributor and derivation notices; see the accompanying project provenance and original notice bodies.",
             "path": "Framework/src/Innvt.Framework.Abstractions/Transport/AdmittedHttpContracts.cs",
             "sha256": "e5f08fbf8a9130c9f76acf1199ddc89be1a819fd9578c9eafafe19c089964523"
-          },
-          {
-            "bytes": 5869,
-            "license": "MIT",
-            "license_evidence": {
-              "bytes": 5869,
-              "path": "Framework/src/Innvt.Framework.Abstractions/Lifecycle/InnvtDatabaseMigrationContracts.cs",
-              "sha256": "5bc26366f3eeaee136da30bcea23e31c1fa2caa83c346580954f3da442f5bb1f"
-            },
-            "origin": "Wave 37.1 Framework MIT database migration, snapshot guard, and rekey contracts.",
-            "path": "Framework/src/Innvt.Framework.Abstractions/Lifecycle/InnvtDatabaseMigrationContracts.cs",
-            "sha256": "5bc26366f3eeaee136da30bcea23e31c1fa2caa83c346580954f3da442f5bb1f"
           }
         ]
       },
@@ -9934,7 +9946,7 @@
           "body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
           "body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246",
           "body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1",
-          "body-7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d",
+          "body-05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff",
           "body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
           "body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123"
         ],
@@ -9987,9 +9999,9 @@
             "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
           },
           {
-            "bytes": 73714,
+            "bytes": 74216,
             "path": "Framework/src/Innvt.Framework.Core/PROVENANCE.md",
-            "sha256": "032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4"
+            "sha256": "8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e"
           },
           {
             "bytes": 1574,
@@ -10002,9 +10014,9 @@
             "sha256": "53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e"
           },
           {
-            "bytes": 31319,
+            "bytes": 31904,
             "path": "Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md",
-            "sha256": "7155bf35a9a604e58901bb7d640d8d134e5d27ca9dde2d3d7e35a8c9ed1ed18d"
+            "sha256": "05b43d9f181487e984388b5c27c8ea2213a9e0b8ced6949101a5da25b8ef41ff"
           }
         ],
         "reference_ids": [
@@ -10290,16 +10302,28 @@
             "sha256": "5b1589fa873c4d9c31bccb294185814b68a196e7ba6338241ce465e8636edb79"
           },
           {
-            "bytes": 24807,
+            "bytes": 65426,
             "license": "MIT",
             "license_evidence": {
-              "bytes": 24807,
+              "bytes": 65426,
+              "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtBackupDestinationSettingsView.cs",
+              "sha256": "aa891139696a983fd42a658fd8e5fa5843d4a4a12684973860a7e8319d2cdd5d"
+            },
+            "origin": "Wave 38 Framework MIT Settings backup destination switcher, progress sheet, and 3-way conflict UI control.",
+            "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtBackupDestinationSettingsView.cs",
+            "sha256": "aa891139696a983fd42a658fd8e5fa5843d4a4a12684973860a7e8319d2cdd5d"
+          },
+          {
+            "bytes": 25669,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 25669,
               "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtBackupPreferenceStep.cs",
-              "sha256": "91da63548a5118700cee267023ff08c05b93db4b4f68259afb99fc4b5208c43b"
+              "sha256": "266cb913adb7f4dd7fc4f0871050a654e86344d0e623dc0342328786e0fb8e6e"
             },
             "origin": "Wave 33 Framework shared onboarding, expandable agreement, What's New, and encrypted backup preference source retaining original SPDX header and component provenance.",
             "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtBackupPreferenceStep.cs",
-            "sha256": "91da63548a5118700cee267023ff08c05b93db4b4f68259afb99fc4b5208c43b"
+            "sha256": "266cb913adb7f4dd7fc4f0871050a654e86344d0e623dc0342328786e0fb8e6e"
           },
           {
             "bytes": 21554,
@@ -10314,16 +10338,28 @@
             "sha256": "a3003abd0c64db7b44bcc610692703563e5225a73a5bcea8ff3aa33f8d36e735"
           },
           {
-            "bytes": 33401,
+            "bytes": 34282,
             "license": "MIT",
             "license_evidence": {
-              "bytes": 33401,
+              "bytes": 34282,
               "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtOnboardingFlowHost.cs",
-              "sha256": "deb0c6948859c463a090090fc9cc7883797f39280c06efcbbf4e408864e8aca3"
+              "sha256": "deb4497bb42e7d972a8ea443f960bf5a90593316e088d804876941641306bdef"
             },
             "origin": "Wave 33 Framework shared onboarding, expandable agreement, What's New, and encrypted backup preference source retaining original SPDX header and component provenance.",
             "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtOnboardingFlowHost.cs",
-            "sha256": "deb0c6948859c463a090090fc9cc7883797f39280c06efcbbf4e408864e8aca3"
+            "sha256": "deb4497bb42e7d972a8ea443f960bf5a90593316e088d804876941641306bdef"
+          },
+          {
+            "bytes": 6164,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 6164,
+              "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtStartupGateOverlayHost.cs",
+              "sha256": "bb7d62c5dd7257ce9f5403c667a4757d3be06846cd707a739a76a2bef062c7e7"
+            },
+            "origin": "Wave 34 Framework MIT calm zero-flash onboarding gate overlay control.",
+            "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtStartupGateOverlayHost.cs",
+            "sha256": "bb7d62c5dd7257ce9f5403c667a4757d3be06846cd707a739a76a2bef062c7e7"
           },
           {
             "bytes": 18452,
@@ -10482,16 +10518,16 @@
             "sha256": "ce20d3966f2cd48fb246ffdaf59844f9637b77eed3b8979d3537a36d11897a11"
           },
           {
-            "bytes": 14345,
+            "bytes": 24861,
             "license": "MIT",
             "license_evidence": {
-              "bytes": 14345,
+              "bytes": 24861,
               "path": "Framework/src/Innvt.Framework.Avalonia/Presentation/InnvtOverlayDragHelper.cs",
-              "sha256": "20efcf1b0043ea82c5de8b8c14432a1812cc7eac677fc2f6aca28e2dbc0f9546"
+              "sha256": "53a682b7e02b727c310309c18c06e98b689ca460e11e9de66f13c65df2f0a1be"
             },
             "origin": "Canonical Innvt source retaining its original per-file contributor and derivation notices; see the accompanying project provenance and original notice bodies.",
             "path": "Framework/src/Innvt.Framework.Avalonia/Presentation/InnvtOverlayDragHelper.cs",
-            "sha256": "20efcf1b0043ea82c5de8b8c14432a1812cc7eac677fc2f6aca28e2dbc0f9546"
+            "sha256": "53a682b7e02b727c310309c18c06e98b689ca460e11e9de66f13c65df2f0a1be"
           },
           {
             "bytes": 7382,
@@ -10888,18 +10924,6 @@
             "origin": "Wave 9B Framework source retaining original per-file Apache-2.0 SPDX header and component provenance; compilation, packaging and native validation remain separate.",
             "path": "Framework/src/Innvt.Framework.Avalonia/Themes/StatusTag.axaml",
             "sha256": "4e308555a1e5212c3131452043b22d35a672ccb755b4ddb4fb9fe41ce4e3ff3e"
-          },
-          {
-            "bytes": 6164,
-            "license": "MIT",
-            "license_evidence": {
-              "bytes": 6164,
-              "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtStartupGateOverlayHost.cs",
-              "sha256": "bb7d62c5dd7257ce9f5403c667a4757d3be06846cd707a739a76a2bef062c7e7"
-            },
-            "origin": "Wave 34 Framework MIT calm zero-flash onboarding gate overlay control.",
-            "path": "Framework/src/Innvt.Framework.Avalonia/Controls/Onboarding/InnvtStartupGateOverlayHost.cs",
-            "sha256": "bb7d62c5dd7257ce9f5403c667a4757d3be06846cd707a739a76a2bef062c7e7"
           }
         ]
       },
@@ -11106,7 +11130,7 @@
       {
         "body_ids": [
           "body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
-          "body-3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c"
+          "body-c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4"
         ],
         "description": "Apache-2.0 public interface and contract layer (Innvt.Framework.Contracts); original SPDX headers and provenance retained.",
         "id": "Innvt.Framework.Contracts",
@@ -11131,9 +11155,9 @@
         },
         "provenance_inputs": [
           {
-            "bytes": 848,
+            "bytes": 961,
             "path": "Framework/src/Innvt.Framework.Contracts/PROVENANCE.md",
-            "sha256": "3eab6bf6bf57e6d53d4e3783d5bdc030b335d335d804246c6c8b4ea89d5a902c"
+            "sha256": "c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4"
           },
           {
             "bytes": 11301,
@@ -11178,6 +11202,18 @@
             "origin": "Apache-2.0 public contract source (Innvt.Framework.Contracts) retaining original SPDX header and provenance.",
             "path": "Framework/src/Innvt.Framework.Contracts/Native/ava.h",
             "sha256": "f2a25b3eb28680fa637385166370b5a77bca33922351ddae1b0b5e6ade420f1b"
+          },
+          {
+            "bytes": 43841,
+            "license": "Apache-2.0",
+            "license_evidence": {
+              "bytes": 43841,
+              "path": "Framework/src/Innvt.Framework.Contracts/Onboarding/InnvtContractBackupMigration.cs",
+              "sha256": "1828c4a31dcdfbd36ec378fc88aa73799c22469cdeae69436a1b6eebbf6b9c7c"
+            },
+            "origin": "Wave 38 Apache-2.0 public OpenSource backup migration conflict and preference contracts.",
+            "path": "Framework/src/Innvt.Framework.Contracts/Onboarding/InnvtContractBackupMigration.cs",
+            "sha256": "1828c4a31dcdfbd36ec378fc88aa73799c22469cdeae69436a1b6eebbf6b9c7c"
           },
           {
             "bytes": 6704,
@@ -11395,7 +11431,7 @@
           "body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f",
           "body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e",
           "body-743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6",
-          "body-032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4",
+          "body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e",
           "body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246",
           "body-c12cce14144f9122dd42b76f36bc788e8e18ad99bbbe1b9fa926a14761eb89ac",
           "body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1",
@@ -11454,9 +11490,9 @@
             "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
           },
           {
-            "bytes": 73714,
+            "bytes": 74216,
             "path": "Framework/src/Innvt.Framework.Core/PROVENANCE.md",
-            "sha256": "032184efd5f75541bf52ed4ae356117fa08c0f36f5537d44b076870a8dc7bcc4"
+            "sha256": "8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e"
           },
           {
             "bytes": 10413,
@@ -12238,6 +12274,18 @@
             "sha256": "daa14b7f0795ee3f339cf834108cd770b94958ac11827f35071f69547fec0450"
           },
           {
+            "bytes": 62914,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 62914,
+              "path": "Framework/src/Innvt.Framework.Core/Onboarding/InnvtBackupDestinationMigrationCoordinator.cs",
+              "sha256": "547562eeedbdd089c0106c48e72931498afcfad01adece8073abee963ac7aeb0"
+            },
+            "origin": "Wave 38 Framework MIT transactional backup destination migration coordinator and crash recovery.",
+            "path": "Framework/src/Innvt.Framework.Core/Onboarding/InnvtBackupDestinationMigrationCoordinator.cs",
+            "sha256": "547562eeedbdd089c0106c48e72931498afcfad01adece8073abee963ac7aeb0"
+          },
+          {
             "bytes": 13160,
             "license": "MIT",
             "license_evidence": {
@@ -12430,6 +12478,18 @@
             "sha256": "6741430bba51e0cbe1694b97921de6f0d3199055d21fbaf08325b7ad4458979e"
           },
           {
+            "bytes": 6323,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 6323,
+              "path": "Framework/src/Innvt.Framework.Core/Protection/CustodyUpgradeMasterKeyProvider.cs",
+              "sha256": "878b41837595ceabb16c8fd50a4247cb10498d2ba94317d3479aaa18a25f58a5"
+            },
+            "origin": "Wave 35 Framework MIT seamless ad-hoc 0600 to signed OS custody master key upgrade wrapper.",
+            "path": "Framework/src/Innvt.Framework.Core/Protection/CustodyUpgradeMasterKeyProvider.cs",
+            "sha256": "878b41837595ceabb16c8fd50a4247cb10498d2ba94317d3479aaa18a25f58a5"
+          },
+          {
             "bytes": 11898,
             "license": "MIT",
             "license_evidence": {
@@ -12524,6 +12584,30 @@
             "origin": "Canonical Innvt source retaining its original per-file contributor and derivation notices; see the accompanying project provenance and original notice bodies.",
             "path": "Framework/src/Innvt.Framework.Core/Recovery/FormRecoverySession.cs",
             "sha256": "7a26dae53e514ffb211137044c458450bd52637a7fe211c63a22da115d4b01c1"
+          },
+          {
+            "bytes": 30041,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 30041,
+              "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseMigrationRunner.cs",
+              "sha256": "7fc07799dfb3998b4a62b13a09cfe937db9225619989861ce1467bb6e6df5920"
+            },
+            "origin": "Wave 37.1 Framework MIT zero-loss pre-migration snapshot guard and ordered migration runner.",
+            "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseMigrationRunner.cs",
+            "sha256": "7fc07799dfb3998b4a62b13a09cfe937db9225619989861ce1467bb6e6df5920"
+          },
+          {
+            "bytes": 2059,
+            "license": "MIT",
+            "license_evidence": {
+              "bytes": 2059,
+              "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseRekeyCoordinator.cs",
+              "sha256": "4f003f275c151e3194bc4d0eed6ffee201465fc208e2211d4ab03614902e2c34"
+            },
+            "origin": "Wave 35 Framework MIT atomic SQLCipher rekey coordinator.",
+            "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseRekeyCoordinator.cs",
+            "sha256": "4f003f275c151e3194bc4d0eed6ffee201465fc208e2211d4ab03614902e2c34"
           },
           {
             "bytes": 7162,
@@ -12728,42 +12812,6 @@
             "origin": "Exact independently authored Innvt Apache-2.0 PUBLIC445 source; keep original header, shared grant and current Core provenance. Source distribution only; no Kanakkupilla callsite or original lifetime/runtime/funding authority.",
             "path": "Framework/src/Innvt.Framework.Core/Web/AbsoluteWebAddressAnalyzer.cs",
             "sha256": "7bb81bf6ce2fea1e0c95b69c2340f0e0fd77dec0e03e72c77ca21bf597cde341"
-          },
-          {
-            "bytes": 6323,
-            "license": "MIT",
-            "license_evidence": {
-              "bytes": 6323,
-              "path": "Framework/src/Innvt.Framework.Core/Protection/CustodyUpgradeMasterKeyProvider.cs",
-              "sha256": "878b41837595ceabb16c8fd50a4247cb10498d2ba94317d3479aaa18a25f58a5"
-            },
-            "origin": "Wave 35 Framework MIT seamless ad-hoc 0600 to signed OS custody master key upgrade wrapper.",
-            "path": "Framework/src/Innvt.Framework.Core/Protection/CustodyUpgradeMasterKeyProvider.cs",
-            "sha256": "878b41837595ceabb16c8fd50a4247cb10498d2ba94317d3479aaa18a25f58a5"
-          },
-          {
-            "bytes": 30041,
-            "license": "MIT",
-            "license_evidence": {
-              "bytes": 30041,
-              "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseMigrationRunner.cs",
-              "sha256": "7fc07799dfb3998b4a62b13a09cfe937db9225619989861ce1467bb6e6df5920"
-            },
-            "origin": "Wave 37.1 Framework MIT zero-loss pre-migration snapshot guard and ordered migration runner.",
-            "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseMigrationRunner.cs",
-            "sha256": "7fc07799dfb3998b4a62b13a09cfe937db9225619989861ce1467bb6e6df5920"
-          },
-          {
-            "bytes": 2059,
-            "license": "MIT",
-            "license_evidence": {
-              "bytes": 2059,
-              "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseRekeyCoordinator.cs",
-              "sha256": "4f003f275c151e3194bc4d0eed6ffee201465fc208e2211d4ab03614902e2c34"
-            },
-            "origin": "Wave 35 Framework MIT atomic SQLCipher rekey coordinator.",
-            "path": "Framework/src/Innvt.Framework.Core/Recovery/InnvtDatabaseRekeyCoordinator.cs",
-            "sha256": "4f003f275c151e3194bc4d0eed6ffee201465fc208e2211d4ab03614902e2c34"
           }
         ]
       },
@@ -14755,17 +14803,17 @@
         ],
         "source_identity": {
           "archive": {
-            "bytes": 3240477,
-            "path": "corresponding-source/kanakkupilla-wave49-20270102-corresponding-source.zip",
-            "sha256": "619834ae4ffeea8fd7d80394fc28fc057f80854248e90f8cb5fa87b1c9664846"
+            "bytes": 3291324,
+            "path": "corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip",
+            "sha256": "b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5"
           },
           "commit": null,
           "kind": "distributed_bundle",
           "repository": null,
-          "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave49-20270102-corresponding-source.zip. Verify archive SHA-256 619834ae4ffeea8fd7d80394fc28fc057f80854248e90f8cb5fa87b1c9664846 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
+          "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip. Verify archive SHA-256 b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
           "source_url": null,
           "status": "admitted",
-          "version": "0.2.2+wave49.20270102.619834ae"
+          "version": "0.2.2+wave50.20270102.b315569a"
         },
         "staged_generated_candidate": {
           "bytes": 3624,
@@ -14775,7 +14823,7 @@
         }
       }
     ],
-    "manifest_sha256": "365cd68ee8a19d06773d94a4829b8a929bd0ff4ff1a030847390b897377fffee",
+    "manifest_sha256": "5e468fcfb9a53af757eeaf8c7a878748bf31d7a00101b46e3e486275203ecb47",
     "owned_package_sources": [
       {
         "assembly_version": "3.0.5.3129",
@@ -15048,14 +15096,14 @@
         ],
         "source_identity": {
           "archive": {
-            "bytes": 3240477,
-            "path": "corresponding-source/kanakkupilla-wave49-20270102-corresponding-source.zip",
-            "sha256": "619834ae4ffeea8fd7d80394fc28fc057f80854248e90f8cb5fa87b1c9664846"
+            "bytes": 3291324,
+            "path": "corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip",
+            "sha256": "b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5"
           },
           "commit": null,
           "kind": "distributed_bundle",
           "repository": null,
-          "retrieval_instruction": "The matching Innvt-owned SQLitePCLRaw.core source is supplied inside packaging/licenses/corresponding-source/kanakkupilla-wave49-20270102-corresponding-source.zip at Framework/third_party/SQLitePCLRaw.Core/. Verify archive SHA-256 619834ae4ffeea8fd7d80394fc28fc057f80854248e90f8cb5fa87b1c9664846 before extraction; preserve original Apache-2.0 licence and NOTICE.",
+          "retrieval_instruction": "The matching Innvt-owned SQLitePCLRaw.core source is supplied inside packaging/licenses/corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip at Framework/third_party/SQLitePCLRaw.Core/. Verify archive SHA-256 b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5 before extraction; preserve original Apache-2.0 licence and NOTICE.",
           "source_url": null,
           "status": "admitted",
           "version": "3.0.6-innvt.owned2"
@@ -15069,17 +15117,17 @@
     ],
     "source_identity": {
       "archive": {
-        "bytes": 3240477,
-        "path": "corresponding-source/kanakkupilla-wave49-20270102-corresponding-source.zip",
-        "sha256": "619834ae4ffeea8fd7d80394fc28fc057f80854248e90f8cb5fa87b1c9664846"
+        "bytes": 3291324,
+        "path": "corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip",
+        "sha256": "b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5"
       },
       "commit": null,
       "kind": "distributed_bundle",
       "repository": null,
-      "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave49-20270102-corresponding-source.zip. Verify archive SHA-256 619834ae4ffeea8fd7d80394fc28fc057f80854248e90f8cb5fa87b1c9664846 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
+      "retrieval_instruction": "The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave50-20270102-corresponding-source.zip. Verify archive SHA-256 b315569a65115b6b5885d579e85e334ef8a86751fe97df0c4684199bf690cbb5 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.",
       "source_url": null,
       "status": "admitted",
-      "version": "0.2.2+wave49.20270102.619834ae"
+      "version": "0.2.2+wave50.20270102.b315569a"
     }
   },
   "supplemental_components": [

@@ -57,5 +57,62 @@ internal static class Wave33FrameworkBridge
                 item.ResolvedDirectoryPath,
                 item.IsComingSoon))
             .ToArray();
+
+    public static AppBackupOldDestinationDisposition FromFrameworkOldDisposition(InnvtBackupOldDestinationDisposition disposition)
+        => disposition == InnvtBackupOldDestinationDisposition.KeepOldCopy
+            ? AppBackupOldDestinationDisposition.KeepOldCopy
+            : AppBackupOldDestinationDisposition.RemoveAfterVerifiedCommit;
+
+    public static AppBackupTargetConflictResolution FromFrameworkConflictResolution(InnvtBackupTargetConflictResolution resolution) => resolution switch
+    {
+        InnvtBackupTargetConflictResolution.OverwriteTargetWithCurrent => AppBackupTargetConflictResolution.OverwriteTargetWithCurrent,
+        InnvtBackupTargetConflictResolution.RestoreFromExistingTarget => AppBackupTargetConflictResolution.RestoreFromExistingTarget,
+        InnvtBackupTargetConflictResolution.Cancel => AppBackupTargetConflictResolution.Cancel,
+        _ => AppBackupTargetConflictResolution.Prompt,
+    };
+
+    public static InnvtBackupConflictInfo ToFrameworkConflict(AppBackupConflictSummary conflict) => new(
+        conflict.TargetDirectoryPath,
+        conflict.HasManifest,
+        null,
+        conflict.IsVerifiedIntact,
+        conflict.KeyFingerprintMatches,
+        conflict.TotalSizeBytes,
+        conflict.FileCount,
+        conflict.SummaryText);
+
+    public static InnvtBackupMigrationResult ToFrameworkMigrationResult(AppBackupSwitchOutcome outcome) => new()
+    {
+        Status = outcome.Status switch
+        {
+            AppBackupMigrationStatus.Succeeded => InnvtBackupMigrationStatus.Succeeded,
+            AppBackupMigrationStatus.CompletedWithCleanupWarning => InnvtBackupMigrationStatus.CompletedWithCleanupWarning,
+            AppBackupMigrationStatus.AlreadyActive => InnvtBackupMigrationStatus.AlreadyActive,
+            AppBackupMigrationStatus.TargetBackupConflict => InnvtBackupMigrationStatus.TargetBackupConflict,
+            AppBackupMigrationStatus.Cancelled => InnvtBackupMigrationStatus.Cancelled,
+            AppBackupMigrationStatus.DestinationUnavailable => InnvtBackupMigrationStatus.DestinationUnavailable,
+            AppBackupMigrationStatus.PermissionDenied => InnvtBackupMigrationStatus.PermissionDenied,
+            AppBackupMigrationStatus.ReadOnlyVolume => InnvtBackupMigrationStatus.ReadOnlyVolume,
+            AppBackupMigrationStatus.VolumeDisconnected => InnvtBackupMigrationStatus.VolumeDisconnected,
+            AppBackupMigrationStatus.InsufficientSpace => InnvtBackupMigrationStatus.InsufficientSpace,
+            AppBackupMigrationStatus.InvalidNestedOrLiveVaultPath => InnvtBackupMigrationStatus.InvalidNestedOrLiveVaultPath,
+            AppBackupMigrationStatus.SourceCloudFilesNotDownloaded => InnvtBackupMigrationStatus.SourceCloudFilesNotDownloaded,
+            AppBackupMigrationStatus.KeyFingerprintMismatch => InnvtBackupMigrationStatus.KeyFingerprintMismatch,
+            AppBackupMigrationStatus.VerificationFailed => InnvtBackupMigrationStatus.VerificationFailed,
+            AppBackupMigrationStatus.ConcurrentOperationInProgress => InnvtBackupMigrationStatus.ConcurrentOperationInProgress,
+            _ => InnvtBackupMigrationStatus.Failed,
+        },
+        Message = outcome.Message,
+        ActiveEndpoint = string.IsNullOrWhiteSpace(outcome.ActiveDirectoryPath)
+            ? null
+            : new InnvtBackupEndpoint(
+                ToFrameworkProvider(outcome.ActiveProvider),
+                outcome.ActiveDirectoryPath,
+                ToFrameworkCadence(outcome.ActiveCadence)),
+        Conflict = outcome.Conflict is null ? null : ToFrameworkConflict(outcome.Conflict),
+        AsyncCloudSyncNote = outcome.AsyncCloudSyncNote,
+        CleanupWarning = outcome.CleanupWarning,
+        RolledBackCleanly = outcome.RolledBackCleanly,
+    };
 #endif
 }

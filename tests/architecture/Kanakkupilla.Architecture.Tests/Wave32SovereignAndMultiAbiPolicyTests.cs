@@ -101,7 +101,7 @@ public sealed class Wave32SovereignAndMultiAbiPolicyTests
     {
         using var publicSourcePolicy = JsonDocument.Parse(RepositoryFiles.Read("scripts/public-source.json"));
         var frameworkControlSha = publicSourcePolicy.RootElement.GetProperty("frameworkControlSha256").GetString();
-        Assert.Equal("f6781597a657a43bbc089f5c6d05528a355ef0c3d472589bbaee26f45978679f", frameworkControlSha);
+        Assert.Equal("2ff6ef3945684197589b3dafef1a7584f4f19f52682ffe15248fb21be9c1394a", frameworkControlSha);
 
         var agendaView = RepositoryFiles.Read("src/Kanakkupilla.UI/Features/Agenda/UnifiedAgendaView.axaml");
         Assert.Contains("CalendarHostConfiguration.Default", agendaView, StringComparison.Ordinal);

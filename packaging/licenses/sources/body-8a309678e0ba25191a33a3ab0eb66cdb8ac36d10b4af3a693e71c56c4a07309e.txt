@@ -628,6 +628,11 @@ productivity mutation reconciliation without external I/O or breaking consumer c
 - `Onboarding/InnvtOnboardingStateStore.cs`: implements `InnvtOnboardingGate.ResetForFreshStart()`
   (clearing persisted file/vault state and resetting in-memory `_currentState`) and routes profiles with
   missing or `legacy-*` `TermsAcceptedVersion` directly to `InnvtStartupRouteDecision.FirstTimeOnboarding`.
+- `Onboarding/InnvtBackupDestinationMigrationCoordinator.cs` (`SPDX-License-Identifier: MIT`, Wave 38):
+  adds cross-platform `FileSystemBackupDestinationProbe`, `FileBackupMigrationJournalStore`, and
+  `InnvtBackupDestinationMigrationCoordinator` supporting Local/Cloud/Custom switching with
+  canonical path/symlink no-op detection, write/space/overlap/cloud-stub guards, 3-way target backup
+  conflict resolution, stage-verify-commit-clean transactionality, crash recovery, and Move vs KeepOldCopy.
 
 ## Wave 35 — Zero-Loss Automatic Migrations, Snapshot Restore, Custody Upgrade & Re-Keying
 

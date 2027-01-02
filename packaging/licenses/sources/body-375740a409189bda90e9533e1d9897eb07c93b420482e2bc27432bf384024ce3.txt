@@ -199,6 +199,11 @@ Independently authored MIT contracts, Copyright (c) 2026 Innvt contributors.
 - `Onboarding/InnvtOnboardingContracts.cs`: adds `InnvtOnboardingState.RequiresInitialTermsAcceptance`
   (flagging missing or `legacy-*` accepted-terms markers), `IInnvtOnboardingGate.ResetForFreshStart()`,
   and Wave 37 structured `InnvtTermsHighlight` bullets for Google-style onboarding Terms disclosures.
+- `Onboarding/InnvtBackupDestinationMigrationContracts.cs` (`SPDX-License-Identifier: MIT`,
+  Wave 38): defines cross-platform live backup destination switching contracts
+  (`IBackupDestinationProbe`, `IBackupSnapshotTransferAdapter`, `IBackupMigrationJournalStore`,
+  `IBackupScheduledSyncPauseHandle`, `InnvtBackupMigrationRequest`, `InnvtBackupMigrationResult`,
+  `InnvtBackupConflictInfo`, `InnvtBackupArchiveManifest`, and `InnvtBackupMigrationJournalEntry`).
 
 ## Wave 35 — Zero-Loss Database Migration, Rekey & Key Custody Transfer Contracts
 

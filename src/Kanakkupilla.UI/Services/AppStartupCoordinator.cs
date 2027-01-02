@@ -174,6 +174,21 @@ public sealed class AppStartupCoordinator : IAppStartupCoordinator
                     await dbInit.InitializeSchemaAsync(timeout.Token);
                     _readinessReporter.Mark("database-ready");
 
+                    var backupMigration = scope.ServiceProvider.GetService<IBackupDestinationMigrationService>();
+                    if (backupMigration is not null)
+                    {
+                        try
+                        {
+                            var cleaned = await backupMigration.RecoverInterruptedMigrationAsync(timeout.Token);
+                            if (cleaned > 0)
+                                _logger.LogInformation("Recovered interrupted backup migration and cleaned {Count} staging item(s).", cleaned);
+                        }
+                        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+                        {
+                            _logger.LogWarning(ex, "Interrupted backup migration recovery deferred; will retry on next launch.");
+                        }
+                    }
+
                     var setup = scope.ServiceProvider.GetRequiredService<IPhaseOneSetupService>();
                     var preferences = await setup.GetStartupPreferencesAsync(timeout.Token);
                     var setupStatus = await setup.GetStatusAsync(timeout.Token);

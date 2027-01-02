@@ -40,6 +40,7 @@ public partial class SettingsViewModel : ViewModelBase
     private readonly ILiveExchangeRateSession? _liveExchangeRateSession;
     private readonly IOnboardingExperienceService? _onboardingExperience;
     private readonly IAppOverlayCoordinator? _overlayCoordinator;
+    private readonly IBackupDestinationMigrationService? _backupMigrationService;
     private LocalNotificationAuthorizationStatus _notificationAuthorizationStatus =
         LocalNotificationAuthorizationStatus.Unsupported;
     private IUserFile? _selectedBackupFile;
@@ -323,6 +324,15 @@ public partial class SettingsViewModel : ViewModelBase
     [ObservableProperty]
     private IReadOnlyList<AppBackupDestinationOption> _detectedBackupLocations = [];
 
+    [ObservableProperty]
+    private string _preferredBackupResolvedDirectory = string.Empty;
+
+    [ObservableProperty]
+    private DateTimeOffset? _lastBackupUtc;
+
+    [ObservableProperty]
+    private long? _lastBackupSizeBytes;
+
     public string CurrentVersionLabel =>
         $"Version {_onboardingExperience?.CurrentAppVersion ?? "0.2.2"} · Terms {_onboardingExperience?.CurrentTermsVersion ?? OnboardingExperienceServiceDefaultTermsVersion}";
 
@@ -380,10 +390,12 @@ public partial class SettingsViewModel : ViewModelBase
         ISovereignBaselineService? sovereignBaseline = null,
         IHostTopLevelAccessor? hostTopLevels = null,
         IOnboardingExperienceService? onboardingExperience = null,
-        IAppOverlayCoordinator? overlayCoordinator = null)
+        IAppOverlayCoordinator? overlayCoordinator = null,
+        [FromKeyedServices(LocalDataServiceKeys.Ui)] IBackupDestinationMigrationService? backupMigrationService = null)
     {
         _onboardingExperience = onboardingExperience;
         _overlayCoordinator = overlayCoordinator;
+        _backupMigrationService = backupMigrationService;
         _appearance = new(this, new SettingsAppearancePresentation("Light", null,
             IFontScalePreferenceService.DefaultScale, false,
             "Financial amounts are visible in the app.", string.Empty, false));
@@ -448,6 +460,7 @@ public partial class SettingsViewModel : ViewModelBase
             await ReadDatabaseSizeAsync(navigationVersion);
             if (!IsOriginalAppearance(original)) return;
             RefreshBackupDestinationState();
+            await RefreshBackupMetadataAsync(navigationVersion);
         }
         catch (Exception first)
         {
@@ -1830,6 +1843,113 @@ public partial class SettingsViewModel : ViewModelBase
     public void ResetBackupDestinationToLocal()
         => SaveBackupDestinationSelection(AppBackupProvider.LocalOnly, null, AppBackupCadence.Daily);
 
+    public async Task<AppBackupSwitchOutcome> SwitchBackupDestinationAsync(
+        AppBackupSwitchRequest request,
+        IProgress<AppBackupMigrationProgress>? progress = null,
+        CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(request);
+        if (request.TargetProvider == AppBackupProvider.InnvtOneFuture)
+        {
+            var current = _onboardingExperience?.GetSnapshot();
+            var unavailableMsg = "Innvt One Cloud Sync is coming soon as an optional paid subscription. Select a free device or drive folder.";
+            BackupStatus = unavailableMsg;
+            return new AppBackupSwitchOutcome(
+                AppBackupMigrationStatus.DestinationUnavailable,
+                unavailableMsg,
+                current?.BackupProvider ?? PreferredBackupProvider,
+                current?.ResolvedBackupDirectory ?? PreferredBackupResolvedDirectory,
+                current?.BackupCadence ?? PreferredBackupCadence);
+        }
+
+        if (_backupMigrationService is null)
+        {
+            if (request.ConflictResolution == AppBackupTargetConflictResolution.Cancel)
+            {
+                var cancelOutcome = new AppBackupSwitchOutcome(
+                    AppBackupMigrationStatus.Cancelled,
+                    "Backup destination switch cancelled. Your existing backup remains unchanged.",
+                    PreferredBackupProvider,
+                    PreferredBackupResolvedDirectory,
+                    PreferredBackupCadence,
+                    RolledBackCleanly: true);
+                BackupStatus = cancelOutcome.Message;
+                return cancelOutcome;
+            }
+
+            SaveBackupDestinationSelection(request.TargetProvider, request.CustomFolderPath, request.Cadence);
+            var resolvedDir = string.IsNullOrWhiteSpace(PreferredBackupResolvedDirectory)
+                ? PreferredBackupCustomPath
+                : PreferredBackupResolvedDirectory;
+            return new AppBackupSwitchOutcome(
+                AppBackupMigrationStatus.Succeeded,
+                BackupStatus,
+                PreferredBackupProvider,
+                resolvedDir,
+                PreferredBackupCadence,
+                LastBackupUtc: LastBackupUtc,
+                LastBackupSizeBytes: LastBackupSizeBytes);
+        }
+
+        var outcome = await _backupMigrationService.SwitchBackupDestinationAsync(request, progress, ct);
+        RefreshBackupDestinationState();
+        if (outcome.LastBackupUtc is not null)
+            LastBackupUtc = outcome.LastBackupUtc;
+        if (outcome.LastBackupSizeBytes is not null)
+            LastBackupSizeBytes = outcome.LastBackupSizeBytes;
+        BackupStatus = string.IsNullOrWhiteSpace(outcome.AsyncCloudSyncNote)
+            ? outcome.Message
+            : $"{outcome.Message} {outcome.AsyncCloudSyncNote}";
+        if (outcome.IsSuccess)
+            await ReadDatabaseSizeAsync(_navigationVersion);
+        return outcome;
+    }
+
+    public async Task<AppBackupSwitchOutcome> RunBackupNowAsync(CancellationToken ct = default)
+    {
+        if (_backupMigrationService is null)
+        {
+            TryWriteConfiguredBackupManifest();
+            return new AppBackupSwitchOutcome(
+                AppBackupMigrationStatus.DestinationUnavailable,
+                "Live snapshot backup service is not active in this session.",
+                PreferredBackupProvider,
+                PreferredBackupResolvedDirectory,
+                PreferredBackupCadence);
+        }
+
+        var outcome = await _backupMigrationService.RunBackupNowAsync(ct);
+        RefreshBackupDestinationState();
+        if (outcome.LastBackupUtc is not null)
+            LastBackupUtc = outcome.LastBackupUtc;
+        if (outcome.LastBackupSizeBytes is not null)
+            LastBackupSizeBytes = outcome.LastBackupSizeBytes;
+        BackupStatus = string.IsNullOrWhiteSpace(outcome.AsyncCloudSyncNote)
+            ? outcome.Message
+            : $"{outcome.Message} {outcome.AsyncCloudSyncNote}";
+        if (outcome.IsSuccess)
+            await ReadDatabaseSizeAsync(_navigationVersion);
+        return outcome;
+    }
+
+    private async Task RefreshBackupMetadataAsync(long navigationVersion)
+    {
+        if (_backupMigrationService is null)
+            return;
+
+        try
+        {
+            var meta = await _backupMigrationService.ReadCurrentBackupMetadataAsync();
+            if (!IsCurrentVisit(navigationVersion))
+                return;
+            LastBackupUtc = meta.LastBackupUtc;
+            LastBackupSizeBytes = meta.LastBackupSizeBytes;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException)
+        {
+        }
+    }
+
     private void RefreshBackupDestinationState()
     {
         if (_onboardingExperience is null)
@@ -1843,6 +1963,7 @@ public partial class SettingsViewModel : ViewModelBase
         DetectedBackupLocations = snapshot.DetectedLocations;
         PreferredBackupProvider = snapshot.BackupProvider;
         PreferredBackupCustomPath = snapshot.BackupCustomPath ?? string.Empty;
+        PreferredBackupResolvedDirectory = snapshot.ResolvedBackupDirectory ?? string.Empty;
         PreferredBackupCadence = snapshot.BackupCadence;
         BackupDestinationSummary = FormatBackupDestinationSummary(
             snapshot.BackupProvider,

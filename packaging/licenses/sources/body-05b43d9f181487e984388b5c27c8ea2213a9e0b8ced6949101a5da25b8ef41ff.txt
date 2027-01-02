@@ -333,3 +333,9 @@ grants. No rights or native authority are created by a test result.
   across `InnvtWhatsNewView` and `InnvtStartupRecoveryHost`), guards `ICursorFactory`/`IGlobalClock`
   lookups during constructor and detached states, and gates `BrushTransition` / `AnimateReveal` across
   `InnvtOnboardingFlowHost`, `InnvtVisualWelcomeStep`, and `InnvtBackupPreferenceStep`.
+- **Wave 38 Split Step Footer, Crisp `Back` Button &amp; Live Backup Switching UI (`SPDX-License-Identifier: MIT`):**
+  Adds `InnvtOverlayDragHelper.CreateCalmActionButtonTheme`/`CreateCalmBackButton`/`CreateCalmTertiaryButton`
+  and `ArrangeSplitActionFooter` across `InnvtBackupPreferenceStep` and `InnvtOnboardingFlowHost`, plus
+  reusable `Controls/Onboarding/InnvtBackupDestinationSettingsView.cs` (`InnvtBackupDestinationSettingsView`
+  and `InnvtBackupMigrationSheet`) for Settings live switching, Move vs Keep old copy, progress, and
+  3-way target backup conflict resolution.

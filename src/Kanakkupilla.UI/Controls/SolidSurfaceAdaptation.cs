@@ -1,6 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Innvt.Framework.Avalonia.Controls;
+using Innvt.Framework.Avalonia.Controls.Onboarding;
 using Innvt.Framework.Avalonia.Presentation;
 using Innvt.Framework.Modules.Calendar;
 using Innvt.Framework.Modules.Chat;
@@ -41,6 +42,10 @@ public sealed class SolidSurfaceAdaptation : AvaloniaObject
             static (control, e) => control.SetCurrentValue(ChatView.IsSolidProperty, e.GetNewValue<bool>()));
         IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtStartupRecoveryHost>(
             static (control, e) => control.SetCurrentValue(InnvtStartupRecoveryHost.IsSolidProperty, e.GetNewValue<bool>()));
+        IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtBackupDestinationSettingsView>(
+            static (control, e) => control.SetCurrentValue(InnvtBackupDestinationSettingsView.IsSolidProperty, e.GetNewValue<bool>()));
+        IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtBackupMigrationSheet>(
+            static (control, e) => control.SetCurrentValue(InnvtBackupMigrationSheet.IsSolidProperty, e.GetNewValue<bool>()));
     }
 
     public static bool GetIsSolidEffective(AvaloniaObject element)

@@ -23,6 +23,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 #if !INNVT_FRAMEWORK_OPENSOURCE
 using Innvt.Framework.Abstractions.Onboarding;
 using Innvt.Framework.Avalonia.Controls;
+using Innvt.Framework.Avalonia.Controls.Onboarding;
 #endif
 
 namespace Kanakkupilla.UI.Tests;
@@ -466,9 +467,11 @@ public sealed class Wave33OnboardingUiFlowTests
                 Settle(window);
 
 #if !INNVT_FRAMEWORK_OPENSOURCE
-                var backupStep = Assert.IsType<InnvtBackupPreferenceStep>(
+                var backupSettings = Assert.IsType<InnvtBackupDestinationSettingsView>(
                     view.FindControl<ContentControl>("SettingsBackupPreferenceHost")!.Content);
-                Assert.False(backupStep.ShowBackButton);
+                Assert.False(backupSettings.IsDestinationPickerOpen);
+                Assert.NotNull(FindVisualByName<Button>(backupSettings, "PART_BackupNowButton"));
+                Assert.NotNull(FindVisualByName<Button>(backupSettings, "PART_ChangeDestinationButton"));
 
                 var termsCard = Assert.IsType<InnvtExpandableAgreementCard>(
                     view.FindControl<ContentControl>("SettingsTermsHost")!.Content);

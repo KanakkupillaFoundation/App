@@ -1,6 +1,0 @@
-# Provenance — `Innvt.Framework.Contracts`
-
-- **License:** `Apache-2.0` (`LICENSES/Apache-2.0.txt`)
-- **Copyright:** `Copyright (c) 2026 Innvt Foundation contributors.`
-- **Scope:** Public open-source thin contract interfaces, public C ABI declaration (`Native/ava.h`), identity validation, local AES-256-GCM fallback secure storage, onboarding routing/backup/Terms highlight contracts (`InnvtContractTermsHighlight`, `InnvtContractTermsSummaryOptions`), zero-loss SQLite migration &amp; SQLCipher re-keying contracts (`Storage/InnvtContractDatabaseMigration.cs`, `Storage/InnvtContractDatabaseRekeyCoordinator.cs`), and no-op/BYOK AI runtime fallback abstractions.
-- **Boundary:** Contains zero proprietary `InnvtFoundation/Framework` shaders, zero native private bindings (`libava_mobile_ffi.*`), and zero private platform/admission internals.

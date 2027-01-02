@@ -138,6 +138,11 @@ public static class DependencyInjection
         var onboardingStateDirectory = OnboardingExperienceService.ResolveStateDirectoryFromDatabasePath(dbPath);
         services.AddSingleton<IOnboardingExperienceService>(sp =>
             new OnboardingExperienceService(onboardingStateDirectory, timeProvider: sp.GetService<TimeProvider>()));
+        services.AddSingleton(new KanakkupillaBackupVaultConfiguration(dbPath, encryptionKey));
+#if !INNVT_FRAMEWORK_OPENSOURCE
+        services.AddSingleton<Innvt.Framework.Abstractions.Onboarding.IBackupScheduledSyncPauseHandle>(
+            new BackupScheduledSyncPauseHandle());
+#endif
         services.AddSingleton<IAppUpdateManifestEvaluator, AppUpdateManifestEvaluator>();
         services.AddSingleton<IAppUninstallPlanner, AppUninstallPlanner>();
         services.AddSingleton<IKanakkupillaReleaseLifecycleService, KanakkupillaReleaseLifecycleService>();
@@ -178,6 +183,7 @@ public static class DependencyInjection
         services.AddScoped<IGoalService, GoalService>();
         services.AddScoped<IReportService, ReportService>();
         services.AddScoped<IBackupService, BackupService>();
+        services.AddScoped<IBackupDestinationMigrationService, BackupDestinationMigrationService>();
         services.AddScoped<IPersonalDataExportService, PersonalDataExportService>();
         services.AddScoped<IExportService, ExportService>();
         services.AddScoped<IPhaseOneSetupService, PhaseOneSetupService>();
@@ -224,6 +230,7 @@ public static class DependencyInjection
         services.AddKeyedSingleton<IGoalService, GoalServiceFacade>(LocalDataServiceKeys.Ui);
         services.AddKeyedSingleton<IReportService, ReportServiceFacade>(LocalDataServiceKeys.Ui);
         services.AddKeyedSingleton<IBackupService, BackupServiceFacade>(LocalDataServiceKeys.Ui);
+        services.AddKeyedSingleton<IBackupDestinationMigrationService, BackupDestinationMigrationServiceFacade>(LocalDataServiceKeys.Ui);
         services.AddKeyedSingleton<IPersonalDataExportService, PersonalDataExportServiceFacade>(LocalDataServiceKeys.Ui);
         services.AddKeyedSingleton<IPhaseOneSetupService, PhaseOneSetupServiceFacade>(LocalDataServiceKeys.Ui);
         services.AddKeyedSingleton<IPhaseOneDashboardService, PhaseOneDashboardServiceFacade>(LocalDataServiceKeys.Ui);
