@@ -397,6 +397,52 @@ public sealed class Wave33OnboardingUiFlowTests
     }
 
     [Fact]
+    public async Task Wave37_1_PostShow_IsReducedMotion_Toggle_DoesNotThrow_OnOnboardingAndTermsCards()
+    {
+        await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave33OnboardingUiFlowTests));
+        await session.Dispatch(async () =>
+        {
+            var fakeService = new FakeOnboardingExperienceService(AppStartupRoute.FirstTimeOnboarding);
+            var overlay = new AppOverlayCoordinator(fakeService);
+            var nav = new TestNavigationService();
+            var startup = new StubStartupCoordinator(new AppStartupResult(
+                ThemePreference.Light,
+                "en",
+                1.0,
+                new SecuritySettingsDto(false, false, false),
+                NeedsSetup: true));
+
+            var vm = CreateOnboardingViewModel(startup, nav, fakeService, overlay);
+            var view = new OnboardingView { DataContext = vm };
+            var window = new Window { Width = 1100, Height = 760, Content = view };
+            try
+            {
+                await vm.OnNavigatedToAsync();
+                window.Show();
+                Settle(window);
+
+#if !INNVT_FRAMEWORK_OPENSOURCE
+                var flowHost = Assert.Single(view.GetVisualDescendants().OfType<Innvt.Framework.Avalonia.Controls.InnvtOnboardingFlowHost>());
+                var toggle = FindVisualByName<global::Avalonia.Controls.Primitives.ToggleButton>(flowHost, "PART_AgreementToggle");
+
+                // Exercise post-Show IsReducedMotion transitions true -> false -> true without recreating ControlTheme.
+                foreach (var reduced in new[] { true, false, true })
+                {
+                    flowHost.IsReducedMotion = reduced;
+                    Settle(window);
+                    toggle.RaiseEvent(new global::Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
+                    Settle(window);
+                }
+#endif
+            }
+            finally
+            {
+                window.Close();
+            }
+        }, CancellationToken.None);
+    }
+
+    [Fact]
     public async Task Settings_Reentry_MountsBackupChoiceAndTerms_AndOpensWhatsNewAndTermsModals()
     {
         await using var session = HeadlessUnitTestSession.StartNew(typeof(Wave33OnboardingUiFlowTests));

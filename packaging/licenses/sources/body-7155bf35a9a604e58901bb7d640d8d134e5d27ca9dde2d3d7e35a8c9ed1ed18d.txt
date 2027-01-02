@@ -327,3 +327,9 @@ grants. No rights or native authority are created by a test result.
   `InnvtStartupRecoveryHost`, and `InnvtWhatsNewView`), smooth `220ms` reveal + 180° chevron rotation,
   structured `InnvtTermsHighlight` bullets, frosted welcome/backup icon medallions, non-contradictory
   local-first + optional Innvt One copy, and dedicated scrollable `PART_FullTermsSheet` document modal.
+- **Wave 37.1 Desktop Stability &amp; Lifecycle Hotfix (`SPDX-License-Identifier: MIT`):**
+  Eliminates post-`Show()` `ControlTheme` hot-swap on `InnvtExpandableAgreementCard` (single `ControlTheme`
+  assignment + `.reduce-motion` class switching + `TemplateBinding` in `InnvtOverlayDragHelper`, paired
+  across `InnvtWhatsNewView` and `InnvtStartupRecoveryHost`), guards `ICursorFactory`/`IGlobalClock`
+  lookups during constructor and detached states, and gates `BrushTransition` / `AnimateReveal` across
+  `InnvtOnboardingFlowHost`, `InnvtVisualWelcomeStep`, and `InnvtBackupPreferenceStep`.
