@@ -217,7 +217,7 @@ Profiles: android, ios, macos
 Source component: admitted corresponding-source snapshot; not a NuGet package.
 Declared source licence: MIT AND MPL-2.0 AND Apache-2.0
 Attribution: Version-matched source snapshot coverage; original per-file licences and notices are preserved. Compilation, packaging and native validation remain separate.
-Full bodies: body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e, body-b72d355c1091618cbb4c3e73703fad37fa5af9318839779824a5c37689033db0, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-e36d917bb0e436e8d6875ba140108f86bf24159d206414a1c2f7c48830476ecb, body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
+Full bodies: body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-807ae2039d7247b82a8dfa2f1ee70f774222341c83f08b12fd3beab54913b1d6, body-b72d355c1091618cbb4c3e73703fad37fa5af9318839779824a5c37689033db0, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-e36d917bb0e436e8d6875ba140108f86bf24159d206414a1c2f7c48830476ecb, body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
 
 Component: Innvt.Framework.AI.Ava
 Profiles: android, ios, macos
@@ -231,14 +231,14 @@ Profiles: android, ios, macos
 Source component: admitted corresponding-source snapshot; not a NuGet package.
 Declared source licence: MIT
 Attribution: Version-matched source snapshot coverage; original per-file licences and notices are preserved. Compilation, packaging and native validation remain separate.
-Full bodies: body-375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3, body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
+Full bodies: body-375740a409189bda90e9533e1d9897eb07c93b420482e2bc27432bf384024ce3, body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-807ae2039d7247b82a8dfa2f1ee70f774222341c83f08b12fd3beab54913b1d6, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
 
 Component: Innvt.Framework.Avalonia
 Profiles: android, ios, macos
 Source component: admitted corresponding-source snapshot; not a NuGet package.
 Declared source licence: Apache-2.0 AND MPL-2.0 AND MIT
 Attribution: Version-matched source snapshot coverage; original per-file licences and notices are preserved. Compilation, packaging and native validation remain separate.
-Full bodies: body-209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501, body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
+Full bodies: body-209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501, body-2161f325a25a4685cb47a4e9c013abf2f0a4a526e8c5628d7883bbe6ec5ccceb, body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
 
 Component: Innvt.Framework.Avalonia.Desktop
 Profiles: macos
@@ -259,14 +259,14 @@ Profiles: android, ios, macos
 Source component: admitted corresponding-source snapshot; not a NuGet package.
 Declared source licence: Apache-2.0
 Attribution: Apache-2.0 public interface and contract layer (Innvt.Framework.Contracts); original SPDX headers and provenance retained.
-Full bodies: body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4
+Full bodies: body-066d0218623b352ec773b48e52c61867457edfa658b09f9719714d09b61b13c1, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e
 
 Component: Innvt.Framework.Contracts.Avalonia
 Profiles: android, ios, macos
 Source component: admitted corresponding-source snapshot; not a NuGet package.
 Declared source licence: Apache-2.0
 Attribution: Apache-2.0 public interface and contract layer (Innvt.Framework.Contracts.Avalonia); original SPDX headers and provenance retained.
-Full bodies: body-0c5b9c906c345e25c73821cf19fd7a27e389ffe150181c644a3850c1218bd017, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e
+Full bodies: body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-8a7211e07249e84eb7b886aa8338825e591cf07fc55611f79e8dfa3cb4a1f108
 
 Component: Innvt.Framework.Contracts.Crypto
 Profiles: android, ios, macos
@@ -280,7 +280,7 @@ Profiles: android, ios, macos
 Source component: admitted corresponding-source snapshot; not a NuGet package.
 Declared source licence: MIT AND MPL-2.0 AND Apache-2.0 AND Unicode-3.0
 Attribution: Version-matched source snapshot coverage; original per-file licences and notices are preserved. Compilation, packaging and native validation remain separate.
-Full bodies: body-209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501, body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6, body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c12cce14144f9122dd42b76f36bc788e8e18ad99bbbe1b9fa926a14761eb89ac, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
+Full bodies: body-209eb0f1a76f8956ebca724b21ea5e250813d0c340ea34500973007b0aa66501, body-4448d521ee24bd9477f49f4e0eb55a19fb803f109633da93910bfc011919572f, body-53972ee964d7bdff22e3157775e31a506e5989580ef25f98b97484657181df6e, body-743308f92225393665b0722b73418b4d4061fd2163e8e9c38b3368904acf19d6, body-807ae2039d7247b82a8dfa2f1ee70f774222341c83f08b12fd3beab54913b1d6, body-b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246, body-c12cce14144f9122dd42b76f36bc788e8e18ad99bbbe1b9fa926a14761eb89ac, body-c2086e7e7200b1746b5bb9d4c7645c938494516a1bd90fc9758f5c53ab2a7ac1, body-fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85, body-fdadc961ba4717810618af25dbb92d359f6f19f117aa10a35d806a82b5c46123
 
 Component: Innvt.Framework.Design
 Profiles: android, ios, macos
@@ -1023,16 +1023,31 @@ Declared package licence: MIT AND Apache-2.0
 Full bodies: body-7e1405f51bf00284ff8b7a63ac55a3c87b2b3c78ab13aef90d2541f247f359f3, body-7f92be6c840f2584494d4986060fe7dfe8bbf02d6ab122980fa1d43ffb2ecb0f
 
 CORRESPONDING FRAMEWORK SOURCE
-The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip. Verify archive SHA-256 58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.
-Source version: 0.2.2+wave51.20270102.58346be3
+The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave52-20270102-corresponding-source.zip. Verify archive SHA-256 f623a6182ec224dec84bc19b3ddbdbcf037341f58b15670008bb782a5308744c before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.
+Source version: 0.2.2+wave52.20270102.f623a618
 
 CORRESPONDING OWNED PACKAGE SOURCE SQLitePCLRaw.core/3.0.6-innvt.owned2
-The matching Innvt-owned SQLitePCLRaw.core source is supplied inside packaging/licenses/corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip at Framework/third_party/SQLitePCLRaw.Core/. Verify archive SHA-256 58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4 before extraction; preserve original Apache-2.0 licence and NOTICE.
+The matching Innvt-owned SQLitePCLRaw.core source is supplied inside packaging/licenses/corresponding-source/kanakkupilla-wave52-20270102-corresponding-source.zip at Framework/third_party/SQLitePCLRaw.Core/. Verify archive SHA-256 f623a6182ec224dec84bc19b3ddbdbcf037341f58b15670008bb782a5308744c before extraction; preserve original Apache-2.0 licence and NOTICE.
 Source version: 3.0.6-innvt.owned2
 
 CORRESPONDING APP SOURCE Kanakkupilla.CategoryIconMap
-The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave51-20270102-corresponding-source.zip. Verify archive SHA-256 58346be3127f6e57f361d0564ab2d5dc744895ed0841de06eafc2acc341476f4 before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.
-Source version: 0.2.2+wave51.20270102.58346be3
+The matching Innvt Framework and App corresponding source is supplied in packaging/licenses/corresponding-source/kanakkupilla-wave52-20270102-corresponding-source.zip. Verify archive SHA-256 f623a6182ec224dec84bc19b3ddbdbcf037341f58b15670008bb782a5308744c before extraction; preserve original licences, notices and provenance. Source alone does not establish produced package, build, native or runtime validation.
+Source version: 0.2.2+wave52.20270102.f623a618
+
+FULL BODY body-066d0218623b352ec773b48e52c61867457edfa658b09f9719714d09b61b13c1
+Framework/src/Innvt.Framework.Contracts/PROVENANCE.md
+SHA-256: 066d0218623b352ec773b48e52c61867457edfa658b09f9719714d09b61b13c1
+
+# Provenance — `Innvt.Framework.Contracts`
+
+- **License:** `Apache-2.0` (`LICENSES/Apache-2.0.txt`)
+- **Copyright:** `Copyright (c) 2026 Innvt Foundation contributors.`
+- **Scope:** Public open-source thin contract interfaces, public C ABI declaration (`Native/ava.h`), identity validation, local AES-256-GCM fallback secure storage, onboarding routing/backup/Terms highlight contracts (`InnvtContractTermsHighlight`, `InnvtContractTermsSummaryOptions`, and Wave 38 `Onboarding/InnvtContractBackupMigration.cs` live backup destination switching coordinator & probes), zero-loss SQLite migration &amp; SQLCipher re-keying contracts (`Storage/InnvtContractDatabaseMigration.cs`, `Storage/InnvtContractDatabaseRekeyCoordinator.cs`), and no-op/BYOK AI runtime fallback abstractions.
+- **Boundary:** Contains zero proprietary `InnvtFoundation/Framework` shaders, zero native private bindings (`libava_mobile_ffi.*`), and zero private platform/admission internals.
+- **Wave 39:** Aligns `InnvtContractBackupDetector` custom folder label to `"Custom Folder"` (`Apache-2.0`).
+
+
+END FULL BODY
 
 FULL BODY body-0aff2ee1a7070f182f95282c25fd747ef4bb3704c5bff05be4fa09d0d4d398c8
 Exact original Framework/src/Innvt.Framework.Platform.Android/PROVENANCE.md
@@ -1084,19 +1099,6 @@ See [the source contract](../../docs/android-native-profile-call-source.md) for
 input, lifetime, rights and remaining qualification boundaries. Source integration
 or distribution is not App/profile readiness, native/package qualification or a
 permission to enter a real host operation.
-
-
-END FULL BODY
-
-FULL BODY body-0c5b9c906c345e25c73821cf19fd7a27e389ffe150181c644a3850c1218bd017
-Framework/src/Innvt.Framework.Contracts.Avalonia/PROVENANCE.md
-SHA-256: 0c5b9c906c345e25c73821cf19fd7a27e389ffe150181c644a3850c1218bd017
-
-# Provenance — `Innvt.Framework.Contracts.Avalonia`
-
-- **License:** `Apache-2.0` (`LICENSES/Apache-2.0.txt`)
-- **Copyright:** `Copyright (c) 2026 Innvt Foundation contributors.`
-- **Scope:** Public Apache-2.0 Avalonia fallback controls and shell interface allowing all 7 Category 1 open-source applications to build cleanly without private `Innvt.Framework.Design`, `Innvt.Framework.Core`, or `Innvt.Framework.Avalonia` sources.
 
 
 END FULL BODY
@@ -4112,6 +4114,371 @@ mozzconf.h is distributed under the MPL 1.1/GPL 2.0/LGPL 2.1 tri-license.
 ################################################################################
 # END: zlib
 ################################################################################
+
+
+END FULL BODY
+
+FULL BODY body-2161f325a25a4685cb47a4e9c013abf2f0a4a526e8c5628d7883bbe6ec5ccceb
+Exact original Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md
+SHA-256: 2161f325a25a4685cb47a4e9c013abf2f0a4a526e8c5628d7883bbe6ec5ccceb
+
+# Avalonia source provenance
+
+Tapal-derived controls and the extracted presentation geometry helper retain their Apache-2.0 notices and attribution. The shared presentation preferences presenter is a covered MPL-2.0 derivative of Aquavelle's `SystemVisualEnvironment` implementation; its original covered identity and per-file SPDX notice are retained. The shared ResourceTextBlock, ActionLabel, SelectionComboBox and GlassSurface controls also retain their original Aquavelle MPL-2.0 source identity and per-file notices. The combined project declares `Apache-2.0 AND MPL-2.0 AND MIT`. This expression describes included files and does not relicense any source family. The Kanakkupilla-derived LiveTextBlock guard retains its original MIT grant and contributor copyright; it does not relicense the Apache-2.0 or MPL-2.0 files.
+
+The admitted presenter source is `Presentation/SystemPresentationPreferencesPresenter.cs` (SHA-256 `eb9fd4b425bae49a6658fbdeee50f06b983ee149c1a429410fe42dc79e77f8f1`). It adds a generic immutable host payload and observation/activity cache, deferred post-construction subscription, lifetime/publication admission and once-only cleanup ownership. It retains the original and immediately observed cleanup failures. It supplies no product theme, localization, native window, action permission or AI authority.
+
+`Presentation/PresentationCleanup.cs` (SHA-256 `2fba7cccaa0632c83c5ae4d0773242abfb4ac1d5825bcfc1438dcaad5d98cbe3`) extracts the covered presenter failure policy and retains MPL-2.0. The presenter removes its repeated collector methods and delegates to this one implementation. The Apache explicit-slot/public-wrapper, navigation, shell and Chat source also consume that collector. It attempts caller-supplied finite cleanup and preserves observed failures; it does not dispose automatically, dispatch, grant admission or prove native retirement. The independently authored `Presentation/PresentationSubscriptions.cs` retains Apache-2.0 and supplies event-accessor custody shared by navigation and Chat. These reusable owners are distinct from host subscription rosters, consent, native cleanup and domain authority.
+
+`Presentation/PresentationGeometry.cs` (SHA-256 `1c7bbfd951429a04bdd13d616aa1573fc8244c3a9e70b0cc40d8f308ad81b38d`) extracts the existing Tapal language-choice client-bounds algorithm from `Tapal.UI/Views/MainWindow.axaml.cs` under Apache-2.0, retaining Copyright 2026 Tapal Foundation contributors. Innvt contributors maintain the extracted source. The prominent file notice identifies the modifications: public attachment checks, Try-style wrong-thread/null/unknown refusal, finite sizes and viewport edges, all four finite translated corners and finite positive client-contained output. This pure UI-thread helper creates no owner or subscription and supplies no native handle, scaling, OS query, command permission or snapshot/physical reachability proof. Apps retain actual control/viewport freshness, visibility, commands and lifetime ownership; companion migration and final compiler/runtime geometry proof remain pending.
+
+The four covered controls are canonical implementations under `Controls/`. ResourceTextBlock delegates to the Core formatter with host-supplied text and culture. ActionLabel delegates to the sole IconView and accepts a host alias map. SelectionComboBox decorates the stock Avalonia value provider without replacing selection or expansion. GlassSurface uses canonical semantic resources and metrics; the host supplies its solid-material decision. These controls contain no product catalog, palette, native preference query or action permission.
+
+| Covered source | Original organization-relative source | Original SHA-256 | Admitted derivative SHA-256 |
+| --- | --- | --- | --- |
+| `Controls/ResourceTextBlock.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/ResourceTextBlock.cs` | `f58f8f2851651b2ac91c672aac30335062d956b761f48a0259f9cc1e43239603` | `eed6ec015d72b41f25cc4cd0c40c2689a98fa19ef192c948dfe70020ead97ccf` |
+| `Controls/ActionLabel.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/ActionLabel.cs` | `e2f14325efc40b721836a49628062fedead9f06a74943db24c870482bbf29af1` | `78f845eba2c1fba8a9c5bb69a77f1a2bb1af3051fda1ad02447bf47358ea6925` |
+| `Controls/SelectionComboBox.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/SelectionComboBox.cs` | `ff1df60cad0966558e6aa353b6e8b76c89cbb372762f743e4c0ed1f985b04f77` | `c6bea04005d4946fdb22772e9c3ee092ec3489f4a7ae071e75866f0e1502122c` |
+| `Controls/GlassSurface.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/GlassSurface.cs` | `9f2741e693bebcffd927baec9bbd6353d1a950b7cf7f1261794b9db15ecc53f2` | `d22c57f3dbe625d679421aa99f76ec6a73500a74904bfecf954d24d1e7ff5c5c` |
+
+Native observation belongs to the optional Platform projects under their own covered-source provenance. Each app owns projection, source ownership, native activity subscriptions, UI-thread dispatch obligations and subscriber lifetime checks. Consumer migration and final compiler, XAML, native and runtime validation remain pending; source admission does not establish their completion.
+
+Retain the root `NOTICE`, `NOTICES/Tapal.txt`, `LICENSES/Apache-2.0.txt`, `LICENSES/MPL-2.0.txt`, `LICENSES/Kanakkupilla-MIT.txt` and all applicable original file notices when distributing the corresponding source or packages. The root build metadata packs these notices and license texts. Dependency and final package-license inventories still require the release audit.
+
+`Controls/LiveTextBlock.cs` is the MIT adaptation of `Kanakkupilla/Repositories/App/src/Kanakkupilla.UI/Controls/LiveTextBlock.cs` (original SHA-256 `c3c055a64d1299c8e373fd545e3e577b54f9f913af8a56566a2dd0a1ab3867ef`, initial shared SHA-256 `04c0be036795d9669b7c0d4390ecf33ce643ce87cfd6242db9f0ac2634433ab9`). The current shared SHA-256 is `cca51f9e9e76e6f4e0171b90e3110602223749ad5dce4f525a5d6f54f5440f72`. Innvt's corrective adaptation uses ControlAutomationPeer to own the original TextProperty-to-Name notification and scopes the actual name, root and effective setting through synchronous dispatch, restoring the preceding scope in finally after nested callbacks or exceptions. It preserves the sealed TextBlock, stock style key, Text role, Inlines/Text name precedence, public null-to-empty normalization and control-template element policy. Ordinary empty-name title notifications remain available with effective Off; nested visible nonblank content retains its configured setting. Departure, visibility loss, name retirement or configured-setting changes refuse the affected announcement. Queries with no owned Text dispatch scope retain the original attached TopLevel / effective visibility / nonblank guard. Externally raised Name events during an active owned Text dispatch reuse its captured scope until finally restores the preceding scope; the peer does not distinguish their producer. No native patch, placeholder name, exception swallowing or product text/policy is introduced. Retain the full original MIT copyright/permission/disclaimer in `LICENSES/Kanakkupilla-MIT.txt` (SHA-256 `b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246`), already selected by root package metadata and corresponding-source legal inputs. Pinned Avalonia 12.1.3 / commit `8eeda4f6f546165b3f72e63c9f42247abb306905` captures an IAvnString name before requerying live setting and does not guard a nil NSString conversion at announcement dictionary construction. This scoped producer correction is a hypothesis requiring compiler, regression and native validation; it does not establish the exact crashing control, every conversion cause, universal native safety or runtime crash resolution. Apps retain their actual caller and native lifetime ownership.
+
+`Presentation/NativeSurfaceRetirement.cs` is independently authored MIT source, Copyright (c) 2026 Innvt contributors. It composes the caller-supplied captured original registration, existing backend and exact retirement receipt into one subordinate retained task; it adds no registry, application shutdown owner or permission policy. Its contract is `Innvt.Framework.Abstractions/Presentation/INativeSurfaceRegistrationBackend.cs`, also independently authored MIT source under the root grant. The host supplies the original independent-caller and managed-cleanup checks, original UI-tree task and synchronous callback scope. The existing package expression already includes MIT alongside Apache-2.0 and MPL-2.0; these expressions do not relicense the covered source families. Source review does not establish compilation, native return or successful physical cleanup.
+
+## Original presentation command admission source
+
+`Presentation/PresentationCommandScope.cs` and
+`Presentation/PresentationCommandSlot.cs` are independently authored Apache-2.0
+source; Copyright 2026 Innvt contributors. Exact selected source SHA-256 values
+are `fb9f45b0890038ed9c455d24425db8d960dddf8787590e0cdf122a5ad8825b37`
+and `9684f7bf1334f820a10d3fab4544bb657d688a5846972527af31996b8e66ffa4`.
+They add one source-cohort UI admission owner and BCL ICommand slot, reuse the
+existing presentation subscription/cleanup owners, and preserve the original
+command, parameter and asynchronous operation owner. AdaptiveShell exposes only
+its current layout-generation observation; NavigationBar retains its actual
+entry/revision/Id membership and original navigation parameters. These bounded
+changes retain the controls' existing Apache-2.0 source terms.
+
+The caller closes before every admitted source, parameter, item, parent, modal
+or attachment publication. Unknown inherited/template/domain publishers and
+product bool-Back routes remain original integration work. Current Id reference
+membership is not caller provenance. A later original command callback may
+change domain eligibility without changing structural generations; the original
+effect owner retains final domain-policy/effect order. Logical cleanup and
+source review do not prove native unsubscribe/physical return, compiler,
+keyboard/accessibility/renderer behavior or successful App integration.
+
+The existing assembly expression `Apache-2.0 AND MPL-2.0 AND MIT` and all original
+covered notices remain unchanged. Preserve the full Apache grant and existing
+root NOTICE, module provenance and other applicable original terms.
+
+## Original synchronous boolean presentation entry
+
+The additive `PresentationCommandScope.TryInvokeBoolean` and its six private
+factors are original Innvt source under the Scope file's Apache-2.0 grant.
+They reuse the actual closed cohort, ancestor/currentness, geometry, role and
+preflight release paths. There is no copied App, Toolkit or Avalonia binding
+engine, new field/type, command facsimile, Task producer, dependency or native
+provider. Existing command/navigation/overlay semantics and original error,
+subscription removal and domain lifetime owners remain. A genuine cached
+original `Func<bool>` and optional real query are caller operands; no permission
+or handled result is inferred from a void command. Owner-before publication
+and original security/effect/fallback ordering remain actual product work.
+The 34 source conditions retain their individual validation boundaries; existing
+mixed covered grants, package license expression and unrelated provenance remain unchanged.
+
+
+## Stock Button query and fixed availability source
+
+The exact-stock-Button query correction and cohort-bound fixed-target notifier
+in PresentationCommandScope are independently authored Innvt Apache-2.0 source,
+Copyright 2026 Innvt contributors, as is the focused new Button availability
+fixture. The pinned Avalonia12.1.4 public source explains its command cache and
+effective enablement; no Avalonia implementation, property cache or product
+adapter is copied. Actual explicit/ancestor/custom enablement and original
+command/eligibility/source/currentness remain their genuine owners' policies.
+The existing boolean/slot engine, fields, Tasks and subscriptions are retained;
+one query helper, one narrow method and one internal notification-filter operand
+add real call/type/visual-parent/snapshot/handler costs, not physical funding.
+Apache-2.0/MIT/MPL-2.0 families keep their original grants. Focused fixture results
+and source publication retain separate input/output evidence; source provenance
+alone establishes no compiler, GUI/native or App acceptance.
+
+
+## Original-before owned typed template source
+
+`Presentation/PresentationTemplateParent.cs` and
+`Presentation/PresentationTemplatePublication.cs`, plus the narrow additions to
+`Controls/ExplicitTemplatePresenter.cs`, `Controls/Internal/ExplicitViewSlot.cs`
+and `Presentation/PresentationCommandScope.cs`, are independently authored
+Apache-2.0 source, Copyright 2026 Innvt contributors. They reuse the existing
+Scope/Slot admission, original renderer, subscriptions and covered cleanup
+collector; no App source, opaque IDataTemplate body, binding engine, native
+provider or product command implementation is copied. The new six-field parent
+value retains exact original operands and an internal nested receiver, never a
+latest-cohort getter or approving callback. The receiver supplies original-before
+closure, one factory/source attempt, pending typed Button wrappers and explicit
+retired-debt recovery. An attached root-local nonce records typed freshness
+without retaining a source or owner, and is not an authority registry.
+
+Existing mixed license families and package expressions remain unchanged.
+Retain per-file headers, root NOTICE, the Apache grant and all applicable
+original covered notices. Product original-context mapping, source-closed
+construction, settled completion and domain/Task ownership remain actual
+consumer work. Arbitrary StyledProperty/binding/IDataTemplate publication is
+not intercepted; source qualification and any executed managed/native/App
+validation retain separate evidence.
+
+The minimum corrective source retains the exact root/stamp through the whole
+entered factory/renderer and performs destructive old cleanup only after its
+actual return. It reuses Scope admission/subscriptions and the existing renderer
+collections/public logical-parent API, with zero new Scope fields or worker.
+Acquisition checks use the actual sealed internal receiver at each borrowed
+edge; no public approving callback is added. Explicit ForHost parent capture
+keeps six cells and Primary-only policy; original genuine independence remains
+the caller's duty, not a newly inferred ancestor rule. Partial topology/API or
+callback failures stay held; compile/API/runtime qualification is separate.
+
+## Explicit parent-owned child custody extension
+
+Original Innvt source extends the four existing Apache-2.0 publication/parent/
+presenter/slot units. The public addition is `BeginChild<TChild>(placeholder, role)`;
+existing sealed-only ports retain the same newly constructed child before original
+source access. Current Scope/command/cleanup/subscription and legacy rendering
+algorithms are reused without a second engine or product routing implementation.
+Two publication fields are added; inherited root claim metadata remains unchanged.
+
+Acquisition uses the public `ILogical.LogicalParent` declaration in Avalonia12.1.4
+(`src/Avalonia.Base/LogicalTree/ILogical.cs`, exact tag) and the already-used visual
+parent API. Only declarations/behavior were inspected; no upstream implementation
+was copied. Logical containment supplies explicit custody, not visual command
+admission or proof of original source closure. No SDK/runtime/native or App
+integration is established by this source-only distribution. All fifteen
+nested-custody conditions and all thirty test Fact definitions remain
+UNCOMPILED_UNRUN; readiness remains FALSE. Allocator/retention fault subclauses have
+no invented test hook, reflection or forced-OOM seam. Total protocol cost is not
+proved linear; callbacks, stack and repeated ancestor/descendant checks are real.
+
+
+## Cached activity and current observation source successor
+
+The currentness successor of `Presentation/SystemPresentationPreferencesPresenter.cs`
+retains its Aquavelle-derived MPL-2.0 identity and all covered notices. The selected
+producer Source postimage is 18,511 bytes, SHA-256
+`fd8f64cb0653de08152b3fc219b6156b8b9870ae2821f8356795251892a70c7c`.
+Earlier entries in this document retain their dated admission history.
+
+The existing immutable three-operand state adds a non-positional init-only
+`IsObservationCurrent` property, default false. Cached preferences/payload remain
+truthful historical data. Activity and explicit refresh invalidate before their
+cache-only notification and original synchronous native attempt. Current request,
+entered observation scopes and source-event revision fence obsolete, overlapping
+or reentrant queries/getters/projections. Posting/notification failure closes that
+request's currentness without silently skipping its otherwise current native
+attempt. A successful unchanged explicit observation can qualify; a late
+unattributed source event cannot repair false. Off-UI fallback remains false until
+a still-current actual UI projection. Dispose selects a prebuilt conservative
+cache and retains original subscription/cleanup/error ownership.
+
+This is one shared producer, without a copied Product refresh engine, new native
+adapter, event, dependency or effect authority. The field does not establish every
+nullable setting's availability, whole multicast/native callback return, physical
+cleanup or retroactively erase an admitted observer effect. Host thread/resource
+policy, source ownership, UI service and subscriber lifetime/error admission remain
+external. Consumers must explicitly use currentness in their existing motion and
+transient surface policy; an older consumer ignoring the field is not repaired by
+source publication. Mandatory readability fallback remains within Light/Dark;
+raw user Material/Appearance/HighContrast and manual fallback ownership are not
+rewritten by this source.
+
+The focused activity case source and `docs/presentation-activity-order.md` retain
+MPL-2.0 notices. The documentation records the exact source operands and the
+30 October 2026 normal seven-project strict build and twenty-nine passed managed
+tests. That finite qualification does not establish OS/watch/physical behavior,
+Product adoption or release readiness; earlier failed and unrun source records
+remain dated. Retain the existing mixed module rights, root notices and covered
+grants. No rights or native authority are created by a test result.
+
+
+## Wave 12B Opt-In Presentation Controls & Helpers (`C1161`, `C1419-G01`, `C1480-QUERY-STATE-D01`)
+
+- `Controls/GlassSurface.cs` (retains Aquavelle/Innvt `MPL-2.0`) adds opt-in
+  `IsBackdropSupported` (default `true`) and `IsOpaqueFallback` (`GlassMaterialMode.OpaqueFallback = 3`)
+  so hosts without compositor backdrop support degrade cleanly to opaque chrome
+  without altering any existing caller defaults.
+- `Presentation/NativeSurfaceGeometry.cs` (`// SPDX-License-Identifier: MIT`;
+  Copyright 2026 Innvt contributors) adds pure bounded DIP-to-native pixel
+  conversion (`NativeSurfacePixelRect`, `TryConvertDipToNativeBackingRect`) with
+  finite bounds/host containment and AppKit vertical-origin inversion.
+- `Controls/QueryReadFeedbackBanner.cs` & `Themes/QueryReadFeedbackBanner.axaml`
+  (`// SPDX-License-Identifier: MIT`; Copyright 2026 Innvt contributors) add an
+  opt-in read-feedback banner projecting `QueryReadFeedbackState` while keeping
+  unrelated mutation status separate from read retries.
+
+
+## Wave 12D Bounded Child Receipt Budget & Atomic Pair Acquisition (`C1436-S03-R02-F01` / `C1436-S03-V01`)
+
+- `Presentation/PresentationTemplatePublication.cs` and `Controls/ExplicitTemplatePresenter.cs`
+  (retain Apache-2.0) add an explicit finite `maxOwnedChildren` receipt limit
+  (`DefaultMaxOwnedChildren = 64`, validated `1..256` on the additive `BeginOwnedTemplate`
+  overload) that refuses excess child acquisition before reading new child sources, plus
+  additive `TryBeginOwnedChildPair<TFirst, TSecond>` validating both distinct placeholders
+  before acquiring either slot so a refused second slot never leaks a partial child claim.
+
+
+## Wave 12H Native Surface Geometry Offset, AppKit Flip & Epoch Fence (`C1419-G01`)
+
+- `Presentation/NativeSurfaceGeometry.cs` (strictly additive `MIT` extension preserving
+  `TryConvertDipToNativeBackingRect` verbatim): adds `TryConvertDipToFlippedNativeBackingRect`
+  supporting non-zero ancestor DIP origins and AppKit Y-flip validation, plus
+  `NativeSurfaceGeometryEpochGuard` to reject stale asynchronous layout calculations across resize
+  or `contentView` replacement epochs.
+
+
+## Wave 15 / Wave 16 Liquid Glass v2 Skia Backdrop & Unified Window Chrome
+
+- `Controls/GlassSurface.cs` (retains Aquavelle/Innvt `MPL-2.0`, adding optional
+  `Avalonia.Skia` `12.1.4` & `SkiaSharp` `4.153.1` package linkage in
+  `Innvt.Framework.Avalonia.csproj`): adds an internal non-interactive
+  `OpticalGlassBackdropVisual` (`ICustomDrawOperation` querying
+  `ISkiaSharpApiLeaseFeature` -> `SKCanvas.SaveLayer` with `SKImageFilter.CreateBlur`
+  + saturation matrix clipped to exact `CornerRadius`), `1px` top-down luminous
+  specular inner rim, layered soft ambient/contact shadow, and deterministic
+  fallback under `IsSolid`, `!IsBackdropSupported`, `.high-contrast`, or missing
+  Skia lease without ever blurring child controls or breaking resource contracts.
+- `Presentation/InnvtWindowChrome.cs` (independently authored `MPL-2.0` source,
+  Copyright 2026 Innvt contributors): provides `Apply(...)`, `GetTrafficLightSafePadding(...)`,
+  `ApplyTrafficLightPadding(...)`, and declarative attached properties (`EnableUnifiedChrome`,
+  `AllowTransparency`) configuring Avalonia 12 `WindowDecorations.Full`,
+  `ExtendClientAreaToDecorationsHint`, `ExtendClientAreaTitleBarHeightHint = 40`, and
+  `TransparencyLevelHint` without product-specific branding.
+
+## Wave 17 Unified Spatial Shell & 52px Window Chrome (`INNVT-DESIGN-CONSTITUTION-V3`)
+
+- `Presentation/InnvtWindowChrome.cs` (`MPL-2.0`, Copyright 2026 Innvt contributors): updates
+  `DefaultTitleBarHeight` to `52d`, prefers `InnvtSolidGlassBrush` (with `InnvtBackgroundBrush`
+  fallback) when `allowTransparency == false`, keeps `Window.Background = Brushes.Transparent`
+  for live translucency, and adds `ApplyForMaterial(Window, bool isSolid, double titleBarHeight)`.
+- `Controls/SpatialNavItem.cs`, `Controls/InnvtSpatialShell.cs`, and `Themes/InnvtSpatialShell.axaml`
+  (independently authored `MPL-2.0` source, Copyright 2026 Innvt contributors): implement the
+  Constitution v3 Unified Spatial Glassmorphism shell shared across Innvt apps (`52px` unified
+  top bar with `⌘K` command bar, `228px` detached floating 3-zone spatial glass sidebar with
+  jewelry-grade brand tinting + `2.5px` active edge pill and pinned `Ask Ava` / `Settings` /
+  `Workspace` Zone 3 footer, `220ms` reduced-motion-safe main stage, and `< 680px` compact
+  responsive `50px / 25px` VisionOS spatial bottom ornament dock).
+
+## Figma Parity Kit Closure (C821 Dialog, MenuContent, Responsive Table & COPY01)
+
+- `Controls/DialogSurface.cs`, `Themes/DialogSurface.axaml`, `Controls/MenuContentSurface.cs`,
+  `Themes/MenuContentSurface.axaml`, `Controls/ResponsiveTable.cs`, `Themes/ResponsiveTable.axaml`,
+  `Controls/CopyActionButton.cs`, and `Themes/CopyActionButton.axaml` (independently authored
+  `Apache-2.0` source, Copyright 2026 Innvt contributors): provide responsive `C821` Frosted Glass
+  modal dialog containers (`328px` compact stacked vs `640px` wide horizontal, busy/error banners,
+  `ModalOverlayInputPolicyEvaluator` integration), `C821` menu-content state surfaces
+  (`Ready`/`Empty`/`Loading`/`Error`), `C821` responsive tables (multi-column desktop vs `< 600px`
+  `ResponsiveTable` (multi-column desktop vs `< 600px` stacked cards), and `COPY01` host-delegated
+  copy feedback controls without internal timers, clipboard access, or focus theft.
+
+## Wave 22 ServiceChoiceSurface, SharedAccessibilityVerifier & InnvtSpatialShell Fix
+
+- `Controls/ServiceChoiceSurface.cs` & `Themes/ServiceChoiceSurface.axaml` (`C1474-S01`, `Apache-2.0`)
+- `Presentation/SharedAccessibilityVerifier.cs` (`G063.18.08` / `R545`, `Apache-2.0`)
+- `Controls/InnvtSpatialShell.cs`: removed redundant `_isCompactLayout = compact` pre-assignment before `SetAndRaise`.
+
+## Wave 23 Official Monochrome Ava Mark in InnvtSpatialShell Zone 3
+
+- `Controls/InnvtBrandMarks.cs` (`MPL-2.0`, Copyright 2026 Innvt contributors): exposes `InnvtBrandMarks.AvaSereneHoverMonochromePathData` (and individual subpaths + `1024×1024` viewBox helper) for the official monochrome "Ava — Serene Hover" mark (`Ava White.svg`).
+- `Controls/InnvtSpatialShell.cs`: replaced the legacy `"sparkles"` `IconView` on Zone-3 `PART_AskAvaButton` with `PART_AskAvaMark` (`Stretch.Uniform`, `15×15`, foreground-bound `Shape.Fill` switching crisply between Dark `#F4F4F6` and Light `#14161C` glass themes without blur or clipping).
+
+## Wave 24 Reusable Single-Line LabeledTextField & Keyboard Viewport Reflow
+
+- `Controls/LabeledTextField.cs` & `Themes/LabeledTextField.axaml` (`Apache-2.0`, Copyright 2026 Innvt contributors; `R1204 / C1006`, matching Figma `Field 8:139`): canonical single-line input preserving raw `Text` verbatim (including `"0"` and whitespace) independently of `PlaceholderText`, persistent `HintText`, `ErrorText`, and explicit accessible name/help bindings.
+- `Presentation/KeyboardViewportReflowHelper.cs` (`MIT`, Copyright (c) 2026 Innvt contributors; `R103`), wired into `Controls/InnvtSpatialShell.cs` and `Controls/AdaptiveShell.cs`: shared `TopLevel.InputPane` subscription, bottom occlusion inset calculation (`AdjustForInputPane` / `KeyboardInsetBottom`), and generation-fenced `DispatcherPriority.Loaded` `BringIntoView()` reveal without stealing focus.
+
+## Wave 25 Compact-Mode Top-Bar Ask Ava & Settings Triggers
+
+- `Controls/InnvtSpatialShell.cs` & `Themes/InnvtSpatialShell.axaml` (`MPL-2.0`, Copyright 2026 Innvt contributors): adds compact-layout (`Bounds.Width < CompactBreakpoint`) `>= 44×44` header triggers `PART_CompactAskAvaButton` (rendering the official 3-path monochrome *Ava — Serene Hover* mark via `InnvtBrandMarks.CreateAvaSereneHoverMonochromeMark(...)` when `AskAvaCommand` or `ShowAskAva` is active) and `PART_CompactSettingsButton` (rendering the `"settings"` `IconView` when `SettingsCommand` is set), plus Wave 25B `IsAskAvaActive` / `IsSettingsActive` properties and `"ask-ava"` / `"settings"` `ActiveNavId` recognition clearing primary nav highlights and applying `.active` accent styling + Zone-3 indicator pills cleanly across Desktop and Compact modes.
+
+## Phase 20 — `LiveTextBlock` UTF-16 Surrogate/NUL & Automation Name Hardening (`L1978`)
+
+- `Controls/LiveTextBlock.cs` (retains MIT grant alongside Kanakkupilla contributors): rejects
+  embedded NUL (`\0`) and unpaired UTF-16 surrogates in `IsValidNonBlankUtf8Content`, and scopes
+  direct `AutomationProperties.NameProperty` changes under `NameDispatch` so nil native NSString
+  conversions cannot reach `raiseLiveRegionChanged` with active live setting. Paired with
+  `patches/avalonia-native/macos-live-region-nil-announcement-guard.patch`.
+
+## Wave 31 — Application Identity, Startup Recovery Host & Steady-State Deduplication
+
+- `Presentation/InnvtApplicationConfigurator.cs` (`MIT`, Copyright (c) 2026 Innvt contributors): sets
+  validated `Application.Name` early and rejects `"Avalonia Application"`.
+- `Controls/InnvtStartupRecoveryHost.cs` (`MIT`, Copyright (c) 2026 Innvt contributors): reusable
+  Spatial Glassmorphism recovery control supporting Retry, one-shot Legacy Migration, 2-step Archive
+  &amp; Start Fresh confirmation, and always-responsive Quit.
+- `Controls/InnvtSpatialShell.cs`, `Controls/GlassSurface.cs`, `Presentation/InnvtWindowChrome.cs`, and
+  `Presentation/SystemPresentationPreferencesPresenter.cs` (retaining existing per-file MPL-2.0 grants):
+  add steady-state signature/equality deduplication (`RefreshIfChanged`, `SetActiveIfChanged`, and
+  guarded resource/theme rebuilds) preventing redundant chrome and layout invalidations.
+
+## Wave 33 — Shared Visual-First Onboarding, Expandable Terms, Backup Selector & What's New UI
+
+- `Controls/Onboarding/InnvtExpandableAgreementCard.cs`, `InnvtVisualWelcomeStep.cs`,
+  `InnvtBackupPreferenceStep.cs`, `InnvtOnboardingFlowHost.cs`, `InnvtWhatsNewView.cs`, and
+  `InnvtWhatsNewDialog.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026 Innvt contributors):
+  deliver zero-clutter Glassmorphism onboarding, collapsed-by-default expandable Terms &amp; Privacy,
+  WhatsApp-style 5-provider backup choice + `Daily`/`Weekly`/`Manual` cadence + `Innvt One Cloud Sync ·
+  Coming Soon` pill, thin product Quick Start slot, and version-gated What's New dialog across Desktop
+  and compact Phone layouts.
+
+## Wave 34 — Calm Single-Surface Startup Recovery & Viewport Gate Overlay
+
+- `Controls/InnvtStartupRecoveryHost.cs` (`MIT`, Copyright (c) 2026 Innvt contributors): upgrades recovery
+  presentation to a centered responsive scroll card (`MaxWidth = 580`, optional `LogoContent` via
+  `PART_RecoveryLogoHost`), collapsed-by-default `"Technical details"` disclosure (`IsTechnicalDetailsExpanded`),
+  warm plain-English copy/labels without low-level key/cipher jargon while keeping `Quit` non-blocking,
+  plus Wave 35 `PART_RestoreBackupButton`, `PART_BackupSummaryBanner`, `DowngradeRequired`/`MigrationFailedRestored`
+  copy, and Wave 36 permanent removal of `"Archive & Start Fresh"` (`PART_ArchiveButton` / confirmation banner).
+- `Controls/Onboarding/InnvtStartupGateOverlayHost.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026
+  Innvt contributors): single full-viewport stage host (`StartupRecovery -> FirstTimeOnboarding -> WhatsNew -> Workspace`)
+  preventing recovery/onboarding surfaces from duplicating across split master/detail panes.
+- **Wave 37 Draggable Overlay Chrome &amp; Google-Style Terms UX (`SPDX-License-Identifier: MIT`):**
+  Adds `Presentation/InnvtOverlayDragHelper.cs` (`PART_WindowDragStrip` clearing macOS `78px` traffic lights +
+  empty-backdrop `BeginMoveDrag`), shared Fluent-free `InnvtCalmDisclosureToggleTheme` (eliminating
+  `#0078D4` checked blue across `InnvtExpandableAgreementCard`/`InnvtTermsSummaryAccordion`,
+  `InnvtStartupRecoveryHost`, and `InnvtWhatsNewView`), smooth `220ms` reveal + 180° chevron rotation,
+  structured `InnvtTermsHighlight` bullets, frosted welcome/backup icon medallions, non-contradictory
+  local-first + optional Innvt One copy, and dedicated scrollable `PART_FullTermsSheet` document modal.
+- **Wave 37.1 Desktop Stability &amp; Lifecycle Hotfix (`SPDX-License-Identifier: MIT`):**
+  Eliminates post-`Show()` `ControlTheme` hot-swap on `InnvtExpandableAgreementCard` (single `ControlTheme`
+  assignment + `.reduce-motion` class switching + `TemplateBinding` in `InnvtOverlayDragHelper`, paired
+  across `InnvtWhatsNewView` and `InnvtStartupRecoveryHost`), guards `ICursorFactory`/`IGlobalClock`
+  lookups during constructor and detached states, and gates `BrushTransition` / `AnimateReveal` across
+  `InnvtOnboardingFlowHost`, `InnvtVisualWelcomeStep`, and `InnvtBackupPreferenceStep`.
+- **Wave 38 Split Step Footer, Crisp `Back` Button &amp; Live Backup Switching UI (`SPDX-License-Identifier: MIT`):**
+  Adds `InnvtOverlayDragHelper.CreateCalmActionButtonTheme`/`CreateCalmBackButton`/`CreateCalmTertiaryButton`
+  and `ArrangeSplitActionFooter` across `InnvtBackupPreferenceStep` and `InnvtOnboardingFlowHost`, plus
+  reusable `Controls/Onboarding/InnvtBackupDestinationSettingsView.cs` (`InnvtBackupDestinationSettingsView`
+  and `InnvtBackupMigrationSheet`) for Settings live switching, Move vs Keep old copy, progress, and
+  3-way target backup conflict resolution.
+- **Wave 38.1 Desktop Window Tiling Defaults, OS `TitleBar` Role &amp; Drag Helper Hardening (`MPL-2.0` / `MIT`):**
+  Adds `InnvtWindowChrome.ApplyDesktopWindowDefaults` (`Presentation/InnvtWindowChrome.cs`, retaining `MPL-2.0`,
+  clamping tiling-safe minimums to `<= 560×480` with `CanResize = true` and `WindowDecorations.Full`), promotes
+  `Presentation/InnvtOverlayDragHelper.cs` (`MIT`) to `public static class InnvtOverlayDragHelper` with
+  `WindowDecorationProperties.SetElementRole(strip, WindowDecorationsElementRole.TitleBar)`, `e.Handled` guards,
+  public `AttachBackdropWindowDrag` and `IsFromInteractiveDescendant` bounded to `MaxVisualAncestorDepth = 256`
+  strictly over `GetVisualParent()`.
+- **Wave 39 Visual-First, Zero-Cognitive-Load Onboarding, Recovery &amp; What's New (`SPDX-License-Identifier: MIT`):**
+  Adds breathing frosted hero halo animation (`InnvtOverlayDragHelper.StartCalmBreathingAnimation` +
+  `CreateFrostedIconMedallion`, `IsReducedMotion`/`HasGlobalClock()` safe) to `InnvtVisualWelcomeStep` and
+  `InnvtStartupRecoveryHost`, upgrades story &amp; What's New tiles with `40–44px` icon medallions and ultra-short
+  scannable captions, tightens `InnvtBackupPreferenceStep` &amp; `InnvtBackupDestinationSettingsView` +
+  `InnvtBackupMigrationSheet` copy + 1-line `Innvt One Cloud Sync · Coming Soon` pill, adds `IsFinishButtonSecondary`
+  /`HideStepBackWhenInlineBackActive`/`ShowFinishButton` single-primary-CTA Step 3 discipline to `InnvtOnboardingFlowHost`,
+  and widens `InnvtStartupRecoveryHost` `PART_QuitButton` (`>= 96×40`) alongside structured non-secret `DiagnosticCode`
+  display inside collapsed-by-default `Technical details`.
 
 
 END FULL BODY
@@ -11396,615 +11763,9 @@ SOFTWARE.
 
 END FULL BODY
 
-FULL BODY body-81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0
-Exact original Framework/src/Innvt.Framework.Avalonia/PROVENANCE.md
-SHA-256: 81f8090a5d148b5d4b2be2dd0c39f39c45545ee6631f6e70a2c6ac418402e1b0
-
-# Avalonia source provenance
-
-Tapal-derived controls and the extracted presentation geometry helper retain their Apache-2.0 notices and attribution. The shared presentation preferences presenter is a covered MPL-2.0 derivative of Aquavelle's `SystemVisualEnvironment` implementation; its original covered identity and per-file SPDX notice are retained. The shared ResourceTextBlock, ActionLabel, SelectionComboBox and GlassSurface controls also retain their original Aquavelle MPL-2.0 source identity and per-file notices. The combined project declares `Apache-2.0 AND MPL-2.0 AND MIT`. This expression describes included files and does not relicense any source family. The Kanakkupilla-derived LiveTextBlock guard retains its original MIT grant and contributor copyright; it does not relicense the Apache-2.0 or MPL-2.0 files.
-
-The admitted presenter source is `Presentation/SystemPresentationPreferencesPresenter.cs` (SHA-256 `eb9fd4b425bae49a6658fbdeee50f06b983ee149c1a429410fe42dc79e77f8f1`). It adds a generic immutable host payload and observation/activity cache, deferred post-construction subscription, lifetime/publication admission and once-only cleanup ownership. It retains the original and immediately observed cleanup failures. It supplies no product theme, localization, native window, action permission or AI authority.
-
-`Presentation/PresentationCleanup.cs` (SHA-256 `2fba7cccaa0632c83c5ae4d0773242abfb4ac1d5825bcfc1438dcaad5d98cbe3`) extracts the covered presenter failure policy and retains MPL-2.0. The presenter removes its repeated collector methods and delegates to this one implementation. The Apache explicit-slot/public-wrapper, navigation, shell and Chat source also consume that collector. It attempts caller-supplied finite cleanup and preserves observed failures; it does not dispose automatically, dispatch, grant admission or prove native retirement. The independently authored `Presentation/PresentationSubscriptions.cs` retains Apache-2.0 and supplies event-accessor custody shared by navigation and Chat. These reusable owners are distinct from host subscription rosters, consent, native cleanup and domain authority.
-
-`Presentation/PresentationGeometry.cs` (SHA-256 `1c7bbfd951429a04bdd13d616aa1573fc8244c3a9e70b0cc40d8f308ad81b38d`) extracts the existing Tapal language-choice client-bounds algorithm from `Tapal.UI/Views/MainWindow.axaml.cs` under Apache-2.0, retaining Copyright 2026 Tapal Foundation contributors. Innvt contributors maintain the extracted source. The prominent file notice identifies the modifications: public attachment checks, Try-style wrong-thread/null/unknown refusal, finite sizes and viewport edges, all four finite translated corners and finite positive client-contained output. This pure UI-thread helper creates no owner or subscription and supplies no native handle, scaling, OS query, command permission or snapshot/physical reachability proof. Apps retain actual control/viewport freshness, visibility, commands and lifetime ownership; companion migration and final compiler/runtime geometry proof remain pending.
-
-The four covered controls are canonical implementations under `Controls/`. ResourceTextBlock delegates to the Core formatter with host-supplied text and culture. ActionLabel delegates to the sole IconView and accepts a host alias map. SelectionComboBox decorates the stock Avalonia value provider without replacing selection or expansion. GlassSurface uses canonical semantic resources and metrics; the host supplies its solid-material decision. These controls contain no product catalog, palette, native preference query or action permission.
-
-| Covered source | Original organization-relative source | Original SHA-256 | Admitted derivative SHA-256 |
-| --- | --- | --- | --- |
-| `Controls/ResourceTextBlock.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/ResourceTextBlock.cs` | `f58f8f2851651b2ac91c672aac30335062d956b761f48a0259f9cc1e43239603` | `eed6ec015d72b41f25cc4cd0c40c2689a98fa19ef192c948dfe70020ead97ccf` |
-| `Controls/ActionLabel.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/ActionLabel.cs` | `e2f14325efc40b721836a49628062fedead9f06a74943db24c870482bbf29af1` | `78f845eba2c1fba8a9c5bb69a77f1a2bb1af3051fda1ad02447bf47358ea6925` |
-| `Controls/SelectionComboBox.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/SelectionComboBox.cs` | `ff1df60cad0966558e6aa353b6e8b76c89cbb372762f743e4c0ed1f985b04f77` | `c6bea04005d4946fdb22772e9c3ee092ec3489f4a7ae071e75866f0e1502122c` |
-| `Controls/GlassSurface.cs` | `Aquavelle/Repositories/Shared/src/Aquavelle.Presentation/Controls/GlassSurface.cs` | `9f2741e693bebcffd927baec9bbd6353d1a950b7cf7f1261794b9db15ecc53f2` | `d22c57f3dbe625d679421aa99f76ec6a73500a74904bfecf954d24d1e7ff5c5c` |
-
-Native observation belongs to the optional Platform projects under their own covered-source provenance. Each app owns projection, source ownership, native activity subscriptions, UI-thread dispatch obligations and subscriber lifetime checks. Consumer migration and final compiler, XAML, native and runtime validation remain pending; source admission does not establish their completion.
-
-Retain the root `NOTICE`, `NOTICES/Tapal.txt`, `LICENSES/Apache-2.0.txt`, `LICENSES/MPL-2.0.txt`, `LICENSES/Kanakkupilla-MIT.txt` and all applicable original file notices when distributing the corresponding source or packages. The root build metadata packs these notices and license texts. Dependency and final package-license inventories still require the release audit.
-
-`Controls/LiveTextBlock.cs` is the MIT adaptation of `Kanakkupilla/Repositories/App/src/Kanakkupilla.UI/Controls/LiveTextBlock.cs` (original SHA-256 `c3c055a64d1299c8e373fd545e3e577b54f9f913af8a56566a2dd0a1ab3867ef`, initial shared SHA-256 `04c0be036795d9669b7c0d4390ecf33ce643ce87cfd6242db9f0ac2634433ab9`). The current shared SHA-256 is `cca51f9e9e76e6f4e0171b90e3110602223749ad5dce4f525a5d6f54f5440f72`. Innvt's corrective adaptation uses ControlAutomationPeer to own the original TextProperty-to-Name notification and scopes the actual name, root and effective setting through synchronous dispatch, restoring the preceding scope in finally after nested callbacks or exceptions. It preserves the sealed TextBlock, stock style key, Text role, Inlines/Text name precedence, public null-to-empty normalization and control-template element policy. Ordinary empty-name title notifications remain available with effective Off; nested visible nonblank content retains its configured setting. Departure, visibility loss, name retirement or configured-setting changes refuse the affected announcement. Queries with no owned Text dispatch scope retain the original attached TopLevel / effective visibility / nonblank guard. Externally raised Name events during an active owned Text dispatch reuse its captured scope until finally restores the preceding scope; the peer does not distinguish their producer. No native patch, placeholder name, exception swallowing or product text/policy is introduced. Retain the full original MIT copyright/permission/disclaimer in `LICENSES/Kanakkupilla-MIT.txt` (SHA-256 `b940cc45ee68687b95227b56b9fa9ce9d58b3783e46685a410bdcbf354ff2246`), already selected by root package metadata and corresponding-source legal inputs. Pinned Avalonia 12.1.3 / commit `8eeda4f6f546165b3f72e63c9f42247abb306905` captures an IAvnString name before requerying live setting and does not guard a nil NSString conversion at announcement dictionary construction. This scoped producer correction is a hypothesis requiring compiler, regression and native validation; it does not establish the exact crashing control, every conversion cause, universal native safety or runtime crash resolution. Apps retain their actual caller and native lifetime ownership.
-
-`Presentation/NativeSurfaceRetirement.cs` is independently authored MIT source, Copyright (c) 2026 Innvt contributors. It composes the caller-supplied captured original registration, existing backend and exact retirement receipt into one subordinate retained task; it adds no registry, application shutdown owner or permission policy. Its contract is `Innvt.Framework.Abstractions/Presentation/INativeSurfaceRegistrationBackend.cs`, also independently authored MIT source under the root grant. The host supplies the original independent-caller and managed-cleanup checks, original UI-tree task and synchronous callback scope. The existing package expression already includes MIT alongside Apache-2.0 and MPL-2.0; these expressions do not relicense the covered source families. Source review does not establish compilation, native return or successful physical cleanup.
-
-## Original presentation command admission source
-
-`Presentation/PresentationCommandScope.cs` and
-`Presentation/PresentationCommandSlot.cs` are independently authored Apache-2.0
-source; Copyright 2026 Innvt contributors. Exact selected source SHA-256 values
-are `fb9f45b0890038ed9c455d24425db8d960dddf8787590e0cdf122a5ad8825b37`
-and `9684f7bf1334f820a10d3fab4544bb657d688a5846972527af31996b8e66ffa4`.
-They add one source-cohort UI admission owner and BCL ICommand slot, reuse the
-existing presentation subscription/cleanup owners, and preserve the original
-command, parameter and asynchronous operation owner. AdaptiveShell exposes only
-its current layout-generation observation; NavigationBar retains its actual
-entry/revision/Id membership and original navigation parameters. These bounded
-changes retain the controls' existing Apache-2.0 source terms.
-
-The caller closes before every admitted source, parameter, item, parent, modal
-or attachment publication. Unknown inherited/template/domain publishers and
-product bool-Back routes remain original integration work. Current Id reference
-membership is not caller provenance. A later original command callback may
-change domain eligibility without changing structural generations; the original
-effect owner retains final domain-policy/effect order. Logical cleanup and
-source review do not prove native unsubscribe/physical return, compiler,
-keyboard/accessibility/renderer behavior or successful App integration.
-
-The existing assembly expression `Apache-2.0 AND MPL-2.0 AND MIT` and all original
-covered notices remain unchanged. Preserve the full Apache grant and existing
-root NOTICE, module provenance and other applicable original terms.
-
-## Original synchronous boolean presentation entry
-
-The additive `PresentationCommandScope.TryInvokeBoolean` and its six private
-factors are original Innvt source under the Scope file's Apache-2.0 grant.
-They reuse the actual closed cohort, ancestor/currentness, geometry, role and
-preflight release paths. There is no copied App, Toolkit or Avalonia binding
-engine, new field/type, command facsimile, Task producer, dependency or native
-provider. Existing command/navigation/overlay semantics and original error,
-subscription removal and domain lifetime owners remain. A genuine cached
-original `Func<bool>` and optional real query are caller operands; no permission
-or handled result is inferred from a void command. Owner-before publication
-and original security/effect/fallback ordering remain actual product work.
-The 34 source conditions retain their individual validation boundaries; existing
-mixed covered grants, package license expression and unrelated provenance remain unchanged.
-
-
-## Stock Button query and fixed availability source
-
-The exact-stock-Button query correction and cohort-bound fixed-target notifier
-in PresentationCommandScope are independently authored Innvt Apache-2.0 source,
-Copyright 2026 Innvt contributors, as is the focused new Button availability
-fixture. The pinned Avalonia12.1.4 public source explains its command cache and
-effective enablement; no Avalonia implementation, property cache or product
-adapter is copied. Actual explicit/ancestor/custom enablement and original
-command/eligibility/source/currentness remain their genuine owners' policies.
-The existing boolean/slot engine, fields, Tasks and subscriptions are retained;
-one query helper, one narrow method and one internal notification-filter operand
-add real call/type/visual-parent/snapshot/handler costs, not physical funding.
-Apache-2.0/MIT/MPL-2.0 families keep their original grants. Focused fixture results
-and source publication retain separate input/output evidence; source provenance
-alone establishes no compiler, GUI/native or App acceptance.
-
-
-## Original-before owned typed template source
-
-`Presentation/PresentationTemplateParent.cs` and
-`Presentation/PresentationTemplatePublication.cs`, plus the narrow additions to
-`Controls/ExplicitTemplatePresenter.cs`, `Controls/Internal/ExplicitViewSlot.cs`
-and `Presentation/PresentationCommandScope.cs`, are independently authored
-Apache-2.0 source, Copyright 2026 Innvt contributors. They reuse the existing
-Scope/Slot admission, original renderer, subscriptions and covered cleanup
-collector; no App source, opaque IDataTemplate body, binding engine, native
-provider or product command implementation is copied. The new six-field parent
-value retains exact original operands and an internal nested receiver, never a
-latest-cohort getter or approving callback. The receiver supplies original-before
-closure, one factory/source attempt, pending typed Button wrappers and explicit
-retired-debt recovery. An attached root-local nonce records typed freshness
-without retaining a source or owner, and is not an authority registry.
-
-Existing mixed license families and package expressions remain unchanged.
-Retain per-file headers, root NOTICE, the Apache grant and all applicable
-original covered notices. Product original-context mapping, source-closed
-construction, settled completion and domain/Task ownership remain actual
-consumer work. Arbitrary StyledProperty/binding/IDataTemplate publication is
-not intercepted; source qualification and any executed managed/native/App
-validation retain separate evidence.
-
-The minimum corrective source retains the exact root/stamp through the whole
-entered factory/renderer and performs destructive old cleanup only after its
-actual return. It reuses Scope admission/subscriptions and the existing renderer
-collections/public logical-parent API, with zero new Scope fields or worker.
-Acquisition checks use the actual sealed internal receiver at each borrowed
-edge; no public approving callback is added. Explicit ForHost parent capture
-keeps six cells and Primary-only policy; original genuine independence remains
-the caller's duty, not a newly inferred ancestor rule. Partial topology/API or
-callback failures stay held; compile/API/runtime qualification is separate.
-
-## Explicit parent-owned child custody extension
-
-Original Innvt source extends the four existing Apache-2.0 publication/parent/
-presenter/slot units. The public addition is `BeginChild<TChild>(placeholder, role)`;
-existing sealed-only ports retain the same newly constructed child before original
-source access. Current Scope/command/cleanup/subscription and legacy rendering
-algorithms are reused without a second engine or product routing implementation.
-Two publication fields are added; inherited root claim metadata remains unchanged.
-
-Acquisition uses the public `ILogical.LogicalParent` declaration in Avalonia12.1.4
-(`src/Avalonia.Base/LogicalTree/ILogical.cs`, exact tag) and the already-used visual
-parent API. Only declarations/behavior were inspected; no upstream implementation
-was copied. Logical containment supplies explicit custody, not visual command
-admission or proof of original source closure. No SDK/runtime/native or App
-integration is established by this source-only distribution. All fifteen
-nested-custody conditions and all thirty test Fact definitions remain
-UNCOMPILED_UNRUN; readiness remains FALSE. Allocator/retention fault subclauses have
-no invented test hook, reflection or forced-OOM seam. Total protocol cost is not
-proved linear; callbacks, stack and repeated ancestor/descendant checks are real.
-
-
-## Cached activity and current observation source successor
-
-The currentness successor of `Presentation/SystemPresentationPreferencesPresenter.cs`
-retains its Aquavelle-derived MPL-2.0 identity and all covered notices. The selected
-producer Source postimage is 18,511 bytes, SHA-256
-`fd8f64cb0653de08152b3fc219b6156b8b9870ae2821f8356795251892a70c7c`.
-Earlier entries in this document retain their dated admission history.
-
-The existing immutable three-operand state adds a non-positional init-only
-`IsObservationCurrent` property, default false. Cached preferences/payload remain
-truthful historical data. Activity and explicit refresh invalidate before their
-cache-only notification and original synchronous native attempt. Current request,
-entered observation scopes and source-event revision fence obsolete, overlapping
-or reentrant queries/getters/projections. Posting/notification failure closes that
-request's currentness without silently skipping its otherwise current native
-attempt. A successful unchanged explicit observation can qualify; a late
-unattributed source event cannot repair false. Off-UI fallback remains false until
-a still-current actual UI projection. Dispose selects a prebuilt conservative
-cache and retains original subscription/cleanup/error ownership.
-
-This is one shared producer, without a copied Product refresh engine, new native
-adapter, event, dependency or effect authority. The field does not establish every
-nullable setting's availability, whole multicast/native callback return, physical
-cleanup or retroactively erase an admitted observer effect. Host thread/resource
-policy, source ownership, UI service and subscriber lifetime/error admission remain
-external. Consumers must explicitly use currentness in their existing motion and
-transient surface policy; an older consumer ignoring the field is not repaired by
-source publication. Mandatory readability fallback remains within Light/Dark;
-raw user Material/Appearance/HighContrast and manual fallback ownership are not
-rewritten by this source.
-
-The focused activity case source and `docs/presentation-activity-order.md` retain
-MPL-2.0 notices. The documentation records the exact source operands and the
-30 October 2026 normal seven-project strict build and twenty-nine passed managed
-tests. That finite qualification does not establish OS/watch/physical behavior,
-Product adoption or release readiness; earlier failed and unrun source records
-remain dated. Retain the existing mixed module rights, root notices and covered
-grants. No rights or native authority are created by a test result.
-
-
-## Wave 12B Opt-In Presentation Controls & Helpers (`C1161`, `C1419-G01`, `C1480-QUERY-STATE-D01`)
-
-- `Controls/GlassSurface.cs` (retains Aquavelle/Innvt `MPL-2.0`) adds opt-in
-  `IsBackdropSupported` (default `true`) and `IsOpaqueFallback` (`GlassMaterialMode.OpaqueFallback = 3`)
-  so hosts without compositor backdrop support degrade cleanly to opaque chrome
-  without altering any existing caller defaults.
-- `Presentation/NativeSurfaceGeometry.cs` (`// SPDX-License-Identifier: MIT`;
-  Copyright 2026 Innvt contributors) adds pure bounded DIP-to-native pixel
-  conversion (`NativeSurfacePixelRect`, `TryConvertDipToNativeBackingRect`) with
-  finite bounds/host containment and AppKit vertical-origin inversion.
-- `Controls/QueryReadFeedbackBanner.cs` & `Themes/QueryReadFeedbackBanner.axaml`
-  (`// SPDX-License-Identifier: MIT`; Copyright 2026 Innvt contributors) add an
-  opt-in read-feedback banner projecting `QueryReadFeedbackState` while keeping
-  unrelated mutation status separate from read retries.
-
-
-## Wave 12D Bounded Child Receipt Budget & Atomic Pair Acquisition (`C1436-S03-R02-F01` / `C1436-S03-V01`)
-
-- `Presentation/PresentationTemplatePublication.cs` and `Controls/ExplicitTemplatePresenter.cs`
-  (retain Apache-2.0) add an explicit finite `maxOwnedChildren` receipt limit
-  (`DefaultMaxOwnedChildren = 64`, validated `1..256` on the additive `BeginOwnedTemplate`
-  overload) that refuses excess child acquisition before reading new child sources, plus
-  additive `TryBeginOwnedChildPair<TFirst, TSecond>` validating both distinct placeholders
-  before acquiring either slot so a refused second slot never leaks a partial child claim.
-
-
-## Wave 12H Native Surface Geometry Offset, AppKit Flip & Epoch Fence (`C1419-G01`)
-
-- `Presentation/NativeSurfaceGeometry.cs` (strictly additive `MIT` extension preserving
-  `TryConvertDipToNativeBackingRect` verbatim): adds `TryConvertDipToFlippedNativeBackingRect`
-  supporting non-zero ancestor DIP origins and AppKit Y-flip validation, plus
-  `NativeSurfaceGeometryEpochGuard` to reject stale asynchronous layout calculations across resize
-  or `contentView` replacement epochs.
-
-
-## Wave 15 / Wave 16 Liquid Glass v2 Skia Backdrop & Unified Window Chrome
-
-- `Controls/GlassSurface.cs` (retains Aquavelle/Innvt `MPL-2.0`, adding optional
-  `Avalonia.Skia` `12.1.4` & `SkiaSharp` `4.153.1` package linkage in
-  `Innvt.Framework.Avalonia.csproj`): adds an internal non-interactive
-  `OpticalGlassBackdropVisual` (`ICustomDrawOperation` querying
-  `ISkiaSharpApiLeaseFeature` -> `SKCanvas.SaveLayer` with `SKImageFilter.CreateBlur`
-  + saturation matrix clipped to exact `CornerRadius`), `1px` top-down luminous
-  specular inner rim, layered soft ambient/contact shadow, and deterministic
-  fallback under `IsSolid`, `!IsBackdropSupported`, `.high-contrast`, or missing
-  Skia lease without ever blurring child controls or breaking resource contracts.
-- `Presentation/InnvtWindowChrome.cs` (independently authored `MPL-2.0` source,
-  Copyright 2026 Innvt contributors): provides `Apply(...)`, `GetTrafficLightSafePadding(...)`,
-  `ApplyTrafficLightPadding(...)`, and declarative attached properties (`EnableUnifiedChrome`,
-  `AllowTransparency`) configuring Avalonia 12 `WindowDecorations.Full`,
-  `ExtendClientAreaToDecorationsHint`, `ExtendClientAreaTitleBarHeightHint = 40`, and
-  `TransparencyLevelHint` without product-specific branding.
-
-## Wave 17 Unified Spatial Shell & 52px Window Chrome (`INNVT-DESIGN-CONSTITUTION-V3`)
-
-- `Presentation/InnvtWindowChrome.cs` (`MPL-2.0`, Copyright 2026 Innvt contributors): updates
-  `DefaultTitleBarHeight` to `52d`, prefers `InnvtSolidGlassBrush` (with `InnvtBackgroundBrush`
-  fallback) when `allowTransparency == false`, keeps `Window.Background = Brushes.Transparent`
-  for live translucency, and adds `ApplyForMaterial(Window, bool isSolid, double titleBarHeight)`.
-- `Controls/SpatialNavItem.cs`, `Controls/InnvtSpatialShell.cs`, and `Themes/InnvtSpatialShell.axaml`
-  (independently authored `MPL-2.0` source, Copyright 2026 Innvt contributors): implement the
-  Constitution v3 Unified Spatial Glassmorphism shell shared across Innvt apps (`52px` unified
-  top bar with `⌘K` command bar, `228px` detached floating 3-zone spatial glass sidebar with
-  jewelry-grade brand tinting + `2.5px` active edge pill and pinned `Ask Ava` / `Settings` /
-  `Workspace` Zone 3 footer, `220ms` reduced-motion-safe main stage, and `< 680px` compact
-  responsive `50px / 25px` VisionOS spatial bottom ornament dock).
-
-## Figma Parity Kit Closure (C821 Dialog, MenuContent, Responsive Table & COPY01)
-
-- `Controls/DialogSurface.cs`, `Themes/DialogSurface.axaml`, `Controls/MenuContentSurface.cs`,
-  `Themes/MenuContentSurface.axaml`, `Controls/ResponsiveTable.cs`, `Themes/ResponsiveTable.axaml`,
-  `Controls/CopyActionButton.cs`, and `Themes/CopyActionButton.axaml` (independently authored
-  `Apache-2.0` source, Copyright 2026 Innvt contributors): provide responsive `C821` Frosted Glass
-  modal dialog containers (`328px` compact stacked vs `640px` wide horizontal, busy/error banners,
-  `ModalOverlayInputPolicyEvaluator` integration), `C821` menu-content state surfaces
-  (`Ready`/`Empty`/`Loading`/`Error`), `C821` responsive tables (multi-column desktop vs `< 600px`
-  `ResponsiveTable` (multi-column desktop vs `< 600px` stacked cards), and `COPY01` host-delegated
-  copy feedback controls without internal timers, clipboard access, or focus theft.
-
-## Wave 22 ServiceChoiceSurface, SharedAccessibilityVerifier & InnvtSpatialShell Fix
-
-- `Controls/ServiceChoiceSurface.cs` & `Themes/ServiceChoiceSurface.axaml` (`C1474-S01`, `Apache-2.0`)
-- `Presentation/SharedAccessibilityVerifier.cs` (`G063.18.08` / `R545`, `Apache-2.0`)
-- `Controls/InnvtSpatialShell.cs`: removed redundant `_isCompactLayout = compact` pre-assignment before `SetAndRaise`.
-
-## Wave 23 Official Monochrome Ava Mark in InnvtSpatialShell Zone 3
-
-- `Controls/InnvtBrandMarks.cs` (`MPL-2.0`, Copyright 2026 Innvt contributors): exposes `InnvtBrandMarks.AvaSereneHoverMonochromePathData` (and individual subpaths + `1024×1024` viewBox helper) for the official monochrome "Ava — Serene Hover" mark (`Ava White.svg`).
-- `Controls/InnvtSpatialShell.cs`: replaced the legacy `"sparkles"` `IconView` on Zone-3 `PART_AskAvaButton` with `PART_AskAvaMark` (`Stretch.Uniform`, `15×15`, foreground-bound `Shape.Fill` switching crisply between Dark `#F4F4F6` and Light `#14161C` glass themes without blur or clipping).
-
-## Wave 24 Reusable Single-Line LabeledTextField & Keyboard Viewport Reflow
-
-- `Controls/LabeledTextField.cs` & `Themes/LabeledTextField.axaml` (`Apache-2.0`, Copyright 2026 Innvt contributors; `R1204 / C1006`, matching Figma `Field 8:139`): canonical single-line input preserving raw `Text` verbatim (including `"0"` and whitespace) independently of `PlaceholderText`, persistent `HintText`, `ErrorText`, and explicit accessible name/help bindings.
-- `Presentation/KeyboardViewportReflowHelper.cs` (`MIT`, Copyright (c) 2026 Innvt contributors; `R103`), wired into `Controls/InnvtSpatialShell.cs` and `Controls/AdaptiveShell.cs`: shared `TopLevel.InputPane` subscription, bottom occlusion inset calculation (`AdjustForInputPane` / `KeyboardInsetBottom`), and generation-fenced `DispatcherPriority.Loaded` `BringIntoView()` reveal without stealing focus.
-
-## Wave 25 Compact-Mode Top-Bar Ask Ava & Settings Triggers
-
-- `Controls/InnvtSpatialShell.cs` & `Themes/InnvtSpatialShell.axaml` (`MPL-2.0`, Copyright 2026 Innvt contributors): adds compact-layout (`Bounds.Width < CompactBreakpoint`) `>= 44×44` header triggers `PART_CompactAskAvaButton` (rendering the official 3-path monochrome *Ava — Serene Hover* mark via `InnvtBrandMarks.CreateAvaSereneHoverMonochromeMark(...)` when `AskAvaCommand` or `ShowAskAva` is active) and `PART_CompactSettingsButton` (rendering the `"settings"` `IconView` when `SettingsCommand` is set), plus Wave 25B `IsAskAvaActive` / `IsSettingsActive` properties and `"ask-ava"` / `"settings"` `ActiveNavId` recognition clearing primary nav highlights and applying `.active` accent styling + Zone-3 indicator pills cleanly across Desktop and Compact modes.
-
-## Phase 20 — `LiveTextBlock` UTF-16 Surrogate/NUL & Automation Name Hardening (`L1978`)
-
-- `Controls/LiveTextBlock.cs` (retains MIT grant alongside Kanakkupilla contributors): rejects
-  embedded NUL (`\0`) and unpaired UTF-16 surrogates in `IsValidNonBlankUtf8Content`, and scopes
-  direct `AutomationProperties.NameProperty` changes under `NameDispatch` so nil native NSString
-  conversions cannot reach `raiseLiveRegionChanged` with active live setting. Paired with
-  `patches/avalonia-native/macos-live-region-nil-announcement-guard.patch`.
-
-## Wave 31 — Application Identity, Startup Recovery Host & Steady-State Deduplication
-
-- `Presentation/InnvtApplicationConfigurator.cs` (`MIT`, Copyright (c) 2026 Innvt contributors): sets
-  validated `Application.Name` early and rejects `"Avalonia Application"`.
-- `Controls/InnvtStartupRecoveryHost.cs` (`MIT`, Copyright (c) 2026 Innvt contributors): reusable
-  Spatial Glassmorphism recovery control supporting Retry, one-shot Legacy Migration, 2-step Archive
-  &amp; Start Fresh confirmation, and always-responsive Quit.
-- `Controls/InnvtSpatialShell.cs`, `Controls/GlassSurface.cs`, `Presentation/InnvtWindowChrome.cs`, and
-  `Presentation/SystemPresentationPreferencesPresenter.cs` (retaining existing per-file MPL-2.0 grants):
-  add steady-state signature/equality deduplication (`RefreshIfChanged`, `SetActiveIfChanged`, and
-  guarded resource/theme rebuilds) preventing redundant chrome and layout invalidations.
-
-## Wave 33 — Shared Visual-First Onboarding, Expandable Terms, Backup Selector & What's New UI
-
-- `Controls/Onboarding/InnvtExpandableAgreementCard.cs`, `InnvtVisualWelcomeStep.cs`,
-  `InnvtBackupPreferenceStep.cs`, `InnvtOnboardingFlowHost.cs`, `InnvtWhatsNewView.cs`, and
-  `InnvtWhatsNewDialog.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026 Innvt contributors):
-  deliver zero-clutter Glassmorphism onboarding, collapsed-by-default expandable Terms &amp; Privacy,
-  WhatsApp-style 5-provider backup choice + `Daily`/`Weekly`/`Manual` cadence + `Innvt One Cloud Sync ·
-  Coming Soon` pill, thin product Quick Start slot, and version-gated What's New dialog across Desktop
-  and compact Phone layouts.
-
-## Wave 34 — Calm Single-Surface Startup Recovery & Viewport Gate Overlay
-
-- `Controls/InnvtStartupRecoveryHost.cs` (`MIT`, Copyright (c) 2026 Innvt contributors): upgrades recovery
-  presentation to a centered responsive scroll card (`MaxWidth = 580`, optional `LogoContent` via
-  `PART_RecoveryLogoHost`), collapsed-by-default `"Technical details"` disclosure (`IsTechnicalDetailsExpanded`),
-  warm plain-English copy/labels without low-level key/cipher jargon while keeping `Quit` non-blocking,
-  plus Wave 35 `PART_RestoreBackupButton`, `PART_BackupSummaryBanner`, `DowngradeRequired`/`MigrationFailedRestored`
-  copy, and Wave 36 permanent removal of `"Archive & Start Fresh"` (`PART_ArchiveButton` / confirmation banner).
-- `Controls/Onboarding/InnvtStartupGateOverlayHost.cs` (`SPDX-License-Identifier: MIT`, Copyright (c) 2026
-  Innvt contributors): single full-viewport stage host (`StartupRecovery -> FirstTimeOnboarding -> WhatsNew -> Workspace`)
-  preventing recovery/onboarding surfaces from duplicating across split master/detail panes.
-- **Wave 37 Draggable Overlay Chrome &amp; Google-Style Terms UX (`SPDX-License-Identifier: MIT`):**
-  Adds `Presentation/InnvtOverlayDragHelper.cs` (`PART_WindowDragStrip` clearing macOS `78px` traffic lights +
-  empty-backdrop `BeginMoveDrag`), shared Fluent-free `InnvtCalmDisclosureToggleTheme` (eliminating
-  `#0078D4` checked blue across `InnvtExpandableAgreementCard`/`InnvtTermsSummaryAccordion`,
-  `InnvtStartupRecoveryHost`, and `InnvtWhatsNewView`), smooth `220ms` reveal + 180° chevron rotation,
-  structured `InnvtTermsHighlight` bullets, frosted welcome/backup icon medallions, non-contradictory
-  local-first + optional Innvt One copy, and dedicated scrollable `PART_FullTermsSheet` document modal.
-- **Wave 37.1 Desktop Stability &amp; Lifecycle Hotfix (`SPDX-License-Identifier: MIT`):**
-  Eliminates post-`Show()` `ControlTheme` hot-swap on `InnvtExpandableAgreementCard` (single `ControlTheme`
-  assignment + `.reduce-motion` class switching + `TemplateBinding` in `InnvtOverlayDragHelper`, paired
-  across `InnvtWhatsNewView` and `InnvtStartupRecoveryHost`), guards `ICursorFactory`/`IGlobalClock`
-  lookups during constructor and detached states, and gates `BrushTransition` / `AnimateReveal` across
-  `InnvtOnboardingFlowHost`, `InnvtVisualWelcomeStep`, and `InnvtBackupPreferenceStep`.
-- **Wave 38 Split Step Footer, Crisp `Back` Button &amp; Live Backup Switching UI (`SPDX-License-Identifier: MIT`):**
-  Adds `InnvtOverlayDragHelper.CreateCalmActionButtonTheme`/`CreateCalmBackButton`/`CreateCalmTertiaryButton`
-  and `ArrangeSplitActionFooter` across `InnvtBackupPreferenceStep` and `InnvtOnboardingFlowHost`, plus
-  reusable `Controls/Onboarding/InnvtBackupDestinationSettingsView.cs` (`InnvtBackupDestinationSettingsView`
-  and `InnvtBackupMigrationSheet`) for Settings live switching, Move vs Keep old copy, progress, and
-  3-way target backup conflict resolution.
-- **Wave 38.1 Desktop Window Tiling Defaults, OS `TitleBar` Role &amp; Drag Helper Hardening (`MPL-2.0` / `MIT`):**
-  Adds `InnvtWindowChrome.ApplyDesktopWindowDefaults` (`Presentation/InnvtWindowChrome.cs`, retaining `MPL-2.0`,
-  clamping tiling-safe minimums to `<= 560×480` with `CanResize = true` and `WindowDecorations.Full`), promotes
-  `Presentation/InnvtOverlayDragHelper.cs` (`MIT`) to `public static class InnvtOverlayDragHelper` with
-  `WindowDecorationProperties.SetElementRole(strip, WindowDecorationsElementRole.TitleBar)`, `e.Handled` guards,
-  public `AttachBackdropWindowDrag` and `IsFromInteractiveDescendant` bounded to `MaxVisualAncestorDepth = 256`
-  strictly over `GetVisualParent()`.
-
-
-END FULL BODY
-
-FULL BODY body-872d4dac04f9505fd782be74a4ff099208cdbc23fba6df9c0ac73dfdfc5aa482
-Xamarin.Jetbrains.Annotations/26.1.0.2 / THIRD-PARTY-NOTICES.txt
-SHA-256: 872d4dac04f9505fd782be74a4ff099208cdbc23fba6df9c0ac73dfdfc5aa482
-
-THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
-Do not translate or localize
-
-This binding package incorporates third-party material. The license(s) under 
-which Microsoft received such third party material are set forth below.  
-Microsoft reserves all other rights not expressly granted, whether by 
-implication, estoppel or otherwise.
-
-############################################################
-# The Apache Software License, Version 2.0
-# https://www.apache.org/licenses/LICENSE-2.0.txt
-############################################################
-
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
-
-
-END FULL BODY
-
-FULL BODY body-89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938
-HarfBuzzSharp.NativeAssets.Linux/8.3.1.3 / LICENSE.txt
-SHA-256: 89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938
-
-Copyright (c) 2015-2016 Xamarin, Inc.
-Copyright (c) 2017-2018 Microsoft Corporation.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of
-this software and associated documentation files (the "Software"), to deal in
-the Software without restriction, including without limitation the rights to
-use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software is furnished to do so,
-subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
-FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-
-END FULL BODY
-
-FULL BODY body-8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e
+FULL BODY body-807ae2039d7247b82a8dfa2f1ee70f774222341c83f08b12fd3beab54913b1d6
 Exact original Framework/src/Innvt.Framework.Core/PROVENANCE.md
-SHA-256: 8a309678e0ba25191a33a3ab0eb66cdb8ac36d10b4af3a693e71c56c4a07309e
+SHA-256: 807ae2039d7247b82a8dfa2f1ee70f774222341c83f08b12fd3beab54913b1d6
 
 # Source provenance
 
@@ -12654,6 +12415,274 @@ productivity mutation reconciliation without external I/O or breaking consumer c
 - `Protection/CustodyUpgradeMasterKeyProvider.cs` &amp; `Local0600AesGcmVault.cs` (`Local0600MasterKeyProvider`):
   promote ad-hoc <c>0600</c> local Master KEKs seamlessly into OS key custody with verified round-trip
   readback before cleaning up legacy local KEK files.
+
+## Wave 39 — Concise Visual-First Backup Captions
+
+- `Onboarding/InnvtBackupLocationResolver.cs`: tightens default backup provider captions and unifies `Custom Folder` naming (`MIT`).
+
+
+END FULL BODY
+
+FULL BODY body-872d4dac04f9505fd782be74a4ff099208cdbc23fba6df9c0ac73dfdfc5aa482
+Xamarin.Jetbrains.Annotations/26.1.0.2 / THIRD-PARTY-NOTICES.txt
+SHA-256: 872d4dac04f9505fd782be74a4ff099208cdbc23fba6df9c0ac73dfdfc5aa482
+
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+Do not translate or localize
+
+This binding package incorporates third-party material. The license(s) under 
+which Microsoft received such third party material are set forth below.  
+Microsoft reserves all other rights not expressly granted, whether by 
+implication, estoppel or otherwise.
+
+############################################################
+# The Apache Software License, Version 2.0
+# https://www.apache.org/licenses/LICENSE-2.0.txt
+############################################################
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+
+END FULL BODY
+
+FULL BODY body-89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938
+HarfBuzzSharp.NativeAssets.Linux/8.3.1.3 / LICENSE.txt
+SHA-256: 89101e35a8c66fd4d6dffc1763259161d35cb564c169714ec227a768c89f2938
+
+Copyright (c) 2015-2016 Xamarin, Inc.
+Copyright (c) 2017-2018 Microsoft Corporation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+END FULL BODY
+
+FULL BODY body-8a7211e07249e84eb7b886aa8338825e591cf07fc55611f79e8dfa3cb4a1f108
+Framework/src/Innvt.Framework.Contracts.Avalonia/PROVENANCE.md
+SHA-256: 8a7211e07249e84eb7b886aa8338825e591cf07fc55611f79e8dfa3cb4a1f108
+
+# Provenance — `Innvt.Framework.Contracts.Avalonia`
+
+- **License:** `Apache-2.0` (`LICENSES/Apache-2.0.txt`)
+- **Copyright:** `Copyright (c) 2026 Innvt Foundation contributors.`
+- **Scope:** Public Apache-2.0 Avalonia fallback controls and shell interface allowing all 7 Category 1 open-source applications to build cleanly without private `Innvt.Framework.Design`, `Innvt.Framework.Core`, or `Innvt.Framework.Avalonia` sources.
+- **Wave 39:** Aligns `InnvtOssOnboardingView` with concise backup captioning, `"Custom Folder"`, and compact `"Innvt One Cloud Sync · Coming Soon"` hint (`Apache-2.0`).
 
 
 END FULL BODY
@@ -13564,20 +13593,6 @@ LICENSE, verbatim NOTICES/Ava.txt and NOTICES/Ava-Native-FFI.txt (verbatim
 third-party license and attribution notices for the staged compiled Ava native
 FFI libraries, staged at runtimes/NOTICE). Source admission and unit tests do
 not substitute for target-device native qualification or per-RID release review.
-
-
-END FULL BODY
-
-FULL BODY body-c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4
-Framework/src/Innvt.Framework.Contracts/PROVENANCE.md
-SHA-256: c305d072ee120bcdab8fbadfd72653c66ba21f20327d27305fada661fd348ba4
-
-# Provenance — `Innvt.Framework.Contracts`
-
-- **License:** `Apache-2.0` (`LICENSES/Apache-2.0.txt`)
-- **Copyright:** `Copyright (c) 2026 Innvt Foundation contributors.`
-- **Scope:** Public open-source thin contract interfaces, public C ABI declaration (`Native/ava.h`), identity validation, local AES-256-GCM fallback secure storage, onboarding routing/backup/Terms highlight contracts (`InnvtContractTermsHighlight`, `InnvtContractTermsSummaryOptions`, and Wave 38 `Onboarding/InnvtContractBackupMigration.cs` live backup destination switching coordinator & probes), zero-loss SQLite migration &amp; SQLCipher re-keying contracts (`Storage/InnvtContractDatabaseMigration.cs`, `Storage/InnvtContractDatabaseRekeyCoordinator.cs`), and no-op/BYOK AI runtime fallback abstractions.
-- **Boundary:** Contains zero proprietary `InnvtFoundation/Framework` shaders, zero native private bindings (`libava_mobile_ffi.*`), and zero private platform/admission internals.
 
 
 END FULL BODY

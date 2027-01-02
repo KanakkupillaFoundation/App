@@ -34,6 +34,9 @@
     <Style Selector=":is(TopLevel).solid-surface, :is(TopLevel).high-contrast">
         <Setter Property="controls:SolidSurfaceAdaptation.IsSolidEffective" Value="True" />
     </Style>
+    <Style Selector=":is(TopLevel).reduce-motion">
+        <Setter Property="controls:SolidSurfaceAdaptation.IsReducedMotionEffective" Value="True" />
+    </Style>
 
     <!-- ============ Global Font Family & Privacy Defaults ============ -->
     <Style Selector="TextBlock">

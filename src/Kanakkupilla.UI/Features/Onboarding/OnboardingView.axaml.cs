@@ -151,7 +151,7 @@ public partial class OnboardingView : UserControl
         var host = new InnvtOnboardingFlowHost
         {
             AppDisplayName = "Kanakkupilla",
-            LogoContent = OnboardingLogoHelper.CreateLogoBadge(62),
+            LogoContent = OnboardingLogoHelper.CreateLogoBadge(56),
             Headline = KanakkupillaOnboardingContent.Headline,
             Subtitle = KanakkupillaOnboardingContent.Subtitle,
             StoryItems = KanakkupillaOnboardingContent.ToFrameworkStoryItems(),
@@ -161,6 +161,11 @@ public partial class OnboardingView : UserControl
             FullTermsUrl = KanakkupillaOnboardingContent.LegalTermsUrl,
             TermsHighlights = KanakkupillaOnboardingContent.ToFrameworkTermsHighlights(),
             ProductQuickStartContent = null,
+            FinishButtonText = "Finish Setup",
+            IsFinishButtonSecondary = false,
+            HideStepBackWhenInlineBackActive = false,
+            IsSolid = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsSolidEffective(this),
+            IsReducedMotion = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsReducedMotionEffective(this),
         };
         host.BrowseFolderRequested += OnBrowseFolderRequested;
         host.OnboardingCompleted += OnFlowHostCompleted;

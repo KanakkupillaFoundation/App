@@ -94,7 +94,11 @@ public partial class SettingsView : UserControl
 #else
         if (_backupSettingsView is null)
         {
-            var view = new InnvtBackupDestinationSettingsView();
+            var view = new InnvtBackupDestinationSettingsView
+            {
+                IsSolid = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsSolidEffective(this),
+                IsReducedMotion = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsReducedMotionEffective(this),
+            };
             view.BrowseFolderRequested += OnBrowseFolderRequested;
             view.BackupNowRequested += OnBackupNowRequested;
             view.DestinationChangeRequested += OnDestinationChangeRequested;
@@ -114,6 +118,7 @@ public partial class SettingsView : UserControl
                 FullTermsUrl = KanakkupillaOnboardingContent.LegalTermsUrl,
                 TermsHighlights = KanakkupillaOnboardingContent.ToFrameworkTermsHighlights(),
                 IsExpanded = false,
+                IsReducedMotion = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsReducedMotionEffective(this),
             };
             card.ReadFullTermsRequested += OnReadFullTermsRequested;
             _termsCard = card;

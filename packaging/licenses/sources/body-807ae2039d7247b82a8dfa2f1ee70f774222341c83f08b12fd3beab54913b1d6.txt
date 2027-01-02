@@ -646,3 +646,7 @@ productivity mutation reconciliation without external I/O or breaking consumer c
 - `Protection/CustodyUpgradeMasterKeyProvider.cs` &amp; `Local0600AesGcmVault.cs` (`Local0600MasterKeyProvider`):
   promote ad-hoc <c>0600</c> local Master KEKs seamlessly into OS key custody with verified round-trip
   readback before cleaning up legacy local KEK files.
+
+## Wave 39 — Concise Visual-First Backup Captions
+
+- `Onboarding/InnvtBackupLocationResolver.cs`: tightens default backup provider captions and unifies `Custom Folder` naming (`MIT`).

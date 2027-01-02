@@ -346,3 +346,12 @@ grants. No rights or native authority are created by a test result.
   `WindowDecorationProperties.SetElementRole(strip, WindowDecorationsElementRole.TitleBar)`, `e.Handled` guards,
   public `AttachBackdropWindowDrag` and `IsFromInteractiveDescendant` bounded to `MaxVisualAncestorDepth = 256`
   strictly over `GetVisualParent()`.
+- **Wave 39 Visual-First, Zero-Cognitive-Load Onboarding, Recovery &amp; What's New (`SPDX-License-Identifier: MIT`):**
+  Adds breathing frosted hero halo animation (`InnvtOverlayDragHelper.StartCalmBreathingAnimation` +
+  `CreateFrostedIconMedallion`, `IsReducedMotion`/`HasGlobalClock()` safe) to `InnvtVisualWelcomeStep` and
+  `InnvtStartupRecoveryHost`, upgrades story &amp; What's New tiles with `40–44px` icon medallions and ultra-short
+  scannable captions, tightens `InnvtBackupPreferenceStep` &amp; `InnvtBackupDestinationSettingsView` +
+  `InnvtBackupMigrationSheet` copy + 1-line `Innvt One Cloud Sync · Coming Soon` pill, adds `IsFinishButtonSecondary`
+  /`HideStepBackWhenInlineBackActive`/`ShowFinishButton` single-primary-CTA Step 3 discipline to `InnvtOnboardingFlowHost`,
+  and widens `InnvtStartupRecoveryHost` `PART_QuitButton` (`>= 96×40`) alongside structured non-secret `DiagnosticCode`
+  display inside collapsed-by-default `Technical details`.

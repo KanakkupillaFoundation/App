@@ -159,16 +159,16 @@ public partial class LocalStartupRefusalView : UserControl
         {
             LocalStartupRefusalReason.DowngradeRequired => (
                 InnvtStartupRecoveryReason.DowngradeRequired,
-                "Update Kanakkupilla to open this workspace",
-                "This saved financial workspace was created by a newer version of Kanakkupilla. Your data is safe and untouched — install the latest version to continue without losing anything.",
+                "Update Kanakkupilla to continue",
+                "This data was saved by a newer version. Install the latest release cleanly.",
                 "Reason: DowngradeRequired (schema version on disk is newer than this app build)\n" +
                 "Protection: Refused opening or migrating downward to preserve every ledger record.",
                 false,
                 false),
             LocalStartupRefusalReason.MigrationFailedRestored => (
                 InnvtStartupRecoveryReason.MigrationFailedRestored,
-                "Update paused — your Kanakkupilla data is safe",
-                "A database update could not finish cleanly, so Kanakkupilla automatically restored your pre-update snapshot with zero data loss. You can try again, restore an encrypted backup, or inspect technical details.",
+                "Update paused — your data is safe",
+                "Your previous snapshot is restored with no data loss. Try again or restore.",
                 "Reason: MigrationFailedRestored (automatic rollback to verified pre-migration SHA-384 snapshot)\n" +
                 "Protection: Pre-update WAL checkpoint, integrity check, and atomic snapshot restore completed cleanly.",
                 handlers.RetryAsync is not null,
@@ -177,10 +177,12 @@ public partial class LocalStartupRefusalView : UserControl
                 handlers.CanMigrateLegacyKeychain
                     ? InnvtStartupRecoveryReason.LegacyMigrationAvailable
                     : InnvtStartupRecoveryReason.KeychainUnavailable,
-                "Your local data couldn't be opened",
                 handlers.CanMigrateLegacyKeychain
-                    ? "Kanakkupilla found your saved financial data from an earlier installation on this device. Move your existing access once to keep everything you saved, restore from a backup, or quit safely."
-                    : "Kanakkupilla found your saved financial data on this device, but couldn't unlock it automatically. Your files remain untouched — try again, restore an encrypted backup, or quit safely.",
+                    ? "Workspace update ready"
+                    : "Your saved workspace couldn't open",
+                handlers.CanMigrateLegacyKeychain
+                    ? "Move your earlier workspace access once to keep everything saved."
+                    : "Your saved files are untouched. Try again, restore from backup, or quit.",
                 handlers.CanMigrateLegacyKeychain
                     ? "Reason: DatabaseKeyUnavailable (LegacyMigrationAvailable)\n" +
                       "Storage engine: Encrypted SQLCipher local database protected by an earlier macOS Keychain master key.\n" +
@@ -195,6 +197,7 @@ public partial class LocalStartupRefusalView : UserControl
         var detailDiagnostics = string.IsNullOrWhiteSpace(handlers.DiagnosticSummary)
             ? baseDiagnostics
             : $"{baseDiagnostics}\n{handlers.DiagnosticSummary.Trim()}";
+        var diagnosticCode = InnvtStartupRecoveryHost.ResolveDefaultDiagnosticCode(hostReason);
 
         _recoveryHost = new InnvtStartupRecoveryHost
         {
@@ -205,6 +208,9 @@ public partial class LocalStartupRefusalView : UserControl
             ErrorTitle = errorTitle,
             ErrorSummary = summary,
             DetailDiagnostics = detailDiagnostics,
+            DiagnosticCode = diagnosticCode,
+            IsSolid = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsSolidEffective(this),
+            IsReducedMotion = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsReducedMotionEffective(this),
             CanRetry = canRetry,
             CanMigrateLegacyKey = canMigrateLegacy,
             CanRestoreFromBackup = handlers.CanRestoreFromBackup && handlers.RestoreFromBackupAsync is not null,

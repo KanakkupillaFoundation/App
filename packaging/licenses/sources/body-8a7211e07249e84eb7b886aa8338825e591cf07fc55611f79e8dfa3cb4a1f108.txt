@@ -3,3 +3,4 @@
 - **License:** `Apache-2.0` (`LICENSES/Apache-2.0.txt`)
 - **Copyright:** `Copyright (c) 2026 Innvt Foundation contributors.`
 - **Scope:** Public Apache-2.0 Avalonia fallback controls and shell interface allowing all 7 Category 1 open-source applications to build cleanly without private `Innvt.Framework.Design`, `Innvt.Framework.Core`, or `Innvt.Framework.Avalonia` sources.
+- **Wave 39:** Aligns `InnvtOssOnboardingView` with concise backup captioning, `"Custom Folder"`, and compact `"Innvt One Cloud Sync · Coming Soon"` hint (`Apache-2.0`).

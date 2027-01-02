@@ -19,58 +19,35 @@ public sealed record KanakkupillaTermsHighlight(string IconGlyph, string Title, 
 /// </summary>
 public static class KanakkupillaOnboardingContent
 {
-    public const string Headline = "Your personal accountant, privately on device.";
-    public const string Subtitle =
-        "Local-first & encrypted on your device by default — optional Innvt One sync when you choose.";
-    public const string TermsSummary =
-        "Encrypted on your device by default · Optional Innvt One sync only if enabled · Informational ledger only.";
+    public const string Headline = "Private personal finance, on your device.";
+    public const string Subtitle = "Encrypted locally by default. Optional sync later.";
+    public const string TermsSummary = "Private by default · No ads or tracking.";
 
     public const string FullTermsAndPrivacyText =
-        "1. Private Local-First Storage\n" +
-        "Your accounts, transactions, budgets, loans, and financial statements remain inside an encrypted SQLCipher database on your device by default. Optional Innvt One encrypted cloud sync and server features activate only when you choose them.\n\n" +
-        "2. Encrypted Backups Under Your Control\n" +
-        "Backups use KNKPBAK2 hybrid post-quantum encryption (Argon2id + ML-KEM-1024 + AES-256-GCM + ML-DSA-87 signatures). You choose where encrypted backup files live (this device only, iCloud Drive, Google Drive, OneDrive, or a custom folder). Keep your backup recovery password safe; we cannot recover a forgotten password.\n\n" +
-        "3. Informational Bookkeeping Only\n" +
-        "Budgets, cashflow summaries, EMIs, and educational financial insights help organize your personal or family records. Kanakkupilla does not provide SEBI-registered investment, tax, or legal advice.\n\n" +
-        "4. Privacy & Published Legal Terms\n" +
-        "Kanakkupilla does not sell your ledger or run behavioral advertising trackers. Review the full published Privacy Policy anytime at https://kanakkupilla.in/privacy.";
+        "1. Private Local Storage\n" +
+        "Accounts, budgets, bills, and records remain encrypted on your device by default. Optional Innvt One cloud sync stays off unless you enable it.\n\n" +
+        "2. Backups Under Your Control\n" +
+        "Encrypted backups save locally, to iCloud Drive, Google Drive, OneDrive, or a chosen folder. Keep your recovery password safe; forgotten passwords cannot be recovered.\n\n" +
+        "3. Informational Records Only\n" +
+        "Kanakkupilla organizes personal finances and does not provide registered investment, tax, or legal advice.\n\n" +
+        "4. Privacy Policy\n" +
+        "Your records are never sold or used for ad tracking. Full terms: https://kanakkupilla.in/privacy.";
 
     public static IReadOnlyList<OnboardingStoryCardItem> StoryItems { get; } =
     [
-        new(
-            "shield",
-            "Private Local Vault",
-            "Your ledger stays encrypted on your device by default, with optional cloud sync only when you choose it."),
-        new(
-            "wallet",
-            "Budgets & Bills Together",
-            "Manage accounts, EMIs, recurring bills, and savings goals in one calm workspace."),
-        new(
-            "verified-user-filled",
-            "Your Backup, Your Drive",
-            "Save post-quantum KNKPBAK2 encrypted backups locally or to your own cloud drive."),
+        new("shield", "Private on Device", "Financial records stay encrypted with you."),
+        new("wallet", "Budgets & Bills", "Track accounts, bills, and savings calmly."),
+        new("verified-user-filled", "Encrypted Backups", "Save backups locally or on your drive."),
     ];
 
     public const string LegalTermsUrl = "https://kanakkupilla.in/privacy";
 
     public static IReadOnlyList<KanakkupillaTermsHighlight> TermsHighlightItems { get; } =
     [
-        new(
-            "lock-filled",
-            "Local-first & encrypted on device",
-            "Your ledger, budgets, loans, and documents stay encrypted in SQLCipher on your device by default."),
-        new(
-            "devices",
-            "Optional Innvt One sync",
-            "Encrypted cloud sync and server features remain off unless you explicitly enable and sign in to them."),
-        new(
-            "save",
-            "Encrypted backups you control",
-            "Choose Local Only, iCloud Drive, Google Drive, OneDrive, or your own folder with post-quantum protection."),
-        new(
-            "verified-user-filled",
-            "Zero behavioral ad tracking",
-            "Your financial records are never sold or used for advertising profiles; review full legal terms anytime."),
+        new("lock-filled", "Encrypted on Device", "Records stay protected locally by default."),
+        new("devices", "Optional Sync", "Cloud sync stays off unless enabled."),
+        new("save", "Your Backup Choice", "Store encrypted copies locally or on drive."),
+        new("verified-user-filled", "Zero Ad Tracking", "Your data is never sold or tracked."),
     ];
 
 #if !INNVT_FRAMEWORK_OPENSOURCE
@@ -80,28 +57,17 @@ public static class KanakkupillaOnboardingContent
             .ToArray();
 #endif
 
-    public const string WhatsNewHeadline = "Calm start, private drive backups & faster daily flow.";
+    public const string WhatsNewHeadline = "Calmer onboarding, clearer recovery, effortless backups.";
 
     public static IReadOnlyList<OnboardingWhatsNewHighlightItem> WhatsNewHighlights { get; } =
     [
-        new(
-            "shield",
-            "WhatsApp-Style Backup Choice",
-            "Back up encrypted KNKPBAK2 vaults to this device, iCloud Drive, Google Drive, OneDrive, or any custom folder."),
-        new(
-            "sparkles",
-            "Flash-Free Startup Gate",
-            "Returning sessions open directly into your PIN lock or Wealth Overview without welcome flashes."),
-        new(
-            "devices",
-            "Review Terms & Updates Anytime",
-            "Re-open What's New, read Terms & Privacy, or switch backup cadence anytime in Settings."),
+        new("shield", "Visual Onboarding", "Animated rings and simpler backup choices."),
+        new("sparkles", "Instant Quiet Launch", "Opens directly to lock or overview."),
+        new("devices", "Clearer Recovery", "Plain guidance and one-click backup restore."),
     ];
 
     public const string WhatsNewTechnicalNotes =
-        "Framework Wave 33 startup gate & backup location resolver · persistent FirstRun onboarding · " +
-        "once-per-version What's New overlay · KNKPBAK2 sidecar manifest metadata · " +
-        "Innvt One Cloud Sync staged behind Framework gateway (Coming Soon).";
+        "Wave 39 visual welcome halos, 44px icon medallions, concise backup cadence choices, and non-secret startup diagnostic codes.";
 
 #if INNVT_FRAMEWORK_OPENSOURCE
     public static IReadOnlyList<InnvtContractStoryItem> ToContractStoryItems()

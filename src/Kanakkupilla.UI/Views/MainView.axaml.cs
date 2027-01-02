@@ -529,6 +529,8 @@ public partial class MainView : UserControl, IOwnedNavigationView
                 LogoContent = OnboardingLogoHelper.CreateLogoBadge(52),
                 Release = KanakkupillaOnboardingContent.ToFrameworkWhatsNewRelease(
                     _overlaySubscribedModel?.WhatsNewVersion ?? "0.2.2"),
+                IsSolid = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsSolidEffective(this),
+                IsReducedMotion = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsReducedMotionEffective(this),
             };
             dialog.ContinueRequested += OnWhatsNewContinueRequested;
             _whatsNewDialog = dialog;
@@ -551,6 +553,7 @@ public partial class MainView : UserControl, IOwnedNavigationView
                 TermsHighlights = KanakkupillaOnboardingContent.ToFrameworkTermsHighlights(),
                 ReadFullTermsButtonText = "Open Privacy Policy Online",
                 IsExpanded = true,
+                IsReducedMotion = Kanakkupilla.UI.Controls.SolidSurfaceAdaptation.GetIsReducedMotionEffective(this),
             };
             card.ReadFullTermsRequested += OnTermsOpenPrivacyUrlRequested;
             _termsAgreementCard = card;

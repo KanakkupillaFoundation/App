@@ -20,6 +20,12 @@ public sealed class SolidSurfaceAdaptation : AvaloniaObject
             defaultValue: false,
             inherits: true);
 
+    public static readonly AttachedProperty<bool> IsReducedMotionEffectiveProperty =
+        AvaloniaProperty.RegisterAttached<SolidSurfaceAdaptation, AvaloniaObject, bool>(
+            "IsReducedMotionEffective",
+            defaultValue: false,
+            inherits: true);
+
     static SolidSurfaceAdaptation()
     {
         IsSolidEffectiveProperty.Changed.AddClassHandler<Window>(
@@ -42,10 +48,33 @@ public sealed class SolidSurfaceAdaptation : AvaloniaObject
             static (control, e) => control.SetCurrentValue(ChatView.IsSolidProperty, e.GetNewValue<bool>()));
         IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtStartupRecoveryHost>(
             static (control, e) => control.SetCurrentValue(InnvtStartupRecoveryHost.IsSolidProperty, e.GetNewValue<bool>()));
+        IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtOnboardingFlowHost>(
+            static (control, e) => control.SetCurrentValue(InnvtOnboardingFlowHost.IsSolidProperty, e.GetNewValue<bool>()));
+        IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtWhatsNewDialog>(
+            static (control, e) => control.SetCurrentValue(InnvtWhatsNewDialog.IsSolidProperty, e.GetNewValue<bool>()));
         IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtBackupDestinationSettingsView>(
             static (control, e) => control.SetCurrentValue(InnvtBackupDestinationSettingsView.IsSolidProperty, e.GetNewValue<bool>()));
         IsSolidEffectiveProperty.Changed.AddClassHandler<InnvtBackupMigrationSheet>(
             static (control, e) => control.SetCurrentValue(InnvtBackupMigrationSheet.IsSolidProperty, e.GetNewValue<bool>()));
+
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtStartupRecoveryHost>(
+            static (control, e) => control.SetCurrentValue(InnvtStartupRecoveryHost.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtOnboardingFlowHost>(
+            static (control, e) => control.SetCurrentValue(InnvtOnboardingFlowHost.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtVisualWelcomeStep>(
+            static (control, e) => control.SetCurrentValue(InnvtVisualWelcomeStep.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtWhatsNewDialog>(
+            static (control, e) => control.SetCurrentValue(InnvtWhatsNewDialog.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtWhatsNewView>(
+            static (control, e) => control.SetCurrentValue(InnvtWhatsNewView.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtBackupPreferenceStep>(
+            static (control, e) => control.SetCurrentValue(InnvtBackupPreferenceStep.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtExpandableAgreementCard>(
+            static (control, e) => control.SetCurrentValue(InnvtExpandableAgreementCard.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtBackupDestinationSettingsView>(
+            static (control, e) => control.SetCurrentValue(InnvtBackupDestinationSettingsView.IsReducedMotionProperty, e.GetNewValue<bool>()));
+        IsReducedMotionEffectiveProperty.Changed.AddClassHandler<InnvtBackupMigrationSheet>(
+            static (control, e) => control.SetCurrentValue(InnvtBackupMigrationSheet.IsReducedMotionProperty, e.GetNewValue<bool>()));
     }
 
     public static bool GetIsSolidEffective(AvaloniaObject element)
@@ -53,4 +82,10 @@ public sealed class SolidSurfaceAdaptation : AvaloniaObject
 
     public static void SetIsSolidEffective(AvaloniaObject element, bool value)
         => element.SetValue(IsSolidEffectiveProperty, value);
+
+    public static bool GetIsReducedMotionEffective(AvaloniaObject element)
+        => element.GetValue(IsReducedMotionEffectiveProperty);
+
+    public static void SetIsReducedMotionEffective(AvaloniaObject element, bool value)
+        => element.SetValue(IsReducedMotionEffectiveProperty, value);
 }
